@@ -1,6 +1,26 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-048 — Danh mục vai trò lấy từ endpoint, không suy từ thành viên hiện có
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-026-ownership-transfer-ui
+- Contract: BE-014 (`GET /api/v1/roles`)
+- Progress: Thay cơ chế gom `roles` từ `listUsers` bằng helper `listRoles()` gọi `GET /roles` ở cả trang Lời mời (`team/invitations`) và form vai trò ở chi tiết member (`team/members/[id]`); thêm BFF mỏng `GET /api/roles`. Giữ nguyên các bộ lọc hiển thị hiện hữu (ẩn `agency_owner`; Admin không cấp được `admin`). Agency mới chỉ có Owner vẫn thấy đủ vai trò khi mời.
+- Blocked by: BE-014 (merged)
+- Acceptance Criteria: tsc/build/Vitest xanh; i18n parity; agency chỉ có Owner mở modal mời thấy đủ vai trò trừ Owner.
+
+---
+
+## FE-026 — Giao diện chuyển quyền Owner
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-026-ownership-transfer-ui
+- Contract: BE-010 (`POST /api/v1/ownership/transfer`), DEC-020
+- Progress: Thêm BFF mỏng `POST /api/ownership/transfer` + helper `transferOwnership(membershipId)`; section "Chuyển quyền Owner" ở trang chi tiết member (chỉ Owner, member đang hoạt động, không phải chính mình) với nút danger-soft; ConfirmDialog với nội dung ngôn ngữ người dùng; sau thành công logout + redirect `/login?notice=ownership_transferred`. Ánh xạ mã lỗi OWNER_REQUIRED / VALIDATION_FAILED / 404 sang i18n.
+- Blocked by: FE-025 (merged), BE-014 (merged)
+- Acceptance Criteria: tsc/build/Vitest xanh; i18n parity; section ẩn đúng điều kiện; không để user ở lại trang với 401.
+
+---
+
 ## BE-014 — Endpoint danh mục vai trò (GET /roles)
 - Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
 - Branch: be/BE-014-roles-catalogue

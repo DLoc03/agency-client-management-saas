@@ -12,7 +12,7 @@ import {
   createInvitation,
   resendInvitation,
   revokeInvitation,
-  listUsers,
+  listRoles,
 } from "@/lib/team/api";
 import { Pagination } from "@/components/ui/Pagination";
 import type { Invitation, RoleOption } from "@/lib/team/types";
@@ -49,20 +49,14 @@ export default function InvitationsPage() {
     setLoading(true);
     setError(null);
     try {
-      const [res, users] = await Promise.all([
+      const [res, roleList] = await Promise.all([
         listInvitationsPage({ page, per_page: perPage }),
-        listUsers({ per_page: 100 }),
+        listRoles(),
       ]);
       setInvitations(res.data || []);
       setTotal(res.meta?.total ?? res.data?.length ?? 0);
       setLastPage(res.meta?.last_page ?? 1);
-      const map = new Map<number, RoleOption>();
-      users.forEach((u) => {
-        u.roles.forEach((r) => {
-          if (!map.has(r.id)) map.set(r.id, { id: r.id, key: r.key, name: r.name });
-        });
-      });
-      setRoles(Array.from(map.values()));
+      setRoles(roleList);
       setForbidden(false);
     } catch (e) {
       if (isForbiddenError(e)) setForbidden(true);

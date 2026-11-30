@@ -19,6 +19,7 @@ export interface Team {
 
 export interface DirectoryUser {
   id: number;
+  membership_id?: number | null;
   name: string;
   email: string;
   job_title: string | null;

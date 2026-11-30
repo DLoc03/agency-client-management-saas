@@ -82,7 +82,8 @@
         "ACCOUNT_DISABLED": "Tài khoản của bạn đã bị vô hiệu hoá. Vui lòng liên hệ chủ sở hữu không gian làm việc.",
         "NO_ACTIVE_MEMBERSHIP": "Tài khoản của bạn không có tư cách thành viên nào còn hoạt động. Vui lòng liên hệ chủ sở hữu không gian làm việc.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
-      }
+      },
+      "ownershipTransferredNotice": "Quyền sở hữu đã được chuyển. Vui lòng đăng nhập lại bằng tài khoản cập nhật của bạn."
     },
     "selectAgency": {
       "heading": "Chọn không gian làm việc",
@@ -886,10 +887,21 @@
       "deleteFailed": "Không xóa được.",
       "INVITATION_PENDING": "Email này đang có một lời mời chưa được chấp nhận.",
       "ALREADY_MEMBER": "Người này đã là thành viên đang hoạt động của workspace này.",
-      "INVITATION_ALREADY_ACCEPTED": "Lời mời này đã được chấp nhận rồi."
+      "INVITATION_ALREADY_ACCEPTED": "Lời mời này đã được chấp nhận rồi.",
+      "OWNER_REQUIRED": "Chỉ chủ sở hữu không gian làm việc mới có thể chuyển quyền sở hữu.",
+      "ownershipTransferSelf": "Bạn không thể chuyển quyền sở hữu cho chính mình.",
+      "ownershipTransferNotFound": "Thành viên này không đủ điều kiện nhận quyền sở hữu.",
+      "ownershipTransferFailed": "Chuyển quyền sở hữu thất bại."
     },
     "confirmDeleteTeam": "Xoá team này?",
-    "confirmRevokeInvitation": "Thu hồi lời mời này?"
+    "confirmRevokeInvitation": "Thu hồi lời mời này?",
+    "ownershipTransfer": {
+      "title": "Chuyển quyền Owner",
+      "description": "Đặt thành viên này làm chủ sở hữu mới của không gian làm việc. Bạn sẽ trở thành quản trị viên và bị đăng xuất để thay đổi có hiệu lực.",
+      "action": "Chuyển quyền Owner",
+      "confirmTitle": "Chuyển quyền Owner cho {name}?",
+      "confirmBody": "Sau khi chuyển, {name} trở thành chủ sở hữu và bạn trở thành quản trị viên. Bạn sẽ bị đăng xuất và cần đăng nhập lại để thay đổi có hiệu lực."
+    }
   },
   "Finance": {
     "title": "Hoá đơn",

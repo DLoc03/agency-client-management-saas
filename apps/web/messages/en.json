@@ -82,7 +82,8 @@
         "ACCOUNT_DISABLED": "Your account has been disabled. Please contact your workspace owner.",
         "NO_ACTIVE_MEMBERSHIP": "Your account has no active workspace membership. Please contact your workspace owner.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
-      }
+      },
+      "ownershipTransferredNotice": "Ownership has been transferred. Please sign in again with your updated account."
     },
     "selectAgency": {
       "heading": "Choose a workspace",
@@ -886,10 +887,21 @@
       "deleteFailed": "Failed to delete.",
       "INVITATION_PENDING": "A pending invitation already exists for this email.",
       "ALREADY_MEMBER": "This person is already an active member of this workspace.",
-      "INVITATION_ALREADY_ACCEPTED": "This invitation has already been accepted."
+      "INVITATION_ALREADY_ACCEPTED": "This invitation has already been accepted.",
+      "OWNER_REQUIRED": "Only the workspace owner can transfer ownership.",
+      "ownershipTransferSelf": "You cannot transfer ownership to yourself.",
+      "ownershipTransferNotFound": "This member is not eligible for ownership transfer.",
+      "ownershipTransferFailed": "Failed to transfer ownership."
     },
     "confirmDeleteTeam": "Delete this team?",
-    "confirmRevokeInvitation": "Revoke this invitation?"
+    "confirmRevokeInvitation": "Revoke this invitation?",
+    "ownershipTransfer": {
+      "title": "Transfer ownership",
+      "description": "Make this member the new owner of your workspace. You will become an admin and be signed out so the change takes effect.",
+      "action": "Transfer ownership",
+      "confirmTitle": "Transfer ownership to {name}?",
+      "confirmBody": "After the transfer, {name} becomes the owner and you become an admin. You will be signed out and need to sign in again for the change to take effect."
+    }
   },
   "Finance": {
     "title": "Invoices",
