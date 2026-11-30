@@ -110,6 +110,9 @@ Route::prefix('v1/portal/auth')->group(function () {
         // Identity-level (BE-013): Portal mirror of PATCH /auth/profile.
         Route::patch('/profile', [PortalAuthController::class, 'updateProfile']);
         Route::get('/me', [PortalAuthController::class, 'me'])->middleware('tenant');
+        // BE-018 (DEC-035, D3): mirrors the staff change-password
+        // route, tenant middleware included.
+        Route::post('/change-password', [PortalAuthController::class, 'changePassword'])->middleware('tenant');
     });
 });
 

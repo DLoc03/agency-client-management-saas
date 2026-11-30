@@ -1,6 +1,47 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-018 — Profile mở rộng + đổi mật khẩu Portal (Lát 2 Phase 2)
+- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Branch: be/BE-018-profile-change-password
+- Contract: DEC-035 / docs/PROFILE_CONTRACT.md
+- Progress: Mở rộng UpdateProfileRequest dùng chung (locale chuyển required → sometimes giữ tương thích ngược; cộng name + job_title/phone bám rule thư mục thành viên; PATCH không mang trường nào → 422 VALIDATION_FAILED). Staff PATCH: name/locale ghi identity, job_title/phone ghi đúng membership mà token ghim (tra qua Tenant::bypass kèm comment lý do — route cố ý ngoài tenant middleware như BE-013); Portal PATCH chỉ áp name/locale, không bao giờ ghi job_title/phone cho client membership. membershipPayload cộng job_title + phone (D2); response PATCH hai bề mặt cộng block membership; identityPayload hai bề mặt cộng last_login_at (D7). Thêm POST /portal/auth/change-password sao chép đúng ngữ nghĩa staff (chung ChangePasswordRequest, CURRENT_PASSWORD_MISMATCH, thu hồi mọi token khác giữ token hiện tại, tenant middleware). Không migration, không khoá quyền mới. Tests: tests/Feature/Auth/ProfileUpdateTest.php (10 test) — ghi đúng chỗ + membership workspace khác không đổi, xoá bằng chuỗi rỗng, validate độ dài, payload membership, Portal không áp job_title, đổi mật khẩu Portal (đúng/sai/ngắn + chính sách token + đăng nhập lại bằng mật khẩu mới), regression token staff, token chéo bề mặt 403, token select/invitation 403.
+- Blocked by: —
+- Acceptance Criteria: PHPUnit xanh trên SQLite + MySQL 8; migrate:fresh sạch; Pint PASS; QA-012 PASS.
+- Handoff: OpenCode QA-012 rà soát; Nguyen nghiệm thu + merge.
+
+---
+
+## QA-012 — Rà soát BE-018 (Profile + đổi mật khẩu Portal)
+- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Contract: DEC-035 / docs/PROFILE_CONTRACT.md
+- Progress: Chưa bắt đầu. Rà soát tĩnh theo contract D1–D8 + probe đối kháng: sửa job_title/phone chéo membership/workspace khác, token select/invitation gọi các route profile + change-password Portal, thu hồi token sau đổi mật khẩu Portal (token hiện tại còn sống, token khác chết, xuyên bề mặt), PATCH rỗng → 422, tương thích ngược locale-only của BE-013.
+- Blocked by: BE-018.
+- Acceptance Criteria: báo cáo PASS/FAIL kèm bằng chứng từng probe; suite xanh trên SQLite + MySQL 8.
+- Handoff: Muse xử lý finding (nếu có); Nguyen merge sau khi PASS.
+
+---
+
+## FE-030 — Trang Profile staff (Lát 2)
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
+- Branch: —
+- Contract: DEC-035 / docs/PROFILE_CONTRACT.md
+- Progress: Chưa bắt đầu. Trang /profile trong nhóm route (app) (đặt ngoài nhóm là crash — bài học FE-029): mục Thông tin cá nhân (name sửa được, email chỉ-đọc kèm dòng giải thích D4), mục Thông tin trong workspace này (job_title/phone + ghi chú phổ thông bắt buộc của D1), mục Đổi mật khẩu nối endpoint staff sẵn có qua BFF route api/auth/change-password mới, dòng lần đăng nhập gần nhất (D7, gọi đúng là mốc đăng nhập). Kích hoạt mục Profile ở Sidebar theo mẫu FE-029. Không thêm bộ chọn ngôn ngữ (D6). i18n namespace Profile EN+VI đầy đủ.
+- Blocked by: BE-018 + QA-012.
+- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; lưu xong thấy xác nhận tại chỗ (kèm mẫu đã-lưu của FIX-058 khi task đó đã làm); Nguyen nghiệm thu bằng mắt.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
+
+---
+
+## FE-031 — Trang Tài khoản Portal (Lát 2)
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
+- Branch: —
+- Contract: DEC-035 / docs/PROFILE_CONTRACT.md
+- Progress: Chưa bắt đầu. Trang /portal/account tối giản: xem email chỉ-đọc (D4), sửa name, form đổi mật khẩu (gọi POST /portal/auth/change-password qua BFF route Portal mới; báo trước bằng ngôn ngữ phổ thông rằng các thiết bị khác sẽ bị đăng xuất). Thêm pill Tài khoản vào PortalNav. Làm ở clone riêng (agency-portal-fe) song song với FE-030 — hai bề mặt không chung auth stack/lib/namespace. Không lặp bộ chọn ngôn ngữ (D6).
+- Blocked by: BE-018 + QA-012.
+- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; đổi mật khẩu xong phiên hiện tại còn nguyên, thiết bị khác bị đăng xuất; Nguyen nghiệm thu bằng mắt.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
 ## FIX-058 — Thông báo "đã lưu" tại điểm thao tác cho mọi thao tác lưu (toàn hệ thống)
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
 - Branch: —
