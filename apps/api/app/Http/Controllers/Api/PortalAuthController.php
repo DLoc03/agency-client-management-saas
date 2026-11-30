@@ -102,8 +102,11 @@ class PortalAuthController extends Controller
             $user->forceFill($identity)->save();
         }
 
-        $payload = $this->identityPayload($user);
+        // FIX-062 (QA-012 finding 2): the identity payload is built
+        // WITH the bound membership, like login and /me — without it
+        // `client_id` came back null on this response only.
         $membership = $this->tokenBoundMembership($request);
+        $payload = $this->identityPayload($user, $membership);
         if ($membership) {
             $payload['membership'] = $this->membershipPayload($membership);
         }

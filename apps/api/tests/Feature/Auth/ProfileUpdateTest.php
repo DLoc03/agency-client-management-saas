@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\Agency;
 use App\Models\Client;
 use App\Models\Membership;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -273,5 +274,101 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertDatabaseHas('users', ['id' => $user->id, 'name' => $user->name]);
         $this->assertTrue(Hash::check('password', $user->fresh()->password));
+    }
+
+    /**
+     * FIX-062 (QA-012 finding 1): tokenBoundMembership must apply
+     * the same ownership check as ResolveTenant. A token manually
+     * stamped with ANOTHER identity's membership id resolves to no
+     * membership at all: nothing is written to the foreign
+     * membership and no membership block is returned.
+     */
+    public function test_staff_patch_with_a_token_stamped_with_a_foreign_membership_resolves_to_none(): void
+    {
+        $caller = $this->makeMembershipUser();
+        $victim = $this->makeMembershipUser();
+        $victim->testMembership->forceFill(['job_title' => 'Victim Title', 'phone' => '555'])->save();
+
+        // Forge the binding directly on the token row — the state
+        // the verified issue/select flows can never produce.
+        $forged = $caller->createToken('app', ['app']);
+        $forged->accessToken->forceFill([
+            'agency_id' => $victim->testMembership->agency_id,
+            'membership_id' => $victim->testMembership->id,
+        ])->save();
+
+        $this->withFreshToken($forged->plainTextToken)
+            ->patchJson('/api/v1/auth/profile', [
+                'name' => 'Caller New Name',
+                'job_title' => 'Forged Title',
+                'phone' => '666',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.name', 'Caller New Name')
+            ->assertJsonMissingPath('data.membership');
+
+        // The foreign membership is untouched …
+        $this->assertDatabaseHas('memberships', [
+            'id' => $victim->testMembership->id, 'job_title' => 'Victim Title', 'phone' => '555',
+        ]);
+        // … and so is the caller's own membership (the write had no
+        // resolved target), while the identity-level name applies.
+        $this->assertDatabaseHas('memberships', [
+            'id' => $caller->testMembership->id, 'job_title' => null, 'phone' => null,
+        ]);
+        $this->assertDatabaseHas('users', ['id' => $caller->id, 'name' => 'Caller New Name']);
+    }
+
+    /**
+     * FIX-062 (QA-012 finding 2): the Portal PATCH response builds
+     * its identity payload with the bound membership, so
+     * `data.client_id` matches what login and /me return instead of
+     * coming back null.
+     */
+    public function test_portal_patch_response_carries_the_client_id_like_me(): void
+    {
+        $agency = Agency::factory()->create();
+        $client = Client::factory()->create(['agency_id' => $agency->id]);
+        $user = $this->makePortalIdentity($agency->id, $client->id);
+        $token = $this->boundTokenFor($user, 'portal');
+
+        $this->withFreshToken($token)
+            ->patchJson('/api/v1/portal/auth/profile', ['name' => 'Client Renamed'])
+            ->assertOk()
+            ->assertJsonPath('data.client_id', $client->id)
+            ->assertJsonPath('data.membership.client.id', $client->id);
+
+        $this->withFreshToken($token)
+            ->getJson('/api/v1/portal/auth/me')
+            ->assertOk()
+            ->assertJsonPath('data.client.client_id', $client->id);
+    }
+
+    /**
+     * FIX-062 (QA-012 finding 2, staff mirror): the staff PATCH
+     * response builds its identity payload with the bound
+     * membership, so `roles` / `permissions` match /me instead of
+     * coming back empty.
+     */
+    public function test_staff_patch_response_carries_roles_and_permissions_like_me(): void
+    {
+        // Roles are reference data: without the seeder the fixture
+        // membership simply holds none (as in the rest of this file).
+        $this->seed(RoleSeeder::class);
+
+        $user = $this->makeMembershipUser();
+        $token = $this->boundTokenFor($user);
+
+        $me = $this->withFreshToken($token)
+            ->getJson('/api/v1/auth/me')
+            ->assertOk();
+
+        $this->withFreshToken($token)
+            ->patchJson('/api/v1/auth/profile', ['name' => 'Renamed'])
+            ->assertOk()
+            ->assertJsonPath('data.roles', $me->json('data.user.roles'))
+            ->assertJsonPath('data.permissions', $me->json('data.user.permissions'));
+
+        $this->assertNotEmpty($me->json('data.user.roles'));
     }
 }

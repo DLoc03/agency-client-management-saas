@@ -80,9 +80,12 @@ trait IssuesMembershipTokens
     /**
      * The membership the caller's own token is bound to, if any.
      * Bypass reason: the profile routes deliberately sit outside the
-     * tenant middleware (identity-level, BE-013), and the lookup is
-     * pinned to the exact membership id stamped on the caller's token
-     * — it can only ever resolve to the caller's own membership.
+     * tenant middleware (identity-level, BE-013), so the membership
+     * is loaded here instead — and accepted only when it belongs to
+     * the authenticated identity, the same ownership check
+     * ResolveTenant performs on tenant routes (FIX-062, QA-012
+     * finding 1). A token stamped with somebody else's membership
+     * id resolves to null, never to the foreign membership.
      */
     protected function tokenBoundMembership(Request $request): ?Membership
     {
@@ -92,8 +95,12 @@ trait IssuesMembershipTokens
             return null;
         }
 
-        return Tenant::bypass(fn () => Membership::with(['agency', 'client', 'roles'])
+        $membership = Tenant::bypass(fn () => Membership::with(['agency', 'client', 'roles'])
             ->find($membershipId));
+
+        return $membership && $membership->user_id === $request->user()->id
+            ? $membership
+            : null;
     }
 
     protected function issueMembershipToken(User $user, Membership $membership): string
