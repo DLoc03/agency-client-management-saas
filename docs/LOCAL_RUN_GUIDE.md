@@ -141,7 +141,19 @@ docker compose down
 - **Nguyên nhân:** chưa chạy migration cho DB local.
 - **Xử lý:** `docker compose exec api php artisan migrate` rồi `docker compose restart api`. "Nothing to migrate" nghĩa là DB đã đủ — lỗi nằm ở chỗ khác, báo Loc Jr. kèm trang/cách tái hiện.
 
-### C8. Kiểm tra nhanh trạng thái các container
+### C8. Đăng nhập tài khoản demo bị báo "thông tin đăng nhập không đúng"
+
+- **Nguyên nhân:** DB local chưa có dữ liệu demo (mới dựng DB, hoặc DB từng bị xoá/seed lại thiếu) — tài khoản `owner@demo.test` không tồn tại hoặc mật khẩu không còn là `password`. Gặp thật ở máy nhà ngày 28/11/2026.
+- **Xử lý:** gieo lại dữ liệu demo (an toàn, chạy lại được): `docker compose exec -e SEED_DEMO_DATA=true api php artisan db:seed` rồi đăng nhập lại bằng mật khẩu `password`.
+- **Loại trừ trước khi kết luận:** nếu trình duyệt tự điền (autofill — ô email nền xanh nhạt), xoá sạch ô mật khẩu và gõ tay `password`; kiểm chứng độc lập bằng `curl.exe` (Windows) / `curl` (Linux) POST thẳng tới `/api/v1/auth/login` với email + `password` — có `token` trả về là tài khoản đúng, lỗi nằm ở trình duyệt.
+
+### C9. Gửi lời mời (hoặc email hệ thống) báo lỗi 500, nhưng bản ghi vẫn được tạo
+
+- **Nguyên nhân:** `apps/api/.env` để `MAIL_MAILER=smtp` + `MAIL_HOST=mailpit` (mặc định từ .env.example) nhưng máy không chạy container mailpit → bước gửi mail ném `TransportException: Connection could not be established with host "mailpit:1025"` SAU khi bản ghi đã lưu. Gặp thật ở máy nhà ngày 28/11/2026 khi gửi lời mời.
+- **Xử lý (môi trường local):** đặt `MAIL_MAILER=log` trong `apps/api/.env` rồi `docker compose restart api` — email ghi vào `storage/logs/laravel.log`, lấy link trong email bằng: `docker compose exec api sh -c "grep 'accept-invitation?token=' storage/logs/laravel.log | tail -1"` (pipeline phải nằm trong container; PowerShell không có `tail`).
+- **Lưu ý:** lời mời đã tạo trước khi sửa vẫn còn ở trạng thái chờ — dùng nút **Resend** của lời mời đó để sinh email + token mới vào log, đừng lấy link cũ trong log (token của lời mời đã xoá/thu hồi sẽ báo "liên kết không hợp lệ hoặc đã bị thu hồi").
+
+### C10. Kiểm tra nhanh trạng thái các container
 
 ```powershell
 docker compose ps
