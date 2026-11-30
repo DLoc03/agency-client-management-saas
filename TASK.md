@@ -1,13 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
-## FIX-050 — Trang chi tiết member bị khoá bởi danh mục vai trò + chân sidebar in khoá thô khi không có vai trò
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
-- Branch: fix/FIX-050-member-detail-roles-decoupling
-- Contract: —
-- Progress: Tách `listRoles()` khỏi `Promise.all` tải trang chi tiết member: chỉ gọi khi phiên có `users.roles.manage`; lỗi danh mục hạ cấp xuống dạng chỉ đọc, không Forbidden toàn trang. Chân sidebar chỉ render nhãn vai trò khi có vai trò; AgencySwitcher đã kiểm, không in khoá thô.
+## BE-015 — Chuyển quyền Owner: người chuyển tự động nhận vai trò Admin
+- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Branch: be/BE-015-transfer-grants-admin
+- Contract: DEC-032 (sửa DEC-020 / docs/TEAM_CONTRACT.md §8.3)
+- Progress: Bổ sung vào transaction của `POST /ownership/transfer`: sau khi gỡ vai trò Owner khỏi membership người chuyển, gắn thêm vai trò Admin cho chính membership đó (syncWithoutDetaching — giữ nguyên các vai trò khác đang có). Phát hiện từ nghiệm thu FE-026 (PO, 2026-11-30): Owner cũ chỉ có duy nhất vai trò Owner thì sau khi chuyển bị trắng vai trò, mất quyền truy cập gần như toàn bộ hệ thống; PO duyệt phương án A — người chuyển tự động thành Admin trong cùng transaction. Mở rộng `OwnerInvarianceTest` thêm 2 test: người chuyển chỉ có Owner → còn đúng [admin]; người chuyển có thêm vai trò khác (project_manager) → [admin, project_manager], không còn Owner.
 - Blocked by: —
-- Acceptance Criteria: tsc/build/Vitest xanh; i18n parity; Owner xem chi tiết vẫn sửa vai trò; Team Member xem chi tiết thấy chips chỉ đọc; danh mục lỗi → chỉ đọc.
+- Acceptance Criteria: Sau transfer, membership người chuyển có vai trò admin (và giữ các vai trò khác ngoài Owner); người nhận có Owner và giữ vai trò cũ; vẫn đúng bất biến một Owner duy nhất mỗi agency; toàn bộ PHPUnit xanh trên SQLite + MySQL; Pint PASS.
+- Handoff: OpenCode QA review, KHÔNG tự review, KHÔNG merge.
 
 ---
 

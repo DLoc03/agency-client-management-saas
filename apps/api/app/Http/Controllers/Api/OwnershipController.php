@@ -17,8 +17,11 @@ use Illuminate\Support\Facades\DB;
  * per agency holds it. It is never granted through the roles API —
  * ownership changes hands only here, where the role leaves the old
  * membership and lands on the new one inside a single transaction,
- * so the agency never has zero or two owners. Both memberships'
- * tokens are revoked because both permission sets change.
+ * so the agency never has zero or two owners. In the same
+ * transaction the previous owner receives the Admin role (DEC-032),
+ * keeping any other roles they already hold, so they are never left
+ * role-less. Both memberships' tokens are revoked because both
+ * permission sets change.
  */
 class OwnershipController extends Controller
 {
@@ -48,7 +51,12 @@ class OwnershipController extends Controller
 
         DB::transaction(function () use ($actorMembership, $target) {
             $ownerRoleId = Role::where('key', Role::OWNER)->value('id');
+            $adminRoleId = Role::where('key', Role::ADMIN)->value('id');
             $actorMembership->roles()->detach($ownerRoleId);
+            // DEC-032: the previous owner steps down to Admin in the
+            // same transaction (other roles they hold are kept), so a
+            // transfer never leaves them without any role.
+            $actorMembership->roles()->syncWithoutDetaching([$adminRoleId]);
             $target->roles()->syncWithoutDetaching([$ownerRoleId]);
             $actorMembership->revokeTokens();
             $target->revokeTokens();
