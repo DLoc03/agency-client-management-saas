@@ -69,7 +69,31 @@ trait IssuesMembershipTokens
                 'name' => $membership->client->name,
             ] : null,
             'roles' => $membership->kind === Membership::KIND_STAFF ? $membership->roleKeys() : [],
+            // BE-018 (DEC-035, D2): the member's own job title and
+            // phone ride the shared payload so every surface can show
+            // them; before this the FE was blind to both fields.
+            'job_title' => $membership->job_title,
+            'phone' => $membership->phone,
         ];
+    }
+
+    /**
+     * The membership the caller's own token is bound to, if any.
+     * Bypass reason: the profile routes deliberately sit outside the
+     * tenant middleware (identity-level, BE-013), and the lookup is
+     * pinned to the exact membership id stamped on the caller's token
+     * — it can only ever resolve to the caller's own membership.
+     */
+    protected function tokenBoundMembership(Request $request): ?Membership
+    {
+        $membershipId = $request->user()->currentAccessToken()?->membership_id;
+
+        if (! $membershipId) {
+            return null;
+        }
+
+        return Tenant::bypass(fn () => Membership::with(['agency', 'client', 'roles'])
+            ->find($membershipId));
     }
 
     protected function issueMembershipToken(User $user, Membership $membership): string

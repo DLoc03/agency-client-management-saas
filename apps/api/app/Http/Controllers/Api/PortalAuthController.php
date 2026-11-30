@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Exceptions\ApiException;
 use App\Http\Controllers\Api\Concerns\HandlesPasswordReset;
 use App\Http\Controllers\Api\Concerns\IssuesMembershipTokens;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\UpdateProfileRequest;
 use App\Models\Membership;
@@ -12,6 +14,7 @@ use App\Models\User;
 use App\Support\Tenant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Client Portal authentication (DEC-018). The Portal no longer has
@@ -72,17 +75,66 @@ class PortalAuthController extends Controller
     }
 
     /**
-     * Identity-level profile update (BE-013, DEC-031) — Portal mirror
-     * of the staff endpoint. Locale belongs to the identity, not to
-     * any membership, so the route sits outside the tenant
-     * middleware, exactly like the staff surface.
+     * Identity-level profile update (BE-013, DEC-031; extended by
+     * BE-018, DEC-035) — Portal mirror of the staff endpoint. Locale
+     * and name belong to the identity, not to any membership, so the
+     * route sits outside the tenant middleware, exactly like the
+     * staff surface. The shared request class also validates
+     * `job_title` / `phone`, but a client membership carries no
+     * internal job title: the Portal applies `name` / `locale` only
+     * and never writes those two fields (DEC-035, D8). The response
+     * is the identity payload plus the bound membership's payload
+     * (D2), mirroring the staff surface.
      */
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
         $user = $request->user();
-        $user->forceFill(['locale' => $request->validated()['locale']])->save();
+        $data = $request->validated();
 
-        return response()->json(['data' => $this->identityPayload($user)]);
+        $identity = [];
+        if (array_key_exists('locale', $data)) {
+            $identity['locale'] = $data['locale'];
+        }
+        if (array_key_exists('name', $data)) {
+            $identity['name'] = $data['name'];
+        }
+        if ($identity !== []) {
+            $user->forceFill($identity)->save();
+        }
+
+        $payload = $this->identityPayload($user);
+        $membership = $this->tokenBoundMembership($request);
+        if ($membership) {
+            $payload['membership'] = $this->membershipPayload($membership);
+        }
+
+        return response()->json(['data' => $payload]);
+    }
+
+    /**
+     * BE-018 (DEC-035, D3): Portal change-password, mirroring the
+     * staff endpoint's semantics exactly — same shared request class,
+     * same CURRENT_PASSWORD_MISMATCH code, same token policy (every
+     * other token of the identity is revoked, the current one stays
+     * valid). Revocation is identity-wide, so a staff session on
+     * another device is signed out too; that matches the staff
+     * behaviour by design.
+     */
+    public function changePassword(ChangePasswordRequest $request): JsonResponse
+    {
+        $user = $request->user();
+
+        if (! Hash::check($request->current_password, $user->password)) {
+            throw new ApiException('CURRENT_PASSWORD_MISMATCH', 422);
+        }
+
+        $user->forceFill(['password' => Hash::make($request->new_password)])->save();
+
+        // Revoke every other session; the current token stays valid.
+        $currentId = $user->currentAccessToken()->id;
+        $user->tokens()->where('id', '!=', $currentId)->delete();
+
+        return response()->json(['data' => ['changed' => true]]);
     }
 
     public function me(Request $request): JsonResponse
@@ -125,6 +177,9 @@ class PortalAuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'locale' => $user->locale,
+            // BE-018 (DEC-035, D7): the identity's own last sign-in
+            // moment (stamped at every successful login).
+            'last_login_at' => $user->last_login_at?->toISOString(),
         ];
     }
 }
