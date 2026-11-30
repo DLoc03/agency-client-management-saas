@@ -163,9 +163,12 @@ class WorkspaceSettingsTest extends TestCase
         $this->assertStringContainsString('image/png', $response->headers->get('content-type'));
         $this->assertStringStartsWith("\x89PNG", $response->streamedContent());
 
-        // Replace: the old file is removed, the new one is served.
+        // Replace: the old file is removed, the new one is served. A real JPEG
+        // is supplied as raw bytes (not UploadedFile::fake()->image('*.jpg'))
+        // because the repo Docker image builds GD without JPEG support.
+        $jpeg = base64_decode('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AvwH/2Q==');
         $this->as($owner)->postJson('/api/v1/agencies/current/payment-qr', [
-            'file' => UploadedFile::fake()->image('new-qr.jpg'),
+            'file' => UploadedFile::fake()->createWithContent('new-qr.jpg', $jpeg),
         ])->assertOk();
 
         $agency->refresh();

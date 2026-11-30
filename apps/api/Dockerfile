@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install pdo_mysql mbstring zip intl gd bcmath \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
+# PHP upload limits (payment QR up to 5 MB must pass PHP before Laravel validates)
+COPY uploads.ini $PHP_INI_DIR/conf.d/uploads.ini
+
 # Redis extension
 RUN pecl install redis && docker-php-ext-enable redis
 
