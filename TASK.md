@@ -95,6 +95,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc/build/vitest PASS; form không tràn ở 1440/820/375; upload/reload/delete QR; read-only khi không quyền.
 - Handoff: Muse rà soát; Nguyen nghiệm thu + merge.
 
+## FIX-055 — Portal không có đường vào trang Hoá đơn
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-055-portal-invoices-nav
+- Progress: Thêm nav cố định trên header Portal (Tổng quan/Hoá đơn) + thẻ Hoá đơn luôn hiện ở Dashboard Portal kể cả khi không có hoá đơn chưa trả.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/vitest PASS; tự kiểm 4 mục bằng mắt.
+- Handoff: Muse rà soát; Nguyen nghiệm thu + merge.
+
 ## BE-016 — System Admin API: guard riêng, quản lý agency, khoá/mở khoá, lệnh tạo tài khoản
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-016-system-admin-api

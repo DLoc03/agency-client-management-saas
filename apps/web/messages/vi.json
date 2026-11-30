@@ -361,7 +361,12 @@
     "commentRequired": "Nhận xét là bắt buộc.",
     "alreadyResponded": "Đã được xử lý.",
     "historyDecisionApproved": "đồng ý",
-    "historyDecisionChanges": "yêu cầu chỉnh sửa"
+    "historyDecisionChanges": "yêu cầu chỉnh sửa",
+    "nav": {
+      "overview": "Tổng quan",
+      "invoices": "Hoá đơn"
+    },
+    "noUnpaidInvoices": "Không có hoá đơn chưa thanh toán"
   },
   "Projects": {
     "title": "Dự án",

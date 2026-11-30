@@ -9,6 +9,7 @@
 import { LocaleSwitcher } from "@/components/auth/LocaleSwitcher";
 import { PortalAuthProvider } from "@/lib/portal-auth";
 import { Logo } from "@/components/shell/Logo";
+import { PortalNav } from "@/components/portal/PortalNav";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -30,6 +31,8 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
                 Partner Access
               </span>
             </div>
+
+            <PortalNav />
 
             <div className="shrink-0 [&>span]:hidden sm:[&>span]:inline">
               <LocaleSwitcher />

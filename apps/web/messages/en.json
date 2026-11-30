@@ -361,7 +361,12 @@
     "commentRequired": "Comment is required.",
     "alreadyResponded": "Already responded.",
     "historyDecisionApproved": "approved",
-    "historyDecisionChanges": "requested changes"
+    "historyDecisionChanges": "requested changes",
+    "nav": {
+      "overview": "Overview",
+      "invoices": "Invoices"
+    },
+    "noUnpaidInvoices": "No unpaid invoices"
   },
   "Projects": {
     "title": "Projects",

@@ -155,8 +155,7 @@ export default function PortalDashboardPage() {
             </PortalGlassCard>
           </div>
 
-          {(data.pending_approvals.count > 0 || data.unpaid_invoices.count > 0 || data.recent_files.length > 0) && (
-            <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
               {data.pending_approvals.count > 0 && (
                 <PortalGlassCard className="min-w-0 p-6">
                   <div className="flex items-center justify-between gap-3">
@@ -175,17 +174,26 @@ export default function PortalDashboardPage() {
                 </PortalGlassCard>
               )}
 
-              {data.unpaid_invoices.count > 0 && (
-                <PortalGlassCard className="min-w-0 p-6">
-                  <h2 className="truncate text-base font-semibold text-slate-900">{t("unpaidInvoices")}</h2>
-                  <p className="mt-3 text-sm text-slate-600">
-                    {data.unpaid_invoices.count} · {data.unpaid_invoices.total_due}
-                  </p>
-                  <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
-                    {t("viewAll")}
-                  </Link>
-                </PortalGlassCard>
-              )}
+              <PortalGlassCard className="min-w-0 p-6">
+                <h2 className="truncate text-base font-semibold text-slate-900">{t("login.tileInvoicesTitle")}</h2>
+                {data.unpaid_invoices.count > 0 ? (
+                  <>
+                    <p className="mt-3 text-sm text-slate-600">
+                      {data.unpaid_invoices.count} · {data.unpaid_invoices.total_due}
+                    </p>
+                    <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
+                      {t("viewAll")}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-3 text-sm text-slate-600">{t("noUnpaidInvoices")}</p>
+                    <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
+                      {t("viewAll")}
+                    </Link>
+                  </>
+                )}
+              </PortalGlassCard>
 
               {data.recent_files.length > 0 && (
                 <PortalGlassCard className="min-w-0 p-6">
@@ -198,7 +206,6 @@ export default function PortalDashboardPage() {
                 </PortalGlassCard>
               )}
             </div>
-          )}
 
           <PortalGlassCard className="min-w-0 p-6 sm:p-7">
             <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
