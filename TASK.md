@@ -1,6 +1,13 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-060 — Portal dùng nút cờ tròn chuyển ngữ giống bên staff
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-060-portal-flag-toggle
+- Progress: S1 — LocaleSwitcher rewritten as circular flag toggle; FIX-054 write-through preserved; aria-label/title use Common.switchLanguage.
+- Blocked by: —
+- Acceptance Criteria: nút cờ đúng locale; bấm đổi ngữ + URL prefix; reload không giật; tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
 ## BE-018 — Profile mở rộng + đổi mật khẩu Portal (Lát 2 Phase 2)
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-018-profile-change-password
