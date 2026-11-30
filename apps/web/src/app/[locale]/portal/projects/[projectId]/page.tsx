@@ -43,7 +43,7 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
       onDragLeave={() => setDragging(false)}
       onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) { setSelected(f); onFile(f); } }}
       onClick={() => inputRef.current?.click()}
-      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-emerald-500 bg-emerald-50" : "border-emerald-200/80 bg-white/50 hover:border-emerald-400 hover:bg-emerald-50/60"}`}
+      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-emerald-500 bg-emerald-50" : "border-emerald-200/80 bg-white/80 hover:border-emerald-400 hover:bg-emerald-100/70"}`}
     >
       <Icon name="upload" className="h-6 w-6 text-emerald-600" />
       <p className="mt-2 text-sm text-slate-600">{selected ? selected.name : label}</p>
@@ -60,7 +60,7 @@ interface HistoryEvent { type: string; created_at: string; [k: string]: unknown 
 
 function DetailSkeleton() {
   return (
-    <div aria-hidden className="space-y-5">
+    <div aria-hidden className="space-y-6">
       <Skeleton className="h-4 w-28" />
       <div className={`${portalGlassClass} p-6 sm:p-8`}>
         <div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -77,20 +77,20 @@ function DetailSkeleton() {
         </div>
         <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="rounded-2xl bg-emerald-50/50 px-4 py-3">
+            <div key={i} className="rounded-2xl bg-emerald-100/60 px-4 py-3">
               <Skeleton className="h-3 w-16" />
               <Skeleton className="mt-2 h-5 w-12" />
             </div>
           ))}
         </div>
       </div>
-      <div className={`${portalGlassClass} p-5 sm:p-6`}>
+      <div className={`${portalGlassClass} p-6 sm:p-7`}>
         <Skeleton className="h-5 w-28" />
         <div className="mt-5 space-y-5">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="flex gap-4">
+            <div key={i} className="flex gap-5">
               <Skeleton className="h-4 w-4 shrink-0 rounded-full" />
-              <div className="min-w-0 flex-1 space-y-2 rounded-2xl bg-emerald-50/40 px-4 py-3">
+              <div className="min-w-0 flex-1 space-y-2 rounded-2xl bg-emerald-100/50 px-4 py-3">
                 <Skeleton className="h-4 w-1/2" />
                 <Skeleton className="h-2 w-full rounded-full" />
               </div>
@@ -98,11 +98,11 @@ function DetailSkeleton() {
           ))}
         </div>
       </div>
-      <div className={`${portalGlassClass} p-5 sm:p-6`}>
+      <div className={`${portalGlassClass} p-6 sm:p-7`}>
         <Skeleton className="h-5 w-20" />
         <div className="mt-4 space-y-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-14 w-full rounded-xl bg-emerald-50/60" />
+            <Skeleton key={i} className="h-14 w-full rounded-xl bg-emerald-100/70" />
           ))}
         </div>
       </div>
@@ -111,11 +111,11 @@ function DetailSkeleton() {
           <Skeleton key={i} className="h-9 w-24 rounded-lg" />
         ))}
       </div>
-      <div className={`${portalGlassClass} p-5 sm:p-6`}>
+      <div className={`${portalGlassClass} p-6 sm:p-7`}>
         <Skeleton className="h-5 w-16" />
         <Skeleton className="mt-4 h-24 w-full rounded-2xl" />
         {Array.from({ length: 2 }).map((_, i) => (
-          <Skeleton key={i} className="mt-2 h-14 w-full rounded-xl bg-emerald-50/60" />
+          <Skeleton key={i} className="mt-2 h-14 w-full rounded-xl bg-emerald-100/70" />
         ))}
       </div>
     </div>
@@ -288,7 +288,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
   const progress = Math.max(0, Math.min(100, Math.round(project?.progress_percent ?? 0)));
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10">
+    <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:px-8">
       <Link href="/portal" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
         <Icon name="chevron-left" className="h-4 w-4" />
         {tp("back")}
@@ -297,11 +297,11 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
       {loadError ? (
         <p className="mt-6 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-xl">{tp("loadError")}</p>
       ) : showSkeleton ? (
-        <div className="mt-5"><DetailSkeleton /></div>
+        <div className="mt-6"><DetailSkeleton /></div>
       ) : !project ? (
         <div className="min-h-[60vh]" />
       ) : (
-        <div className="mt-5 space-y-5">
+        <div className="mt-6 space-y-6">
           <PortalGlassCard className="relative min-w-0 overflow-hidden p-6 sm:p-8">
             <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-200/30 blur-3xl" />
             <div className="relative flex min-w-0 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -310,31 +310,31 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                 {project.description && (
                   <p className="mt-3 whitespace-pre-line text-sm text-slate-600">{project.description}</p>
                 )}
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
                   {project.start_date && <span>{tProject("startDate")}: {project.start_date.slice(0, 10)}</span>}
                   {project.due_date && <span>{tProject("dueDate")}: {project.due_date.slice(0, 10)}</span>}
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-4 self-start sm:flex-col sm:gap-2 sm:self-auto">
+              <div className="flex shrink-0 items-center gap-5 self-start sm:flex-col sm:gap-2 sm:self-auto">
                 <PortalProgressRing value={progress} />
-                <span className="text-xs font-medium uppercase tracking-wide text-slate-500">{tp("progress")}</span>
+                <span className="text-xs font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</span>
               </div>
             </div>
             <div className="relative mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="min-w-0 rounded-2xl bg-emerald-50/60 px-4 py-3">
-                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-500">{tProject("milestones")}</p>
+              <div className="min-w-0 rounded-2xl bg-emerald-100/70 px-4 py-3">
+                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-600">{tProject("milestones")}</p>
                 <p className="mt-1 text-lg font-semibold text-slate-900">{doneMilestones}/{milestones.length}</p>
               </div>
-              <div className="min-w-0 rounded-2xl bg-emerald-50/60 px-4 py-3">
-                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-500">{tProject("tasks")}</p>
+              <div className="min-w-0 rounded-2xl bg-emerald-100/70 px-4 py-3">
+                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-600">{tProject("tasks")}</p>
                 <p className="mt-1 text-lg font-semibold text-slate-900">{project.tasks_done_count ?? 0}/{project.tasks_count ?? 0}</p>
               </div>
-              <div className="min-w-0 rounded-2xl bg-white/60 px-4 py-3">
-                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-500">{tp("progress")}</p>
+              <div className="min-w-0 rounded-2xl bg-white/80 px-4 py-3">
+                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</p>
                 <p className="mt-1 text-lg font-semibold text-emerald-700">{progress}%</p>
               </div>
-              <div className="min-w-0 rounded-2xl bg-white/60 px-4 py-3">
-                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-500">{ts("fields.status")}</p>
+              <div className="min-w-0 rounded-2xl bg-white/80 px-4 py-3">
+                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-600">{ts("fields.status")}</p>
                 <span className={`mt-1 inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(project.status)}`}>
                   {ts(`statuses.${project.status}`)}
                 </span>
@@ -342,10 +342,10 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
             </div>
           </PortalGlassCard>
 
-          <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+          <PortalGlassCard className="min-w-0 p-6 sm:p-7">
             <h2 className="text-lg font-semibold text-slate-900">{tProject("milestones")}</h2>
             {milestones.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">{tProject("noMilestones")}</p>
+              <p className="mt-3 text-sm text-slate-600">{tProject("noMilestones")}</p>
             ) : (
               <ol className="mt-5">
                 {milestones.map((m, i) => {
@@ -357,25 +357,25 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                       ? "border-emerald-500 bg-white"
                       : "border-slate-300 bg-white";
                   return (
-                    <li key={m.id} className="relative flex min-w-0 gap-4 pb-6 last:pb-0">
+                    <li key={m.id} className="relative flex min-w-0 gap-5 pb-6 last:pb-0">
                       {i < milestones.length - 1 && (
                         <span className="absolute bottom-0 left-[9px] top-5 w-px bg-emerald-100" aria-hidden="true" />
                       )}
                       <span className={`relative z-10 mt-1 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${dotClass}`}>
                         {done && <Icon name="check" className="h-3 w-3 text-white" />}
                       </span>
-                      <div className="min-w-0 flex-1 rounded-2xl bg-emerald-50/40 px-4 py-3">
+                      <div className="min-w-0 flex-1 rounded-2xl bg-emerald-100/50 px-4 py-3">
                         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                           <p className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900">{m.name}</p>
                           <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(m.status)}`}>
                             {ts(`milestoneStatuses.${m.status}`)}
                           </span>
                         </div>
-                        {m.due_date && <p className="mt-1 text-xs text-slate-500">{tProject("dueDate")}: {m.due_date.slice(0, 10)}</p>}
+                        {m.due_date && <p className="mt-1 text-xs text-slate-600">{tProject("dueDate")}: {m.due_date.slice(0, 10)}</p>}
                         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/80">
                           <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.max(0, Math.min(100, m.progress_percent))}%` }} />
                         </div>
-                        <p className="mt-1 text-right text-xs text-slate-500">{m.progress_percent}%</p>
+                        <p className="mt-1 text-right text-xs text-slate-600">{m.progress_percent}%</p>
                       </div>
                     </li>
                   );
@@ -384,17 +384,17 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
             )}
           </PortalGlassCard>
 
-          <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+          <PortalGlassCard className="min-w-0 border-emerald-100! bg-white/85! p-6 sm:p-7">
             <h2 className="text-lg font-semibold text-slate-900">{tProject("tasks")}</h2>
             {tasks.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">{tProject("noTasks")}</p>
+              <p className="mt-3 text-sm text-slate-600">{tProject("noTasks")}</p>
             ) : (
               <ul className="mt-4 space-y-2">
                 {tasks.map((task) => (
-                  <li key={task.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50/40 px-4 py-3">
+                  <li key={task.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-100/50 px-4 py-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
-                      {task.due_date && <p className="mt-1 text-xs text-slate-500">{tProject("dueDate")}: {task.due_date.slice(0, 10)}</p>}
+                      {task.due_date && <p className="mt-1 text-xs text-slate-600">{tProject("dueDate")}: {task.due_date.slice(0, 10)}</p>}
                     </div>
                     <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
                       {ts(`taskStatuses.${task.status}`)}
@@ -412,7 +412,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                 type="button"
                 onClick={() => setTab(tb)}
                 className={`min-w-[110px] flex-1 rounded-t-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  tab === tb ? "bg-emerald-50 text-emerald-700" : "text-slate-500 hover:bg-white/50 hover:text-slate-900"
+                  tab === tb ? "bg-emerald-100 text-emerald-700" : "text-slate-500 hover:bg-white/80 hover:text-slate-900"
                 }`}
               >
                 {t(tb === "files" ? "files" : tb === "discussion" ? "discussion" : tb === "approvals" ? "approvals" : "history")}
@@ -421,20 +421,20 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           {tab === "files" && (
-            <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+            <PortalGlassCard className="min-w-0 p-6 sm:p-7">
               <h2 className="text-lg font-semibold text-slate-900">{t("files")}</h2>
               <Dropzone onFile={handleUpload} label={t("upload")} error={fileError} />
               {files.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">{t("noFiles")}</p>
+                <p className="mt-4 text-sm text-slate-600">{t("noFiles")}</p>
               ) : (
                 <ul className="mt-4 space-y-2">
                   {files.map((f) => (
-                    <li key={f.id} className="flex min-w-0 items-start gap-3 rounded-xl bg-emerald-50/40 px-4 py-3">
-                      <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
+                    <li key={f.id} className="flex min-w-0 items-start gap-3 rounded-xl bg-emerald-100/50 px-4 py-3">
+                      <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-slate-600" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-slate-900">{f.original_name}</p>
                         {f.uploaded_by && (
-                          <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                          <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
                             <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
                             <span className="truncate"><span className="font-semibold text-slate-700">{f.uploaded_by.name}</span> · {String(f.created_at).slice(0, 10)}</span>
                           </p>
@@ -465,14 +465,14 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "discussion" && (
-            <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+            <PortalGlassCard className="min-w-0 p-6 sm:p-7">
               <h2 className="text-lg font-semibold text-slate-900">{t("discussion")}</h2>
               {comments.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">{t("noComments")}</p>
+                <p className="mt-4 text-sm text-slate-600">{t("noComments")}</p>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {comments.map((c) => (
-                    <li key={c.id} className={`flex min-w-0 gap-3 rounded-xl px-4 py-3 text-sm ${c.author_kind === "client" ? "bg-emerald-50/60" : "bg-violet-50/60"}`}>
+                    <li key={c.id} className={`flex min-w-0 gap-3 rounded-xl px-4 py-3 text-sm ${c.author_kind === "client" ? "bg-emerald-100/70" : "bg-violet-50/60"}`}>
                       <Avatar name={c.author?.name ?? t("unknownAuthor")} seed={c.author_id} className="h-8 w-8 shrink-0 text-xs" />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-medium text-slate-600">{c.author?.name ?? t("unknownAuthor")} · {c.created_at.slice(0, 10)}</p>
@@ -484,7 +484,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
               )}
               <form onSubmit={handleComment} className="mt-5 space-y-2">
                 {commentError && <p className="text-sm text-red-700">{commentError}</p>}
-                <textarea value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={3} className="w-full rounded-xl border border-emerald-100 bg-white/70 px-3 py-2 text-sm" placeholder={t("comment")} />
+                <textarea value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={3} className="w-full rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 text-sm" placeholder={t("comment")} />
                 <div className="flex justify-center text-center">
                   <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700">
                     <Icon name="send" className="h-4 w-4" />
@@ -496,15 +496,15 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "approvals" && (
-            <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+            <PortalGlassCard className="min-w-0 p-6 sm:p-7">
               <h2 className="text-lg font-semibold text-slate-900">{t("approvals")}</h2>
               {approvalError && <p className="mt-2 text-sm text-red-700">{approvalError}</p>}
               {approvals.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">{t("noApprovals")}</p>
+                <p className="mt-4 text-sm text-slate-600">{t("noApprovals")}</p>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {approvals.map((a) => (
-                    <li key={a.id} className="min-w-0 rounded-2xl bg-emerald-50/40 p-4">
+                    <li key={a.id} className="min-w-0 rounded-2xl bg-emerald-100/50 p-4">
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
                         <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`approvalStatuses.${a.status}`)}</span>
@@ -512,7 +512,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                       {a.description && <p className="mt-1 text-sm text-slate-600">{a.description}</p>}
                       {a.status === "pending" && (
                         <div className="mt-3 space-y-2">
-                          <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-xl border border-emerald-100 bg-white/70 px-3 py-2 text-sm" placeholder={t("comment")} />
+                          <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 text-sm" placeholder={t("comment")} />
                           <div className="flex flex-wrap gap-2">
                             <button type="button" disabled={respondingId === a.id} onClick={() => handleRespond(a.id, "approved")} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50">
                               <Icon name="check" className="h-3.5 w-3.5" />
@@ -526,7 +526,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                         </div>
                       )}
                       {a.response_comment && a.responded_at && (
-                        <div className="mt-3 rounded-xl bg-white/70 px-3 py-2">
+                        <div className="mt-3 rounded-xl bg-white/80 px-3 py-2">
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <Icon name="reply" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                             <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
@@ -544,10 +544,10 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "history" && (
-            <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+            <PortalGlassCard className="min-w-0 p-6 sm:p-7">
               <h2 className="text-lg font-semibold text-slate-900">{t("history")}</h2>
               {history.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">{t("noHistory")}</p>
+                <p className="mt-4 text-sm text-slate-600">{t("noHistory")}</p>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {history.map((e, i) => {
@@ -583,11 +583,11 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                         text = String(d.type);
                     }
                     return (
-                      <li key={i} className="flex min-w-0 gap-3 rounded-xl bg-emerald-50/40 px-4 py-3 text-sm text-slate-700">
+                      <li key={i} className="flex min-w-0 gap-3 rounded-xl bg-emerald-100/50 px-4 py-3 text-sm text-slate-700">
                         <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
                         <div className="min-w-0 flex-1">
                           <p className="text-slate-900">{text}</p>
-                          <p className="mt-1 text-xs text-slate-500">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
+                          <p className="mt-1 text-xs text-slate-600">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
                         </div>
                       </li>
                     );
