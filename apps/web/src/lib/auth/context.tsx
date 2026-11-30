@@ -60,6 +60,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Only replace when locale actually differs; preserve pathname + query.
   const applyStoredLocale = useCallback((userLocale: string | undefined) => {
     if (!userLocale) return;
+    // FIX-054: this provider is mounted by the root locale layout, so it
+    // also runs on Portal and Super Admin pages. The stored staff locale
+    // may only be applied on internal pages — applying it on another
+    // surface makes the two providers fight over the URL locale (every
+    // locale change remounts the tree and re-runs both bootstraps,
+    // flipping the language back and forth forever).
+    if (pathname.startsWith("/portal") || pathname.startsWith("/super-admin")) return;
     if (userLocale !== locale) {
       const qs = searchParams.toString();
       const target = qs ? `${pathname}?${qs}` : pathname;

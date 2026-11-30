@@ -8,6 +8,7 @@
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
+import { updateProfileLocale, usePortalAuth } from "@/lib/portal-auth";
 
 export function LocaleSwitcher() {
   const locale = useLocale();
@@ -15,11 +16,19 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
   const c = useTranslations("Common");
   const [isPending, startTransition] = useTransition();
+  const { session } = usePortalAuth();
 
   const handleSwitch = (next: "en" | "vi") => {
     startTransition(() => {
       router.replace(pathname, { locale: next });
     });
+    // FIX-054: persist the choice on the client account (same
+    // fire-and-forget pattern as the staff language toggle). Without
+    // this, the Portal bootstrap snaps the UI back to the previously
+    // stored locale on the next mount.
+    if (session) {
+      void updateProfileLocale(next);
+    }
   };
 
   return (
