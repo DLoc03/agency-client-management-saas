@@ -31,6 +31,11 @@ import type {
   PortalResetPasswordRequest,
   PortalResetResult,
 } from "./types";
+import {
+  mergeProfileUpdate,
+  updateProfileName as updateProfileNameRequest,
+  type PortalProfilePatchResult,
+} from "./profile";
 
 interface PortalAuthContextValue {
   session: PortalAuthSession | null;
@@ -40,6 +45,8 @@ interface PortalAuthContextValue {
     req: PortalForgotPasswordRequest
   ) => Promise<{ success: boolean; message: string }>;
   resetPassword: (req: PortalResetPasswordRequest) => Promise<PortalResetResult>;
+  /** Update the identity display name; refreshes session state from the response. */
+  updateProfileName: (name: string) => Promise<PortalProfilePatchResult>;
   isLoading: boolean;
 }
 
@@ -90,7 +97,11 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
         });
         if (!cancelled && res.ok) {
           const body = (await res.json()) as PortalMeResponse;
-          setSession({ client: body.data.client, agency: body.data.agency });
+          setSession({
+            client: body.data.client,
+            agency: body.data.agency,
+            membership: body.data.membership ?? null,
+          });
           applyStoredLocaleRef.current(body.data.client.locale);
         }
       } catch {
@@ -134,6 +145,7 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
         const newSession: PortalAuthSession = {
           client: body.data.client,
           agency: body.data.agency,
+          membership: body.data.membership ?? null,
         };
         setSession(newSession);
         applyStoredLocale(body.data.client.locale);
@@ -199,6 +211,27 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  // FE-031: update display name through the shared profile BFF, then
+  // refresh session state from the PATCH response (no second call).
+  const updateProfileName = useCallback(
+    async (name: string): Promise<PortalProfilePatchResult> => {
+      const result = await updateProfileNameRequest(name);
+      if (result.success) {
+        setSession((prev) =>
+          prev
+            ? {
+                ...prev,
+                client: mergeProfileUpdate(prev.client, result.data),
+                membership: result.data.membership ?? prev.membership ?? null,
+              }
+            : prev
+        );
+      }
+      return result;
+    },
+    []
+  );
+
   return (
     <PortalAuthContext.Provider
       value={{
@@ -207,6 +240,7 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
         logout,
         forgotPassword,
         resetPassword,
+        updateProfileName,
         isLoading,
       }}
     >

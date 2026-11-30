@@ -3,7 +3,8 @@
  */
 
 export { PortalAuthProvider, usePortalAuth } from "./context";
-export { updateProfileLocale } from "./profile";
+export { updateProfileLocale, updateProfileName, changePassword, mergeProfileUpdate } from "./profile";
+export type { PortalProfilePatchResponse, PortalProfilePatchResult, PortalChangePasswordResult } from "./profile";
 export { PORTAL_TOKEN_STORAGE_KEY } from "./types";
 export type {
   PortalAgency,
@@ -13,6 +14,7 @@ export type {
   PortalLoginRequest,
   PortalLoginResponse,
   PortalLoginResult,
+  PortalMembership,
   PortalMeResponse,
   PortalProject,
   PortalResetPasswordRequest,
