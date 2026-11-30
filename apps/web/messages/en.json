@@ -1306,5 +1306,50 @@
       "nameRequired": "Name is required.",
       "invalidValue": "Invalid value."
     }
+  },
+  "Profile": {
+    "title": "Profile",
+    "subtitle": "Manage your personal information and password.",
+    "sections": {
+      "personal": "Personal information",
+      "personalHint": "Your name applies to all of your workspaces.",
+      "workspace": "Information in this workspace",
+      "workspaceHint": "Job title and phone belong to the current workspace only.",
+      "password": "Change password",
+      "passwordHint": "After changing your password, other devices will be signed out. This session stays signed in."
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "jobTitle": "Job title",
+      "phone": "Phone",
+      "currentPassword": "Current password",
+      "newPassword": "New password"
+    },
+    "hints": {
+      "nameGlobal": "Your name applies to all of your workspaces.",
+      "workspaceOnly": "These details belong to the current workspace only; other workspaces may differ.",
+      "emailReadOnly": "Email is your sign-in identifier and cannot be changed here.",
+      "lastLogin": "Last sign-in: {date}",
+      "lastLoginNever": "Last sign-in: never recorded"
+    },
+    "actions": {
+      "save": "Save changes",
+      "saving": "Saving...",
+      "changePassword": "Change password",
+      "changing": "Changing..."
+    },
+    "saved": "Saved",
+    "errors": {
+      "nameRequired": "Name is required.",
+      "invalidValue": "Invalid value.",
+      "loadFailed": "Failed to load profile. Please try again.",
+      "saveFailed": "Failed to save. Please try again.",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordRequired": "New password is required.",
+      "newPasswordMin": "Password must be at least 8 characters.",
+      "currentMismatch": "Current password is incorrect.",
+      "passwordChangeFailed": "Could not change password. Please try again."
+    }
   }
 }

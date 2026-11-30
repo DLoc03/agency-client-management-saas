@@ -265,11 +265,13 @@ export function backendGetMemberships(
 function clientSessionFromData(data: {
   user: AuthSession["user"];
   agency: AuthSession["agency"];
+  membership?: AuthSession["membership"];
 }): AuthSession {
   return {
     token: "httpOnly",
     user: data.user,
     agency: data.agency,
+    membership: data.membership,
   };
 }
 
@@ -337,7 +339,7 @@ export async function clientLogin(
     return {
       success: true,
       requiresSelection: false,
-      session: clientSessionFromData(data),
+      session: clientSessionFromData(data as { user: AuthSession["user"]; agency: AuthSession["agency"]; membership?: AuthSession["membership"] }),
     };
   } catch (err: unknown) {
     return {
@@ -381,7 +383,7 @@ export async function clientSelectAgency(
     return {
       success: true,
       session: clientSessionFromData(
-        (body as { data: BackendSession }).data
+        (body as { data: BackendSession }).data as { user: AuthSession["user"]; agency: AuthSession["agency"]; membership?: AuthSession["membership"] }
       ),
     };
   } catch (err: unknown) {
@@ -420,7 +422,7 @@ export async function clientSwitchAgency(
     return {
       success: true,
       session: clientSessionFromData(
-        (body as { data: BackendSession }).data
+        (body as { data: BackendSession }).data as { user: AuthSession["user"]; agency: AuthSession["agency"]; membership?: AuthSession["membership"] }
       ),
     };
   } catch (err: unknown) {
@@ -477,7 +479,7 @@ export async function clientGetMemberships(
 export async function clientGetMe(
   locale = "en"
 ): Promise<
-  | { success: true; user: AuthSession["user"]; agency: AuthSession["agency"] }
+  | { success: true; user: AuthSession["user"]; agency: AuthSession["agency"]; membership?: AuthSession["membership"] }
   | { success: false; code: string; message?: string }
 > {
   try {
@@ -504,6 +506,7 @@ export async function clientGetMe(
       success: true,
       user: body.data.user,
       agency: body.data.agency,
+      membership: body.data.membership as AuthSession["membership"],
     };
   } catch (err: unknown) {
     return {
@@ -548,5 +551,112 @@ export async function clientLogout(): Promise<void> {
     });
   } catch {
     // Non-blocking on network failure
+  }
+}
+export async function updateProfile(
+  payload: {
+    name?: string;
+    job_title?: string | null;
+    phone?: string | null;
+    locale?: string;
+  },
+  locale = "en"
+): Promise<
+  | {
+      success: true;
+      user: AuthSession["user"];
+      agency?: AuthSession["agency"];
+      membership?: AuthSession["membership"];
+    }
+  | { success: false; code: string; message?: string; details?: Record<string, string[]> | null }
+> {
+  try {
+    const res = await fetch("/api/auth/profile", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "Accept-Language": locale,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const body = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      const err = (body as ApiErrorResponse | null)?.error;
+      return {
+        success: false,
+        code: err?.code || "UNKNOWN",
+        message: err?.message,
+        details: err?.details,
+      };
+    }
+
+    const data = (body as { data: Record<string, unknown> }).data;
+    const user: AuthSession["user"] = {
+      id: (data.id as number) ?? 0,
+      name: data.name as string,
+      email: data.email as string,
+      locale: data.locale as "en" | "vi",
+      roles: (data.roles as string[]) ?? [],
+      permissions: (data.permissions as string[]) ?? [],
+      last_login_at: (data.last_login_at as string | null) ?? null,
+    };
+    const membership = data.membership as AuthSession["membership"];
+    const agency = membership?.agency as AuthSession["agency"] | undefined;
+    return {
+      success: true,
+      user,
+      agency,
+      membership,
+    };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      code: "NETWORK_ERROR",
+      message: err instanceof Error ? err.message : "Network error.",
+    };
+  }
+}
+
+export async function changePassword(
+  current_password: string,
+  new_password: string,
+  locale = "en"
+): Promise<
+  | { success: true }
+  | { success: false; code: string; message?: string; details?: Record<string, string[]> | null }
+> {
+  try {
+    const res = await fetch("/api/auth/change-password", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "Accept-Language": locale,
+      },
+      body: JSON.stringify({ current_password, new_password }),
+    });
+
+    const body = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      const err = (body as ApiErrorResponse | null)?.error;
+      return {
+        success: false,
+        code: err?.code || "UNKNOWN",
+        message: err?.message,
+        details: err?.details,
+      };
+    }
+
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      code: "NETWORK_ERROR",
+      message: err instanceof Error ? err.message : "Network error.",
+    };
   }
 }

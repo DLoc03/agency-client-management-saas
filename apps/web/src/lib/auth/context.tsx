@@ -24,6 +24,7 @@ import {
   clientSelectAgency,
   clientSwitchAgency,
 } from "./api";
+import type { AgencyMembership, AuthAgency, AuthUser } from "./types";
 import {
   clearCachedSession,
   clearSelection,
@@ -43,6 +44,11 @@ interface AuthContextValue {
   ) => Promise<{ session: AuthSession } | LoginError>;
   switchAgency: (membershipId: number) => Promise<LoginError | null>;
   logout: () => Promise<void>;
+  updateSession: (patch: {
+    user?: AuthUser;
+    agency?: AuthAgency;
+    membership?: AgencyMembership;
+  }) => void;
   isLoading: boolean;
 }
 
@@ -91,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           token: "httpOnly",
           user: meResult.user,
           agency: meResult.agency,
+          membership: meResult.membership,
         };
         setSession(validatedSession);
         saveSession(validatedSession);
@@ -186,9 +193,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
   }, []);
 
+  const updateSession = useCallback(
+    (patch: { user?: AuthUser; agency?: AuthAgency; membership?: AgencyMembership }) => {
+      setSession((prev) => {
+        if (!prev) return prev;
+        const next: AuthSession = {
+          ...prev,
+          user: patch.user ? { ...prev.user, ...patch.user } : prev.user,
+          agency: patch.agency ?? prev.agency,
+          membership: patch.membership ?? prev.membership,
+        };
+        saveSession(next);
+        return next;
+      });
+    },
+    []
+  );
+
   return (
     <AuthContext.Provider
-      value={{ session, login, selectAgency, switchAgency, logout, isLoading }}
+      value={{ session, login, selectAgency, switchAgency, logout, updateSession, isLoading }}
     >
       {children}
     </AuthContext.Provider>

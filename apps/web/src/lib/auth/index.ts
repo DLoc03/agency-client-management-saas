@@ -15,7 +15,9 @@ export {
   clientSelectAgency,
   clientSwitchAgency,
   getBackendApiUrl,
+  updateProfile,
   updateProfileLocale,
+  changePassword,
 } from "./api";
 export { AuthProvider, useAuth } from "./context";
 export {

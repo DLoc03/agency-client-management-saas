@@ -1306,5 +1306,50 @@
       "nameRequired": "Tên là bắt buộc.",
       "invalidValue": "Giá trị không hợp lệ."
     }
+  },
+  "Profile": {
+    "title": "Hồ sơ cá nhân",
+    "subtitle": "Quản lý thông tin cá nhân và mật khẩu của bạn.",
+    "sections": {
+      "personal": "Thông tin cá nhân",
+      "personalHint": "Tên của bạn áp dụng cho mọi workspace của tài khoản.",
+      "workspace": "Thông tin tại workspace này",
+      "workspaceHint": "Chức danh và số điện thoại chỉ thuộc workspace đang mở.",
+      "password": "Đổi mật khẩu",
+      "passwordHint": "Sau khi đổi mật khẩu, các thiết bị khác sẽ bị đăng xuất. Phiên hiện tại vẫn giữ nguyên."
+    },
+    "fields": {
+      "name": "Tên",
+      "email": "Email",
+      "jobTitle": "Chức danh",
+      "phone": "Số điện thoại",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới"
+    },
+    "hints": {
+      "nameGlobal": "Tên của bạn áp dụng cho mọi workspace của tài khoản.",
+      "workspaceOnly": "Hai thông tin này chỉ thuộc workspace đang mở; workspace khác có thể khác.",
+      "emailReadOnly": "Email là định danh đăng nhập và không thể đổi tại đây.",
+      "lastLogin": "Lần đăng nhập gần nhất: {date}",
+      "lastLoginNever": "Lần đăng nhập gần nhất: chưa ghi nhận"
+    },
+    "actions": {
+      "save": "Lưu thay đổi",
+      "saving": "Đang lưu...",
+      "changePassword": "Đổi mật khẩu",
+      "changing": "Đang đổi..."
+    },
+    "saved": "Đã lưu",
+    "errors": {
+      "nameRequired": "Tên là bắt buộc.",
+      "invalidValue": "Giá trị không hợp lệ.",
+      "loadFailed": "Không tải được hồ sơ. Vui lòng thử lại.",
+      "saveFailed": "Lưu thất bại. Vui lòng thử lại.",
+      "currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại.",
+      "newPasswordRequired": "Vui lòng nhập mật khẩu mới.",
+      "newPasswordMin": "Mật khẩu phải có ít nhất 8 ký tự.",
+      "currentMismatch": "Mật khẩu hiện tại không đúng.",
+      "passwordChangeFailed": "Không thể đổi mật khẩu. Vui lòng thử lại."
+    }
   }
 }

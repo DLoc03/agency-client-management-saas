@@ -15,6 +15,7 @@ export interface AuthUser {
   locale: "en" | "vi";
   roles: string[];
   permissions: string[];
+  last_login_at?: string | null;
 }
 
 export interface AuthAgency {
@@ -31,6 +32,8 @@ export interface AgencyMembership {
   agency: AuthAgency;
   client: { id: number; name: string } | null;
   roles: string[];
+  job_title?: string | null;
+  phone?: string | null;
 }
 
 export interface BackendSession {
@@ -109,6 +112,7 @@ export interface AuthSession {
   token: string;
   user: AuthUser;
   agency: AuthAgency;
+  membership?: AgencyMembership;
 }
 
 export interface LoginError {
