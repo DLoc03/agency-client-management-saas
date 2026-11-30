@@ -73,6 +73,42 @@ class OwnerInvarianceTest extends TestCase
         ])->count());
     }
 
+    public function test_transfer_leaves_a_former_owner_with_only_the_admin_role(): void
+    {
+        // DEC-032: an owner whose only role was Owner must not end up
+        // role-less after handing over — they step down to Admin.
+        $owner = $this->makeMembershipUser();
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+
+        $this->as($owner)->postJson('/api/v1/ownership/transfer', [
+            'membership_id' => $member->testMembership->id,
+        ])->assertOk();
+
+        $this->assertSame([Role::ADMIN], $owner->testMembership->fresh()->roleKeys());
+        $this->assertEqualsCanonicalizing(
+            [Role::TEAM_MEMBER, Role::OWNER],
+            $member->testMembership->fresh()->roleKeys()
+        );
+        $this->assertSame(1, $this->ownerMemberships($owner->agency_id));
+    }
+
+    public function test_transfer_keeps_the_former_owners_other_roles_and_adds_admin(): void
+    {
+        // DEC-032: roles the former owner already held are kept; only
+        // the Owner role leaves and Admin is added.
+        $owner = $this->makeMembershipUser([Role::OWNER, Role::PROJECT_MANAGER]);
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+
+        $this->as($owner)->postJson('/api/v1/ownership/transfer', [
+            'membership_id' => $member->testMembership->id,
+        ])->assertOk();
+
+        $giverRoles = $owner->testMembership->fresh()->roleKeys();
+        $this->assertEqualsCanonicalizing([Role::ADMIN, Role::PROJECT_MANAGER], $giverRoles);
+        $this->assertNotContains(Role::OWNER, $giverRoles);
+        $this->assertSame(1, $this->ownerMemberships($owner->agency_id));
+    }
+
     public function test_only_the_owner_can_transfer(): void
     {
         $owner = $this->makeMembershipUser();
