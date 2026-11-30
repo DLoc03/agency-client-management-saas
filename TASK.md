@@ -13,13 +13,13 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## QA-012 — Rà soát BE-018 (Profile + đổi mật khẩu Portal)
-- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
-- Branch: —
+- Assignee: QA (OpenCode) · Level: L2 · Status: DONE
+- Branch: qa/QA-012-be018-review
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
-- Progress: Chưa bắt đầu. Rà soát tĩnh theo contract D1–D8 + probe đối kháng: sửa job_title/phone chéo membership/workspace khác, token select/invitation gọi các route profile + change-password Portal, thu hồi token sau đổi mật khẩu Portal (token hiện tại còn sống, token khác chết, xuyên bề mặt), PATCH rỗng → 422, tương thích ngược locale-only của BE-013.
-- Blocked by: BE-018.
+- Progress: 2026-11-30 — OpenCode QA tại merge `f4f7e8b` (PR #155). Tĩnh: D1–D8 khớp code; `tokenBoundMembership` chỉ tra theo `membership_id` đóng trên token kèm comment lý do bypass; route mới `POST /portal/auth/change-password` trong `ability:portal` + `tenant`, PATCH profile hai bề mặt vẫn ngoài `tenant` như BE-013; không migration, không khoá quyền mới, email không ghi được qua đường nào. Suite: SQLite **298 passed (1779 assertions)**, MySQL 8 **298 passed (1779 assertions)**, Pint PASS (6 file). Probe P1–P6 đạt: job_title/phone chỉ ghi membership của token (membership agency khác không đổi, block response = agency A); Portal bỏ qua job_title/phone nhưng áp name/locale; Portal change-password sai → 422 `CURRENT_PASSWORD_MISMATCH` bản địa hoá vi, đúng → token khác 401 / token hiện tại 200, đăng nhập mật khẩu mới OK / cũ 401; token chéo bề mặt + select/invitation → 403 `FORBIDDEN`; PATCH rỗng → 422 `VALIDATION_FAILED`, PATCH `{locale}` → 200; `last_login_at` có trong login + /me hai bề mặt và đổi sau đăng nhập lại. Không blocking; 1 non-blocking: helper không tự kiểm `user_id` như `ResolveTenant` (phòng thủ; hiện không khai thác được vì token chỉ gán membership của chính user).
+- Blocked by: — (BE-018 đã merge).
 - Acceptance Criteria: báo cáo PASS/FAIL kèm bằng chứng từng probe; suite xanh trên SQLite + MySQL 8.
-- Handoff: Muse xử lý finding (nếu có); Nguyen merge sau khi PASS.
+- Handoff: PASS — Muse xử lý finding non-blocking (nếu muốn); Nguyen merge `qa/QA-012-be018-review`.
 
 ---
 
