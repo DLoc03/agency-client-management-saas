@@ -1,6 +1,39 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-016 — System Admin API: guard riêng, quản lý agency, khoá/mở khoá, lệnh tạo tài khoản
+- Assignee: Backend (Muse) · Level: L3 · Status: TODO
+- Branch: be/BE-016-system-admin-api
+- Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md
+- Progress: Chưa bắt đầu. Gồm: guard + provider super_admins và các endpoint /super-admin/auth/* (login/logout/me/change-password, token ability super_admin); lệnh Artisan super-admin:create; GET /super-admin/agencies (phân trang + 4 số đếm + trạng thái khoá), GET /super-admin/agencies/{id}; POST /super-admin/agencies tạo agency + Owner đầu tiên trong một transaction (D6); POST lock/unlock — khoá chặn login nội bộ + Portal (AGENCY_LOCKED) và thu hồi token của agency, migration thêm agencies.locked_by/locked_at (D3). Mọi thao tác chạy trong Tenant::bypass() sau guard riêng, kèm comment lý do bypass theo AGENTS.md. Test PHPUnit cho từng mã lỗi + cross-guard; migration có raw SQL phải kiểm trên MySQL 8.
+- Blocked by: PR contract System Admin (DEC-033) merge vào main.
+- Acceptance Criteria: Đúng 6 tiêu chí nghiệm thu §6 của contract phía backend (mục 1–5 kiểm bằng test/probe API).
+- Handoff: OpenCode QA review (QA-010), KHÔNG tự review, KHÔNG merge.
+
+---
+
+## QA-010 — QA BE-016 System Admin API
+- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md
+- Progress: Chưa bắt đầu. Rà soát BE-016: diff đúng phạm vi contract; PHPUnit xanh trên SQLite + MySQL 8; probe đối kháng — token nội bộ/Portal gọi API Super Admin → 401 và ngược lại; khoá agency thu hồi token đang sống ngay lập tức; tạo agency lỗi giữa chừng thì rollback toàn bộ (không sót agency không Owner); không tồn tại đường tạo Super Admin công khai.
+- Blocked by: BE-016.
+- Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng từng probe; giấy tờ + byte check sạch.
+- Handoff: Báo cáo về Muse qua Nguyen, KHÔNG tự sửa code, KHÔNG merge.
+
+---
+
+## FE-027 — System Admin UI: đăng nhập riêng + quản lý agency
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
+- Branch: fe/FE-027-system-admin-ui
+- Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
+- Progress: Chưa bắt đầu. Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
+- Blocked by: QA-010 PASS.
+- Acceptance Criteria: Đúng 6 tiêu chí nghiệm thu §6 của contract ở mức thao tác giao diện.
+- Handoff: Muse rà soát diff trên commit đã push; Nguyen nghiệm thu trực quan + merge.
+
+---
+
 ## BE-015 — Chuyển quyền Owner: người chuyển tự động nhận vai trò Admin
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-015-transfer-grants-admin
