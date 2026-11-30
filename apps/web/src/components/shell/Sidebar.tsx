@@ -142,9 +142,11 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             <button
               type="button"
               role="menuitem"
-              disabled
-              className="flex w-full items-center px-3 py-2 text-left text-sm text-sidebar-muted opacity-60 cursor-not-allowed"
-              title={t("comingSoon")}
+              onClick={() => {
+                setMenuOpen(false);
+                router.push("/settings");
+              }}
+              className="flex w-full items-center px-3 py-2 text-left text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent/60"
             >
               {t("userMenu.workspaceSettings")}
             </button>

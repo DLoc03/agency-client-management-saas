@@ -1259,5 +1259,47 @@
         "createFailed": "Không tạo được agency. Vui lòng thử lại."
       }
     }
+  },
+  "Settings": {
+    "title": "Cài đặt workspace",
+    "subtitle": "Quản lý thông tin workspace.",
+    "readOnlyHint": "Bạn có thể xem cài đặt này, nhưng chỉ Owner và Admin mới được chỉnh sửa.",
+    "saved": "Đã lưu",
+    "saving": "Đang lưu…",
+    "actions": {
+      "save": "Lưu thay đổi"
+    },
+    "sections": {
+      "general": "Thông tin chung",
+      "generalHint": "Tên workspace, tiền tệ và múi giờ.",
+      "payment": "Thanh toán",
+      "paymentHint": "Thông tin ngân hàng và mã QR chuyển khoản dùng trên hoá đơn."
+    },
+    "general": {
+      "name": "Tên workspace",
+      "slug": "Slug",
+      "baseCurrency": "Tiền tệ cơ sở",
+      "timezone": "Múi giờ",
+      "currencyWarning": "Đổi tiền tệ chỉ ảnh hưởng cách hiển thị số tiền từ nay về sau. Các số tiền đã lưu không được quy đổi.",
+      "timezoneWarning": "Đổi múi giờ áp dụng ngay cho mọi tính toán sau đó. Lịch sử không được tính lại."
+    },
+    "payment": {
+      "qrTitle": "Mã QR chuyển khoản",
+      "qrHint": "Tuỳ chọn. Tải lên ảnh PNG/JPG/WebP tối đa 5 MB.",
+      "qrEmpty": "Chưa có ảnh QR.",
+      "qrChange": "Thay ảnh",
+      "qrDelete": "Xoá ảnh",
+      "qrConfirmDelete": "Xoá ảnh QR này sẽ gỡ nó khỏi hoá đơn và khối thanh toán. Tiếp tục?",
+      "qrInvalidType": "Chỉ chấp nhận ảnh PNG, JPG hoặc WebP.",
+      "qrTooLarge": "Ảnh phải không quá 5 MB.",
+      "qrUploadFailed": "Tải lên thất bại. Vui lòng thử lại.",
+      "qrCaption": "Quét để chuyển khoản"
+    },
+    "errors": {
+      "loadFailed": "Không tải được cài đặt. Vui lòng thử lại.",
+      "saveFailed": "Lưu thất bại. Vui lòng thử lại.",
+      "nameRequired": "Tên là bắt buộc.",
+      "invalidValue": "Giá trị không hợp lệ."
+    }
   }
 }

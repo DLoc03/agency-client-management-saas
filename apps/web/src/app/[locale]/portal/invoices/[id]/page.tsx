@@ -15,6 +15,7 @@ export default function PortalInvoiceDetailPage() {
   const { session, isLoading } = usePortalAuth();
   const locale = useLocale();
   const t = useTranslations("Portal.invoices");
+  const tSettings = useTranslations("Settings");
   const c = useTranslations("Common");
   const currency = "USD";
 
@@ -237,6 +238,7 @@ export default function PortalInvoiceDetailPage() {
                 </div>
               )}
             </dl>
+            <QrImage src="/api/portal/payment-qr" caption={tSettings("payment.qrCaption")} />
             <p className="mt-3 text-xs text-emerald-600">
               {t("portalPayHint")}
             </p>
@@ -253,5 +255,17 @@ export default function PortalInvoiceDetailPage() {
         </Link>
       </div>
     </main>
+  );
+}
+
+
+function QrImage({ src, caption }: { src: string; caption: string }) {
+  const [visible, setVisible] = useState(true);
+  if (!visible) return null;
+  return (
+    <div className="mt-3">
+      <img src={src} alt={caption} className="max-h-40 rounded-md border border-border" onError={() => setVisible(false)} />
+      <p className="mt-1 text-xs text-muted-foreground">{caption}</p>
+    </div>
   );
 }

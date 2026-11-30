@@ -1259,5 +1259,47 @@
         "createFailed": "Failed to create agency. Please try again."
       }
     }
+  },
+  "Settings": {
+    "title": "Workspace settings",
+    "subtitle": "Manage your workspace details.",
+    "readOnlyHint": "You can view these settings, but only Owners and Admins can edit them.",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "actions": {
+      "save": "Save changes"
+    },
+    "sections": {
+      "general": "General",
+      "generalHint": "Workspace name, currency and timezone.",
+      "payment": "Payment",
+      "paymentHint": "Bank details and transfer QR used on invoices."
+    },
+    "general": {
+      "name": "Workspace name",
+      "slug": "Slug",
+      "baseCurrency": "Base currency",
+      "timezone": "Timezone",
+      "currencyWarning": "Changing the currency only affects how amounts are displayed from now on. Existing amounts are not converted.",
+      "timezoneWarning": "Changing the timezone applies immediately to all future calculations. History is not recomputed."
+    },
+    "payment": {
+      "qrTitle": "Bank transfer QR",
+      "qrHint": "Optional. Upload a PNG/JPG/WebP image up to 5 MB.",
+      "qrEmpty": "No QR image uploaded.",
+      "qrChange": "Change image",
+      "qrDelete": "Delete image",
+      "qrConfirmDelete": "Deleting this QR image will remove it from invoices and payment blocks. Continue?",
+      "qrInvalidType": "Only PNG, JPG or WebP images are allowed.",
+      "qrTooLarge": "Image must be 5 MB or smaller.",
+      "qrUploadFailed": "Upload failed. Please try again.",
+      "qrCaption": "Scan to pay by bank transfer"
+    },
+    "errors": {
+      "loadFailed": "Failed to load settings. Please try again.",
+      "saveFailed": "Failed to save. Please try again.",
+      "nameRequired": "Name is required.",
+      "invalidValue": "Invalid value."
+    }
   }
 }
