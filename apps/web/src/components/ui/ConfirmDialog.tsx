@@ -74,6 +74,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
 
   const title =
     pending?.title ??
+    pending?.confirmLabel ??
     (pending?.intent === "revoke" ? t("actions.revoke") : t("actions.delete"));
 
   return (
