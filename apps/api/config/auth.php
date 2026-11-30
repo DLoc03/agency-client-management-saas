@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\SuperAdmin;
 use App\Models\User;
 
 return [
@@ -42,6 +43,24 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Sanctum's service provider registers this guard with a null
+        // provider; pinning it to `users` makes the provider check in
+        // Sanctum's Guard reject tokens whose tokenable is not a User
+        // (e.g. a Super Admin token) with 401 on every business route
+        // (BE-016, DEC-033 D1). User tokens are unaffected.
+        'sanctum' => [
+            'driver' => 'sanctum',
+            'provider' => 'users',
+        ],
+
+        // System Admin surface (BE-016, DEC-033 D1): a dedicated
+        // Sanctum guard over the super_admins provider, so internal /
+        // Portal tokens (tokenable User) are rejected with 401 here.
+        'super_admin' => [
+            'driver' => 'sanctum',
+            'provider' => 'super_admins',
+        ],
     ],
 
     /*
@@ -65,6 +84,14 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        // System accounts (BE-003 / BE-016): Super Admins live in
+        // their own table, separate from identities — they hold no
+        // membership and never enter a tenant context.
+        'super_admins' => [
+            'driver' => 'eloquent',
+            'model' => SuperAdmin::class,
         ],
 
         // 'users' => [

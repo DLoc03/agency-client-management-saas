@@ -35,6 +35,8 @@ use App\Http\Controllers\Api\ProjectPortalCommentController;
 use App\Http\Controllers\Api\ProjectTeamController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\SuperAdminAgencyController;
+use App\Http\Controllers\Api\SuperAdminAuthController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
@@ -46,6 +48,26 @@ use App\Http\Controllers\Api\WorkloadController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', HealthController::class);
+
+// System Admin console (BE-016, docs/SYSTEM_ADMIN_CONTRACT.md) — a
+// dedicated surface behind the `super_admin` guard: Super Admins are
+// system accounts with no membership, so no tenant middleware applies;
+// the guard's provider check rejects internal/Portal tokens with 401.
+Route::prefix('v1/super-admin')->group(function () {
+    Route::post('/auth/login', [SuperAdminAuthController::class, 'login'])->middleware('throttle:5,1');
+
+    Route::middleware(['auth:super_admin', 'ability:super_admin'])->group(function () {
+        Route::post('/auth/logout', [SuperAdminAuthController::class, 'logout']);
+        Route::get('/auth/me', [SuperAdminAuthController::class, 'me']);
+        Route::post('/auth/change-password', [SuperAdminAuthController::class, 'changePassword']);
+
+        Route::get('/agencies', [SuperAdminAgencyController::class, 'index']);
+        Route::post('/agencies', [SuperAdminAgencyController::class, 'store']);
+        Route::get('/agencies/{agencyId}', [SuperAdminAgencyController::class, 'show']);
+        Route::post('/agencies/{agencyId}/lock', [SuperAdminAgencyController::class, 'lock']);
+        Route::post('/agencies/{agencyId}/unlock', [SuperAdminAgencyController::class, 'unlock']);
+    });
+});
 
 // Internal app auth — tokens carry the `app` ability (docs/AUTH_CONTRACT.md).
 Route::prefix('v1/auth')->group(function () {
