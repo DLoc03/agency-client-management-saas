@@ -1,6 +1,26 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-057 — Portal invoice Back link moved to top
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-057-portal-invoice-back-top
+- Progress: Dời nguyên khối Back từ cuối trang lên trên thẻ chi tiết; giữ style chữ chevron + nhãn.
+- Blocked by: —
+- Acceptance Criteria: Back nằm trên thẻ chi tiết; bấm quay về danh sách; tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
+
+---
+
+## FIX-053 — Super Admin form agency dùng dropdown Currency/Timezone
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-053-super-admin-dropdowns
+- Progress: S1 — đổi input currency/timezone sang Select dùng CURRENCIES/getTimezones từ lib/settings/currency-timezone.ts; S2 — giấy tờ.
+- Blocked by: FE-029 (#146 merged)
+- Acceptance Criteria: dropdown mở được, VND đầu danh sách, chọn được Asia/Ho_Chi_Minh, form gửi đúng giá trị, tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
+
+---
+
 ## FIX-056 — Chi tiết hoá đơn Portal văng lỗi + khối thanh toán không hiện ở cả hai trang chi tiết hoá đơn
 - Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
 - Branch: fix/FIX-056-portal-invoice-detail-contract
