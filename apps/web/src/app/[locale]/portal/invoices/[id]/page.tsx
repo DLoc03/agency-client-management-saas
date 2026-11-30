@@ -22,10 +22,8 @@ export default function PortalInvoiceDetailPage() {
   const [invoice, setInvoice] = useState<{
     id: number;
     number: string;
-    client: { id: number; name: string };
     project: { id: number; name: string } | null;
     status: string;
-    stored_status: string;
     issue_date: string;
     due_date: string | null;
     notes: string | null;
@@ -38,7 +36,7 @@ export default function PortalInvoiceDetailPage() {
       unit_price: string | number;
       amount: string | number;
     }>;
-    agency_payment_details: {
+    payment_details: {
       bank_name: string | null;
       bank_account_number: string | null;
       bank_account_holder: string | null;
@@ -128,7 +126,7 @@ export default function PortalInvoiceDetailPage() {
             <dt className="text-slate-500 text-xs">
               {t("fields.customer")}
             </dt>
-            <dd className="text-slate-900">{invoice.client.name}</dd>
+            <dd className="text-slate-900">{session?.client.name ?? "—"}</dd>
           </div>
           {invoice.project && (
             <div className="col-span-3 sm:col-span-1">
@@ -197,7 +195,7 @@ export default function PortalInvoiceDetailPage() {
         </div>
 
         {/* Bank / VietQR details for the client to transfer */}
-        {invoice.agency_payment_details && (
+        {invoice.payment_details && (
           <div className="mt-8 rounded-lg border border-emerald-100 bg-emerald-50 p-6">
             <h2 className="text-lg font-semibold text-emerald-900 mb-3">
               {t("detail.bankDetails")}
@@ -208,7 +206,7 @@ export default function PortalInvoiceDetailPage() {
                   {t("paymentDetails.bankName")}
                 </dt>
                 <dd className="text-slate-900">
-                  {invoice.agency_payment_details.bank_name || "—"}
+                  {invoice.payment_details.bank_name || "—"}
                 </dd>
               </div>
               <div className="flex gap-2">
@@ -216,7 +214,7 @@ export default function PortalInvoiceDetailPage() {
                   {t("paymentDetails.bankAccountNumber")}
                 </dt>
                 <dd className="text-slate-900 truncate">
-                  {invoice.agency_payment_details.bank_account_number || "—"}
+                  {invoice.payment_details.bank_account_number || "—"}
                 </dd>
               </div>
               <div className="flex gap-2">
@@ -224,16 +222,16 @@ export default function PortalInvoiceDetailPage() {
                   {t("paymentDetails.bankAccountHolder")}
                 </dt>
                 <dd className="text-slate-900">
-                  {invoice.agency_payment_details.bank_account_holder || "—"}
+                  {invoice.payment_details.bank_account_holder || "—"}
                 </dd>
               </div>
-              {invoice.agency_payment_details.vietqr_payload && (
+              {invoice.payment_details.vietqr_payload && (
                 <div className="flex gap-2">
                   <dt className="text-emerald-700 text-xs w-[160px]">
                     {t("paymentDetails.vietqrPayload")}
                   </dt>
                   <dd className="text-slate-900 truncate text-xs">
-                    {invoice.agency_payment_details.vietqr_payload}
+                    {invoice.payment_details.vietqr_payload}
                   </dd>
                 </div>
               )}
