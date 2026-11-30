@@ -1,0 +1,43 @@
+import type { ReactNode } from "react";
+
+export const portalGlassClass =
+  "rounded-[20px] border border-white/70 bg-white/70 shadow-[0_18px_50px_-28px_rgba(6,95,70,0.45)] backdrop-blur-xl";
+
+export function PortalGlassCard({ className = "", children }: { className?: string; children: ReactNode }) {
+  return <div className={`${portalGlassClass} ${className}`}>{children}</div>;
+}
+
+export function PortalProgressRing({
+  value,
+  className = "h-24 w-24 sm:h-32 sm:w-32",
+}: {
+  value: number;
+  className?: string;
+}) {
+  const percent = Math.max(0, Math.min(100, Math.round(value)));
+  const radius = 52;
+  const stroke = 10;
+  const circumference = 2 * Math.PI * radius;
+
+  return (
+    <div className={`relative shrink-0 ${className}`}>
+      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="60" cy="60" r={radius} fill="none" stroke="#d1fae5" strokeWidth={stroke} />
+        <circle
+          cx="60"
+          cy="60"
+          r={radius}
+          fill="none"
+          stroke="#059669"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - percent / 100)}
+        />
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="text-2xl font-bold tracking-tight text-emerald-700 sm:text-3xl">{percent}%</span>
+      </div>
+    </div>
+  );
+}

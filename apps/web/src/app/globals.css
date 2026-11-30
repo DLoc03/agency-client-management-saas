@@ -118,3 +118,10 @@
     overflow-x: hidden;
   }
 }
+
+.portal-backdrop {
+  background:
+    radial-gradient(60rem 32rem at 8% -8%, rgba(209, 250, 229, 0.85), transparent 65%),
+    radial-gradient(48rem 28rem at 92% 8%, rgba(220, 252, 231, 0.8), transparent 68%),
+    linear-gradient(180deg, #f7fbfa 0%, #f2f7f5 100%);
+}

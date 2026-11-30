@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-028 — Portal visual Bento A+C: kính mờ, hero tiến độ, timeline cột mốc
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-028-portal-visual-bento
+- Contract: DEC-028 (hướng UI Portal do PO duyệt) / docs/UI_GUIDELINES.md
+- Progress: Đang triển khai: khoác diện mạo Bento kính mờ emerald cho trang chủ Portal và chi tiết dự án; dashboard có thẻ chào + hero tiến độ tổng quan và lưới dự án nhịp bento; chi tiết có hero kính lớn + timeline cột mốc dọc, giữ nguyên nội dung/hành vi 4 tab Files/Discussion/Approvals/History. Cập nhật skeleton lần tải đầu theo khung mới, kiểm responsive 375/820/desktop. Chỉ đổi diện mạo — không đụng API, luồng dữ liệu, khu nội bộ hay Super Admin.
+- Blocked by: —
+- Acceptance Criteria: tsc --noEmit / next build / Vitest PASS; JSON en.json+vi.json parse được, parity en==vi, 0 khoá thiếu; tự kiểm 3 cỡ màn hình; byte check sạch; commit đã push lên remote trước khi báo cáo.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu bằng mắt; KHÔNG tự review / merge.
+
+---
+
 ## FIX-051 — Super Admin follow-ups: i18n VI đầy đủ, ConfirmDialog title, Back link Icon, slug tự sinh
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-051-super-admin-followups
