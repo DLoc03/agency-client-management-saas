@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const portalGlassClass =
-  "rounded-[20px] border border-white/70 bg-white/70 shadow-[0_18px_50px_-28px_rgba(6,95,70,0.45)] backdrop-blur-xl";
+  "rounded-[20px] border border-emerald-900/10 bg-white/75 shadow-[0_20px_45px_-24px_rgba(6,95,70,0.55)] backdrop-blur-xl";
 
 export function PortalGlassCard({ className = "", children }: { className?: string; children: ReactNode }) {
   return <div className={`${portalGlassClass} ${className}`}>{children}</div>;

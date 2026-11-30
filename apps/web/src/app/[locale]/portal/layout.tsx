@@ -20,7 +20,7 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
       <div className="portal-backdrop flex min-h-screen flex-col text-slate-900">
         {/* Portal-specific top navigation bar */}
         <header className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <Logo variant="emerald" className="h-8 w-8 shrink-0" />
               <span className="truncate text-lg font-bold tracking-tight text-slate-800">
