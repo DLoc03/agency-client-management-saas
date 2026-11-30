@@ -100,18 +100,45 @@ class AuthController extends Controller
     }
 
     /**
-     * Identity-level profile update (BE-013, DEC-031). Locale belongs
-     * to the identity, not to any membership, so the route sits
-     * outside the tenant middleware: it works through whichever
-     * membership the token is bound to, and the stored locale then
-     * drives SetApiLocale on every later request.
+     * Identity-level profile update (BE-013, DEC-031; extended by
+     * BE-018, DEC-035). Locale and name belong to the identity, not
+     * to any membership, so the route sits outside the tenant
+     * middleware: it works through whichever membership the token is
+     * bound to, and the stored locale then drives SetApiLocale on
+     * every later request. BE-018 adds `name` (identity, D1) plus
+     * `job_title` / `phone`, which land on the membership the token
+     * is bound to — and only that membership (D1). The response is
+     * the identity payload plus the bound membership's payload (D2)
+     * so the FE can refresh its session state without a second call.
      */
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
         $user = $request->user();
-        $user->forceFill(['locale' => $request->validated()['locale']])->save();
+        $data = $request->validated();
 
-        return response()->json(['data' => $this->identityPayload($user)]);
+        $identity = [];
+        if (array_key_exists('locale', $data)) {
+            $identity['locale'] = $data['locale'];
+        }
+        if (array_key_exists('name', $data)) {
+            $identity['name'] = $data['name'];
+        }
+        if ($identity !== []) {
+            $user->forceFill($identity)->save();
+        }
+
+        $membership = $this->tokenBoundMembership($request);
+        if ($membership && (array_key_exists('job_title', $data) || array_key_exists('phone', $data))) {
+            $membership->forceFill(array_intersect_key($data, array_flip(['job_title', 'phone'])))->save();
+            $membership->load(['agency', 'client', 'roles']);
+        }
+
+        $payload = $this->identityPayload($user);
+        if ($membership) {
+            $payload['membership'] = $this->membershipPayload($membership);
+        }
+
+        return response()->json(['data' => $payload]);
     }
 
     public function changePassword(ChangePasswordRequest $request): JsonResponse
@@ -150,6 +177,9 @@ class AuthController extends Controller
             'locale' => $user->locale,
             'roles' => $membership?->roleKeys() ?? [],
             'permissions' => $membership?->permissions() ?? [],
+            // BE-018 (DEC-035, D7): the identity's own last sign-in
+            // moment (stamped at every successful login).
+            'last_login_at' => $user->last_login_at?->toISOString(),
         ];
     }
 
