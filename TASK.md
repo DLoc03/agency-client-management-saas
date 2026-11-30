@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-061 — Layout trang Workspace Settings gọn hơn
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-061-settings-layout
+- Progress: S1 — container py-8→py-6, max-w-3xl→max-w-5xl; form Thông tin chung grid gap-4 lg:grid-cols-2, Name/Slug full-width (lg:col-span-2), Currency+Timezone pair; payment form giữ nguyên.
+- Blocked by: —
+- Acceptance Criteria: ở ~1440px Currency+Timezone cùng hàng, trang gọn hơn; ở ~900px/375px về 1 cột không vỡ; lưu thử không đổi hành vi; tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
+
+---
+
 ## FIX-057 — Nút Back ở chi tiết hoá đơn Portal đưa lên trên thẻ chi tiết
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-057-portal-invoice-back-top

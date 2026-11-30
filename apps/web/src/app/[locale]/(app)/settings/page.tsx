@@ -234,13 +234,13 @@ export default function SettingsPage() {
   }
 
   if (loadError) {
-    return <div className="mx-auto max-w-3xl px-6 py-8 text-red-700">{loadError}</div>;
+    return <div className="mx-auto max-w-5xl px-6 py-6 text-red-700">{loadError}</div>;
   }
 
   const timezones = getTimezones();
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-8 space-y-8">
+    <div className="mx-auto w-full max-w-5xl px-6 py-6 space-y-8">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
@@ -258,8 +258,8 @@ export default function SettingsPage() {
           <h2 className="text-lg font-semibold">{t("sections.general")}</h2>
           <p className="text-xs text-muted-foreground">{t("sections.generalHint")}</p>
         </div>
-        <form onSubmit={handleSaveGeneral} className="space-y-4">
-          <div className="flex flex-col gap-1.5">
+        <form onSubmit={handleSaveGeneral} className="grid gap-4 lg:grid-cols-2">
+          <div className="flex flex-col gap-1.5 lg:col-span-2">
             <label className={labelCls}>{t("general.name")}</label>
             <input
               value={name}
@@ -269,52 +269,54 @@ export default function SettingsPage() {
             />
             {fieldErrors.name && <p className="text-xs text-red-600">{fieldErrors.name}</p>}
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 lg:col-span-2">
             <label className={labelCls}>{t("general.slug")}</label>
             <input value={settings?.slug ?? ""} readOnly className={`${inputCls} bg-muted`} />
           </div>
-          <div className="flex flex-col gap-1.5">
-            <label className={labelCls}>{t("general.baseCurrency")}</label>
-            <select
-              value={baseCurrency}
-              onChange={(e) => setBaseCurrency(e.target.value)}
-              disabled={!canEdit}
-              className={inputCls}
-            >
-              {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-            <p className="text-xs text-muted-foreground">{t("general.currencyWarning")}</p>
-            {fieldErrors.baseCurrency && <p className="text-xs text-red-600">{fieldErrors.baseCurrency}</p>}
+          <div className="grid gap-4 lg:grid-cols-2 lg:col-span-2">
+            <div className="flex flex-col gap-1.5">
+              <label className={labelCls}>{t("general.baseCurrency")}</label>
+              <select
+                value={baseCurrency}
+                onChange={(e) => setBaseCurrency(e.target.value)}
+                disabled={!canEdit}
+                className={inputCls}
+              >
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground">{t("general.currencyWarning")}</p>
+              {fieldErrors.baseCurrency && <p className="text-xs text-red-600">{fieldErrors.baseCurrency}</p>}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className={labelCls}>{t("general.timezone")}</label>
+              <select
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                disabled={!canEdit}
+                className={inputCls}
+              >
+                {timezones.map((tz) => (
+                  <option key={tz} value={tz}>
+                    {tz}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground">{t("general.timezoneWarning")}</p>
+              {fieldErrors.timezone && <p className="text-xs text-red-600">{fieldErrors.timezone}</p>}
+            </div>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <label className={labelCls}>{t("general.timezone")}</label>
-            <select
-              value={timezone}
-              onChange={(e) => setTimezone(e.target.value)}
-              disabled={!canEdit}
-              className={inputCls}
-            >
-              {timezones.map((tz) => (
-                <option key={tz} value={tz}>
-                  {tz}
-                </option>
-              ))}
-            </select>
-            <p className="text-xs text-muted-foreground">{t("general.timezoneWarning")}</p>
-            {fieldErrors.timezone && <p className="text-xs text-red-600">{fieldErrors.timezone}</p>}
-          </div>
-          {saveError && <p className="text-sm text-red-700">{saveError}</p>}
-          {saved && <p className="text-sm text-green-700">{t("saved")}</p>}
+          {saveError && <p className="text-sm text-red-700 lg:col-span-2">{saveError}</p>}
+          {saved && <p className="text-sm text-green-700 lg:col-span-2">{t("saved")}</p>}
           {canEdit && (
             <button
               type="submit"
               disabled={saving}
               onClick={handleSaveGeneral}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50 lg:col-span-2"
             >
               <Icon name="check-square" className="h-4 w-4" /> {saving ? t("saving") : t("actions.save")}
             </button>
