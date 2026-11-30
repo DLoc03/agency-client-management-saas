@@ -1,6 +1,29 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-058 — Thông báo "đã lưu" tại điểm thao tác cho mọi thao tác lưu (toàn hệ thống)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — lưu cấu hình ở trang Settings xong không có bất kỳ phản hồi nào, người dùng không biết đã lưu được chưa, phải reload để kiểm chứng, rất phiền. PO từng nêu nhu cầu Toast cho thao tác Save Changes; khi chốt lại, PO để Muse chọn cách tích hợp và nhấn mạnh ÁP DỤNG TOÀN HỆ THỐNG.
+- Cách làm ĐÃ CHỐT (Muse chọn theo uỷ quyền của PO, 2026-11-30): KHÔNG xây hệ thống Toast toàn cục (hệ thống hiện chưa có Toast nào — grep apps/web/src = 0); thay vào đó hiện dòng xác nhận "đã lưu" NGAY DƯỚI nút Save tại điểm thao tác (kèm icon check, tự mờ sau vài giây) — đúng tinh thần DEC-025 phản hồi tại điểm tương tác, rẻ và không cần hạ tầng mới. Lỗi vẫn hiện tại điểm tương tác như hiện nay, không đổi.
+- Progress: Chưa bắt đầu. Phạm vi TOÀN HỆ THỐNG: rà soát mọi nút Save Changes / thao tác lưu ở các trang (Settings là điểm xuất phát từ feedback; gồm cả Profile khi FE-030 làm xong, các form chi tiết, Portal nếu có thao tác lưu) và gắn xác nhận đã-lưu thống nhất một mẫu dùng chung. Mọi chuỗi qua i18n EN+VI.
+- Blocked by: — (làm sau Lát 2 hoặc xen khi PO sắp xếp; phần Profile chờ FE-030)
+- Acceptance Criteria: mọi thao tác lưu trong hệ thống đều có xác nhận "đã lưu" ngay tại chỗ, không cần reload để biết kết quả; tsc/build/Vitest PASS; parity en==vi.
+- Handoff: Muse soạn prompt + rà soát; Nguyen nghiệm thu + merge.
+
+---
+
+## FIX-059 — Hộp thoại xác nhận trước khi Đăng xuất
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: TODO
+- Branch: —
+- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — mục Cài đặt workspace nằm ngay cạnh nút Đăng xuất trong menu người dùng ở Sidebar, rất dễ bấm nhầm mà không có rào chắn nào; hiện logout() được gọi thẳng, không xác nhận.
+- Progress: Chưa bắt đầu. Phạm vi: bấm Đăng xuất ở menu người dùng (Sidebar) → hiện ConfirmDialog dùng chung hỏi xác nhận trước khi đăng xuất thật; nút xác nhận giữ ngôn ngữ phổ thông. Portal có nút đăng xuất riêng — áp dụng cùng mẫu nếu PO gật khi làm.
+- Blocked by: —
+- Acceptance Criteria: bấm Đăng xuất hiện hộp thoại; Huỷ thì ở lại phiên, Xác nhận thì đăng xuất như cũ; tsc/build/Vitest PASS.
+- Handoff: Muse soạn prompt + rà soát; Nguyen nghiệm thu + merge.
+
+---
+
 ## FIX-057 — Nút Back ở chi tiết hoá đơn Portal đưa lên trên thẻ chi tiết
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-057-portal-invoice-back-top
