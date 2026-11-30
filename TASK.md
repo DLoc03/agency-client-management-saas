@@ -76,6 +76,15 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc/next build/vitest PASS; parity en==vi; SuperAdmin VI là tiếng Việt thật; ConfirmDialog mặc định không đổi.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge.
 
+## FE-029 — Trang Workspace Settings
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
+- Branch: fe/FE-029-workspace-settings
+- Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
+- Progress: BFF routes + lib/settings; trang /settings (general + payment + QR dropzone); hằng số currency/timezone dùng chung; Sidebar kích hoạt; QR hiển thị trên chi tiết hoá đơn nội bộ/Portal; i18n Settings EN+VI.
+- Blocked by: BE-017 merged.
+- Acceptance Criteria: tsc/build/vitest PASS; form không tràn ở 1440/820/375; upload/reload/delete QR; read-only khi không quyền.
+- Handoff: Muse rà soát; Nguyen nghiệm thu + merge.
+
 ## BE-016 — System Admin API: guard riêng, quản lý agency, khoá/mở khoá, lệnh tạo tài khoản
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-016-system-admin-api

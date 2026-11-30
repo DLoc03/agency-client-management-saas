@@ -37,6 +37,7 @@ export default function InvoiceDetailPage() {
   const { session, isLoading: authLoading } = useAuth();
   const locale = useLocale();
   const t = useTranslations("Finance");
+  const tSettings = useTranslations("Settings");
   const c = useTranslations("Common");
 
   const currency = session?.agency.base_currency || "USD";
@@ -785,11 +786,29 @@ export default function InvoiceDetailPage() {
               </div>
             )}
           </dl>
+          <QrImage src="/api/agencies/current/payment-qr" caption={tSettings("payment.qrCaption")} />
         </section>
       )}
 
 
 
+    </div>
+  );
+}
+
+
+function QrImage({ src, caption }: { src: string; caption: string }) {
+  const [visible, setVisible] = useState(true);
+  if (!visible) return null;
+  return (
+    <div className="mt-3">
+      <img
+        src={src}
+        alt={caption}
+        className="max-h-40 rounded-md border border-border"
+        onError={() => setVisible(false)}
+      />
+      <p className="mt-1 text-xs text-muted-foreground">{caption}</p>
     </div>
   );
 }
