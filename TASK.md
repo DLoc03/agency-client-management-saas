@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-052 — Portal polish sau tổng duyệt: bề ngang max-w-7xl + đậm bề mặt card
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-052-portal-width-color
+- Contract: docs/UI_GUIDELINES.md §2 / §4 / §9 (tổng duyệt FE-028 của PO)
+- Progress: Hai góp ý sau tổng duyệt của Nguyen: (1) bề ngang Portal đang bó ở `max-w-5xl` (dashboard/chi tiết) và `max-w-4xl` (hoá đơn) → đồng nhất `max-w-7xl` kèm `lg:px-8`, giữ responsive và cấu trúc grid cũ; (2) bề mặt kính/tint (đặc biệt card Tasks) quá nhạt → đậm lên đúng một bậc, nâng chữ phụ `text-slate-500` → `text-slate-600`; chỉ đổi class Tailwind trong khu Portal/PortalGlass.
+- Blocked by: —
+- Acceptance Criteria: tsc --noEmit / next build / vitest PASS; parity en==vi 951=951, byte check sạch; tự kiểm 1440/1280/820/375 không tràn ngang; commit + push branch trước báo cáo.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu bằng mắt; KHÔNG tự review / merge.
+
+---
+
 ## FE-028 — Portal visual Bento A+C: kính mờ, hero tiến độ, timeline cột mốc
 - Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-028-portal-visual-bento
