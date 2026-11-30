@@ -364,9 +364,46 @@
     "historyDecisionChanges": "yêu cầu chỉnh sửa",
     "nav": {
       "overview": "Tổng quan",
-      "invoices": "Hoá đơn"
+      "invoices": "Hoá đơn",
+      "account": "Tài khoản"
     },
-    "noUnpaidInvoices": "Không có hoá đơn chưa thanh toán"
+    "noUnpaidInvoices": "Không có hoá đơn chưa thanh toán",
+    "account": {
+      "title": "Tài khoản",
+      "subtitle": "Quản lý tên hiển thị, thông tin tài khoản và mật khẩu.",
+      "contextTitle": "Thông tin tài khoản",
+      "clientLabel": "Khách hàng",
+      "agencyLabel": "Đơn vị phụ trách",
+      "emailLabel": "Email",
+      "emailReadOnlyHint": "Email đăng nhập không thể thay đổi ở đây.",
+      "lastLoginLabel": "Lần đăng nhập gần nhất",
+      "lastLoginNever": "Chưa có lần đăng nhập nào",
+      "nameTitle": "Tên hiển thị",
+      "nameLabel": "Tên",
+      "nameHint": "Tên này hiển thị trong Portal của bạn và trên không gian làm việc.",
+      "save": "Lưu",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu",
+      "nameRequired": "Tên là bắt buộc.",
+      "nameTooLong": "Tên tối đa 255 ký tự.",
+      "nameSaveError": "Không thể lưu tên. Vui lòng thử lại.",
+      "passwordTitle": "Đổi mật khẩu",
+      "currentPasswordLabel": "Mật khẩu hiện tại",
+      "newPasswordLabel": "Mật khẩu mới",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "passwordNote": "Sau khi đổi mật khẩu, các thiết bị khác sẽ bị đăng xuất. Phiên hiện tại vẫn được giữ nguyên.",
+      "changePassword": "Đổi mật khẩu",
+      "changingPassword": "Đang đổi…",
+      "passwordChanged": "Đã đổi mật khẩu.",
+      "currentPasswordRequired": "Mật khẩu hiện tại là bắt buộc.",
+      "newPasswordRequired": "Mật khẩu mới là bắt buộc.",
+      "newPasswordMinLength": "Mật khẩu mới phải có ít nhất 8 ký tự.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Mật khẩu hiện tại không đúng.",
+        "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin và thử lại.",
+        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+      }
+    }
   },
   "Projects": {
     "title": "Dự án",

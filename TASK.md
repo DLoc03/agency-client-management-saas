@@ -60,10 +60,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-031 — Trang Tài khoản Portal (Lát 2)
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
-- Branch: —
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
+- Branch: fe/FE-031-portal-account
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
-- Progress: Chưa bắt đầu. Trang /portal/account tối giản: xem email chỉ-đọc (D4), sửa name, form đổi mật khẩu (gọi POST /portal/auth/change-password qua BFF route Portal mới; báo trước bằng ngôn ngữ phổ thông rằng các thiết bị khác sẽ bị đăng xuất). Thêm pill Tài khoản vào PortalNav. Làm ở clone riêng (agency-portal-fe) song song với FE-030 — hai bề mặt không chung auth stack/lib/namespace. Không lặp bộ chọn ngôn ngữ (D6).
+- Progress: Đã bắt đầu (OpenCode, 2026-11-30). Trang /portal/account trong layout Portal hiện có (PortalAuthProvider + header + cờ ngôn ngữ), thẻ kính PortalGlass, max-w-7xl: ngữ cảnh chỉ-đọc (tên client từ membership.client.name + tên agency + email đăng nhập chỉ-đọc D4 + "Lần đăng nhập gần nhất" từ last_login_at D7; không dựa vào field client_id rỗng cấp cao QA-012/FIX-062); sửa tên hiển thị → PATCH /portal/auth/profile qua BFF /api/portal/auth/profile (mở rộng lib/portal-auth/profile.ts, không tạo route trùng), cập nhật session từ response, dòng "đã lưu" dưới Save + icon check tự mờ sau vài giây (FIX-058); đổi mật khẩu Current + New (PasswordInput) → POST /portal/auth/change-password qua BFF Portal MỚI /api/portal/auth/change-password (portalProxyToBackend, cookie portal_token), map CURRENT_PASSWORD_MISMATCH bản địa hoá không hiện message thô, ghi chú các thiết bị khác bị đăng xuất phiên hiện tại giữ nguyên; emerald + chữ emerald đậm trên nền emerald nhạt; responsive 375px không tràn; không bộ chọn ngôn ngữ (D6). i18n Portal.account EN+VI parity. Thêm pill thứ ba "Account" vào PortalNav sau Overview/Invoices (active khi /portal/account). Không đụng bề mặt staff/Super Admin. Làm ở worktree riêng agency-fe031, không chung working tree với FE-030.
 - Blocked by: BE-018 + QA-012.
 - Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; đổi mật khẩu xong phiên hiện tại còn nguyên, thiết bị khác bị đăng xuất; Nguyen nghiệm thu bằng mắt.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.

@@ -364,9 +364,46 @@
     "historyDecisionChanges": "requested changes",
     "nav": {
       "overview": "Overview",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "account": "Account"
     },
-    "noUnpaidInvoices": "No unpaid invoices"
+    "noUnpaidInvoices": "No unpaid invoices",
+    "account": {
+      "title": "Account",
+      "subtitle": "Manage your display name, account details and password.",
+      "contextTitle": "Account details",
+      "clientLabel": "Client",
+      "agencyLabel": "Agency",
+      "emailLabel": "Email",
+      "emailReadOnlyHint": "Your sign-in email can't be changed here.",
+      "lastLoginLabel": "Last sign-in",
+      "lastLoginNever": "No sign-in recorded yet",
+      "nameTitle": "Display name",
+      "nameLabel": "Name",
+      "nameHint": "This name is shown in your Portal and across your workspace.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "nameRequired": "Name is required.",
+      "nameTooLong": "Name must be 255 characters or fewer.",
+      "nameSaveError": "Couldn't save your name. Please try again.",
+      "passwordTitle": "Change password",
+      "currentPasswordLabel": "Current password",
+      "newPasswordLabel": "New password",
+      "passwordPlaceholder": "Enter a password",
+      "passwordNote": "After you change your password, your other devices will be signed out. Your current session stays active.",
+      "changePassword": "Change password",
+      "changingPassword": "Changing…",
+      "passwordChanged": "Your password has been changed.",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordRequired": "New password is required.",
+      "newPasswordMinLength": "New password must be at least 8 characters.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Your current password is incorrect.",
+        "VALIDATION_FAILED": "Please check your input and try again.",
+        "UNKNOWN": "An unexpected error occurred. Please try again later."
+      }
+    }
   },
   "Projects": {
     "title": "Projects",

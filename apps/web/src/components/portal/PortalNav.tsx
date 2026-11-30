@@ -8,6 +8,7 @@ export function PortalNav() {
   const pathname = usePathname() || "";
   const isOverview = pathname === "/portal" || pathname === "/portal/";
   const isInvoices = pathname === "/portal/invoices" || pathname.startsWith("/portal/invoices/");
+  const isAccount = pathname === "/portal/account" || pathname.startsWith("/portal/account/");
 
   const base =
     "rounded-full px-3 py-1.5 text-sm font-medium transition-colors";
@@ -27,6 +28,12 @@ export function PortalNav() {
         className={`${base} ${isInvoices ? active : inactive}`}
       >
         {t("nav.invoices")}
+      </Link>
+      <Link
+        href="/portal/account"
+        className={`${base} ${isAccount ? active : inactive}`}
+      >
+        {t("nav.account")}
       </Link>
     </nav>
   );

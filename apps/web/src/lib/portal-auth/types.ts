@@ -20,6 +20,8 @@ export interface PortalClient {
   name: string;
   email: string;
   locale: "en" | "vi";
+  /** ISO-8601 timestamp of the identity's last sign-in; null when never recorded (DEC-035 D7). */
+  last_login_at?: string | null;
 }
 
 export interface PortalAgency {
@@ -28,12 +30,25 @@ export interface PortalAgency {
   slug: string;
 }
 
+/** Membership block riding login / `me` / profile payloads (DEC-035 D2). */
+export interface PortalMembership {
+  id: number;
+  kind: string;
+  agency: PortalAgency & { base_currency?: string; timezone?: string };
+  /** Client company this membership belongs to (client kind); read client name from here, never a top-level client_id. */
+  client: { id: number; name: string } | null;
+  roles: string[];
+  job_title: string | null;
+  phone: string | null;
+}
+
 /** Raw backend response of POST /api/v1/portal/auth/login (server-side only). */
 export interface PortalLoginResponse {
   data: {
     token: string;
     client: PortalClient;
     agency: PortalAgency;
+    membership?: PortalMembership | null;
   };
 }
 
@@ -41,6 +56,7 @@ export interface PortalMeResponse {
   data: {
     client: PortalClient;
     agency: PortalAgency;
+    membership?: PortalMembership | null;
   };
 }
 
@@ -75,6 +91,8 @@ export interface PortalBackendInvitationOnly {
 export interface PortalAuthSession {
   client: PortalClient;
   agency: PortalAgency;
+  /** Membership block from login / `me` (DEC-035 D2); client company name lives at membership.client.name. */
+  membership?: PortalMembership | null;
 }
 
 export type PortalLoginResult =
