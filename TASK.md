@@ -1,6 +1,28 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-058 — Toast xác nhận khi lưu thành công (Save Changes và các thao tác lưu tương tự)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — lưu cấu hình ở trang Settings xong không có bất kỳ phản hồi nào, người dùng không biết đã lưu được chưa, phải reload để kiểm chứng, rất phiền. PO nhớ đã từng nêu nhu cầu Toast cho một số thao tác Save Changes.
+- Progress: Chưa bắt đầu. Hiện hệ thống CHƯA có cơ chế Toast nào (grep toàn bộ apps/web/src = 0). Phạm vi đề xuất: xây component Toast dùng chung (hiện góc màn hình, tự tắt sau vài giây, tôn trọng prefers-reduced-motion) + áp dụng trước cho các thao tác lưu ở Workspace Settings (Thông tin chung, Thanh toán, tải lên/xoá QR) và các nút Save Changes tương tự khi gặp. Toast chỉ dành cho xác nhận THÀNH CÔNG — lỗi vẫn hiện tại điểm tương tác theo DEC-025, không đổi. Mọi chuỗi qua i18n EN+VI.
+- Blocked by: — (làm sau Lát 2 hoặc xen khi PO sắp xếp)
+- Acceptance Criteria: lưu ở Settings thấy Toast xác nhận rõ ràng, không cần reload để biết kết quả; tsc/build/Vitest PASS; parity en==vi.
+- Handoff: Muse soạn prompt + rà soát; Nguyen nghiệm thu + merge.
+
+---
+
+## FIX-059 — Hộp thoại xác nhận trước khi Đăng xuất
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: TODO
+- Branch: —
+- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — mục Cài đặt workspace nằm ngay cạnh nút Đăng xuất trong menu người dùng ở Sidebar, rất dễ bấm nhầm mà không có rào chắn nào; hiện logout() được gọi thẳng, không xác nhận.
+- Progress: Chưa bắt đầu. Phạm vi: bấm Đăng xuất ở menu người dùng (Sidebar) → hiện ConfirmDialog dùng chung hỏi xác nhận trước khi đăng xuất thật; nút xác nhận giữ ngôn ngữ phổ thông. Portal có nút đăng xuất riêng — áp dụng cùng mẫu nếu PO gật khi làm.
+- Blocked by: —
+- Acceptance Criteria: bấm Đăng xuất hiện hộp thoại; Huỷ thì ở lại phiên, Xác nhận thì đăng xuất như cũ; tsc/build/Vitest PASS.
+- Handoff: Muse soạn prompt + rà soát; Nguyen nghiệm thu + merge.
+
+---
+
 ## FIX-057 — Nút Back ở chi tiết hoá đơn Portal đưa lên trên thẻ chi tiết
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-057-portal-invoice-back-top
