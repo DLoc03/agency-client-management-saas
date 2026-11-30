@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\PortalCommentController;
 use App\Http\Controllers\Api\PortalDashboardController;
 use App\Http\Controllers\Api\PortalHistoryController;
 use App\Http\Controllers\Api\PortalInvoiceController;
+use App\Http\Controllers\Api\PortalPaymentQrController;
 use App\Http\Controllers\Api\PortalProjectController;
 use App\Http\Controllers\Api\PortalProjectFileController;
 use App\Http\Controllers\Api\ProjectApprovalController;
@@ -45,6 +46,7 @@ use App\Http\Controllers\Api\TeamController;
 use App\Http\Controllers\Api\TeamMemberController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\WorkloadController;
+use App\Http\Controllers\Api\WorkspaceSettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', HealthController::class);
@@ -280,6 +282,19 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::patch('/agencies/{agency}/payment-details', [AgencyPaymentDetailsController::class, 'update'])->middleware('permission:agencies.payment-details.update');
 });
 
+// Workspace Settings (docs/WORKSPACE_SETTINGS_CONTRACT.md, DEC-034) —
+// the caller's own agency only, addressed as "current": the agency
+// comes from the token's tenant context, never from the client.
+// Reads are open to any active staff membership; writes and the QR
+// upload/delete carry the settings permission (Owner + Admin, D1).
+Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->group(function () {
+    Route::get('/agencies/current/settings', [WorkspaceSettingsController::class, 'show']);
+    Route::patch('/agencies/current/settings', [WorkspaceSettingsController::class, 'update'])->middleware('permission:agencies.settings.manage');
+    Route::get('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'showQr']);
+    Route::post('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'uploadQr'])->middleware('permission:agencies.settings.manage');
+    Route::delete('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'destroyQr'])->middleware('permission:agencies.settings.manage');
+});
+
 // Workflow & Notifications (docs/WORKFLOW_CONTRACT.md, DEC-026) —
 // system-generated, read/mark-read only; every query is pinned to
 // the token identity in the token's agency, so no permission key.
@@ -313,6 +328,10 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
     // read-only, scoped to the signed-in client's own invoices.
     Route::get('/invoices', [PortalInvoiceController::class, 'index']);
     Route::get('/invoices/{invoiceId}', [PortalInvoiceController::class, 'show']);
+
+    // The agency's payment QR image (DEC-034 D5) — pinned to the
+    // agency of the caller's client membership; 404 when absent.
+    Route::get('/payment-qr', [PortalPaymentQrController::class, 'show']);
 
     // Group 7 — Client Portal & Collaboration (docs/
     // PORTAL_CONTRACT.md section 3.1, DEC-028): dashboard aggregate,

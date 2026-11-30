@@ -102,7 +102,7 @@
     <div>{{ $invoice->notes }}</div>
 @endif
 
-@if ($invoice->agency->bank_name || $invoice->agency->bank_account_number || $invoice->agency->vietqr_payload)
+@if ($invoice->agency->bank_name || $invoice->agency->bank_account_number || $invoice->agency->vietqr_payload || $paymentQr)
     <h2>Payment details</h2>
     <div class="bank">
         @if ($invoice->agency->bank_name)
@@ -116,6 +116,12 @@
         @endif
         @if ($invoice->agency->vietqr_payload)
             VietQR: {{ $invoice->agency->vietqr_payload }}
+        @endif
+        @if ($paymentQr)
+            <div style="margin-top: 8px;">
+                <img src="{{ $paymentQr }}" alt="Payment QR" style="width: 120px; height: 120px;"><br>
+                <span class="muted">Scan to pay by bank transfer</span>
+            </div>
         @endif
     </div>
 @endif
