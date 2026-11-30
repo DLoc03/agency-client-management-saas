@@ -38,7 +38,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-030 — Trang Profile staff (Lát 2)
-- Assignee: Frontend (OpenCode) � Level: L3 � Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) � Level: L3 � Status: IN_REVIEW
 - Branch: fe/FE-030-profile-page
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Chưa bắt đầu. Trang /profile trong nhóm route (app) (đặt ngoài nhóm là crash — bài học FE-029): mục Thông tin cá nhân (name sửa được, email chỉ-đọc kèm dòng giải thích D4), mục Thông tin trong workspace này (job_title/phone + ghi chú phổ thông bắt buộc của D1), mục Đổi mật khẩu nối endpoint staff sẵn có qua BFF route api/auth/change-password mới, dòng lần đăng nhập gần nhất (D7, gọi đúng là mốc đăng nhập). Kích hoạt mục Profile ở Sidebar theo mẫu FE-029. Không thêm bộ chọn ngôn ngữ (D6). i18n namespace Profile EN+VI đầy đủ.
