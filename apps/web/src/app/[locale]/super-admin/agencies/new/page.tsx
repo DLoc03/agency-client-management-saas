@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { createSuperAdminAgency } from "@/lib/super-admin";
+import { CURRENCIES, getTimezones } from "@/lib/settings/currency-timezone";
+import { Select } from "@/components/ui/Select";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -52,7 +54,13 @@ export default function SuperAdminNewAgencyPage() {
     setValue,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    // PO decision (2026-11-30): most agencies created here are Vietnamese,
+    // so the form starts at VND + Asia/Ho_Chi_Minh; both stay changeable
+    // through the dropdowns.
+    defaultValues: { base_currency: "VND", timezone: "Asia/Ho_Chi_Minh" },
+  });
 
   const [slugTouched, setSlugTouched] = useState(false);
   const autoFillingRef = useRef(false);
@@ -147,12 +155,26 @@ export default function SuperAdminNewAgencyPage() {
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="base_currency" className="text-sm font-medium">{t("fields.baseCurrency")}</label>
-            <input id="base_currency" className="rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" {...register("base_currency")} />
+            <Select
+              id="base_currency"
+              value={watch("base_currency") ?? ""}
+              onValueChange={(v) => setValue("base_currency", v, { shouldValidate: true })}
+              options={CURRENCIES.map((c) => ({ value: c.code, label: c.label }))}
+              placeholder={t("fields.baseCurrency")}
+              className="w-full"
+            />
             {errors.base_currency && <p className="text-xs text-red-600">{errors.base_currency.message}</p>}
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="timezone" className="text-sm font-medium">{t("fields.timezone")}</label>
-            <input id="timezone" className="rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" {...register("timezone")} />
+            <Select
+              id="timezone"
+              value={watch("timezone") ?? ""}
+              onValueChange={(v) => setValue("timezone", v, { shouldValidate: true })}
+              options={getTimezones().map((tz) => ({ value: tz, label: tz }))}
+              placeholder={t("fields.timezone")}
+              className="w-full"
+            />
             {errors.timezone && <p className="text-xs text-red-600">{errors.timezone.message}</p>}
           </div>
         </div>

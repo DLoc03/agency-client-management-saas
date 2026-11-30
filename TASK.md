@@ -1,6 +1,26 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-057 — Portal invoice Back link moved to top
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-057-portal-invoice-back-top
+- Progress: Dời nguyên khối Back từ cuối trang lên trên thẻ chi tiết; giữ style chữ chevron + nhãn.
+- Blocked by: —
+- Acceptance Criteria: Back nằm trên thẻ chi tiết; bấm quay về danh sách; tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
+
+---
+
+## FIX-053 — Super Admin form agency dùng dropdown Currency/Timezone
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-053-super-admin-dropdowns
+- Progress: S1 — đổi input currency/timezone sang Select dùng CURRENCIES/getTimezones từ lib/settings/currency-timezone.ts; S2 — giấy tờ. Bổ sung theo quyết định PO (2026-11-30, commit follow-up của Muse): form đặt mặc định sẵn VND + Asia/Ho_Chi_Minh (vẫn đổi được qua dropdown).
+- Blocked by: FE-029 (#146 merged)
+- Acceptance Criteria: dropdown mở được, VND đầu danh sách, chọn được Asia/Ho_Chi_Minh, form gửi đúng giá trị, tsc/build/vitest PASS.
+- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
+
+---
+
 ## FIX-056 — Chi tiết hoá đơn Portal văng lỗi + khối thanh toán không hiện ở cả hai trang chi tiết hoá đơn
 - Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
 - Branch: fix/FIX-056-portal-invoice-detail-contract
@@ -51,17 +71,6 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Blocked by: BE-017 + QA-011.
 - Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; tự kiểm responsive; Nguyen nghiệm thu bằng mắt.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
-
----
-
-## FIX-053 — Super Admin: form tạo agency dùng dropdown Currency/Timezone
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
-- Branch: —
-- Contract: DEC-034 D6 / docs/WORKSPACE_SETTINGS_CONTRACT.md
-- Progress: Chưa bắt đầu (chờ FE-029 có hằng số danh sách dùng chung). Form tạo agency ở Super Admin: hai ô nhập tự do Currency/Timezone → component Select dùng chung danh sách tiền tệ chọn lọc + múi giờ IANA của FE-029; validate client giữ nguyên (mã 3 chữ hoa, timezone hợp lệ).
-- Blocked by: FE-029.
-- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi giữ nguyên; tạo agency bằng dropdown chạy đúng ở nghiệm thu.
-- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge.
 
 ---
 
