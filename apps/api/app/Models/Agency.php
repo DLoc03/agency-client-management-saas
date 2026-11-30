@@ -13,13 +13,16 @@ class Agency extends Model
 
     protected $fillable = [
         'name', 'slug', 'base_currency', 'timezone', 'is_locked',
+        // Lock metadata (BE-016, DEC-033 D3): which Super Admin locked
+        // the agency and when; both NULL while the agency is unlocked.
+        'locked_by', 'locked_at',
         // Static payment details shown on invoices/PDFs (BE-008).
         'bank_name', 'bank_account_number', 'bank_account_holder', 'vietqr_payload',
     ];
 
     protected function casts(): array
     {
-        return ['is_locked' => 'boolean'];
+        return ['is_locked' => 'boolean', 'locked_at' => 'datetime'];
     }
 
     /** DEC-018: people belong to agencies through memberships. */
