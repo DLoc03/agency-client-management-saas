@@ -745,7 +745,7 @@ export default function InvoiceDetailPage() {
       </section>
 
       {/* Agency bank / VietQR details */}
-      {invoice.agency_payment_details && (
+      {invoice.payment_details && (
         <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="text-base font-semibold text-foreground mb-3">
             {t("detail.bankDetails")}
@@ -756,7 +756,7 @@ export default function InvoiceDetailPage() {
                 {t("paymentDetails.bankName")}
               </dt>
               <dd className="text-foreground">
-                {invoice.agency_payment_details.bank_name || "—"}
+                {invoice.payment_details.bank_name || "—"}
               </dd>
             </div>
             <div className="flex gap-2">
@@ -764,7 +764,7 @@ export default function InvoiceDetailPage() {
                 {t("paymentDetails.bankAccountNumber")}
               </dt>
               <dd className="text-foreground truncate">
-                {invoice.agency_payment_details.bank_account_number || "—"}
+                {invoice.payment_details.bank_account_number || "—"}
               </dd>
             </div>
             <div className="flex gap-2">
@@ -772,16 +772,16 @@ export default function InvoiceDetailPage() {
                 {t("paymentDetails.bankAccountHolder")}
               </dt>
               <dd className="text-foreground">
-                {invoice.agency_payment_details.bank_account_holder || "—"}
+                {invoice.payment_details.bank_account_holder || "—"}
               </dd>
             </div>
-            {invoice.agency_payment_details.vietqr_payload && (
+            {invoice.payment_details.vietqr_payload && (
               <div className="flex gap-2">
                 <dt className="text-muted-foreground w-[160px]">
                   {t("paymentDetails.vietqrPayload")}
                 </dt>
                 <dd className="text-foreground truncate text-xs">
-                  {invoice.agency_payment_details.vietqr_payload}
+                  {invoice.payment_details.vietqr_payload}
                 </dd>
               </div>
             )}

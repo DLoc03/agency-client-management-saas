@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-056 — Chi tiết hoá đơn Portal văng lỗi + khối thanh toán không hiện ở cả hai trang chi tiết hoá đơn
+- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
+- Branch: fix/FIX-056-portal-invoice-detail-contract
+- Progress: Lộ ra khi nghiệm thu FE-029/FIX-055 — dữ liệu API tải thành công nhưng trang chi tiết hoá đơn Portal báo Application error. Nguyên nhân: trang đọc lệch shape của PortalInvoiceResource ở 3 điểm: (1) `invoice.client.name` — resource Portal không trả `client` (khách đang xem chính hoá đơn của mình) → undefined.name ném TypeError, sập trang; (2) trang đọc `agency_payment_details` trong khi cả hai resource (Portal + nội bộ) đều đặt tên `payment_details` → khối thông tin thanh toán + ảnh QR (FE-029) không bao giờ hiện, ở CẢ trang Portal lẫn trang chi tiết hoá đơn nội bộ (bên nội bộ không sập vì có client thật và khối bị ẩn âm thầm sau điều kiện &&); (3) type thừa `stored_status` Portal không trả. Sửa phía FE, bám đúng resource: Portal lấy tên khách từ session; đổi tên field thành `payment_details` ở types dùng chung + cả hai trang chi tiết; bỏ field thừa. Backend không đổi.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/Vitest xanh; mở chi tiết hoá đơn Portal không lỗi, hiện khối ngân hàng + QR khi agency có cấu hình; trang nội bộ cũng hiện khối thanh toán.
+- Handoff: Nguyen nghiệm thu trực tiếp (gộp vào phần kiểm lại FE-029), KHÔNG tự merge.
+
+---
+
 ## FIX-054 — Portal nhảy ngôn ngữ liên tục khi trình duyệt có cả phiên staff
 - Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
 - Branch: fix/FIX-054-portal-locale-oscillation

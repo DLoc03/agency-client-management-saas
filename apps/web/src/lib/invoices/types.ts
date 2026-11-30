@@ -54,7 +54,7 @@ export interface Invoice {
   notes: string | null;
   items: InvoiceItem[];
   payments: InvoicePayment[];
-  agency_payment_details: AgencyPaymentDetails | null;
+  payment_details: AgencyPaymentDetails | null;
   created_at?: string | null;
   updated_at?: string | null;
 }
