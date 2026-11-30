@@ -1,6 +1,50 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-017 — Workspace Settings API: settings chung, QR thanh toán, PDF nhúng QR
+- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Branch: be/BE-017-workspace-settings
+- Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
+- Progress: Đang triển khai. Migration thêm cột nullable `payment_qr_path` vào agencies; permission mới `agencies.settings.manage` (Owner + Admin) trong config/rbac.php; endpoints theo tenant context (không nhận agency id từ client): GET/PATCH `/agencies/current/settings` (payment_details nhúng cùng shape FIX-031, cờ `payment_qr.present`, không bao giờ lộ stored path), POST/DELETE/GET `/agencies/current/payment-qr` (private disk theo mẫu ProjectFileStore, chỉ png/jpg/webp ≤ 5MB, thay ảnh xoá file cũ), GET `/portal/payment-qr` ghim agency của membership client; PDF hoá đơn nhúng QR dạng data URI khi agency có ảnh. Test: tests/Feature/Settings/WorkspaceSettingsTest (quyền, validate, tenant isolation, vòng đời QR, Portal, PDF).
+- Blocked by: —
+- Acceptance Criteria: PHPUnit xanh SQLite + MySQL 8; migrate:fresh sạch trên MySQL 8; Pint sạch; byte check sạch.
+- Handoff: OpenCode QA review (QA-011), KHÔNG tự review, KHÔNG merge.
+
+---
+
+## QA-011 — QA BE-017 Workspace Settings API
+- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
+- Progress: Chưa bắt đầu. Rà soát BE-017: diff đúng phạm vi contract; PHPUnit xanh trên SQLite + MySQL 8; probe đối kháng — token agency A đọc/stream QR của B → 404; vai trò ngoài Owner/Admin sửa settings/tải QR → 403; file giả mạo (đổi đuôi, quá 5MB) → 422; stored path không xuất hiện trong bất kỳ response nào; PDF có/không QR đều xuất được.
+- Blocked by: BE-017.
+- Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng từng probe; giấy tờ + byte check sạch.
+- Handoff: Báo cáo về Muse qua Nguyen, KHÔNG tự sửa code, KHÔNG merge.
+
+---
+
+## FE-029 — Trang Workspace Settings: thông tin chung + thanh toán + dropzone QR
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
+- Branch: —
+- Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
+- Progress: Chưa bắt đầu (chờ BE-017 merge + QA-011 PASS). Trang Settings kích hoạt mục "Workspace settings" ở Sidebar: mục Thông tin chung (name + dropdown Currency/Timezone dùng hằng số chung, slug chỉ-đọc, cảnh báo đổi tiền tệ theo D3 bằng ngôn ngữ phổ thông), mục Thanh toán (form payment-details hiện có chuyển về + dropzone upload QR theo §12, preview/thay/xoá có ConfirmDialog), BFF routes, i18n EN+VI đầy đủ.
+- Blocked by: BE-017 + QA-011.
+- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; tự kiểm responsive; Nguyen nghiệm thu bằng mắt.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
+
+---
+
+## FIX-053 — Super Admin: form tạo agency dùng dropdown Currency/Timezone
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: —
+- Contract: DEC-034 D6 / docs/WORKSPACE_SETTINGS_CONTRACT.md
+- Progress: Chưa bắt đầu (chờ FE-029 có hằng số danh sách dùng chung). Form tạo agency ở Super Admin: hai ô nhập tự do Currency/Timezone → component Select dùng chung danh sách tiền tệ chọn lọc + múi giờ IANA của FE-029; validate client giữ nguyên (mã 3 chữ hoa, timezone hợp lệ).
+- Blocked by: FE-029.
+- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi giữ nguyên; tạo agency bằng dropdown chạy đúng ở nghiệm thu.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge.
+
+---
+
 ## FIX-052 — Portal polish sau tổng duyệt: bề ngang max-w-7xl + đậm bề mặt card
 - Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-052-portal-width-color

@@ -10,6 +10,7 @@ use App\Http\Resources\InvoiceResource;
 use App\Models\Agency;
 use App\Models\Invoice;
 use App\Support\Notifier;
+use App\Support\PaymentQrStore;
 use App\Support\Tenant;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
@@ -216,10 +217,21 @@ class InvoiceController extends Controller
     {
         $invoice->load(['client', 'project', 'items', 'agency']);
 
+        // Payment QR (DEC-034 D5): embedded as a data URI read
+        // straight from the private disk when the agency has one;
+        // without one the PDF is exactly as before.
+        $paymentQr = null;
+        $qrPath = PaymentQrStore::presentPath($invoice->agency);
+        if ($qrPath !== null) {
+            $disk = PaymentQrStore::disk();
+            $paymentQr = 'data:'.($disk->mimeType($qrPath) ?: 'image/png').';base64,'.base64_encode($disk->get($qrPath));
+        }
+
         $pdf = Pdf::loadView('pdf.invoice', [
             'invoice' => $invoice,
             'paidTotal' => $invoice->paidTotal(),
             'balanceDue' => $invoice->balanceDue(),
+            'paymentQr' => $paymentQr,
         ]);
 
         return $pdf->download($invoice->number.'.pdf');

@@ -66,6 +66,8 @@ return [
         'invoices.pdf',
         'payments.manage',
         'agencies.payment-details.update',
+        // Workspace Settings (docs/WORKSPACE_SETTINGS_CONTRACT.md, DEC-034 D1).
+        'agencies.settings.manage',
         // Client Portal & Collaboration module (docs/PORTAL_CONTRACT.md, DEC-028 Q10).
         'portal.files.manage',
         'portal.approvals.manage',
@@ -126,6 +128,8 @@ return [
             'invoices.pdf',
             'payments.manage',
             'agencies.payment-details.update',
+            // DEC-034 D1: Admin manages workspace settings with the Owner.
+            'agencies.settings.manage',
             // DEC-028 Q10: Admin manages the Portal surfaces too.
             'portal.files.manage',
             'portal.approvals.manage',

@@ -18,6 +18,9 @@ class Agency extends Model
         'locked_by', 'locked_at',
         // Static payment details shown on invoices/PDFs (BE-008).
         'bank_name', 'bank_account_number', 'bank_account_holder', 'vietqr_payload',
+        // Bank-transfer QR image path on the private disk (BE-017).
+        // Fillable for the settings endpoints only; never serialized.
+        'payment_qr_path',
     ];
 
     protected function casts(): array
