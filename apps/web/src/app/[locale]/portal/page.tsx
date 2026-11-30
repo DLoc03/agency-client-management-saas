@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { PortalGlassCard, PortalProgressRing, portalGlassClass } from "@/components/portal/PortalGlass";
+import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
+import { statusBadgeClass } from "@/lib/status-colors";
 
 interface DashboardData {
   projects: Array<{ id: number; name: string; status: string; progress_percent?: number; tasks_count?: number; tasks_done_count?: number }>;
@@ -13,14 +16,71 @@ interface DashboardData {
   recent_files: Array<{ id: number; original_name: string; project_id: number; created_at: string }>;
 }
 
+function clampPercent(value: number | undefined): number {
+  return Math.max(0, Math.min(100, Math.round(value ?? 0)));
+}
+
+function DashboardSkeleton() {
+  return (
+    <div aria-hidden className="space-y-5">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className={`${portalGlassClass} p-6 sm:p-7 lg:col-span-2`}>
+          <Skeleton className="h-8 w-56 max-w-full" />
+          <Skeleton className="mt-4 h-4 w-72 max-w-full" />
+          <Skeleton className="mt-2 h-4 w-60 max-w-full" />
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Skeleton className="h-6 w-24 rounded-full" />
+            <Skeleton className="h-6 w-32 rounded-full" />
+          </div>
+        </div>
+        <div className={`${portalGlassClass} flex items-center justify-between gap-4 p-6 sm:p-7`}>
+          <div className="space-y-3">
+            <Skeleton className="h-4 w-20" />
+            <Skeleton className="h-8 w-16" />
+            <Skeleton className="h-4 w-28" />
+          </div>
+          <Skeleton className="h-24 w-24 rounded-full sm:h-32 sm:w-32" />
+        </div>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className={`${portalGlassClass} p-5`}>
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="mt-4 h-7 w-20" />
+            <Skeleton className="mt-3 h-3 w-full" />
+          </div>
+        ))}
+      </div>
+      <div className={`${portalGlassClass} p-6`}>
+        <Skeleton className="h-5 w-36" />
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className={`${portalGlassClass} min-w-0 p-5 ${i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+            >
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="mt-5 h-2 w-full rounded-full" />
+              <Skeleton className="mt-3 h-3 w-20" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PortalDashboardPage() {
   const { session, isLoading } = usePortalAuth();
   const router = useRouter();
   const t = useTranslations("Portal");
   const tp = useTranslations("Portal.projects");
+  const ts = useTranslations("Projects");
 
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const showSkeleton = useDelayedSkeleton(loading && !data && !error);
 
   useEffect(() => {
     if (!isLoading && !session) router.replace("/portal/login");
@@ -37,6 +97,8 @@ export default function PortalDashboardPage() {
         if (!cancelled) setData(body.data as DashboardData);
       } catch {
         if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => { cancelled = true; };
@@ -44,76 +106,142 @@ export default function PortalDashboardPage() {
 
   if (isLoading || !session) return null;
 
-  return (
-    <main className="mx-auto max-w-5xl px-6 py-10 space-y-6">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t("dashboard.title")}</h1>
+  const projects = data?.projects ?? [];
+  const overallProgress = projects.length
+    ? Math.round(projects.reduce((sum, p) => sum + clampPercent(p.progress_percent), 0) / projects.length)
+    : 0;
+  const activeProjects = projects.filter((p) => p.status === "in_progress").length;
+  const doneTasks = projects.reduce((sum, p) => sum + (p.tasks_done_count ?? 0), 0);
+  const totalTasks = projects.reduce((sum, p) => sum + (p.tasks_count ?? 0), 0);
 
+  return (
+    <main className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10">
       {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{tp("loadError")}</p>
+        <p className="mb-5 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-xl">{tp("loadError")}</p>
       )}
 
-      {!data ? (
-        <p className="text-sm text-slate-500">…</p>
+      {showSkeleton ? (
+        <DashboardSkeleton />
+      ) : !data ? (
+        <div className="min-h-[60vh]" />
       ) : (
-        <>
-          {data.pending_approvals.count > 0 && (
-            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h2 className="text-lg font-semibold text-slate-900">{t("pendingApprovals")}</h2>
-              <p className="text-sm text-slate-600">{data.pending_approvals.count}</p>
-              <ul className="mt-3 space-y-2">
-                {data.pending_approvals.items.map((a) => (
-                  <li key={a.id}>
-                    <Link href={`/portal/projects/${a.project_id}`} className="text-sm font-medium text-emerald-700 hover:underline">
-                      {a.project_name} — {a.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+        <div className="space-y-5">
+          <div className="grid gap-4 lg:grid-cols-3">
+            <PortalGlassCard className="relative min-w-0 overflow-hidden p-6 sm:p-7 lg:col-span-2">
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-200/30 blur-3xl" />
+              <div className="relative min-w-0">
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("dashboard.title")}</h1>
+                <p className="mt-3 text-sm font-medium text-emerald-700">{t("dashboard.welcome", { name: session.client.name })}</p>
+                <p className="mt-1 text-sm text-slate-600">{t("dashboard.agency", { agency: session.agency.name })}</p>
+                <p className="mt-1 text-xs text-slate-500">{t("dashboard.clientId", { id: session.client.id })}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <span className="whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700">
+                    {activeProjects} · {t("login.tileProjectsTitle")}
+                  </span>
+                  <span className="whitespace-nowrap rounded-full border border-white/70 bg-white/60 px-3 py-1 text-xs font-medium text-slate-600">
+                    {t("login.tileTasksTitle")}
+                  </span>
+                </div>
+              </div>
+            </PortalGlassCard>
 
-          {data.unpaid_invoices.count > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-semibold text-slate-900">{t("unpaidInvoices")}</h2>
-              <p className="text-sm text-slate-600">
-                {data.unpaid_invoices.count} · {data.unpaid_invoices.total_due}
-              </p>
-              <Link href="/portal/invoices" className="mt-2 inline-block text-sm font-medium text-emerald-700 hover:underline">
-                {t("viewAll")}
-              </Link>
-            </section>
-          )}
+            <PortalGlassCard className="flex min-w-0 items-center justify-between gap-5 p-6 sm:p-7">
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{tp("progress")}</p>
+                <p className="mt-2 text-sm text-slate-600">{tp("tasksDone", { done: doneTasks, total: totalTasks })}</p>
+                <p className="mt-3 text-xs text-emerald-700">{overallProgress}%</p>
+              </div>
+              <PortalProgressRing value={overallProgress} />
+            </PortalGlassCard>
+          </div>
 
-          {data.recent_files.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-semibold text-slate-900">{t("recentFiles")}</h2>
-              <ul className="mt-3 space-y-1">
-                {data.recent_files.map((f) => (
-                  <li key={f.id} className="text-sm text-slate-700">{f.original_name}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <section>
-            <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              {data.projects.map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/portal/projects/${p.id}`}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
-                >
-                  <h3 className="text-base font-semibold text-slate-900">{p.name}</h3>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-emerald-500" style={{ width: `${p.progress_percent ?? 0}%` }} />
+          {(data.pending_approvals.count > 0 || data.unpaid_invoices.count > 0 || data.recent_files.length > 0) && (
+            <div className="grid gap-4 md:grid-cols-3">
+              {data.pending_approvals.count > 0 && (
+                <PortalGlassCard className="min-w-0 p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="min-w-0 truncate text-base font-semibold text-slate-900">{t("pendingApprovals")}</h2>
+                    <span className="whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">{data.pending_approvals.count}</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">{p.progress_percent ?? 0}%</p>
-                </Link>
-              ))}
+                  <ul className="mt-3 min-w-0 space-y-2">
+                    {data.pending_approvals.items.map((a) => (
+                      <li key={a.id} className="min-w-0">
+                        <Link href={`/portal/projects/${a.project_id}`} className="line-clamp-2 text-sm font-medium text-emerald-700 hover:underline">
+                          {a.project_name} — {a.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </PortalGlassCard>
+              )}
+
+              {data.unpaid_invoices.count > 0 && (
+                <PortalGlassCard className="min-w-0 p-5">
+                  <h2 className="truncate text-base font-semibold text-slate-900">{t("unpaidInvoices")}</h2>
+                  <p className="mt-3 text-sm text-slate-600">
+                    {data.unpaid_invoices.count} · {data.unpaid_invoices.total_due}
+                  </p>
+                  <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
+                    {t("viewAll")}
+                  </Link>
+                </PortalGlassCard>
+              )}
+
+              {data.recent_files.length > 0 && (
+                <PortalGlassCard className="min-w-0 p-5">
+                  <h2 className="truncate text-base font-semibold text-slate-900">{t("recentFiles")}</h2>
+                  <ul className="mt-3 min-w-0 space-y-1">
+                    {data.recent_files.map((f) => (
+                      <li key={f.id} className="truncate text-sm text-slate-700">{f.original_name}</li>
+                    ))}
+                  </ul>
+                </PortalGlassCard>
+              )}
             </div>
-          </section>
-        </>
+          )}
+
+          <PortalGlassCard className="min-w-0 p-5 sm:p-6">
+            <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
+            {projects.length === 0 ? (
+              <div className="mt-4 rounded-2xl bg-emerald-50/50 px-5 py-10 text-center">
+                <p className="text-sm font-medium text-slate-700">{tp("empty")}</p>
+                <p className="mt-1 text-xs text-slate-500">{tp("emptyHint")}</p>
+              </div>
+            ) : (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {projects.map((p, i) => {
+                  const progress = clampPercent(p.progress_percent);
+                  const featured = i === 0 || i % 5 === 3;
+                  return (
+                    <Link
+                      key={p.id}
+                      href={`/portal/projects/${p.id}`}
+                      className={`${portalGlassClass} group min-w-0 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                    >
+                      <div className="flex min-w-0 items-start justify-between gap-3">
+                        <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>
+                        <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
+                          {ts(`statuses.${p.status}`)}
+                        </span>
+                      </div>
+                      <div className="mt-6 flex min-w-0 items-end gap-3">
+                        <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-emerald-100/70">
+                          <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
+                        </div>
+                        <span className="shrink-0 text-sm font-semibold text-emerald-700">{progress}%</span>
+                      </div>
+                      {(p.tasks_count ?? 0) > 0 && (
+                        <p className="mt-3 truncate text-xs text-slate-500">
+                          {tp("tasksDone", { done: p.tasks_done_count ?? 0, total: p.tasks_count ?? 0 })}
+                        </p>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </PortalGlassCard>
+        </div>
       )}
     </main>
   );

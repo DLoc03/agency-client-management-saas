@@ -17,21 +17,23 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
 
   return (
     <PortalAuthProvider>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <div className="portal-backdrop flex min-h-screen flex-col text-slate-900">
         {/* Portal-specific top navigation bar */}
-        <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-3">
-              <Logo variant="emerald" className="h-8 w-8" />
-              <span className="text-lg font-bold tracking-tight text-slate-800">
+        <header className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <Logo variant="emerald" className="h-8 w-8 shrink-0" />
+              <span className="truncate text-lg font-bold tracking-tight text-slate-800">
                 {t("brand")}
               </span>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
+              <span className="hidden whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
                 Partner Access
               </span>
             </div>
 
-            <LocaleSwitcher />
+            <div className="shrink-0 [&>span]:hidden sm:[&>span]:inline">
+              <LocaleSwitcher />
+            </div>
           </div>
         </header>
 
@@ -39,7 +41,7 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
         <div className="flex flex-1 flex-col">{children}</div>
 
         {/* Portal-specific footer */}
-        <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-400">
+        <footer className="border-t border-emerald-100/80 bg-white/70 py-4 text-center text-xs text-slate-500 backdrop-blur-xl">
           Brewbase — Client Portal
         </footer>
       </div>
