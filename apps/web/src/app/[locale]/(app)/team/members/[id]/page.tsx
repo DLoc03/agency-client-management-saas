@@ -6,23 +6,26 @@ import { useAuth } from "@/lib/auth";
 import { useRouter as useI18nRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import {
   getUser,
   updateUser,
   updateUserRoles,
   updateUserActivation,
-  listUsers,
+  listRoles,
+  transferOwnership,
 } from "@/lib/team/api";
 import type { DirectoryUser, RoleOption } from "@/lib/team/types";
 
 export default function MemberDetailPage() {
   const params = useParams();
   const id = Number(params?.id);
-  const { session, isLoading } = useAuth();
+  const { session, isLoading, logout } = useAuth();
   const router = useI18nRouter();
   const t = useTranslations("Teams");
   const c = useTranslations("Common");
+  const confirmAction = useConfirm();
 
   const [user, setUser] = useState<DirectoryUser | null>(null);
   const [roles, setRoles] = useState<RoleOption[]>([]);
@@ -32,6 +35,8 @@ export default function MemberDetailPage() {
   const [rolesError, setRolesError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [transferring, setTransferring] = useState(false);
+  const [transferError, setTransferError] = useState<string | null>(null);
 
   const [form, setForm] = useState({ name: "", job_title: "", phone: "", locale: "en" });
   const [selectedRoles, setSelectedRoles] = useState<number[]>([]);
@@ -47,7 +52,7 @@ export default function MemberDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [u, users] = await Promise.all([getUser(id), listUsers()]);
+      const [u, roleList] = await Promise.all([getUser(id), listRoles()]);
       setUser(u);
       setForm({
         name: u.name,
@@ -56,15 +61,7 @@ export default function MemberDetailPage() {
         locale: u.locale,
       });
       setSelectedRoles(u.roles.map((r) => r.id));
-      // distinct roles
-      const map = new Map<number, RoleOption>();
-      users.forEach((usr) => {
-        usr.roles.forEach((r) => {
-          if (!map.has(r.id)) map.set(r.id, { id: r.id, key: r.key, name: r.name });
-        });
-      });
-      // also include current user roles? covered by users list
-      setRoles(Array.from(map.values()));
+      setRoles(roleList);
       setForbidden(false);
     } catch (e) {
       if (isForbiddenError(e)) setForbidden(true);
@@ -148,6 +145,37 @@ export default function MemberDetailPage() {
       }
     } finally {
       setSaving(false);
+    }
+  };
+
+
+  const handleTransferOwnership = async () => {
+    if (!user?.membership_id) return;
+    const confirmed = await confirmAction(
+      t("ownershipTransfer.confirmBody", { name: user.name }),
+      { intent: "delete", confirmLabel: t("ownershipTransfer.confirmTitle", { name: user.name }) }
+    );
+    if (!confirmed) return;
+    setTransferring(true);
+    setTransferError(null);
+    try {
+      await transferOwnership(user.membership_id);
+      await logout();
+      // reason: token revoked server-side; redirect to login with notice
+      router.replace("/login?notice=ownership_transferred");
+    } catch (e) {
+      const err = e as Error & { code?: string };
+      if (err.code === "OWNER_REQUIRED") {
+        setTransferError(t("errors.OWNER_REQUIRED"));
+      } else if (err.code === "VALIDATION_FAILED") {
+        setTransferError(t("errors.ownershipTransferSelf"));
+      } else if ((err as { status?: number }).status === 404) {
+        setTransferError(t("errors.ownershipTransferNotFound"));
+      } else {
+        setTransferError(e instanceof Error ? e.message : t("errors.ownershipTransferFailed"));
+      }
+    } finally {
+      setTransferring(false);
     }
   };
 
@@ -334,6 +362,27 @@ export default function MemberDetailPage() {
               {t("actions.deactivate")}
             </button>
           </div>
+        </section>
+      )}
+
+      {isOwner && user.is_active && user.id !== session?.user.id && (
+        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+          <h2 className="mb-1 text-lg font-semibold">{t("ownershipTransfer.title")}</h2>
+          <p className="mb-4 text-sm text-muted-foreground">{t("ownershipTransfer.description")}</p>
+          {transferError && (
+            <div className="mb-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {transferError}
+            </div>
+          )}
+          <button
+            type="button"
+            disabled={transferring || saving}
+            onClick={handleTransferOwnership}
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-60"
+          >
+            <Icon name="shield-alert" className="h-4 w-4" />
+            {transferring ? c("loading") : t("ownershipTransfer.action")}
+          </button>
         </section>
       )}
     </div>

@@ -14,9 +14,9 @@ import { Logo } from "@/components/shell/Logo";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ returnTo?: string }>;
+  searchParams: Promise<{ returnTo?: string; notice?: string }>;
 }) {
-  const { returnTo } = await searchParams;
+  const { returnTo, notice } = await searchParams;
   const t = await getTranslations("Auth.login");
   const home = await getTranslations("Home");
   const shell = await getTranslations("Shell");
@@ -53,6 +53,12 @@ export default async function LoginPage({
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">{t("subtitle")}</p>
           </div>
+
+          {notice === "ownership_transferred" && (
+            <div role="status" className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+              {t("ownershipTransferredNotice")}
+            </div>
+          )}
 
           <LoginForm redirectTo={returnTo} />
 

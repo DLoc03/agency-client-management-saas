@@ -5,6 +5,7 @@ import type {
   InvitationPreview,
   Team,
   WorkloadRow,
+  RoleOption,
 } from "./types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -214,6 +215,21 @@ export async function removeTeamFromProject(projectId: number, teamId: number) {
   const res = await request<{ data: { removed_user_ids: number[]; kept_user_ids: number[]; members: { id: number; name: string; email: string; via_team_id: number | null }[] } }>(
     `/api/projects/${projectId}/teams/${teamId}`,
     { method: "DELETE" }
+  );
+  return res.data;
+}
+export async function listRoles() {
+  const res = await request<{ data: RoleOption[] }>("/api/roles");
+  return paginated(res) as RoleOption[];
+}
+
+export async function transferOwnership(membershipId: number) {
+  const res = await request<{ data: { membership_id: number; user_id: number; agency_id: number; roles: string[] } }>(
+    "/api/ownership/transfer",
+    {
+      method: "POST",
+      body: JSON.stringify({ membership_id: membershipId }),
+    }
   );
   return res.data;
 }
