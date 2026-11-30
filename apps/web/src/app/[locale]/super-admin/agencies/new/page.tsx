@@ -54,7 +54,13 @@ export default function SuperAdminNewAgencyPage() {
     setValue,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    // PO decision (2026-11-30): most agencies created here are Vietnamese,
+    // so the form starts at VND + Asia/Ho_Chi_Minh; both stay changeable
+    // through the dropdowns.
+    defaultValues: { base_currency: "VND", timezone: "Asia/Ho_Chi_Minh" },
+  });
 
   const [slugTouched, setSlugTouched] = useState(false);
   const autoFillingRef = useRef(false);
