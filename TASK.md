@@ -1,13 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
-## FIX-058 — Toast xác nhận khi lưu thành công (Save Changes và các thao tác lưu tương tự)
+## FIX-058 — Thông báo "đã lưu" tại điểm thao tác cho mọi thao tác lưu (toàn hệ thống)
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
 - Branch: —
-- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — lưu cấu hình ở trang Settings xong không có bất kỳ phản hồi nào, người dùng không biết đã lưu được chưa, phải reload để kiểm chứng, rất phiền. PO nhớ đã từng nêu nhu cầu Toast cho một số thao tác Save Changes.
-- Progress: Chưa bắt đầu. Hiện hệ thống CHƯA có cơ chế Toast nào (grep toàn bộ apps/web/src = 0). Phạm vi đề xuất: xây component Toast dùng chung (hiện góc màn hình, tự tắt sau vài giây, tôn trọng prefers-reduced-motion) + áp dụng trước cho các thao tác lưu ở Workspace Settings (Thông tin chung, Thanh toán, tải lên/xoá QR) và các nút Save Changes tương tự khi gặp. Toast chỉ dành cho xác nhận THÀNH CÔNG — lỗi vẫn hiện tại điểm tương tác theo DEC-025, không đổi. Mọi chuỗi qua i18n EN+VI.
-- Blocked by: — (làm sau Lát 2 hoặc xen khi PO sắp xếp)
-- Acceptance Criteria: lưu ở Settings thấy Toast xác nhận rõ ràng, không cần reload để biết kết quả; tsc/build/Vitest PASS; parity en==vi.
+- Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — lưu cấu hình ở trang Settings xong không có bất kỳ phản hồi nào, người dùng không biết đã lưu được chưa, phải reload để kiểm chứng, rất phiền. PO từng nêu nhu cầu Toast cho thao tác Save Changes; khi chốt lại, PO để Muse chọn cách tích hợp và nhấn mạnh ÁP DỤNG TOÀN HỆ THỐNG.
+- Cách làm ĐÃ CHỐT (Muse chọn theo uỷ quyền của PO, 2026-11-30): KHÔNG xây hệ thống Toast toàn cục (hệ thống hiện chưa có Toast nào — grep apps/web/src = 0); thay vào đó hiện dòng xác nhận "đã lưu" NGAY DƯỚI nút Save tại điểm thao tác (kèm icon check, tự mờ sau vài giây) — đúng tinh thần DEC-025 phản hồi tại điểm tương tác, rẻ và không cần hạ tầng mới. Lỗi vẫn hiện tại điểm tương tác như hiện nay, không đổi.
+- Progress: Chưa bắt đầu. Phạm vi TOÀN HỆ THỐNG: rà soát mọi nút Save Changes / thao tác lưu ở các trang (Settings là điểm xuất phát từ feedback; gồm cả Profile khi FE-030 làm xong, các form chi tiết, Portal nếu có thao tác lưu) và gắn xác nhận đã-lưu thống nhất một mẫu dùng chung. Mọi chuỗi qua i18n EN+VI.
+- Blocked by: — (làm sau Lát 2 hoặc xen khi PO sắp xếp; phần Profile chờ FE-030)
+- Acceptance Criteria: mọi thao tác lưu trong hệ thống đều có xác nhận "đã lưu" ngay tại chỗ, không cần reload để biết kết quả; tsc/build/Vitest PASS; parity en==vi.
 - Handoff: Muse soạn prompt + rà soát; Nguyen nghiệm thu + merge.
 
 ---
