@@ -6,7 +6,7 @@ import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { createSuperAdminAgency } from "@/lib/super-admin";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -27,6 +27,18 @@ function buildSchema(t: ReturnType<typeof useTranslations<"SuperAdmin.agencyNew"
 
 type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
+
+function slugify(input: string): string {
+  const normalized = input.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const noDiacritics = normalized.replace(/đ/g, "d").replace(/Đ/g, "D");
+  return noDiacritics
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export default function SuperAdminNewAgencyPage() {
   const t = useTranslations("SuperAdmin.agencyNew");
   const router = useRouter();
@@ -37,8 +49,25 @@ export default function SuperAdminNewAgencyPage() {
     register,
     handleSubmit,
     setError,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  const [slugTouched, setSlugTouched] = useState(false);
+  const autoFillingRef = useRef(false);
+  const nameValue = watch("name");
+  const slugValue = watch("slug");
+
+  useEffect(() => {
+    if (slugTouched) return;
+    const generated = slugify(nameValue || "");
+    if (generated !== (slugValue || "")) {
+      autoFillingRef.current = true;
+      setValue("slug", generated, { shouldValidate: true });
+      autoFillingRef.current = false;
+    }
+  }, [nameValue, slugTouched, setValue, slugValue]);
 
   const onSubmit = async (values: FormValues) => {
     setFormError(null);
@@ -101,7 +130,18 @@ export default function SuperAdminNewAgencyPage() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="slug" className="text-sm font-medium">{t("fields.slug")}</label>
-          <input id="slug" className="rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" {...register("slug")} />
+          <input
+            id="slug"
+            className="rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm"
+            {...register("slug", {
+              onChange: (e) => {
+                if (autoFillingRef.current) return;
+                const v = e.target.value;
+                if (v.trim() === "") setSlugTouched(false);
+                else setSlugTouched(true);
+              },
+            })}
+          />
           {errors.slug && <p className="text-xs text-red-600">{errors.slug.message}</p>}
         </div>
         <div className="grid grid-cols-2 gap-4">

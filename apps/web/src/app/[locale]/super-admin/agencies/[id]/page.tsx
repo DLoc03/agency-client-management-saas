@@ -48,7 +48,9 @@ export default function SuperAdminAgencyDetailPage({ params }: { params: Promise
   const handleToggleLock = async () => {
     if (!agency) return;
     const message = agency.is_locked ? t("confirmUnlock") : t("confirmLock");
-    if (!(await confirmAction(message, { intent: "revoke" }))) return;
+    const title = agency.is_locked ? t("confirmUnlockTitle") : t("confirmLockTitle");
+    const confirmLabel = agency.is_locked ? t("actions.unlock") : t("actions.lock");
+    if (!(await confirmAction(message, { intent: "revoke", title, confirmLabel }))) return;
     setActing(true);
     setActionError(null);
     try {
@@ -73,8 +75,8 @@ export default function SuperAdminAgencyDetailPage({ params }: { params: Promise
 
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-8">
-      <button type="button" onClick={() => router.push("/super-admin/agencies")} className="mb-4 text-sm text-muted-foreground hover:text-foreground">
-        ← {t("back")}
+      <button type="button" onClick={() => router.push("/super-admin/agencies")} className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <Icon name="chevron-left" className="h-4 w-4" /> {t("back")}
       </button>
       <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
         <div className="flex items-start justify-between gap-4">
