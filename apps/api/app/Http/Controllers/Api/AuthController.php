@@ -133,7 +133,11 @@ class AuthController extends Controller
             $membership->load(['agency', 'client', 'roles']);
         }
 
-        $payload = $this->identityPayload($user);
+        // FIX-062 (QA-012 finding 2, staff mirror): build the
+        // identity payload WITH the bound membership, like login
+        // and /me — without it `roles` / `permissions` came back
+        // empty on this response only.
+        $payload = $this->identityPayload($user, $membership);
         if ($membership) {
             $payload['membership'] = $this->membershipPayload($membership);
         }

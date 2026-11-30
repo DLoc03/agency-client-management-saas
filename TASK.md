@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-062 — Củng cố profile PATCH theo 2 finding non-blocking của QA-012
+- Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-062-profile-hardening
+- Nguồn: QA-012 (rà soát BE-018, DEC-035) kết luận PASS kèm 2 finding NON-BLOCKING; PO chỉ đạo xử lý triệt để.
+- Progress: (1) tokenBoundMembership cộng kiểm tra sở hữu — membership chỉ được nhận khi membership->user_id khớp người gọi (giống ResolveTenant); token bị đóng dấu membership của người khác thì resolve thành null: không ghi job_title/phone vào membership lạ, không trả block membership. (2) Response PATCH profile ở cả hai bề mặt xây identity payload kèm membership như login và /me — Portal hết trả data.client_id = null, staff hết trả roles/permissions rỗng. Kèm 3 test mới trong ProfileUpdateTest khoá cả hai hành vi.
+- Blocked by: —
+- Acceptance Criteria: suite xanh trên SQLite và MySQL 8; Pint PASS; các chỉ số byte-check giữ đúng baseline (U+FFFD = 0, không tăng ký tự lạ).
+- Handoff: Muse mở PR; Nguyen merge. Hai finding gốc thuộc vòng QA-012 đã PASS nên không mở vòng QA riêng, trừ khi PO yêu cầu.
+
+---
+
 ## FIX-061 — Layout trang Workspace Settings gọn hơn
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-061-settings-layout
