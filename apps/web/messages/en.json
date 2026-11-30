@@ -1220,6 +1220,8 @@
       "acting": "Processing…",
       "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
       "confirmUnlock": "Unlock this agency so its members can sign in again?",
+      "confirmLockTitle": "Lock this agency?",
+      "confirmUnlockTitle": "Unlock this agency?",
       "errors": {
         "loadFailed": "Failed to load agency. Please try again.",
         "actionFailed": "Action failed. Please try again."

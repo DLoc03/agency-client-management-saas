@@ -1,6 +1,15 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-051 — Super Admin follow-ups: i18n VI đầy đủ, ConfirmDialog title, Back link Icon, slug tự sinh
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-051-super-admin-followups
+- Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
+- Progress: S1 dịch toàn bộ namespace SuperAdmin sang tiếng Việt (đóng mục VI pending D5); S2 mở rộng ConfirmDialog option title tuỳ chọn (tương thích ngược), trang chi tiết truyền title/confirmLabel bản địa hoá cho Lock/Unlock; S3 back link dùng Icon chevron-left; S4 slug tự sinh từ tên (bỏ dấu tiếng Việt) + validation client đầy đủ; giấy tờ TASK/CHANGELOG cập nhật.
+- Blocked by: FE-027 merged.
+- Acceptance Criteria: tsc/next build/vitest PASS; parity en==vi; SuperAdmin VI là tiếng Việt thật; ConfirmDialog mặc định không đổi.
+- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge.
+
 ## BE-016 — System Admin API: guard riêng, quản lý agency, khoá/mở khoá, lệnh tạo tài khoản
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-016-system-admin-api
@@ -27,7 +36,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
 - Branch: fe/FE-027-system-admin-ui
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
-- Progress: Đang triển khai (branch fe/FE-027-system-admin-ui): BFF routes + proxy super-admin, lib/super-admin, middleware, layout/login/list/detail/new pages, i18n SuperAdmin.* (EN; VI tạm EN). Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
+- Progress: Đang triển khai (branch fe/FE-027-system-admin-ui): BFF routes + proxy super-admin, lib/super-admin, middleware, layout/login/list/detail/new pages, i18n SuperAdmin.* (EN; VI đã dịch đầy đủ trong FIX-051). Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
 - Blocked by: QA-010 PASS.
 - Acceptance Criteria: Đúng 6 tiêu chí nghiệm thu §6 của contract ở mức thao tác giao diện.
 - Handoff: Muse rà soát diff trên commit đã push; Nguyen nghiệm thu trực quan + merge.

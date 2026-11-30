@@ -1148,113 +1148,115 @@
   },
   "SuperAdmin": {
     "login": {
-      "title": "System Admin sign in",
-      "heading": "Sign in to System Admin",
-      "subtitle": "Enter your super admin credentials.",
+      "title": "Đăng nhập System Admin",
+      "heading": "Đăng nhập System Admin",
+      "subtitle": "Nhập thông tin đăng nhập Super Admin.",
       "emailLabel": "Email",
       "emailPlaceholder": "admin@system",
-      "passwordLabel": "Password",
+      "passwordLabel": "Mật khẩu",
       "passwordPlaceholder": "••••••••",
-      "submit": "Sign in",
-      "submitting": "Signing in…",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập…",
       "errors": {
-        "emailRequired": "Email is required.",
-        "emailInvalid": "Enter a valid email address.",
-        "passwordRequired": "Password is required.",
-        "passwordMinLength": "Password must be at least 8 characters.",
-        "INVALID_CREDENTIALS": "Incorrect email or password. Please try again.",
-        "UNKNOWN": "An unexpected error occurred. Please try again later."
+        "emailRequired": "Email là bắt buộc.",
+        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+        "passwordRequired": "Mật khẩu là bắt buộc.",
+        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       }
     },
     "agencies": {
-      "title": "Agencies",
-      "subtitle": "Manage all agencies on the platform.",
+      "title": "Agency",
+      "subtitle": "Quản lý tất cả agency trên hệ thống.",
       "actions": {
-        "create": "New agency"
+        "create": "Agency mới"
       },
       "fields": {
-        "name": "Name",
+        "name": "Tên",
         "slug": "Slug",
-        "status": "Status",
-        "counters": "Counts",
-        "createdAt": "Created at"
+        "status": "Trạng thái",
+        "counters": "Số đếm",
+        "createdAt": "Ngày tạo"
       },
       "statuses": {
-        "active": "Active",
-        "locked": "Locked"
+        "active": "Hoạt động",
+        "locked": "Đã khoá"
       },
-      "countersInline": "{staff} staff · {clients} clients · {projects} projects · {invoices} invoices",
+      "countersInline": "{staff} nhân sự · {clients} khách hàng · {projects} dự án · {invoices} hoá đơn",
       "empty": {
-        "title": "No agencies",
-        "description": "Create your first agency to get started."
+        "title": "Chưa có agency",
+        "description": "Tạo agency đầu tiên để bắt đầu."
       },
       "errors": {
-        "loadFailed": "Failed to load agencies. Please try again."
+        "loadFailed": "Không tải được danh sách agency. Vui lòng thử lại."
       }
     },
     "agency": {
-      "back": "Back to agencies",
-      "loading": "Loading…",
+      "back": "Quay lại danh sách agency",
+      "loading": "Đang tải…",
       "statuses": {
-        "active": "Active",
-        "locked": "Locked"
+        "active": "Hoạt động",
+        "locked": "Đã khoá"
       },
       "fields": {
-        "baseCurrency": "Base currency",
-        "timezone": "Timezone",
-        "createdAt": "Created at",
-        "lockedBy": "Locked by",
-        "lockedAt": "Locked at"
+        "baseCurrency": "Tiền tệ cơ sở",
+        "timezone": "Múi giờ",
+        "createdAt": "Ngày tạo",
+        "lockedBy": "Khoá bởi",
+        "lockedAt": "Thời điểm khoá"
       },
-      "countersTitle": "Counts",
+      "countersTitle": "Số đếm",
       "counters": {
-        "staff": "Staff",
-        "clients": "Clients",
-        "projects": "Projects",
-        "invoices": "Invoices"
+        "staff": "Nhân sự",
+        "clients": "Khách hàng",
+        "projects": "Dự án",
+        "invoices": "Hoá đơn"
       },
       "actions": {
-        "lock": "Lock agency",
-        "unlock": "Unlock agency"
+        "lock": "Khoá agency",
+        "unlock": "Mở khoá agency"
       },
-      "acting": "Processing…",
-      "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
-      "confirmUnlock": "Unlock this agency so its members can sign in again?",
+      "acting": "Đang xử lý…",
+      "confirmLock": "Khoá agency này sẽ chặn ngay lập tức mọi người trong agency đăng nhập. Họ cần đăng nhập lại sau khi mở khoá.",
+      "confirmUnlock": "Mở khoá agency này để các thành viên có thể đăng nhập lại?",
+      "confirmLockTitle": "Khoá agency này?",
+      "confirmUnlockTitle": "Mở khoá agency này?",
       "errors": {
-        "loadFailed": "Failed to load agency. Please try again.",
-        "actionFailed": "Action failed. Please try again."
+        "loadFailed": "Không tải được agency. Vui lòng thử lại.",
+        "actionFailed": "Thao tác thất bại. Vui lòng thử lại."
       }
     },
     "agencyNew": {
-      "title": "New agency",
-      "subtitle": "Create an agency and its first owner.",
+      "title": "Agency mới",
+      "subtitle": "Tạo agency và Owner đầu tiên.",
       "fields": {
-        "name": "Name",
+        "name": "Tên",
         "slug": "Slug",
-        "baseCurrency": "Base currency",
-        "timezone": "Timezone",
-        "ownerName": "Owner name",
-        "ownerEmail": "Owner email",
-        "ownerPassword": "Owner password"
+        "baseCurrency": "Tiền tệ cơ sở",
+        "timezone": "Múi giờ",
+        "ownerName": "Tên Owner",
+        "ownerEmail": "Email Owner",
+        "ownerPassword": "Mật khẩu Owner"
       },
-      "ownerTitle": "First owner",
+      "ownerTitle": "Owner đầu tiên",
       "actions": {
-        "create": "Create agency",
-        "creating": "Creating…",
-        "cancel": "Cancel"
+        "create": "Tạo agency",
+        "creating": "Đang tạo…",
+        "cancel": "Huỷ"
       },
       "errors": {
-        "nameRequired": "Name is required.",
-        "slugRequired": "Slug is required.",
-        "slugInvalid": "Slug must be in kebab-case.",
-        "currencyInvalid": "Currency must be a 3-letter code.",
-        "timezoneRequired": "Timezone is required.",
-        "ownerNameRequired": "Owner name is required.",
-        "emailRequired": "Email is required.",
-        "emailInvalid": "Enter a valid email address.",
-        "passwordMinLength": "Password must be at least 8 characters.",
-        "validationFailed": "Please check the highlighted fields.",
-        "createFailed": "Failed to create agency. Please try again."
+        "nameRequired": "Tên là bắt buộc.",
+        "slugRequired": "Slug là bắt buộc.",
+        "slugInvalid": "Slug phải ở dạng kebab-case.",
+        "currencyInvalid": "Tiền tệ phải là mã 3 chữ cái.",
+        "timezoneRequired": "Múi giờ là bắt buộc.",
+        "ownerNameRequired": "Tên Owner là bắt buộc.",
+        "emailRequired": "Email là bắt buộc.",
+        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "validationFailed": "Vui lòng kiểm tra các trường được đánh dấu.",
+        "createFailed": "Không tạo được agency. Vui lòng thử lại."
       }
     }
   }

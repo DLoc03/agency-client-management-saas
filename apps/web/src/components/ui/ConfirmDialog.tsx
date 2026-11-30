@@ -16,6 +16,7 @@ type ConfirmIntent = "delete" | "revoke";
 
 type ConfirmRequest = {
   intent?: ConfirmIntent;
+  title?: string;
   confirmLabel?: string;
 };
 
@@ -24,6 +25,7 @@ type ConfirmFn = (message: string, options?: ConfirmRequest) => Promise<boolean>
 type PendingConfirm = {
   message: string;
   intent: ConfirmIntent;
+  title?: string;
   confirmLabel?: string;
 };
 
@@ -41,6 +43,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
       setPending({
         message,
         intent: options.intent ?? "delete",
+        title: options.title,
         confirmLabel: options.confirmLabel,
       });
     });
@@ -69,6 +72,10 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
     pending?.confirmLabel ??
     (pending?.intent === "revoke" ? t("actions.revoke") : t("actions.delete"));
 
+  const title =
+    pending?.title ??
+    (pending?.intent === "revoke" ? t("actions.revoke") : t("actions.delete"));
+
   return (
     <ConfirmContext.Provider value={confirmAction}>
       {children}
@@ -88,7 +95,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                 className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
               >
                 <h2 id="confirm-dialog-title" className="text-lg font-semibold">
-                  {confirmLabel}
+                  {title}
                 </h2>
                 <p
                   id="confirm-dialog-message"
