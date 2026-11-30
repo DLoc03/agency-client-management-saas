@@ -99,6 +99,13 @@ export default function PortalInvoiceDetailPage() {
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/portal/invoices"
+        className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
+      >
+        <Icon name="chevron-left" className="h-4 w-4" />
+        {t("detail.back")}
+      </Link>
       <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between mb-6">
           <div>
@@ -242,15 +249,6 @@ export default function PortalInvoiceDetailPage() {
             </p>
           </div>
         )}
-      </div>
-      <div className="mt-6">
-        <Link
-          href="/portal/invoices"
-          className="text-sm font-medium text-emerald-700 hover:underline flex items-center gap-1"
-        >
-          <Icon name="chevron-left" className="h-4 w-4" />
-          {t("detail.back")}
-        </Link>
       </div>
     </main>
   );
