@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-054 — Portal nhảy ngôn ngữ liên tục khi trình duyệt có cả phiên staff
+- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
+- Branch: fix/FIX-054-portal-locale-oscillation
+- Progress: Triệu chứng lộ ra khi nghiệm thu FE-029: mở Portal trong trình duyệt đang có phiên staff thì ngôn ngữ lật qua lại vô hạn trên URL và header. Nguyên nhân: AuthProvider staff gắn ở layout gốc nên chạy cả trên trang Portal/Super Admin, applyStoredLocale áp locale đã lưu của tài khoản staff lên mọi bề mặt; PortalAuthProvider làm ngược lại với locale của tài khoản client — hai provider giành nhau, mỗi lần đổi locale cây giao diện dựng lại và bootstrap chạy lại. Sửa: (1) applyStoredLocale phía staff bỏ qua khi pathname thuộc /portal hoặc /super-admin (chặn một điểm duy nhất, mọi nơi gọi đều qua đây); (2) LocaleSwitcher của Portal lưu lựa chọn vào tài khoản client qua updateProfileLocale sẵn có (trước đây không ai gọi nên khách đổi ngôn ngữ xong bị kéo về locale cũ ở lần dựng lại sau).
+- Blocked by: —
+- Acceptance Criteria: tsc/build/Vitest xanh; kiểm tay: staff (VI) + Portal (EN) cùng trình duyệt đứng yên không nhảy; Portal đổi sang VI thì tải lại vẫn VI; trang nội bộ không bị ảnh hưởng.
+- Handoff: Nguyen nghiệm thu trực tiếp (gộp vào phần kiểm lại FE-029), KHÔNG tự merge.
+
+---
+
 ## BE-017 — Workspace Settings API: settings chung, QR thanh toán, PDF nhúng QR
 - Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-017-workspace-settings
