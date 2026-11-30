@@ -8,16 +8,6 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Blocked by: —
 - Acceptance Criteria: tsc/build/Vitest xanh; mở chi tiết hoá đơn Portal thấy Back ở trên thẻ, bấm quay về danh sách.
 - Handoff: Nguyen nghiệm thu trực tiếp, KHÔNG tự merge.
-## FIX-057 — Portal invoice Back link moved to top
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
-- Branch: fix/FIX-057-portal-invoice-back-top
-- Progress: Dời nguyên khối Back từ cuối trang lên trên thẻ chi tiết; giữ style chữ chevron + nhãn.
-- Blocked by: —
-- Acceptance Criteria: Back nằm trên thẻ chi tiết; bấm quay về danh sách; tsc/build/vitest PASS.
-- Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
-
----
-
 ## FIX-053 — Super Admin form agency dùng dropdown Currency/Timezone
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-053-super-admin-dropdowns
@@ -67,17 +57,6 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Blocked by: BE-017.
 - Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng từng probe; giấy tờ + byte check sạch.
 - Handoff: Báo cáo về Muse qua Nguyen, KHÔNG tự sửa code, KHÔNG merge.
-
----
-
-## FE-029 — Trang Workspace Settings: thông tin chung + thanh toán + dropzone QR
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
-- Branch: —
-- Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
-- Progress: Chưa bắt đầu (chờ BE-017 merge + QA-011 PASS). Trang Settings kích hoạt mục "Workspace settings" ở Sidebar: mục Thông tin chung (name + dropdown Currency/Timezone dùng hằng số chung, slug chỉ-đọc, cảnh báo đổi tiền tệ theo D3 bằng ngôn ngữ phổ thông), mục Thanh toán (form payment-details hiện có chuyển về + dropzone upload QR theo §12, preview/thay/xoá có ConfirmDialog), BFF routes, i18n EN+VI đầy đủ.
-- Blocked by: BE-017 + QA-011.
-- Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; tự kiểm responsive; Nguyen nghiệm thu bằng mắt.
-- Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
 
 ---
 
