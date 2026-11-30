@@ -1,0 +1,105 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { useLocale } from "next-intl";
+import { useRouter, usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
+import type { SuperAdminSession } from "./types";
+import {
+  clientSuperAdminGetMe,
+  clientSuperAdminLogin,
+  clientSuperAdminLogout,
+} from "./api";
+import { clearSession, loadSession, saveSession } from "./storage";
+
+interface SuperAdminAuthContextValue {
+  session: SuperAdminSession | null;
+  login: (req: { email: string; password: string }) => Promise<
+    | { success: true; session: SuperAdminSession }
+    | { success: false; code: string; message?: string; details?: Record<string, string[]> | null }
+  >;
+  logout: () => Promise<void>;
+  isLoading: boolean;
+}
+
+const SuperAdminAuthContext = createContext<SuperAdminAuthContextValue | null>(null);
+
+export function SuperAdminAuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<SuperAdminSession | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const applyStoredLocale = useCallback((userLocale: string | undefined) => {
+    // Super Admins have no stored locale; no-op.
+  }, []);
+
+  const applyStoredLocaleRef = useRef(applyStoredLocale);
+  applyStoredLocaleRef.current = applyStoredLocale;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const cached = loadSession();
+      if (cached && !cancelled) setSession(cached);
+      try {
+        const res = await clientSuperAdminGetMe(locale);
+        if (cancelled) return;
+        if (res.success) {
+          const newSession: SuperAdminSession = { superAdmin: res.superAdmin };
+          setSession(newSession);
+          saveSession(newSession);
+        } else if (cached) {
+          clearSession();
+          setSession(null);
+        }
+      } catch {
+        // ignore
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
+  const login = useCallback(
+    async (req: { email: string; password: string }) => {
+      const result = await clientSuperAdminLogin(req, locale);
+      if (!result.success) return result;
+      setSession(result.session);
+      saveSession(result.session);
+      return result;
+    },
+    [locale]
+  );
+
+  const logout = useCallback(async () => {
+    await clientSuperAdminLogout();
+    clearSession();
+    setSession(null);
+  }, []);
+
+  return (
+    <SuperAdminAuthContext.Provider value={{ session, login, logout, isLoading }}>
+      {children}
+    </SuperAdminAuthContext.Provider>
+  );
+}
+
+export function useSuperAdminAuth(): SuperAdminAuthContextValue {
+  const ctx = useContext(SuperAdminAuthContext);
+  if (!ctx) throw new Error("useSuperAdminAuth must be used inside <SuperAdminAuthProvider>");
+  return ctx;
+}

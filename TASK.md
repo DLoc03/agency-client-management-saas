@@ -24,10 +24,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-027 — System Admin UI: đăng nhập riêng + quản lý agency
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: TODO
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
 - Branch: fe/FE-027-system-admin-ui
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
-- Progress: Chưa bắt đầu. Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
+- Progress: Đang triển khai (branch fe/FE-027-system-admin-ui): BFF routes + proxy super-admin, lib/super-admin, middleware, layout/login/list/detail/new pages, i18n SuperAdmin.* (EN; VI tạm EN). Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
 - Blocked by: QA-010 PASS.
 - Acceptance Criteria: Đúng 6 tiêu chí nghiệm thu §6 của contract ở mức thao tác giao diện.
 - Handoff: Muse rà soát diff trên commit đã push; Nguyen nghiệm thu trực quan + merge.

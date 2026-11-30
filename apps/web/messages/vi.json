@@ -1145,5 +1145,117 @@
     "empty": {
       "title": "Chưa có dữ liệu"
     }
+  },
+  "SuperAdmin": {
+    "login": {
+      "title": "System Admin sign in",
+      "heading": "Sign in to System Admin",
+      "subtitle": "Enter your super admin credentials.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "admin@system",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "errors": {
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordRequired": "Password is required.",
+        "passwordMinLength": "Password must be at least 8 characters.",
+        "INVALID_CREDENTIALS": "Incorrect email or password. Please try again.",
+        "UNKNOWN": "An unexpected error occurred. Please try again later."
+      }
+    },
+    "agencies": {
+      "title": "Agencies",
+      "subtitle": "Manage all agencies on the platform.",
+      "actions": {
+        "create": "New agency"
+      },
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "status": "Status",
+        "counters": "Counts",
+        "createdAt": "Created at"
+      },
+      "statuses": {
+        "active": "Active",
+        "locked": "Locked"
+      },
+      "countersInline": "{staff} staff · {clients} clients · {projects} projects · {invoices} invoices",
+      "empty": {
+        "title": "No agencies",
+        "description": "Create your first agency to get started."
+      },
+      "errors": {
+        "loadFailed": "Failed to load agencies. Please try again."
+      }
+    },
+    "agency": {
+      "back": "Back to agencies",
+      "loading": "Loading…",
+      "statuses": {
+        "active": "Active",
+        "locked": "Locked"
+      },
+      "fields": {
+        "baseCurrency": "Base currency",
+        "timezone": "Timezone",
+        "createdAt": "Created at",
+        "lockedBy": "Locked by",
+        "lockedAt": "Locked at"
+      },
+      "countersTitle": "Counts",
+      "counters": {
+        "staff": "Staff",
+        "clients": "Clients",
+        "projects": "Projects",
+        "invoices": "Invoices"
+      },
+      "actions": {
+        "lock": "Lock agency",
+        "unlock": "Unlock agency"
+      },
+      "acting": "Processing…",
+      "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
+      "confirmUnlock": "Unlock this agency so its members can sign in again?",
+      "errors": {
+        "loadFailed": "Failed to load agency. Please try again.",
+        "actionFailed": "Action failed. Please try again."
+      }
+    },
+    "agencyNew": {
+      "title": "New agency",
+      "subtitle": "Create an agency and its first owner.",
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "baseCurrency": "Base currency",
+        "timezone": "Timezone",
+        "ownerName": "Owner name",
+        "ownerEmail": "Owner email",
+        "ownerPassword": "Owner password"
+      },
+      "ownerTitle": "First owner",
+      "actions": {
+        "create": "Create agency",
+        "creating": "Creating…",
+        "cancel": "Cancel"
+      },
+      "errors": {
+        "nameRequired": "Name is required.",
+        "slugRequired": "Slug is required.",
+        "slugInvalid": "Slug must be in kebab-case.",
+        "currencyInvalid": "Currency must be a 3-letter code.",
+        "timezoneRequired": "Timezone is required.",
+        "ownerNameRequired": "Owner name is required.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordMinLength": "Password must be at least 8 characters.",
+        "validationFailed": "Please check the highlighted fields.",
+        "createFailed": "Failed to create agency. Please try again."
+      }
+    }
   }
 }

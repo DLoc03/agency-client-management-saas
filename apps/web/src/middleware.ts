@@ -14,6 +14,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { TOKEN_STORAGE_KEY } from "./lib/auth/types";
 import { PORTAL_TOKEN_STORAGE_KEY } from "./lib/portal-auth/types";
+import { SUPER_ADMIN_TOKEN_STORAGE_KEY } from "./lib/super-admin/types";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -37,6 +38,9 @@ const PORTAL_AUTH_ONLY_PATHS = [
   "/portal/reset-password",
 ];
 const PORTAL_PUBLIC_PATHS = ["/portal/accept-invitation"];
+
+/** Super Admin paths */
+const SUPER_ADMIN_AUTH_ONLY_PATHS = ["/super-admin/login"];
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -110,7 +114,29 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(portalHomeUrl);
   }
 
-  // 3. Delegate to next-intl for locale routing
+  // 3. Super Admin Route Guard
+  const superAdminToken = request.cookies.get(SUPER_ADMIN_TOKEN_STORAGE_KEY);
+  const isSuperAdminAuthenticated = !!superAdminToken?.value;
+
+  const isSuperAdminAuthOnly = SUPER_ADMIN_AUTH_ONLY_PATHS.some(
+    (p) => pathnameWithoutLocale === p
+  );
+  const isSuperAdminPath =
+    pathnameWithoutLocale === "/super-admin" ||
+    pathnameWithoutLocale.startsWith("/super-admin/");
+
+  if (isSuperAdminPath && !isSuperAdminAuthOnly && !isSuperAdminAuthenticated) {
+    const url = new URL(request.url);
+    url.pathname = pathname.replace(pathnameWithoutLocale, "/super-admin/login");
+    return NextResponse.redirect(url);
+  }
+  if (isSuperAdminAuthOnly && isSuperAdminAuthenticated) {
+    const url = new URL(request.url);
+    url.pathname = pathname.replace(pathnameWithoutLocale, "/super-admin/agencies");
+    return NextResponse.redirect(url);
+  }
+
+  // 4. Delegate to next-intl for locale routing
   return intlMiddleware(request);
 }
 
