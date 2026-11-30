@@ -52,7 +52,7 @@ export default function MemberDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [u, roleList] = await Promise.all([getUser(id), listRoles()]);
+      const u = await getUser(id);
       setUser(u);
       setForm({
         name: u.name,
@@ -61,7 +61,19 @@ export default function MemberDetailPage() {
         locale: u.locale,
       });
       setSelectedRoles(u.roles.map((r) => r.id));
-      setRoles(roleList);
+      const canManageRolesNow = !!session?.user.permissions.includes("users.roles.manage");
+      if (canManageRolesNow) {
+        try {
+          const roleList = await listRoles();
+          setRoles(roleList);
+        } catch {
+          // Catalogue failure must not break the member detail page:
+          // fall back to a read-only role view.
+          setRoles([]);
+        }
+      } else {
+        setRoles([]);
+      }
       setForbidden(false);
     } catch (e) {
       if (isForbiddenError(e)) setForbidden(true);
@@ -300,7 +312,7 @@ export default function MemberDetailPage() {
         </section>
       )}
 
-      {canManageRoles && (
+      {canManageRoles && roles.length > 0 && (
         <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.changeRoles")}</h2>
           {adminLimited && (

@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-050 — Trang chi tiết member bị khoá bởi danh mục vai trò + chân sidebar in khoá thô khi không có vai trò
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-050-member-detail-roles-decoupling
+- Contract: —
+- Progress: Tách `listRoles()` khỏi `Promise.all` tải trang chi tiết member: chỉ gọi khi phiên có `users.roles.manage`; lỗi danh mục hạ cấp xuống dạng chỉ đọc, không Forbidden toàn trang. Chân sidebar chỉ render nhãn vai trò khi có vai trò; AgencySwitcher đã kiểm, không in khoá thô.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/Vitest xanh; i18n parity; Owner xem chi tiết vẫn sửa vai trò; Team Member xem chi tiết thấy chips chỉ đọc; danh mục lỗi → chỉ đọc.
+
+---
+
 ## FIX-048 — Danh mục vai trò lấy từ endpoint, không suy từ thành viên hiện có
 - Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-026-ownership-transfer-ui

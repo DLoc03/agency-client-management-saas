@@ -119,7 +119,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
               {session?.user.name ?? t("brand")}
             </p>
             <p className="truncate text-xs text-sidebar-muted">
-              {session ? roleLabel(session.user.roles[0] ?? "") : ""}
+              {session && session.user.roles.length > 0 ? roleLabel(session.user.roles[0]) : ""}
             </p>
           </div>
           <Icon name="chevron-left" className={`h-4 w-4 shrink-0 text-sidebar-muted transition-transform ${menuOpen ? "rotate-90" : "-rotate-90"}`} />
