@@ -1,58 +1,47 @@
 /**
- * LocaleSwitcher — FE-002
- * Renders EN ↔ VI toggle. No hardcoded labels.
+ * LocaleSwitcher — FE-002, FIX-060
+ * Portal language toggle: circular flag button (one tap switches to the
+ * other language), matching the staff LanguageToggle look. Keeps the
+ * FIX-054 write-through to the client account.
  */
-
 "use client";
 
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
+import { FlagIcon } from "@/components/ui/FlagIcon";
 import { updateProfileLocale, usePortalAuth } from "@/lib/portal-auth";
 
 export function LocaleSwitcher() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const c = useTranslations("Common");
+  const t = useTranslations("Common");
   const [isPending, startTransition] = useTransition();
   const { session } = usePortalAuth();
 
-  const handleSwitch = (next: "en" | "vi") => {
+  const handleSwitch = () => {
+    const next = locale === "vi" ? "en" : "vi";
     startTransition(() => {
       router.replace(pathname, { locale: next });
     });
-    // FIX-054: persist the choice on the client account (same
-    // fire-and-forget pattern as the staff language toggle). Without
-    // this, the Portal bootstrap snaps the UI back to the previously
-    // stored locale on the next mount.
     if (session) {
       void updateProfileLocale(next);
     }
   };
 
   return (
-    <div
-      className="flex items-center gap-2 text-xs text-neutral-500"
-      aria-label={c("language")}
+    <button
+      type="button"
+      onClick={handleSwitch}
+      disabled={isPending}
+      aria-label={t("switchLanguage")}
+      title={t("switchLanguage")}
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent/50 disabled:opacity-60"
     >
-      <span>{c("language")}:</span>
-      {(["en", "vi"] as const).map((lng) => (
-        <button
-          key={lng}
-          onClick={() => handleSwitch(lng)}
-          disabled={isPending || locale === lng}
-          className={[
-            "rounded px-2 py-0.5 font-medium transition",
-            locale === lng
-              ? "bg-indigo-100 text-indigo-700"
-              : "hover:bg-neutral-100 text-neutral-500",
-          ].join(" ")}
-          aria-current={locale === lng ? "true" : undefined}
-        >
-          {lng === "en" ? "English" : "Tiếng Việt"}
-        </button>
-      ))}
-    </div>
+      <span className="inline-flex h-[20px] w-[20px] overflow-hidden rounded-full">
+        <FlagIcon locale={locale} className="h-full w-full" />
+      </span>
+    </button>
   );
 }
