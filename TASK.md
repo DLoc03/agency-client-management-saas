@@ -1,6 +1,13 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-057 — Nút Back ở chi tiết hoá đơn Portal đưa lên trên thẻ chi tiết
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-057-portal-invoice-back-top
+- Progress: PO duyệt giao diện chi tiết hoá đơn (FIX-056) với một điểm nhỏ: liên kết Back ở trang chi tiết hoá đơn Portal nằm dưới thẻ chi tiết; đã dời nguyên khối lên trên thẻ (đầu vùng nội dung chính), giữ nguyên style dạng chữ §15 (chevron + nhãn, không viền/nền), href và khoá i18n. Trang chi tiết hoá đơn nội bộ đã có Back ở trên, không đụng. (Entry giấy tờ do Muse bổ sung ở vòng rà soát — phiên FE chỉ nộp code.)
+- Blocked by: —
+- Acceptance Criteria: tsc/build/Vitest xanh; mở chi tiết hoá đơn Portal thấy Back ở trên thẻ, bấm quay về danh sách.
+- Handoff: Nguyen nghiệm thu trực tiếp, KHÔNG tự merge.
 ## FIX-057 — Portal invoice Back link moved to top
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-057-portal-invoice-back-top
