@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shell/Logo";
@@ -24,8 +25,11 @@ export function PortalHeader() {
   const confirm = useConfirm();
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dropdownPos, setDropdownPos] = useState<{ right: number; top: number } | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const avatarRootRef = useRef<HTMLDivElement>(null);
+  const avatarButtonRef = useRef<HTMLButtonElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const clientCompany = session?.membership?.client?.name ?? session?.client?.name ?? "";
   const agencyName = session?.agency?.name ?? session?.membership?.agency?.name ?? "";
@@ -33,24 +37,60 @@ export function PortalHeader() {
   const userEmail = session?.client?.email ?? "";
   const hasContext = Boolean(clientCompany || agencyName);
 
-  // Close dropdown on outside click / Escape.
+  // FIX-070: the dropdown renders through a portal with fixed
+  // positioning (same approach as the shared ActionMenu, FIX-020).
+  // Rendered in place it was clipped: the header's backdrop-blur
+  // creates a stacking context, so the dropdown's z-50 only competed
+  // inside the header and the Portal glass cards (own stacking
+  // contexts, later in DOM order) painted over its lower half — the
+  // menu items, Sign out included, were unreachable.
+  const placeDropdown = () => {
+    const btn = avatarButtonRef.current;
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    // w-64 = 256px; keep the menu fully inside the viewport.
+    const right = Math.min(
+      Math.max(8, window.innerWidth - r.right),
+      Math.max(8, window.innerWidth - 256 - 8),
+    );
+    setDropdownPos({ right, top: r.bottom + 8 });
+  };
+
+  // Measure and position as soon as the (initially hidden) menu mounts.
+  useLayoutEffect(() => {
+    if (dropdownOpen) placeDropdown();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dropdownOpen]);
+
+  // Close dropdown on outside click / Escape; follow the button on
+  // scroll / resize. The menu lives in a portal, so the outside check
+  // must cover both the button root and the menu element.
   useEffect(() => {
     if (!dropdownOpen) return;
     const onDoc = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (avatarRootRef.current && !avatarRootRef.current.contains(target)) {
+      if (
+        avatarRootRef.current && !avatarRootRef.current.contains(target) &&
+        dropdownRef.current && !dropdownRef.current.contains(target)
+      ) {
         setDropdownOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDropdownOpen(false);
     };
+    const onMove = () => placeDropdown();
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
     return () => {
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onMove, true);
+      window.removeEventListener("resize", onMove);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dropdownOpen]);
 
   // Close mobile panel on route change.
@@ -133,26 +173,45 @@ export function PortalHeader() {
 
           <div ref={avatarRootRef} className="relative">
             <button
+              ref={avatarButtonRef}
               type="button"
               aria-haspopup="menu"
               aria-expanded={dropdownOpen}
               aria-label={t("header.accountMenu")}
-              onClick={() => setDropdownOpen((v) => !v)}
+              onClick={() => {
+                if (dropdownOpen) setDropdownPos(null);
+                setDropdownOpen((v) => !v);
+              }}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
             >
               {initialOf(userName || "?")}
             </button>
 
-            {dropdownOpen && (
-              <div
-                role="menu"
-                className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-lg"
-              >
-                <div className="border-b border-emerald-100/60 px-4 py-3">
-                  <p className="truncate text-sm font-semibold text-slate-900">
-                    {userName}
-                  </p>
-                  <p className="truncate text-xs text-slate-500">{userEmail}</p>
+            {dropdownOpen &&
+              createPortal(
+                <div
+                  ref={dropdownRef}
+                  role="menu"
+                  style={
+                    dropdownPos
+                      ? { top: dropdownPos.top, right: dropdownPos.right }
+                      : { top: 0, right: 0, visibility: "hidden" }
+                  }
+                  className="fixed z-50 w-64 overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-lg"
+                >
+                <div className="flex items-center gap-3 border-b border-emerald-100/60 px-4 py-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white"
+                  >
+                    {initialOf(userName || "?")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">
+                      {userName}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">{userEmail}</p>
+                  </div>
                 </div>
                 <div className="p-1">
                   <Link
@@ -185,8 +244,9 @@ export function PortalHeader() {
                     {t("header.signOut")}
                   </button>
                 </div>
-              </div>
-            )}
+                </div>,
+                document.body,
+              )}
           </div>
         </div>
       </div>

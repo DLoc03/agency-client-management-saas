@@ -37,9 +37,9 @@ export function LocaleSwitcher() {
       disabled={isPending}
       aria-label={t("switchLanguage")}
       title={t("switchLanguage")}
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent/50 disabled:opacity-60"
+      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent/50 disabled:opacity-60"
     >
-      <span className="inline-flex h-[24px] w-[24px] overflow-hidden rounded-full">
+      <span className="inline-flex h-[28px] w-[28px] overflow-hidden rounded-full">
         <FlagIcon locale={locale} className="h-full w-full" />
       </span>
     </button>
