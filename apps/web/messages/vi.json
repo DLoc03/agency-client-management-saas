@@ -1221,6 +1221,28 @@
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       }
     },
+    "account": {
+      "title": "Tài khoản",
+      "subtitle": "Quản lý tài khoản super admin và mật khẩu của bạn.",
+      "emailLabel": "Email",
+      "nameLabel": "Tên",
+      "changePasswordTitle": "Đổi mật khẩu",
+      "passwordNote": "Sau khi đổi mật khẩu, các phiên super admin khác sẽ bị đăng xuất. Phiên hiện tại vẫn giữ nguyên.",
+      "currentPasswordLabel": "Mật khẩu hiện tại",
+      "newPasswordLabel": "Mật khẩu mới",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "changePassword": "Đổi mật khẩu",
+      "changingPassword": "Đang đổi…",
+      "passwordChanged": "Mật khẩu đã được đổi.",
+      "currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại.",
+      "newPasswordRequired": "Vui lòng nhập mật khẩu mới.",
+      "newPasswordMinLength": "Mật khẩu mới phải có ít nhất 8 ký tự.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Mật khẩu hiện tại không đúng.",
+        "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
+        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+      }
+    },
     "agencies": {
       "title": "Agency",
       "subtitle": "Quản lý tất cả agency trên hệ thống.",
