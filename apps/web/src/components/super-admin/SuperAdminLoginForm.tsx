@@ -3,6 +3,7 @@
 import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useSuperAdminAuth } from "@/lib/super-admin";
+import { useMounted } from "@/lib/auth/use-mounted";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -26,6 +27,9 @@ export function SuperAdminLoginForm() {
   const schema = buildSchema(t);
   const { login } = useSuperAdminAuth();
   const router = useRouter();
+  // FIX-071: block submission until hydration completes — a click
+  // before that performs a native form submission (credentials in URL).
+  const mounted = useMounted();
   const [serverError, setServerError] = useState<ErrorCode | null>(null);
 
   const {
@@ -88,7 +92,7 @@ export function SuperAdminLoginForm() {
       </div>
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={!mounted || isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2 mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",

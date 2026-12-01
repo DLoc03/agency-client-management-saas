@@ -13,6 +13,7 @@ import { useRouter } from "@/i18n/routing";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useAuth } from "@/lib/auth";
 import { loginNavOptions } from "@/lib/auth/login-nav";
+import { useMounted } from "@/lib/auth/use-mounted";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -56,6 +57,9 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
     redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
       ? redirectTo
       : null;
+  // FIX-071: block submission until hydration completes — a click
+  // before that performs a native form submission (credentials in URL).
+  const mounted = useMounted();
   const [serverError, setServerError] = useState<FormServerError | null>(null);
   const [invitationAgency, setInvitationAgency] = useState<string | null>(null);
 
@@ -217,7 +221,7 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
       {/* Submit */}
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={!mounted || isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2",
           "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",

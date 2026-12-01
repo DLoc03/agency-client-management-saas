@@ -11,6 +11,7 @@ import { Link, useRouter } from "@/i18n/routing";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { usePortalAuth } from "@/lib/portal-auth";
 import { loginNavOptions } from "@/lib/auth/login-nav";
+import { useMounted } from "@/lib/auth/use-mounted";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -48,6 +49,9 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
     redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
       ? redirectTo
       : null;
+  // FIX-071: block submission until hydration completes — a click
+  // before that performs a native form submission (credentials in URL).
+  const mounted = useMounted();
   const [serverError, setServerError] = useState<ErrorCode | null>(null);
   const [invitationAgency, setInvitationAgency] = useState<string | null>(null);
 
@@ -201,7 +205,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
       {/* Submit button */}
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={!mounted || isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2",
           "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
