@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-063 — Đăng nhập phải submit 2 lần ở trình duyệt mới (staff + Portal)
+- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-063-login-double-submit
+- Nguồn: PO nghiệm thu Lát 2 (2026-12-01), mục 1.8 — ở tab ẩn danh/trình duyệt chưa có cookie, submit đăng nhập lần đầu không vào được (bị trả về form login), submit lần hai mới vào; nếu cookie NEXT_LOCALE trùng locale của tài khoản thì một lần là vào.
+- Progress: Nguyên nhân gốc (đã xác minh trong code): login() và selectAgency() của staff context (và login() của Portal context) gọi applyStoredLocale ngay trong lúc xử lý đăng nhập — hàm này router.replace chính trang auth hiện tại (/login, /select-agency, /portal/login) sang locale đã lưu của tài khoản, đua với replace của form tới trang đích (vốn đã mang theo locale từ FIX-049). Khi replace của trang auth thắng, cây [locale] remount và nuốt điều hướng của form, người dùng kẹt ở form login bằng ngôn ngữ còn lại dù cookie phiên đã hợp lệ; lần submit hai thì locale đã khớp nên applyStoredLocale no-op và điều hướng đích thắng. Cách sửa: applyStoredLocale không bao giờ replace khi đang đứng trên trang auth (isStaffAuthPath / isPortalAuthPath trong lib/auth/login-nav.ts, có test Vitest); bootstrap phiên trên các trang trong app vẫn áp locale đã lưu như cũ, FIX-049 và FIX-054 giữ nguyên. Bề mặt Super Admin đã rà soát: applyStoredLocale ở đó là no-op và login() không gọi nó, luồng server (middleware + RSC) kiểm bằng curl sạch — không có cơ chế tương tự, không sửa.
+- Blocked by: —
+- Acceptance Criteria: ở trình duyệt sạch, đăng nhập staff và Portal vào được ngay từ lần submit đầu tiên kể cả khi locale tài khoản khác locale URL; chuyển ngữ trong app và cơ chế FIX-054 không hồi quy; tsc/build/vitest PASS; parity en == vi giữ nguyên.
+- Handoff: Muse mở PR; Nguyen nghiệm thu lại (tổng duyệt) + merge.
+
+---
+
 ## FIX-062 — Củng cố profile PATCH theo 2 finding non-blocking của QA-012
 - Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-062-profile-hardening
@@ -49,11 +60,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-030 — Trang Profile staff (Lát 2)
-- Assignee: Frontend (OpenCode) � Level: L3 � Status: IN_REVIEW
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_REVIEW
 - Branch: fe/FE-030-profile-page
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Chưa bắt đầu. Trang /profile trong nhóm route (app) (đặt ngoài nhóm là crash — bài học FE-029): mục Thông tin cá nhân (name sửa được, email chỉ-đọc kèm dòng giải thích D4), mục Thông tin trong workspace này (job_title/phone + ghi chú phổ thông bắt buộc của D1), mục Đổi mật khẩu nối endpoint staff sẵn có qua BFF route api/auth/change-password mới, dòng lần đăng nhập gần nhất (D7, gọi đúng là mốc đăng nhập). Kích hoạt mục Profile ở Sidebar theo mẫu FE-029. Không thêm bộ chọn ngôn ngữ (D6). i18n namespace Profile EN+VI đầy đủ.
-- Blocked by: �
+- Blocked by: —
 - Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; lưu xong thấy xác nhận tại chỗ (kèm mẫu đã-lưu của FIX-058 khi task đó đã làm); Nguyen nghiệm thu bằng mắt.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
 
