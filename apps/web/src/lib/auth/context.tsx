@@ -24,6 +24,7 @@ import {
   clientSelectAgency,
   clientSwitchAgency,
 } from "./api";
+import { isStaffAuthPath } from "./login-nav";
 import type { AgencyMembership, AuthAgency, AuthUser } from "./types";
 import {
   clearCachedSession,
@@ -73,6 +74,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // locale change remounts the tree and re-runs both bootstraps,
     // flipping the language back and forth forever).
     if (pathname.startsWith("/portal") || pathname.startsWith("/super-admin")) return;
+    // FIX-063: never fire the locale replace from an auth page. login()
+    // and selectAgency() call this BEFORE the form navigates, so the
+    // replace still targets /login (or /select-agency) itself and races
+    // the form's own replace — which already carries the stored locale
+    // (FIX-049). When the auth-page replace wins, the [locale] subtree
+    // remounts and discards the form's pending navigation, stranding
+    // the user on the login form in the other language despite holding
+    // a valid session cookie (the "submit twice" bug: the second
+    // submit no-ops here because the locales then match). The session
+    // bootstrap on in-app pages still applies the stored locale.
+    if (isStaffAuthPath(pathname)) return;
     if (userLocale !== locale) {
       const qs = searchParams.toString();
       const target = qs ? `${pathname}?${qs}` : pathname;

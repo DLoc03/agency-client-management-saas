@@ -36,6 +36,7 @@ import {
   updateProfileName as updateProfileNameRequest,
   type PortalProfilePatchResult,
 } from "./profile";
+import { isPortalAuthPath } from "@/lib/auth/login-nav";
 
 interface PortalAuthContextValue {
   session: PortalAuthSession | null;
@@ -73,6 +74,16 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
   // FE-025: apply the account's stored locale on session start.
   const applyStoredLocale = useCallback((userLocale: string | undefined) => {
     if (!userLocale) return;
+    // FIX-063: never fire the locale replace from a Portal auth page.
+    // login() calls this BEFORE the form navigates, so the replace
+    // still targets /portal/login itself and races the form's own
+    // replace — which already carries the stored locale (FIX-049).
+    // When the auth-page replace wins, the [locale] subtree remounts
+    // and discards the form's pending navigation, stranding the user
+    // on the login form in the other language despite holding a valid
+    // session cookie (the "submit twice" bug). The bootstrap on
+    // in-app Portal pages still applies the stored locale.
+    if (isPortalAuthPath(pathname)) return;
     if (userLocale !== locale) {
       const qs = searchParams.toString();
       const target = qs ? `${pathname}?${qs}` : pathname;
