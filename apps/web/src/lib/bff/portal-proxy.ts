@@ -18,6 +18,7 @@ export async function portalProxyToBackend(
 ): Promise<NextResponse> {
   const cookieStore = await cookies();
   let token = cookieStore.get(PORTAL_TOKEN_STORAGE_KEY)?.value;
+  const tokenFromSessionCookie = Boolean(token);
   if (!token && options?.invitationFallback) {
     // FIX-024: mirror of the app proxy — only the invitation
     // preview/accept routes opt in; the invitation token is valid
@@ -50,6 +51,18 @@ export async function portalProxyToBackend(
 
   try {
     const res = await fetch(url.toString(), { method, headers, body });
+    // FIX-064: a 401 for a request authenticated with the real session
+    // cookie means the portal token is dead (revoked — e.g. the client
+    // changed their password on another device — or expired). Clear
+    // the httpOnly cookie, mirroring the staff /api/auth/me route.
+    // While the dead cookie lingers, the middleware keeps treating the
+    // visitor as authenticated and bounces /portal/login back to
+    // /portal, trapping the UI in a blank shell (layout + null page).
+    // Invitation-fallback requests are excluded: their 401 concerns
+    // the invitation token, not a portal session.
+    if (res.status === 401 && tokenFromSessionCookie) {
+      cookieStore.delete(PORTAL_TOKEN_STORAGE_KEY);
+    }
     // Null-body statuses must not carry a body (Node fetch throws otherwise).
     if (res.status === 204 || res.status === 205 || res.status === 304) {
       return new NextResponse(null, { status: res.status });

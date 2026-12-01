@@ -43,6 +43,17 @@ export async function superAdminProxyToBackend(
 
   try {
     const res = await fetch(url.toString(), { method, headers, body });
+    // FIX-064: a 401 for a request authenticated with the session
+    // cookie means the Super Admin token is dead (revoked or
+    // expired). Clear the httpOnly cookie, mirroring the staff
+    // /api/auth/me route — while the dead cookie lingers, the
+    // middleware keeps treating the visitor as authenticated and
+    // bounces /super-admin/login back to /super-admin/agencies,
+    // where the page waits on a session that will never arrive
+    // (perpetual skeleton, no way to sign in).
+    if (res.status === 401 && token) {
+      cookieStore.delete(SUPER_ADMIN_TOKEN_STORAGE_KEY);
+    }
     if (res.status === 204 || res.status === 205 || res.status === 304) {
       return new NextResponse(null, { status: res.status });
     }

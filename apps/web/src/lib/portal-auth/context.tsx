@@ -52,6 +52,15 @@ interface PortalAuthContextValue {
 
 const PortalAuthContext = createContext<PortalAuthContextValue | null>(null);
 
+// FIX-064: Portal pages reachable without a session (locale-less
+// pathnames, as returned by next-intl's usePathname).
+const PORTAL_AUTH_PATHS = [
+  "/portal/login",
+  "/portal/forgot-password",
+  "/portal/reset-password",
+  "/portal/accept-invitation",
+];
+
 async function readErrorCode(res: Response): Promise<string> {
   const body = await res.json().catch(() => null);
   return body?.error?.code || "REQUEST_FAILED";
@@ -114,6 +123,26 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+  // FIX-064: dead-session recovery at the provider level. When the
+  // bootstrap ends without a session while the user stands on a
+  // protected Portal page, send them to the login page — the staff
+  // surface gets the same result from its per-page guards, and the
+  // Portal invoices page has no guard of its own. The BFF proxy
+  // clears the dead portal_token cookie when the bootstrap /me
+  // answers 401, so by the time this fires the middleware no longer
+  // bounces /portal/login back to /portal (the blank-shell trap:
+  // layout + a page rendering null). Auth pages are exempt — a
+  // signed-out visitor must be able to stay on them. (The auth-path
+  // list mirrors FIX-063's isPortalAuthPath; dedup when both land.)
+  useEffect(() => {
+    if (isLoading || session) return;
+    const onAuthPage = PORTAL_AUTH_PATHS.some(
+      (base) => pathname === base || pathname.startsWith(`${base}/`)
+    );
+    if (onAuthPage) return;
+    router.replace("/portal/login");
+  }, [isLoading, session, pathname, router]);
 
   const login = useCallback(
     async (req: PortalLoginRequest): Promise<PortalLoginResult> => {

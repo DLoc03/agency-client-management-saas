@@ -74,6 +74,20 @@ export function SuperAdminAuthProvider({ children }: { children: ReactNode }) {
     };
   }, [locale]);
 
+  // FIX-064: dead-session recovery at the provider level — the Super
+  // Admin pages have no session guard of their own, so without this a
+  // dead super_admin_token cookie strands the user on a perpetual
+  // skeleton: the middleware keeps treating the dead cookie as
+  // authenticated and bounces /super-admin/login back to the agencies
+  // page. The BFF proxy clears the dead cookie when the bootstrap /me
+  // answers 401, so by the time this fires the navigation to the
+  // login page passes the middleware.
+  useEffect(() => {
+    if (isLoading || session) return;
+    if (pathname === "/super-admin/login") return;
+    router.replace("/super-admin/login");
+  }, [isLoading, session, pathname, router]);
+
   const login = useCallback(
     async (req: { email: string; password: string }) => {
       const result = await clientSuperAdminLogin(req, locale);

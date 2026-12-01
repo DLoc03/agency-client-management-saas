@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-064 — Portal kẹt màn hình trắng (blank shell) sau khi token bị thu hồi
+- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-064-portal-dead-session
+- Nguồn: PO nghiệm thu Lát 2 (2026-12-01), mục 2.5 — client đổi mật khẩu ở trình duyệt này; phiên Portal ở trình duyệt còn lại không bị đăng xuất ngay (chấp nhận được, token auth không có kênh push), nhưng sau khi RELOAD thì Portal chỉ còn layout/header, không nội dung, không form login (blank shell). Bề mặt staff tự hồi phục đúng (về form login).
+- Progress: Nguyên nhân gốc (đã xác minh trong code): route BFF staff GET /api/auth/me xoá cookie app_token khi backend trả 401, còn proxy BFF của Portal (portalProxyToBackend) và Super Admin (superAdminProxyToBackend) thì không bao giờ xoá cookie khi 401. Cookie chết nhưng vẫn còn đó khiến middleware vẫn coi khách là đã đăng nhập và bounce /portal/login ngược về /portal, trong khi guard của các trang Portal lại đẩy về /portal/login — vòng lặp chốt ở trang render null khi không có session: chỉ còn khung layout. Trang invoices của Portal còn không có guard riêng nên kẹt trắng kể cả khi đứng một mình; trang agencies của Super Admin cũng không có guard, token chết thì kẹt skeleton vĩnh viễn (cùng bẫy, đã sửa cùng lúc). Cách sửa: (1) hai proxy xoá cookie phiên tương ứng khi backend trả 401 cho request mang cookie phiên thật (không áp cho luồng invitation fallback); (2) PortalAuthProvider và SuperAdminAuthProvider có guard cấp provider: bootstrap kết thúc mà không có session và đang đứng ở trang cần đăng nhập thì replace về trang login tương ứng (trang auth được miễn trừ) — lúc đó cookie chết đã bị proxy xoá nên middleware cho qua. Hành vi live (không reload) giữ nguyên theo ý PO.
+- Blocked by: —
+- Acceptance Criteria: client đổi mật khẩu ở trình duyệt A; reload phiên Portal ở trình duyệt B thì về thẳng form /portal/login (không blank shell); Super Admin với token chết cũng về form login thay vì kẹt skeleton; đăng nhập/đăng xuất bình thường không hồi quy; tsc/build/vitest PASS; parity en == vi giữ nguyên.
+- Handoff: Muse mở PR; Nguyen nghiệm thu lại (tổng duyệt) + merge.
+
+---
+
 ## FIX-062 — Củng cố profile PATCH theo 2 finding non-blocking của QA-012
 - Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-062-profile-hardening
@@ -49,11 +60,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-030 — Trang Profile staff (Lát 2)
-- Assignee: Frontend (OpenCode) � Level: L3 � Status: IN_REVIEW
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_REVIEW
 - Branch: fe/FE-030-profile-page
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Chưa bắt đầu. Trang /profile trong nhóm route (app) (đặt ngoài nhóm là crash — bài học FE-029): mục Thông tin cá nhân (name sửa được, email chỉ-đọc kèm dòng giải thích D4), mục Thông tin trong workspace này (job_title/phone + ghi chú phổ thông bắt buộc của D1), mục Đổi mật khẩu nối endpoint staff sẵn có qua BFF route api/auth/change-password mới, dòng lần đăng nhập gần nhất (D7, gọi đúng là mốc đăng nhập). Kích hoạt mục Profile ở Sidebar theo mẫu FE-029. Không thêm bộ chọn ngôn ngữ (D6). i18n namespace Profile EN+VI đầy đủ.
-- Blocked by: �
+- Blocked by: —
 - Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; lưu xong thấy xác nhận tại chỗ (kèm mẫu đã-lưu của FIX-058 khi task đó đã làm); Nguyen nghiệm thu bằng mắt.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
 
