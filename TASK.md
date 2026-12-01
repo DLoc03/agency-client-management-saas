@@ -1,6 +1,15 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-032 — Header Portal mới (pill neo giữa + hàng ngữ cảnh + avatar dropdown)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-032-portal-header
+- Nguồn: PO nghiệm thu FE-031 và chốt thiết kế Header Portal sau 4 mẫu (Space `mau-header-portal`): **Mẫu 1 (pill neo giữa tuyệt đối) + thêm hàng ngữ cảnh phía trên lấy từ Mẫu 3**. FE-032 hiện thực hoá header mới.
+- Progress: H1 hàng ngữ cảnh (client company + agency từ session, emerald đậm trên nền nhạt, ellipsis, ẩn nếu thiếu dữ liệu, mobile một dòng); H2 thanh header pill neo giữa absolute (Overview + Invoices, Account rời pill), cờ tăng kích thước ~40px; H3 avatar tròn + dropdown (tên+email, Tài khoản, Đổi mật khẩu → #change-password, vạch ngăn, Đăng xuất qua ConfirmDialog dùng chung); H4 mobile hamburger panel; thêm id `change-password` ở section đổi mật khẩu trang account. Không đổi route/logic auth/staff. i18n khoá `Portal.header.*` EN+VI.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/vitest PASS; parity en==vi; byte-check TASK/CHANGELOG; pill giữa cân ở desktop, dropdown mở/đóng đúng, #change-password đúng section, logout confirm (Huỷ không thoát, Đồng ý mới thoát), hamburger mobile, cờ đổi ngữ không giật. Task giữ IN_PROGRESS; KHÔNG tự mở PR/review.
+- Handoff: Muse rà soát branch; PO nghiệm thu + merge.
+
 ## FIX-064 — Portal kẹt màn hình trắng (blank shell) sau khi token bị thu hồi
 - Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-064-portal-dead-session
