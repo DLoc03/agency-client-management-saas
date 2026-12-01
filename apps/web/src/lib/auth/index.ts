@@ -20,6 +20,7 @@ export {
   changePassword,
 } from "./api";
 export { AuthProvider, useAuth } from "./context";
+export { useMounted } from "./use-mounted";
 export {
   clearCachedSession,
   clearSelection,

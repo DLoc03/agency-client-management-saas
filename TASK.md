@@ -1,6 +1,15 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-071 — Khoá nút submit của form login cho tới khi hydration xong (phòng ngừa submit native lộ thông tin đăng nhập lên URL)
+- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-071-login-hydration-guard
+- Nguồn: PO tổng duyệt Lát 2 (2026-12-01), mục 1.3 — login Super Admin ở trình duyệt mới vẫn phải submit 2 lần. FIX-063 đã xử lý cơ chế locale-replace cho staff + Portal (đã nghiệm thu đạt); bề mặt Super Admin không có cơ chế đó trong code. PO duyệt áp dụng bản vá phòng ngừa này ngày 2026-12-01.
+- **Cơ chế đã xác nhận (hiện tượng thật, kiểm chứng được):** form login được bấm TRƯỚC khi React hydration hoàn tất (trang tải chậm; nặng nhất ở dev mode khi route ít dùng phải biên dịch ở lần mở đầu) thì trình duyệt thực hiện submit NATIVE theo mặc định của thẻ `<form>`: trang nạp lại như chưa từng bấm, và thông tin đăng nhập lọt lên query của URL dạng `?email=...&password=...`. Lần bấm thứ hai (sau khi hydration xong) mới chạy qua React như bình thường — triệu chứng khớp với báo cáo "phải submit 2 lần" của PO ở bề mặt Super Admin (bề mặt ít được mở nhất).
+- **Giới hạn bằng chứng (ghi rõ, không suy đoán):** lỗi gốc "SA submit 2 lần" KHÔNG tái hiện được trong 5 kịch bản Playwright (prod + dev, mạng chậm, trình duyệt mới tinh — cả 5 đều đăng nhập được sau 1 lần submit) và audit code SA vẫn sạch. Bản vá này là HARDENING phòng ngừa cho đúng hiện tượng đã xác nhận ở trên (submit native trước hydration), KHÔNG khẳng định đó là toàn bộ nguyên nhân của mục 1.3; nếu triệu chứng còn tái diễn sau bản vá, bước tiếp theo là network trace trên máy PO.
+- Phạm vi: hook dùng chung mới `apps/web/src/lib/auth/use-mounted.ts` (`useMounted`: false trong SSR/lần paint đầu, true sau khi component mount ở client; export qua barrel `lib/auth`). Cả 3 form login gắn hook này và nút submit thành `disabled={!mounted || isSubmitting}`: `components/auth/LoginForm.tsx` (staff), `components/portal/PortalLoginForm.tsx` (Portal), `components/super-admin/SuperAdminLoginForm.tsx` (Super Admin). Nút disabled ngay trong HTML server-render nên cú bấm/Enter trước hydration không kích hoạt được submit native; implicit submission bằng phím Enter cũng bị chặn vì nút submit mặc định đang disabled.
+- Không đổi bất kỳ hành vi login nào khác (logic FIX-063/064/069 giữ nguyên), không đổi styling ngoài trạng thái disabled sẵn có của lúc đang submit, không thêm khoá i18n (parity giữ nguyên 1058).
+- Kiểm chứng: tsc + next build + vitest PASS; parse JSON thật 2 file messages; quét i18n NONE missing; byte-check TASK/CHANGELOG (UTF-8 hợp lệ, marker double-encoding giữ baseline 4/1, U+FFFD = 0); kiểm thực tế nút submit có `disabled` trong HTML server-render của cả 3 trang login và tự enable sau khi mount (Playwright).
 ## FIX-070 — Dropdown avatar Portal bị cắt + avatar nhỏ ở header dropdown + nút cờ lớn hơn
 - Assignee: Frontend (Muse) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-070-portal-dropdown
