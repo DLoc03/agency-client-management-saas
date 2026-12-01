@@ -95,8 +95,12 @@ export default function middleware(request: NextRequest) {
   const isPortalPath =
     pathnameWithoutLocale === "/portal" ||
     pathnameWithoutLocale.startsWith("/portal/");
+  // FE-034: the Portal root (/portal) is public (landing page for guests,
+  // overview for authenticated sessions); only sub-paths are protected.
+  const isPortalProtected =
+    isPortalPath && pathnameWithoutLocale !== "/portal";
 
-  if (isPortalPath && !isPortalAuthOnly && !isPortalPublic && !isPortalAuthenticated) {
+  if (isPortalProtected && !isPortalAuthOnly && !isPortalPublic && !isPortalAuthenticated) {
     const portalLoginUrl = new URL(request.url);
     portalLoginUrl.pathname = pathname.replace(
       pathnameWithoutLocale,

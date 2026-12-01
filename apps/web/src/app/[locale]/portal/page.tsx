@@ -9,6 +9,7 @@ import Link from "next/link";
 import { PortalGlassCard, PortalProgressRing, portalGlassClass } from "@/components/portal/PortalGlass";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { statusBadgeClass } from "@/lib/status-colors";
+import { PortalLanding } from "@/components/portal/PortalLanding";
 
 interface DashboardData {
   projects: Array<{ id: number; name: string; status: string; progress_percent?: number; tasks_count?: number; tasks_done_count?: number }>;
@@ -106,7 +107,8 @@ export default function PortalDashboardPage() {
     return () => { cancelled = true; };
   }, [session]);
 
-  if (isLoading || !session) return null;
+  if (isLoading) return null;
+  if (!session) return <PortalLanding />;
 
   const projects = data?.projects ?? [];
   const overallProgress = projects.length

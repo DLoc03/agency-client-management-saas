@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-034 — Portal Landing Page công khai (Mẫu 1 "Chia đôi")
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-034-portal-landing
+- Nguồn: PO tổng duyệt Lát 2 — Portal khách chưa đăng nhập vào /portal bị đẩy thẳng login và header FE-032 render avatar "?" khó coi. PO duyệt thêm landing page công khai theo Mẫu 1 "Chia đôi" trong Space `mau-landing-page-portal`.
+- Progress: `/portal` gốc trở thành trang công khai (khách → landing; đã đăng nhập → Tổng quan như cũ; sub-path /portal/* vẫn protected). Middleware exempt đúng `/portal` gốc; PortalAuthProvider guard FIX-064 exempt `/portal` gốc nhưng vẫn đá ở sub-path. Header FE-032 hai trạng thái (chưa đăng nhập: dải emerald mảnh + logo + cờ + nút Đăng nhập pill, không avatar/pill nav; đã đăng nhập: y nguyên). Nội dung landing Mẫu 1: hero hai cột, thẻ xem trước tĩnh, lưới Bento 4 tính năng, dải 3 bước nền emerald đậm, footer có sẵn. i18n `Portal.landing` EN+VI. Không đổi API/backend/staff/Super Admin; không thêm dependency.
+- Cơ chế route công khai: middleware chỉ bảo vệ `isPortalPath && pathname !== "/portal"`; provider guard trả sớm khi `pathname === "/portal"` (hoặc "/portal/"), giữ nguyên redirect cho path con và token chết ở path con (FIX-064 không hồi quy).
+- Blocked by: —
+- Acceptance Criteria: tsc/build/vitest PASS; parity en==vi; byte-check TASK/CHANGELOG; (a) trình duyệt sạch /portal → landing + Đăng nhập, không avatar; (b) đăng nhập → Tổng quan; (c) đang đăng nhập /portal → Tổng quan; (d) chưa đăng nhập /portal/invoices → login; (e) token chết ở sub-path → login; (f) 375px không tràn ngang.
+- Handoff: Muse rà soát branch; PO nghiệm thu + merge. Task giữ IN_PROGRESS.
+
 ## FIX-071 — Khoá nút submit của form login cho tới khi hydration xong (phòng ngừa submit native lộ thông tin đăng nhập lên URL)
 - Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-071-login-hydration-guard

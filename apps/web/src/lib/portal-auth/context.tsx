@@ -153,6 +153,9 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
       (base) => pathname === base || pathname.startsWith(`${base}/`)
     );
     if (onAuthPage) return;
+    // FE-034: the Portal landing page at /portal is public — do not
+    // bounce a session-less visitor to login from the root path.
+    if (pathname === "/portal" || pathname === "/portal/") return;
     router.replace("/portal/login");
   }, [isLoading, session, pathname, router]);
 
