@@ -118,6 +118,36 @@ export function PortalHeader() {
       active ? "bg-emerald-100 text-emerald-800" : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
     }`;
 
+  if (!session) {
+    return (
+      <header className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
+        <div className="border-b border-emerald-100/60 bg-emerald-50/80">
+          <div className="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8" />
+        </div>
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <Logo variant="emerald" className="h-8 w-8 shrink-0" />
+            <span className="truncate text-lg font-bold tracking-tight text-slate-800">
+              {t("brand")}
+            </span>
+            <span className="hidden whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
+              Partner Access
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <LocaleSwitcher />
+            <Link
+              href="/portal/login"
+              className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+            >
+              {t("landing.ctaPrimary")}
+            </Link>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
       {hasContext && (
