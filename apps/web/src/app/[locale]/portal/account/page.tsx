@@ -33,11 +33,23 @@ export default function PortalAccountPage() {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Portal.account");
+  const changePasswordRef = useRef<HTMLDivElement>(null);
 
   // Redirect signed-out visitors to Portal login.
   useEffect(() => {
     if (!isLoading && !session) router.replace("/portal/login");
   }, [isLoading, session, router]);
+
+  // Scroll to the change-password section when arriving with #change-password.
+  useEffect(() => {
+    if (isLoading || !session) return;
+    if (typeof window === "undefined") return;
+    if (window.location.hash !== "#change-password") return;
+    const el = changePasswordRef.current;
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [isLoading, session]);
 
   // ---- Display name form -------------------------------------------
   const [name, setName] = useState(session?.client?.name ?? "");
@@ -247,6 +259,7 @@ export default function PortalAccountPage() {
         </PortalGlassCard>
 
         {/* Change password */}
+        <div ref={changePasswordRef} id="change-password">
         <PortalGlassCard className="min-w-0 p-6 sm:p-7">
           <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t("passwordTitle")}</h2>
           <p className="mt-1 text-sm text-slate-600">{t("passwordNote")}</p>
@@ -310,6 +323,7 @@ export default function PortalAccountPage() {
             </button>
           </form>
         </PortalGlassCard>
+        </div>
       </div>
     </main>
   );

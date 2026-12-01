@@ -166,6 +166,15 @@
     "uploadFailed": "Tải lên thất bại",
     "deleteFailed": "Xoá thất bại",
     "brand": "Brewbase",
+  "header": {
+    "openMenu": "Mở menu điều hướng",
+    "accountMenu": "Menu tài khoản",
+    "changePassword": "Đổi mật khẩu",
+    "signOut": "Đăng xuất",
+    "signOutConfirmTitle": "Đăng xuất?",
+    "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Cổng khách hàng?"
+  },
+
     "login": {
       "title": "Đăng nhập Cổng Khách Hàng",
       "subtitle": "Theo dõi dự án, công việc và hoá đơn từ đơn vị cung cấp dịch vụ.",

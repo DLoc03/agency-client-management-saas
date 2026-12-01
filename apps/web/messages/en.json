@@ -166,6 +166,15 @@
     "uploadFailed": "Upload failed",
     "deleteFailed": "Delete failed",
     "brand": "Brewbase",
+  "header": {
+    "openMenu": "Open navigation menu",
+    "accountMenu": "Account menu",
+    "changePassword": "Change password",
+    "signOut": "Sign out",
+    "signOutConfirmTitle": "Sign out?",
+    "signOutConfirmMessage": "Are you sure you want to sign out of the Portal?"
+  },
+
     "login": {
       "title": "Sign in to Client Portal",
       "subtitle": "Review projects, tasks, and billing from your agency.",
