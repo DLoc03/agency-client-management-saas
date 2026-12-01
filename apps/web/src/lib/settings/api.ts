@@ -3,6 +3,7 @@
  */
 
 import type { AgencyPaymentDetails } from "@/lib/invoices/types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 export interface SettingsPaymentQr {
   present: boolean;
@@ -37,6 +38,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...(init?.headers || {}),
     },
   });
+  expireSessionIfUnauthorized("staff", res.status, path);
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const err = new Error(body?.error?.message || `Request failed (${res.status})`) as Error & {

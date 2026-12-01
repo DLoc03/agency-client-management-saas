@@ -4,6 +4,7 @@
  * FE-014: select/switch agency and memberships via the same BFF pattern.
  */
 
+import { expireSessionIfUnauthorized } from "./session-expired";
 import type {
   AgencyMembership,
   AgencySelection,
@@ -413,6 +414,7 @@ export async function clientSwitchAgency(
       body: JSON.stringify({ membership_id: membershipId }),
     });
 
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/switch-agency");
     const body = await res.json().catch(() => null);
 
     if (!res.ok) {
@@ -452,6 +454,7 @@ export async function clientGetMemberships(
       },
     });
 
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/memberships");
     const body = await res.json().catch(() => null);
 
     if (!res.ok) {
@@ -581,6 +584,7 @@ export async function updateProfile(
       body: JSON.stringify(payload),
     });
 
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/profile");
     const body = await res.json().catch(() => null);
 
     if (!res.ok) {
@@ -639,6 +643,7 @@ export async function changePassword(
       body: JSON.stringify({ current_password, new_password }),
     });
 
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/change-password");
     const body = await res.json().catch(() => null);
 
     if (!res.ok) {

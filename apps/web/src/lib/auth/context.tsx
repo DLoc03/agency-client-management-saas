@@ -14,6 +14,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -25,6 +26,7 @@ import {
   clientSwitchAgency,
 } from "./api";
 import { isStaffAuthPath } from "./login-nav";
+import { subscribeSessionExpired } from "./session-expired";
 import type { AgencyMembership, AuthAgency, AuthUser } from "./types";
 import {
   clearCachedSession,
@@ -204,6 +206,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearSession();
     setSession(null);
   }, []);
+
+  // FIX-069: dead-session recovery for 401s that arrive AFTER the
+  // bootstrap — e.g. the token was revoked because the user changed
+  // their password in another browser, and a page fetch (or the
+  // notification poll) now answers 401. The fetch helpers report the
+  // 401 via lib/auth/session-expired; here we drop the cached session
+  // and route to /login. The BFF proxy cleared the dead app_token
+  // cookie on that same 401, so the middleware lets the login page
+  // render instead of bouncing back into the app. Without this, the
+  // shell kept displaying the stale session while pages rendered the
+  // raw API error ("Unauthenticated.") — the acceptance defect.
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  useEffect(() => {
+    return subscribeSessionExpired("staff", () => {
+      if (!sessionRef.current) return;
+      clearSession();
+      setSession(null);
+      const here = pathnameRef.current;
+      // This provider also mounts on Portal/Super Admin pages (root
+      // layout, FIX-054): never hijack another surface's navigation —
+      // the staff session is cleared silently there, and the user is
+      // routed to /login when they are on a staff page (auth pages
+      // exempt: the login form must stay put).
+      if (
+        !here.startsWith("/portal") &&
+        !here.startsWith("/super-admin") &&
+        !isStaffAuthPath(here)
+      ) {
+        router.replace("/login");
+      }
+    });
+  }, [router]);
 
   const updateSession = useCallback(
     (patch: { user?: AuthUser; agency?: AuthAgency; membership?: AgencyMembership }) => {

@@ -8,6 +8,7 @@ import type {
   PortalGrantResult,
   Tag,
 } from "./types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 /**
  * Client-module API client (FE-010). Talks to the BFF routes under /api/*,
@@ -23,6 +24,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...(init?.headers || {}),
     },
   });
+  expireSessionIfUnauthorized("staff", res.status, path);
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const msg = body?.error?.message || `Request failed (${res.status})`;
