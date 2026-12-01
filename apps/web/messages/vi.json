@@ -28,6 +28,10 @@
     "switchLanguage": "Chuyển ngôn ngữ",
     "errors": {
       "validationFailed": "Dữ liệu gửi lên không hợp lệ. Vui lòng kiểm tra lại."
+    },
+    "select": {
+      "searchPlaceholder": "Tìm kiếm…",
+      "noResults": "Không tìm thấy kết quả"
     }
   },
   "Home": {
