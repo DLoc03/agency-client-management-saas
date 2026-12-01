@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import { useParams } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { usePortalAuth } from "@/lib/portal-auth";
@@ -66,6 +67,7 @@ export default function PortalInvoiceDetailPage() {
         const res = await fetch(`/api/portal/invoices/${id}`, {
           headers: { Accept: "application/json" },
         });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/invoices/${id}`);
         if (!res.ok) throw new Error("load failed");
         const body = await res.json();
         if (!cancelled) setInvoice(body.data || null);

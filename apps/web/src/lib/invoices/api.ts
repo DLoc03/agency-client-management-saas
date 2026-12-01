@@ -14,6 +14,7 @@ import type {
   InvoicePayment,
   Paginated,
 } from "./types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 /**
  * Invoice-module API client (FE-020). Talks to the BFF routes under /api/*,
@@ -46,6 +47,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     },
   });
 
+  expireSessionIfUnauthorized("staff", res.status, path);
   const body = await res.json().catch(() => null);
 
   if (!res.ok) {

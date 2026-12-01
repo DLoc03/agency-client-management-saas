@@ -19,6 +19,7 @@ import {
   clientSuperAdminLogout,
 } from "./api";
 import { clearSession, loadSession, saveSession } from "./storage";
+import { subscribeSessionExpired } from "@/lib/auth/session-expired";
 
 interface SuperAdminAuthContextValue {
   session: SuperAdminSession | null;
@@ -104,6 +105,21 @@ export function SuperAdminAuthProvider({ children }: { children: ReactNode }) {
     clearSession();
     setSession(null);
   }, []);
+
+  // FIX-069: dead-session recovery for 401s that arrive AFTER the
+  // bootstrap (token revoked/expired while the console is open). The
+  // SA api client reports the 401 via lib/auth/session-expired; here
+  // we end the local session, and the FIX-064 guard above routes to
+  // /super-admin/login. The BFF proxy already cleared the dead
+  // super_admin_token cookie on that 401.
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  useEffect(() => {
+    return subscribeSessionExpired("super-admin", () => {
+      if (!sessionRef.current) return;
+      void logout();
+    });
+  }, [logout]);
 
   return (
     <SuperAdminAuthContext.Provider value={{ session, login, logout, isLoading }}>

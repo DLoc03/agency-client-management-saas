@@ -37,6 +37,7 @@ import {
   type PortalProfilePatchResult,
 } from "./profile";
 import { isPortalAuthPath } from "@/lib/auth/login-nav";
+import { subscribeSessionExpired } from "@/lib/auth/session-expired";
 
 interface PortalAuthContextValue {
   session: PortalAuthSession | null;
@@ -209,6 +210,24 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     }
     setSession(null);
   }, []);
+
+  // FIX-069: dead-session recovery for 401s that arrive AFTER the
+  // bootstrap — e.g. the token was revoked because the client changed
+  // their password in another browser, and a page fetch (invoices,
+  // project detail) now answers 401. The fetch sites report the 401
+  // via lib/auth/session-expired; here we end the local session
+  // (logout also clears the httpOnly cookie through the BFF), and the
+  // FIX-064 guard above routes to /portal/login. Without this, the
+  // provider kept the stale session and the page rendered its
+  // load-error banner over the shell — the acceptance defect.
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  useEffect(() => {
+    return subscribeSessionExpired("portal", () => {
+      if (!sessionRef.current) return;
+      void logout();
+    });
+  }, [logout]);
 
   const forgotPassword = useCallback(
     async (req: PortalForgotPasswordRequest) => {

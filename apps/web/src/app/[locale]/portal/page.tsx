@@ -1,6 +1,7 @@
 "use client";
 
 import { usePortalAuth } from "@/lib/portal-auth";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -92,6 +93,7 @@ export default function PortalDashboardPage() {
     (async () => {
       try {
         const res = await fetch("/api/portal/dashboard", { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, "/api/portal/dashboard");
         if (!res.ok) throw new Error("fail");
         const body = await res.json();
         if (!cancelled) setData(body.data as DashboardData);

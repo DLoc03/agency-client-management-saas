@@ -3,6 +3,7 @@
  */
 
 import { getBackendApiUrl } from "@/lib/auth/api";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import type {
   ApiErrorResponse,
   ApiErrorPayload,
@@ -242,6 +243,7 @@ export async function clientSuperAdminChangePassword(
       headers: { "Content-Type": "application/json", Accept: "application/json", "Accept-Language": locale },
       body: JSON.stringify({ current_password, new_password }),
     });
+    expireSessionIfUnauthorized("super-admin", res.status, "/api/super-admin/auth/change-password");
     if (!res.ok) {
       const body = await res.json().catch(() => null);
       const error = (body as ApiErrorResponse | null)?.error;
@@ -264,6 +266,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...(init?.headers || {}),
     },
   });
+  expireSessionIfUnauthorized("super-admin", res.status, path);
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const err = new Error(body?.error?.message || `Request failed (${res.status})`) as Error & {

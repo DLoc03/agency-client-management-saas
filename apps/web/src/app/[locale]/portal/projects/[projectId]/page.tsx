@@ -1,6 +1,7 @@
 "use client";
 
 import { usePortalAuth, type PortalProject } from "@/lib/portal-auth";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useRef, useState } from "react";
@@ -159,6 +160,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
     (async () => {
       try {
         const res = await fetch(`/api/portal/projects/${projectId}`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}`);
         if (!res.ok) throw new Error("load failed");
         const body = await res.json();
         if (!cancelled) setProject(body.data as PortalProject);
@@ -178,18 +180,22 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
       setFilesLoading(true);
       try {
         const res = await fetch(`/api/portal/projects/${projectId}/files?per_page=100`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/files?per_page=100`);
         if (res.ok) { const b = await res.json(); if (!cancelled) setFiles(b.data || []); }
       } catch {}
       try {
         const res = await fetch(`/api/portal/projects/${projectId}/comments?per_page=100`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/comments?per_page=100`);
         if (res.ok) { const b = await res.json(); if (!cancelled) setComments(b.data || []); }
       } catch {}
       try {
         const res = await fetch(`/api/portal/projects/${projectId}/approvals?per_page=100`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/approvals?per_page=100`);
         if (res.ok) { const b = await res.json(); if (!cancelled) setApprovals(b.data || []); }
       } catch {}
       try {
         const res = await fetch(`/api/portal/projects/${projectId}/history?per_page=100`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/history?per_page=100`);
         if (res.ok) { const b = await res.json(); if (!cancelled) setHistory(b.data || []); }
       } catch {}
       if (!cancelled) setFilesLoading(false);
@@ -204,6 +210,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
     fd.append("file", file);
     try {
       const res = await fetch(`/api/portal/projects/${projectId}/files`, { method: "POST", body: fd });
+      expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/files`);
       if (res.ok) {
         const b = await res.json();
         setFiles((prev) => [b.data, ...prev]);
@@ -220,6 +227,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
     setFileError(null);
     try {
       const res = await fetch(`/api/portal/projects/${projectId}/files/${fileId}`, { method: "DELETE" });
+      expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/files/${fileId}`);
       if (res.ok) {
         setFiles((prev) => prev.filter((f) => f.id !== fileId));
       } else {
@@ -241,6 +249,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ body: newComment.trim() }),
       });
+      expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/comments`);
       if (!res.ok) throw new Error("fail");
       const b = await res.json();
       setComments((prev) => [...prev, b.data]);
@@ -263,9 +272,11 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ decision, comment: responseComment.trim() || undefined }),
       });
+      expireSessionIfUnauthorized("portal", res.status, `/api/portal/projects/${projectId}/approvals/${approvalId}/respond`);
       if (res.status === 422) {
         setApprovalError(t("alreadyResponded"));
         const r = await fetch(`/api/portal/projects/${projectId}/approvals?per_page=100`, { headers: { Accept: "application/json" } });
+        expireSessionIfUnauthorized("portal", r.status, `/api/portal/projects/${projectId}/approvals?per_page=100`);
         if (r.ok) { const b = await r.json(); setApprovals(b.data || []); }
         return;
       }

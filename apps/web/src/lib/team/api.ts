@@ -7,6 +7,7 @@ import type {
   WorkloadRow,
   RoleOption,
 } from "./types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -17,6 +18,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       ...(init?.headers || {}),
     },
   });
+  expireSessionIfUnauthorized("staff", res.status, path);
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const msg = body?.error?.message || `Request failed (${res.status})`;

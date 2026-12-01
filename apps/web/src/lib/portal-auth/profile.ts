@@ -8,6 +8,7 @@
  * `POST /api/portal/auth/change-password`.
  */
 import type { PortalClient, PortalMembership } from "./types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 /**
  * Client-side call to Next.js BFF: PATCH /api/portal/auth/profile
@@ -62,6 +63,7 @@ export async function updateProfileName(
       },
       body: JSON.stringify({ name }),
     });
+    expireSessionIfUnauthorized("portal", res.status, "/api/portal/auth/profile");
     const body = await res.json().catch(() => null);
     if (!res.ok) {
       return {
@@ -102,6 +104,7 @@ export async function changePassword(
         new_password: newPassword,
       }),
     });
+    expireSessionIfUnauthorized("portal", res.status, "/api/portal/auth/change-password");
     const body = await res.json().catch(() => null);
     if (!res.ok) {
       return {

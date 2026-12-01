@@ -1,6 +1,7 @@
 export type { NotificationItem, Paginated } from "./types";
 
 import type { NotificationItem, Paginated } from "./types";
+import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 
 export class NotificationApiError extends Error {
   code: string;
@@ -24,6 +25,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     },
   });
 
+  expireSessionIfUnauthorized("staff", res.status, path);
   const body = await res.json().catch(() => null);
 
   if (!res.ok) {

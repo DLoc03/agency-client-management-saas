@@ -1,6 +1,18 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-069 — Phiên chết giữa chừng: 401 ở fetch dữ liệu phải về trang login, không hiện lỗi thô
+- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-069-dead-session-401
+- Nguồn: PO tổng duyệt Lát 2 (2026-12-01), mục 2.1/2.2/2.4 — sau khi đổi mật khẩu ở trình duyệt A (mọi token khác bị thu hồi), phiên đang mở sẵn ở trình duyệt B không tự hồi phục: staff /clients hiện banner đỏ chứa text thô của API "Unauthenticated." kèm empty state trong khi shell vẫn hiện phiên cũ; Portal /portal/invoices hiện banner lỗi tải dữ liệu thay vì về trang login. FIX-064 mới xử lý đường RELOAD (bootstrap /me 401); lỗ hổng còn lại là 401 đến MUỘN, trong lúc điều hướng/fetch dữ liệu, khi provider vẫn giữ session đã cache.
+- Nguyên nhân gốc (xác minh trong code): (1) proxy BFF staff `proxyToBackend` (lib/bff/proxy.ts) KHÔNG xoá cookie app_token khi backend trả 401 — chỉ riêng route /api/auth/me tự xoá, còn proxy Portal/SA đã xoá từ FIX-064; (2) không provider nào biết về 401 đến muộn: các helper fetch của từng module (lib/clients, leads, projects, team, invoices, notifications, analytics, reports, settings) ném lỗi kèm message thô của backend cho trang render, còn AuthProvider/PortalAuthProvider/SuperAdminAuthProvider vẫn giữ nguyên session.
+- Cách sửa: (1) `proxyToBackend` xoá cookie app_token khi 401 đối với request mang cookie phiên thật (loại trừ invitation fallback), đối xứng với proxy Portal/SA; (2) module dùng chung mới `lib/auth/session-expired.ts`: bus tín hiệu theo bề mặt + hàm quyết định thuần `shouldExpireSession` (chỉ 401, chỉ namespace BFF của chính bề mặt đó, loại trừ các path auth-flow: login, select-agency, invitation preview/accept, forgot/reset-password Portal — 401 ở đó không phải phiên chết; 403/422 không bao giờ kích hoạt) + test Vitest; (3) mọi helper fetch của 3 bề mặt gọi `expireSessionIfUnauthorized` (9 module staff + lib/auth/api các hàm gắn với session: switch-agency/memberships/profile/change-password; Portal: profile.ts + mọi fetch trong 4 trang portal; SA: lib/super-admin/api request() + change-password); (4) cả 3 provider subscribe tín hiệu của bề mặt mình: còn session thì kết thúc phiên local (logout qua BFF để xoá cookie) và về trang login của bề mặt đó — staff replace /login trừ khi đang đứng ở bề mặt khác/trang auth (provider staff mount ở mọi trang theo FIX-054, không được cướp điều hướng của Portal/SA), Portal/SA dựa vào guard FIX-064 sẵn có sau khi session về null.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/vitest PASS; parity en==vi không đổi (không thêm khoá i18n); quét i18n NONE missing; byte-check TASK/CHANGELOG (UTF-8 nghiêm ngặt, số marker lỗi mã hoá không tăng, không U+FFFD). PO tổng duyệt lại: đổi mật khẩu ở trình duyệt A → phiên B đang mở (staff + Portal) tự về trang login khi thao tác/fetch tiếp theo, không còn banner lỗi thô.
+- Handoff: Muse rà soát branch trước; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS. KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+
+---
+
 ## FIX-068 — Select dùng chung có tìm kiếm + Timezone form tạo agency hiện chọn sẵn
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-068-searchable-select

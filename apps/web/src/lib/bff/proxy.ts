@@ -27,6 +27,7 @@ export async function proxyToBackend(
 ): Promise<NextResponse> {
   const cookieStore = await cookies();
   let token = cookieStore.get(TOKEN_STORAGE_KEY)?.value;
+  const tokenFromSessionCookie = Boolean(token);
   if (!token && options?.invitationFallback) {
     token = cookieStore.get(INVITATION_TOKEN_STORAGE_KEY)?.value;
   }
@@ -56,6 +57,20 @@ export async function proxyToBackend(
 
   try {
     const res = await fetch(url.toString(), { method, headers, body });
+    // FIX-069: a 401 for a request authenticated with the real session
+    // cookie means the app token is dead (revoked — e.g. the user
+    // changed their password in another browser — or expired). Clear
+    // the httpOnly cookie, mirroring the staff /api/auth/me route and
+    // the portal/SA proxies (FIX-064). While the dead cookie lingers,
+    // the middleware keeps treating the visitor as authenticated and
+    // bounces /login back into the app, where every fetch 401s again.
+    // Invitation-fallback requests are excluded: their 401 concerns
+    // the invitation token, not an app session. The client side pairs
+    // with this via lib/auth/session-expired (the provider clears the
+    // cached session and routes to /login on the same 401).
+    if (res.status === 401 && tokenFromSessionCookie) {
+      cookieStore.delete(TOKEN_STORAGE_KEY);
+    }
     // Null-body statuses must not carry a body: constructing a Response with
     // one throws "Invalid response status code 204" in Node's fetch stack.
     if (res.status === 204 || res.status === 205 || res.status === 304) {
