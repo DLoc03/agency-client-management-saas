@@ -1221,6 +1221,28 @@
         "UNKNOWN": "An unexpected error occurred. Please try again later."
       }
     },
+    "account": {
+      "title": "Account",
+      "subtitle": "Manage your super admin account and password.",
+      "emailLabel": "Email",
+      "nameLabel": "Name",
+      "changePasswordTitle": "Change password",
+      "passwordNote": "After you change your password, your other super admin sessions will be signed out. Your current session stays active.",
+      "currentPasswordLabel": "Current password",
+      "newPasswordLabel": "New password",
+      "passwordPlaceholder": "Enter a password",
+      "changePassword": "Change password",
+      "changingPassword": "Changing…",
+      "passwordChanged": "Your password has been changed.",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordRequired": "New password is required.",
+      "newPasswordMinLength": "New password must be at least 8 characters.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Your current password is incorrect.",
+        "VALIDATION_FAILED": "Please check your input and try again.",
+        "UNKNOWN": "An unexpected error occurred. Please try again later."
+      }
+    },
     "agencies": {
       "title": "Agencies",
       "subtitle": "Manage all agencies on the platform.",

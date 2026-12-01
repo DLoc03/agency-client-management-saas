@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-033 — Super Admin: giao diện đổi mật khẩu (BE-016 đã có API)
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Branch: fe/FE-033-super-admin-change-password
+- Nguồn: PO tổng duyệt Lát 2 mục 2.3 — backend Super Admin đã có endpoint `POST /api/v1/super-admin/auth/change-password` (QA xong) nhưng bề mặt Super Admin chưa có UI. Task này bổ sung UI; API đã có từ BE-016, đây là phần còn thiếu.
+- Progress: BFF route đã có sẵn (`/api/super-admin/auth/change-password` qua proxy). Thêm trang `/super-admin/account` (tên + email chỉ đọc + form đổi mật khẩu dùng `PasswordInput`, validate client tối thiểu, map `CURRENT_PASSWORD_MISMATCH` sang chuỗi bản địa hoá, ghi chú các phiên khác bị đăng xuất) và link "Account" ở header shell Super Admin. Chuỗi mới vào namespace `SuperAdmin.account` (EN+VI). Không đụng staff/Portal, không đổi backend.
+- Entry point lựa chọn: trang `/super-admin/account` + link ở header (ít xâm lấn, dễ thấy); không thêm dropdown.
+- Blocked by: —
+- Acceptance Criteria: tsc/build/vitest PASS; parity en==vi; byte-check TASK/CHANGELOG; đổi mật khẩu đúng sai đều hoạt động, phiên hiện tại giữ nguyên, các phiên khác bị đăng xuất, đăng nhập lại bằng mật khẩu mới được, mật khẩu cũ bị từ chối; đổi ngược lại mật khẩu cũ sau kiểm.
+- Handoff: Muse rà soát branch; PO nghiệm thu + merge. Task giữ IN_PROGRESS.
+
 ## FIX-068 — Select dùng chung có tìm kiếm + Timezone form tạo agency hiện chọn sẵn
 - Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-068-searchable-select
