@@ -9,10 +9,9 @@ use App\Http\Requests\Finance\UpdateInvoiceRequest;
 use App\Http\Resources\InvoiceResource;
 use App\Models\Agency;
 use App\Models\Invoice;
+use App\Support\InvoicePdf;
 use App\Support\Notifier;
-use App\Support\PaymentQrStore;
 use App\Support\Tenant;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -215,25 +214,8 @@ class InvoiceController extends Controller
 
     public function pdf(Invoice $invoice): Response
     {
-        $invoice->load(['client', 'project', 'items', 'agency']);
-
-        // Payment QR (DEC-034 D5): embedded as a data URI read
-        // straight from the private disk when the agency has one;
-        // without one the PDF is exactly as before.
-        $paymentQr = null;
-        $qrPath = PaymentQrStore::presentPath($invoice->agency);
-        if ($qrPath !== null) {
-            $disk = PaymentQrStore::disk();
-            $paymentQr = 'data:'.($disk->mimeType($qrPath) ?: 'image/png').';base64,'.base64_encode($disk->get($qrPath));
-        }
-
-        $pdf = Pdf::loadView('pdf.invoice', [
-            'invoice' => $invoice,
-            'paidTotal' => $invoice->paidTotal(),
-            'balanceDue' => $invoice->balanceDue(),
-            'paymentQr' => $paymentQr,
-        ]);
-
-        return $pdf->download($invoice->number.'.pdf');
+        // The rendering itself lives in the shared builder (DEC-036
+        // D1) so the staff and Portal downloads never drift apart.
+        return InvoicePdf::download($invoice);
     }
 }
