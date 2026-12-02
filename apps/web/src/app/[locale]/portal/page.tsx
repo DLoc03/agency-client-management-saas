@@ -23,8 +23,8 @@ function clampPercent(value: number | undefined): number {
 
 function DashboardSkeleton() {
   return (
-    <div aria-hidden className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-3">
+    <div aria-hidden className="space-y-4 sm:space-y-6">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
         <div className={`${portalGlassClass} p-4 sm:p-6 lg:col-span-2`}>
           <Skeleton className="h-8 w-56 max-w-full" />
           <Skeleton className="mt-4 h-4 w-72 max-w-full" />
@@ -34,7 +34,7 @@ function DashboardSkeleton() {
             <Skeleton className="h-6 w-32 rounded-full" />
           </div>
         </div>
-        <div className={`${portalGlassClass} flex items-center justify-between gap-6 p-4 sm:p-6`}>
+        <div className={`${portalGlassClass} flex items-center justify-between gap-3 sm:gap-4 p-4 sm:p-6`}>
           <div className="space-y-3">
             <Skeleton className="h-4 w-20" />
             <Skeleton className="h-8 w-16" />
@@ -43,7 +43,7 @@ function DashboardSkeleton() {
           <Skeleton className="h-24 w-24 rounded-full sm:h-32 sm:w-32" />
         </div>
       </div>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className={`${portalGlassClass} p-4 sm:p-6`}>
             <Skeleton className="h-5 w-32" />
@@ -54,7 +54,7 @@ function DashboardSkeleton() {
       </div>
       <div className={`${portalGlassClass} p-4 sm:p-6`}>
         <Skeleton className="h-5 w-36" />
-        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
@@ -128,8 +128,8 @@ export default function PortalDashboardPage() {
       ) : !data ? (
         <div className="min-h-[60vh]" />
       ) : (
-        <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-3">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
             <PortalGlassCard className="relative min-w-0 overflow-hidden p-4 sm:p-6 lg:col-span-2">
               <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-200/30 blur-3xl" />
               <div className="relative min-w-0">
@@ -148,7 +148,7 @@ export default function PortalDashboardPage() {
               </div>
             </PortalGlassCard>
 
-            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-6 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
+            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-3 sm:gap-4 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</p>
                 <p className="mt-2 text-sm text-slate-600">{tp("tasksDone", { done: doneTasks, total: totalTasks })}</p>
@@ -158,7 +158,7 @@ export default function PortalDashboardPage() {
             </PortalGlassCard>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
               {data.pending_approvals.count > 0 && (
                 <PortalGlassCard className="min-w-0 p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
@@ -218,7 +218,7 @@ export default function PortalDashboardPage() {
                 <p className="mt-1 text-xs text-slate-600">{tp("emptyHint")}</p>
               </div>
             ) : (
-              <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {projects.map((p, i) => {
                   const progress = clampPercent(p.progress_percent);
                   const featured = i === 0 || i % 5 === 3;

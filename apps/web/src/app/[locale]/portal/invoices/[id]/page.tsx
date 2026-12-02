@@ -86,7 +86,7 @@ export default function PortalInvoiceDetailPage() {
 
   if (error || !invoice) {
     return (
-      <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-4 pb-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 shadow-sm sm:p-6 text-center">
           <h2 className="text-lg font-bold text-red-800">
             {t("notFound")}
@@ -100,10 +100,10 @@ export default function PortalInvoiceDetailPage() {
   const subtotal = Number(invoice.total || 0) - Number(invoice.balance_due || 0);
 
   return (
-    <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-4 pb-10 sm:px-6 lg:px-8">
       <Link
         href="/portal/invoices"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
+        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
       >
         <Icon name="chevron-left" className="h-4 w-4" />
         {t("detail.back")}
