@@ -1,6 +1,35 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-019 — Lát 3 Portal (backend): PDF hoá đơn Portal + lọc trạng thái hoá đơn
+- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Branch: be/BE-019-portal-slice3 · PR: —
+- Blocked by: —
+- Nguồn: Đề xuất Lát 3 được PO duyệt cả 5 điểm theo đề xuất ngày 2026-12-02 (DEC-036, `docs/PORTAL_COMPLETION_CONTRACT.md`). Phần thị giác của Lát 3 đã xong (FE-032/FE-034/FIX-072/FIX-073/FIX-074); task này là phần backend chức năng còn lại.
+- Phạm vi: (1) Trích bộ dựng PDF của `InvoiceController::pdf` thành `App\Support\InvoicePdf` dùng chung — endpoint staff giữ nguyên hành vi từng byte; (2) route mới `GET /portal/invoices/{invoiceId}/pdf` trong nhóm route Portal (ability `portal` + tenant), tra hoá đơn qua scoped query ghim `client_id` của membership — hoá đơn khách khác/agency khác → 404; chỉ trạng thái suy ra `sent`/`overdue`/`paid` mới tải được, draft/cancelled của chính khách cũng 404 (D3); (3) `GET /portal/invoices?status=` bám ngữ nghĩa staff (overdue suy ra ở tầng query) cộng giá trị `unpaid` = trạng thái lưu `sent` (D4). Tìm kiếm dự án ở dashboard là việc FE thuần (payload dashboard đã trả đủ dự án) — KHÔNG đổi backend ở điểm này. Không migration, không khoá quyền mới.
+- Acceptance Criteria: PHPUnit PASS trên SQLite VÀ MySQL 8 (test mới: tải PDF sent + paid của chính khách — 200, `application/pdf`, nội dung bắt đầu `%PDF`; draft + cancelled của chính khách → 404; hoá đơn khách khác → 404; token staff bị route Portal từ chối; agency không có QR vẫn tải được; lọc `overdue` tìm đúng hoá đơn suy ra, `unpaid` gồm sent + overdue mà không gồm paid/draft, `paid` khớp đúng); test PDF staff cũ không hồi quy; Pint PASS trên file đã chạm; byte-check TASK/CHANGELOG/DECISIONS (UTF-8 hợp lệ, không U+FFFD, số marker không tăng baseline 4/1/0).
+- Handoff: QA-013 review độc lập sau khi PR mở; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS tới khi đóng gói release.
+
+---
+
+## QA-013 — QA review BE-019 (Lát 3 Portal: PDF + lọc trạng thái)
+- Assignee: OpenCode · Level: L1 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-019
+- Phạm vi: Review độc lập PR của BE-019 theo `docs/PORTAL_COMPLETION_CONTRACT.md` + DEC-036: chạy lại PHPUnit trên SQLite và MySQL 8; dò các biên — hoá đơn khách khác/agency khác qua route PDF, draft/cancelled của chính khách, token staff/app và token hết hạn trên route Portal, hoá đơn overdue suy ra với thanh toán một phần (vẫn overdue) và thanh toán đủ nhưng trạng thái lưu còn `sent` (không overdue), lọc `status=sent` có gồm hoá đơn overdue suy ra như staff hay không; đối chiếu PDF Portal và PDF staff cùng một hoá đơn phải cùng nội dung dựng (bộ dựng chung D1).
+- Acceptance Criteria: Báo cáo QA ghi rõ PASS/FAIL kèm bằng chứng (số test hai DB, probe từng biên); finding mức blocking thì BE-019 sửa trước khi FE-035 bắt đầu.
+
+---
+
+## FE-035 — Lát 3 Portal (frontend): nút tải PDF + chip lọc hoá đơn + tìm kiếm dự án
+- Assignee: Frontend (phiên FE, PO giao) · Level: L1 · Status: TODO
+- Branch: fe/FE-035-portal-slice3 · PR: —
+- Blocked by: QA-013
+- Phạm vi: (1) Nút Download PDF (icon download, dạng nút đầy đủ) ở trang chi tiết hoá đơn Portal + nút icon tải nhanh ở từng hàng danh sách hoá đơn — chỉ hiện với hoá đơn đã phát hành (`sent`/`overdue`/`paid`); file đi qua BFF Portal giữ nguyên `Content-Disposition`. (2) Hàng chip lọc phía trên danh sách hoá đơn Portal: All · Unpaid · Overdue · Paid, gọi `GET /portal/invoices?status=`; đổi lọc về trang 1 (pattern phân trang chuẩn), khung/skeleton giữ nguyên §9. (3) Ô tìm kiếm phía trên mục Projects ở dashboard Portal: lọc theo tên dự án phía FE trên payload sẵn có, không phân biệt dấu tiếng Việt (helper chuẩn hoá như FIX-068), có trạng thái rỗng rõ ràng khi không khớp. i18n EN+VI đầy đủ cho mọi chuỗi mới.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS; parity en == vi (mọi khoá mới có đủ hai ngôn ngữ); quét i18n NONE missing; byte-check TASK/CHANGELOG; trình duyệt thật prod: khách tải PDF từ chi tiết + từ danh sách và mở được file đúng số hoá đơn; chip lọc đổi danh sách đúng trạng thái (kể cả Overdue suy ra nằm trong Unpaid); tìm kiếm dự án lọc ngay khi gõ, không khớp thì hiện trạng thái rỗng; không hồi quy các luồng Portal đã chốt (landing công khai, Drawer Mẫu D khi đợt UI gộp làm, đăng nhập/đăng xuất).
+
+---
+
 ## FIX-073 — Menu mobile Portal đổi sang Drawer trượt từ bên trái
 - Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-073-074-portal-drawer-card-colors · PR: —

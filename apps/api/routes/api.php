@@ -331,6 +331,9 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
     // read-only, scoped to the signed-in client's own invoices.
     Route::get('/invoices', [PortalInvoiceController::class, 'index']);
     Route::get('/invoices/{invoiceId}', [PortalInvoiceController::class, 'show']);
+    // Slice 3 (DEC-036): PDF download of the client's own issued
+    // invoices, rendered by the shared builder the staff side uses.
+    Route::get('/invoices/{invoiceId}/pdf', [PortalInvoiceController::class, 'pdf']);
 
     // The agency's payment QR image (DEC-034 D5) — pinned to the
     // agency of the caller's client membership; 404 when absent.
