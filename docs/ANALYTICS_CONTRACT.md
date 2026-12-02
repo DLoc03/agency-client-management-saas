@@ -113,8 +113,13 @@ permission (§4); section *scope* follows the role's data scope. The `projects` 
 is `"agency"` when the caller's project visibility is unrestricted — the exact basis
 `Project::scopeVisibleTo` encodes (anyone who is not a Team-Member-only user) — and
 `"mine"` otherwise: `projects_by_status`, `overdue_projects` and `overdue_tasks` are
-then computed only over the projects the caller is a member of (`project_members`), so
-an overdue task in a project the caller does not belong to is never counted. The
+then computed over exactly the projects visible to the caller under
+`Project::scopeVisibleTo` — the projects they are a member of (`project_members`) OR
+have at least one task assigned to them in — so an overdue task assigned to the caller
+in a project they are not a member of IS counted, and a project they neither belong
+to nor are assigned in is never counted. (The `mine` basis was unified to
+`scopeVisibleTo` by DEC-037, 2026-12-02, superseding the membership-only basis this
+section originally specified.) The
 standing principle for Group 8: *section visibility follows permission; section scope
 follows the role's data scope*. Sales and Finance are not subdivided in MVP — no role
 holds a partial slice of them (Sales sees all of sales, Accountant all of finance, a
@@ -238,9 +243,11 @@ the existing ability checks).
   bypasses the global scope — prefer Eloquent aggregates on scoped models.
 - Tests must cover: section omission per permission set, the `personal`-only case,
   the projects-section scope cases (`scope: "agency"` for an unrestricted viewer with
-  full counts; `scope: "mine"` for a Team-Member-only caller — member of one of two
-  projects with overdue tasks in both, every count reflecting the member project only,
-  including an overdue task assigned to them in the non-member project),
+  full counts; `scope: "mine"` for a Team-Member-only caller — member of one project,
+  assigned a task in a second project, with overdue tasks in both plus a third project
+  they neither belong to nor are assigned in: every count reflects the two visible
+  projects only, including the overdue task assigned to them in the non-member
+  project, per DEC-037),
   month-boundary behaviour in a non-UTC agency timezone, delta `null` when the previous
   month is 0, CSV content (header, zero-filled months, total row), 403s on the report
   endpoints, and cross-tenant isolation (another agency's figures never leak).
