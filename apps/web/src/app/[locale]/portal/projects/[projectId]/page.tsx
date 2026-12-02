@@ -48,9 +48,9 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
     <div
       onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}
-      onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) { setSelected(f); onFile(f); } }}
+        onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) { setSelected(f); onFile(f); } }}
       onClick={() => inputRef.current?.click()}
-      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-emerald-500 bg-emerald-50" : "border-slate-300 bg-slate-50 hover:border-emerald-400 hover:bg-emerald-50"}`}
+      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-emerald-500 bg-emerald-50" : "border-slate-300 bg-white hover:border-emerald-400 hover:bg-emerald-50"}`}
     >
       <Icon name="upload" className="h-6 w-6 text-emerald-600" />
       <p className="mt-2 text-sm text-slate-500">{selected ? selected.name : label}</p>
@@ -62,7 +62,7 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
 
 interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; created_at: string; uploaded_by?: { id: number; name: string } }
 interface PortalComment { id: number; body: string; author_kind: string; author_id: number; created_at: string; author?: { id: number; name: string } }
-interface PortalApproval { id: number; title: string; description: string | null; status: string; response_comment: string | null; responded_at: string | null; created_at: string; responded_by?: { id: number; name: string } }
+interface PortalApproval { id: number; title: string; description: string | null; status: string; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
 interface HistoryEvent { type: string; created_at: string; [k: string]: unknown }
 
 function DetailSkeleton() {
@@ -82,20 +82,20 @@ function DetailSkeleton() {
           </div>
         </div>
         <div className="flex w-full flex-col items-center gap-2 sm:w-auto sm:shrink-0">
-          <Skeleton className="aspect-square w-full max-w-[360px] rounded-full sm:h-32 sm:w-32" />
+          <Skeleton className="aspect-square w-full max-w-[300px] rounded-full sm:h-32 sm:w-32" />
           <Skeleton className="h-3 w-16" />
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className={`${portalCardClass} px-4 py-3`}>
+          <div key={i} className={`${portalCardClass} p-4 sm:p-6`}>
             <Skeleton className="h-3 w-16" />
             <Skeleton className="mt-2 h-5 w-12" />
           </div>
         ))}
       </div>
       <div>
-        <div className={`${portalCardClass} p-4 sm:p-5`}>
+        <div className={`${portalCardClass} p-4 sm:p-6`}>
           <Skeleton className="h-5 w-28" />
           <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -111,7 +111,7 @@ function DetailSkeleton() {
         </div>
       </div>
       <div>
-        <div className={`${portalCardClass} p-4 sm:p-5`}>
+        <div className={`${portalCardClass} p-4 sm:p-6`}>
           <Skeleton className="h-5 w-20" />
           <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -128,7 +128,7 @@ function DetailSkeleton() {
           <Skeleton key={i} className="h-9 w-24 rounded-lg" />
         ))}
       </div>
-      <div className={`${portalCardClass} p-6 sm:p-7`}>
+      <div className={`${portalCardClass} p-4 sm:p-6`}>
         <Skeleton className="h-5 w-16" />
         <Skeleton className="mt-4 h-24 w-full rounded-2xl" />
         {Array.from({ length: 2 }).map((_, i) => (
@@ -353,20 +353,20 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           </section>
 
           {/* FIX-074: stat cells are independent white cards, no parent. */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className={`${portalCardClass} min-w-0 px-4 py-3`}>
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{tProject("milestones")}</p>
               <p className="mt-1 text-lg font-semibold text-emerald-700">{doneMilestones}/{milestones.length}</p>
             </div>
-            <div className={`${portalCardClass} min-w-0 px-4 py-3`}>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{tProject("tasks")}</p>
               <p className="mt-1 text-lg font-semibold text-emerald-700">{project.tasks_done_count ?? 0}/{project.tasks_count ?? 0}</p>
             </div>
-            <div className={`${portalCardClass} min-w-0 px-4 py-3`}>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{tp("progress")}</p>
               <p className="mt-1 text-lg font-semibold text-emerald-700">{progress}%</p>
             </div>
-            <div className={`${portalCardClass} min-w-0 px-4 py-3`}>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{ts("fields.status")}</p>
               <span className={`mt-1 inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(project.status)}`}>
                 {ts(`statuses.${project.status}`)}
@@ -376,12 +376,12 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
 
           {/* FIX-074: Milestones = one white card; rows separated by
               border-slate-100 hairlines, not individual boxes. */}
-          <div className={`${portalCardClass} min-w-0 p-4 sm:p-5`}>
-            <h2 className="text-lg font-semibold text-slate-900">{tProject("milestones")}</h2>
+          <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+            <h2 className="mb-4 text-lg font-semibold text-slate-900">{tProject("milestones")}</h2>
             {milestones.length === 0 ? (
               <p className="mt-3 text-sm text-slate-500">{tProject("noMilestones")}</p>
             ) : (
-              <ol className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+              <ol className="divide-y divide-slate-100 border-t border-slate-100">
                 {milestones.map((m) => {
                   const done = m.status === "completed";
                   const active = m.status === "in_progress";
@@ -417,12 +417,12 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
 
           {/* FIX-074: Tasks = one white card; rows separated by
               border-slate-100 hairlines, not individual boxes. */}
-          <div className={`${portalCardClass} min-w-0 p-4 sm:p-5`}>
-            <h2 className="text-lg font-semibold text-slate-900">{tProject("tasks")}</h2>
+          <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+            <h2 className="mb-4 text-lg font-semibold text-slate-900">{tProject("tasks")}</h2>
             {tasks.length === 0 ? (
               <p className="mt-3 text-sm text-slate-500">{tProject("noTasks")}</p>
             ) : (
-              <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+              <ul className="divide-y divide-slate-100 border-t border-slate-100">
                 {tasks.map((task) => (
                   <li key={task.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-3">
                     <div className="min-w-0">
@@ -438,14 +438,18 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
 
+          {/* FIX-076: flat approved tab style — active = text emerald-700 +
+              underline emerald-600 on white (no emerald-100 fill);
+              inactive = slate-500, hover slate-700. Switching tabs does
+              not reload the page; each tab has a clear empty state. */}
           <div className="flex flex-wrap gap-2 border-b border-slate-200">
             {(["files", "discussion", "approvals", "history"] as Tab[]).map((tb) => (
               <button
                 key={tb}
                 type="button"
                 onClick={() => setTab(tb)}
-                className={`min-w-[110px] flex-1 rounded-t-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  tab === tb ? "bg-emerald-100 text-emerald-700" : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                className={`min-w-[110px] flex-1 border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+                  tab === tb ? "border-emerald-600 text-emerald-700" : "border-transparent text-slate-500 hover:text-slate-700"
                 }`}
               >
                 {t(tb === "files" ? "files" : tb === "discussion" ? "discussion" : tb === "approvals" ? "approvals" : "history")}
@@ -454,15 +458,15 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           {tab === "files" && (
-            <div className={`${portalCardClass} min-w-0 p-6 sm:p-7`}>
-              <h2 className="text-lg font-semibold text-slate-900">{t("files")}</h2>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+              <h2 className="mb-4 text-lg font-semibold text-slate-900">{t("files")}</h2>
               <Dropzone onFile={handleUpload} label={t("upload")} error={fileError} />
               {files.length === 0 ? (
                 <p className="mt-4 text-sm text-slate-500">{t("noFiles")}</p>
               ) : (
-                <ul className="mt-4 space-y-2">
+                <ul className="divide-y divide-slate-100 border-t border-slate-100">
                   {files.map((f) => (
-                    <li key={f.id} className="flex min-w-0 items-start gap-3 rounded-xl px-4 py-3">
+                    <li key={f.id} className="flex min-w-0 items-start gap-3 px-4 py-3">
                       <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-slate-900">{f.original_name}</p>
@@ -498,26 +502,38 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "discussion" && (
-            <div className={`${portalCardClass} min-w-0 p-6 sm:p-7`}>
-              <h2 className="text-lg font-semibold text-slate-900">{t("discussion")}</h2>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+              <h2 className="mb-4 text-lg font-semibold text-slate-900">{t("discussion")}</h2>
               {comments.length === 0 ? (
                 <p className="mt-4 text-sm text-slate-500">{t("noComments")}</p>
               ) : (
                 <ul className="mt-4 space-y-3">
-                  {comments.map((c) => (
-                    <li key={c.id} className="flex min-w-0 gap-3 rounded-xl px-4 py-3 text-sm">
-                      <Avatar name={c.author?.name ?? t("unknownAuthor")} seed={c.author_id} className="h-8 w-8 shrink-0 text-xs" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-slate-500">{c.author?.name ?? t("unknownAuthor")} · {c.created_at.slice(0, 10)}</p>
-                        <p className="mt-1 whitespace-pre-wrap text-slate-900">{c.body}</p>
-                      </div>
-                    </li>
-                  ))}
+                  {comments.map((c) => {
+                    // FIX-076 §12: two-sided conversation — agency
+                    // (staff) and customer (client) get two soft
+                    // backgrounds; content blocks use soft fills, no
+                    // nested borders. Name + avatar always shown.
+                    const isClient = c.author_kind === "client";
+                    const sideClass = isClient ? "bg-emerald-50" : "bg-slate-100";
+                    return (
+                      <li key={c.id} className={`flex min-w-0 gap-3 rounded-2xl px-4 py-3 text-sm ${sideClass}`}>
+                        <Avatar name={c.author?.name ?? t("unknownAuthor")} seed={c.author_id} className="h-8 w-8 shrink-0 text-xs" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-medium text-slate-500">{c.author?.name ?? t("unknownAuthor")} · {c.created_at.slice(0, 10)}</p>
+                          <p className="mt-1 whitespace-pre-wrap text-slate-900">{c.body}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
-              <form onSubmit={handleComment} className="mt-5 space-y-2">
+              {/* Reply block */}
+              <form onSubmit={handleComment} className="mt-5 space-y-2 rounded-2xl bg-slate-50 p-3">
                 {commentError && <p className="text-sm text-red-700">{commentError}</p>}
-                <textarea value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={3} className="w-full rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 text-sm" placeholder={t("comment")} />
+                <div className="flex items-start gap-2">
+                  <Icon name="reply" className="mt-2 h-4 w-4 shrink-0 text-slate-400" />
+                  <textarea value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={3} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" placeholder={t("comment")} />
+                </div>
                 <div className="flex justify-center text-center">
                   <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700">
                     <Icon name="send" className="h-4 w-4" />
@@ -529,23 +545,30 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "approvals" && (
-            <div className={`${portalCardClass} min-w-0 p-6 sm:p-7`}>
-              <h2 className="text-lg font-semibold text-slate-900">{t("approvals")}</h2>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+              <h2 className="mb-4 text-lg font-semibold text-slate-900">{t("approvals")}</h2>
               {approvalError && <p className="mt-2 text-sm text-red-700">{approvalError}</p>}
               {approvals.length === 0 ? (
                 <p className="mt-4 text-sm text-slate-500">{t("noApprovals")}</p>
               ) : (
-                <ul className="mt-4 space-y-3">
+                <ul className="divide-y divide-slate-100 border-t border-slate-100">
                   {approvals.map((a) => (
-                    <li key={a.id} className="min-w-0 rounded-2xl p-4">
+                    <li key={a.id} className="min-w-0 py-4">
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
                         <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`approvalStatuses.${a.status}`)}</span>
                       </div>
+                      {/* §12: name + avatar of the person behind the item */}
+                      {a.created_by && (
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                          <Avatar name={a.created_by.name} seed={a.created_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                          <span className="truncate"><span className="font-semibold text-slate-700">{a.created_by.name}</span></span>
+                        </p>
+                      )}
                       {a.description && <p className="mt-1 text-sm text-slate-500">{a.description}</p>}
                       {a.status === "pending" && (
                         <div className="mt-3 space-y-2">
-                          <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-xl border border-emerald-100 bg-white/80 px-3 py-2 text-sm" placeholder={t("comment")} />
+                          <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" placeholder={t("comment")} />
                           <div className="flex flex-wrap gap-2">
                             <button type="button" disabled={respondingId === a.id} onClick={() => handleRespond(a.id, "approved")} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50">
                               <Icon name="check" className="h-3.5 w-3.5" />
@@ -559,7 +582,8 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                         </div>
                       )}
                       {a.response_comment && a.responded_at && (
-                        <div className="mt-3 rounded-xl bg-white/80 px-3 py-2">
+                        // FIX-076 §12: approval response is a separate block with Reply icon
+                        <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2">
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <Icon name="reply" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                             <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
@@ -577,12 +601,12 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           )}
 
           {tab === "history" && (
-            <div className={`${portalCardClass} min-w-0 p-6 sm:p-7`}>
-              <h2 className="text-lg font-semibold text-slate-900">{t("history")}</h2>
+            <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
+              <h2 className="mb-4 text-lg font-semibold text-slate-900">{t("history")}</h2>
               {history.length === 0 ? (
                 <p className="mt-4 text-sm text-slate-500">{t("noHistory")}</p>
               ) : (
-                <ul className="mt-4 space-y-3">
+                <ul className="divide-y divide-slate-100 border-t border-slate-100">
                   {history.map((e, i) => {
                     const d = e as Record<string, unknown>;
                     const actorName = String((d.actor as { name?: string } | null)?.name ?? (d.author as { name?: string } | null)?.name ?? "");
@@ -616,7 +640,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                         text = String(d.type);
                     }
                     return (
-                      <li key={i} className="flex min-w-0 gap-3 rounded-xl px-4 py-3 text-sm text-slate-700">
+                      <li key={i} className="flex min-w-0 gap-3 px-4 py-3 text-sm text-slate-700">
                         <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
                         <div className="min-w-0 flex-1">
                           <p className="text-slate-900">{text}</p>
