@@ -1,6 +1,33 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-073 — Menu mobile Portal đổi sang Drawer trượt từ bên trái
+- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-073-074-portal-drawer-card-colors · PR: —
+- Blocked by: —
+- Nguồn: PO nghiệm thu FIX-072 đạt 99%, chốt FIX-073: menu mobile Portal hiện là panel nổi (`createPortal` + `fixed`, `w-64`, `bg-white/80 backdrop-blur-xl`, `lg:hidden`, `apps/web/src/components/portal/PortalHeader.tsx` ~dòng 349 sau FIX-072); PO yêu cầu đổi sang **Drawer trượt từ bên trái**.
+- Phạm vi: khối menu mobile trong `PortalHeader.tsx` — panel cố định bám cạnh trái màn hình, trượt ra từ trái (bề rộng ~280px, tối đa `calc(100vw - 3rem)`), có lớp nền mờ (backdrop) phủ phần còn lại của trang. Giữ nguyên mọi thứ khác: nội dung menu (Overview/Invoices...), trạng thái active `bg-emerald-100 text-emerald-800`, chỉ hiện mobile `lg:hidden`, pills desktop neo giữa không đổi. Đóng khi: chọn một mục · bấm backdrop · bấm lại hamburger · bấm Escape. **Nội dung trang KHÔNG dịch chuyển khi Drawer mở/đóng** (Drawer phủ lên trên, không đẩy layout); giữ `createPortal(..., document.body)` + `fixed`. Không đụng dropdown avatar (FIX-070), không đụng header trạng thái guest (FE-034).
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity en == vi 1100 = 1100 không đổi; quét i18n NONE missing; byte-check TASK/CHANGELOG (UTF-8 hợp lệ, không U+FFFD, số marker không tăng baseline 4/1); trình duyệt thật prod: 375px mở hamburger → Drawer trượt từ trái + backdrop + nội dung không dịch chuyển (so toạ độ khối đầu tiên trước/sau); chọn mục điều hướng đúng + Drawer đóng; bấm backdrop đóng; bấm lại hamburger đóng; Escape đóng; desktop 1440px pills neo giữa, không có Drawer. Không đổi API/backend/middleware; không thêm dependency; không thêm/đổi khoá i18n.
+- Handoff: Muse rà soát branch trước; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+
+---
+
+## FIX-074 — Chi tiết dự án Portal: bố cục phẳng, card trắng (mẫu đã duyệt)
+- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-073-074-portal-drawer-card-colors · PR: —
+- Blocked by: —
+- Nguồn: PO nghiệm thu FIX-072 đạt 99%, chốt FIX-074: trang chi tiết dự án Portal đổi sang bố cục phẳng theo mẫu đã duyệt (Space `mau-mau-portal`, PO duyệt 2026-12-02 kèm sửa vòng Progress mobile); phương án tạm nền card emerald-50 trước đó bị thay thế (không làm emerald-50). Phạm vi chỉ trang chi tiết dự án Portal + vòng Progress ở thẻ Tổng quan trên mobile; không đổi Landing, không đổi cấu trúc các trang Portal khác.
+- File chính: `apps/web/src/app/[locale]/portal/projects/[projectId]/page.tsx`; vòng Progress dùng chung `apps/web/src/components/portal/PortalGlass.tsx` (`PortalProgressRing`); ring card thẻ Tổng quan `apps/web/src/app/[locale]/portal/page.tsx` chỉ chỉnh responsive mobile. Không đổi component `PortalGlassCard`/`portalGlassClass` dùng chung để không lan sang trang khác.
+- **Nguyên tắc bắt buộc: bỏ card lồng card.** Trang nền `slate-50` (#F8FAFC); mọi card trắng `bg-white` (#FFFFFF) + viền `border-slate-200` (#E2E8F0), độc lập — không thẻ cha bọc các ô con, không ô con nhuộm `bg-emerald-100/50|60|70` (các vị trí trước đó ~dòng 81/94/335/339/378/405 và các vị trí khác trên trang đều bỏ tint).
+- **Milestones và Tasks:** mỗi mục một card trắng duy nhất; các hàng bên trong chia nhau bằng `border-slate-100` (#F1F5F9) thay vì từng hộp riêng. Đầu trang (tiêu đề + vòng Progress + hàng số liệu) phẳng, không bọc trong card cha.
+- **Màu chỉ nằm ở chữ và điểm nhấn:** nhãn/số liệu nhấn `emerald-700` (#047857) · vòng/thanh tiến độ `emerald-600` (#059669) · chữ chính `slate-900` (#0F172A) · chữ phụ `slate-500` (#64748B)/`slate-700` (#334155). Chip trạng thái giữ nguyên màu ngữ nghĩa hiện tại, không đổi hệ chip. Mẫu dùng đúng hex Tailwind production; không tự chế tông màu khác.
+- **Mobile — vòng Progress:** ở bề ngang điện thoại vòng Progress tách xuống full một hàng và phóng lớn gần trọn bề ngang khung (tối đa ~360px, số % lớn theo); desktop giữ kích thước hiện tại (~104px). Vòng Progress ở thẻ Tổng quan khi xếp full hàng trên mobile cũng tăng cỡ tương ứng.
+- **Skeleton khớp bố cục mới** (§9: skeleton là bản sao hình học nội dung thật): cập nhật skeleton trang này theo cấu trúc phẳng (đầu trang phẳng + card trắng độc lập + hairline slate-100 + vòng Progress full hàng mobile), không còn khung nested/tint.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity en == vi 1100 = 1100 không đổi; quét i18n NONE missing; byte-check TASK/CHANGELOG; trình duyệt thật prod desktop + 375px: không còn card lồng card, card trắng viền slate-200 trên nền slate-50, Milestones/Tasks mỗi mục một card + hàng chia border-slate-100, chữ tương phản rõ, ở 375px vòng Progress full hàng phóng lớn gần trọn bề ngang, skeleton khớp. Không đổi API/backend; không thêm dependency; không thêm/đổi khoá i18n.
+- Handoff: Muse rà soát branch trước; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+
+---
+
 ## FIX-072 — /portal khách không bị đá sang login + menu mobile nổi không đẩy nội dung
 - Assignee: Frontend (phiên FIX-072, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-072-portal-landing-access · PR: —

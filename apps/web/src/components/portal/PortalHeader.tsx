@@ -27,11 +27,10 @@ export function PortalHeader() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [dropdownPos, setDropdownPos] = useState<{ right: number; top: number } | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobilePos, setMobilePos] = useState<{ right: number; top: number } | null>(null);
+  const [drawerEntered, setDrawerEntered] = useState(false);
   const avatarRootRef = useRef<HTMLDivElement>(null);
   const avatarButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
 
@@ -97,35 +96,25 @@ export function PortalHeader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dropdownOpen]);
 
-  // FIX-072: the mobile panel floats above content instead of pushing it
-  // down. It renders through a portal with fixed positioning (same
-  // approach as the FIX-070 avatar dropdown): the header's backdrop-blur
-  // would otherwise create a stacking context that lets later page
-  // content paint over it. Positioned just below the header, clamped
-  // inside the viewport; opening/closing never shifts page content.
-  const placeMobile = () => {
-    const header = headerRef.current;
-    const btn = mobileButtonRef.current;
-    if (!header || !btn) return;
-    const hr = header.getBoundingClientRect();
-    const br = btn.getBoundingClientRect();
-    const width = 256; // w-64
-    const right = Math.min(
-      Math.max(8, window.innerWidth - br.right),
-      Math.max(8, window.innerWidth - width - 8),
-    );
-    setMobilePos({ top: Math.max(8, hr.bottom + 8), right });
-  };
-
-  // Measure and position as soon as the (initially hidden) panel mounts.
-  useLayoutEffect(() => {
-    if (mobileOpen) placeMobile();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // FIX-073: the mobile menu is a drawer sliding in from the left over a
+  // backdrop. It renders through a portal with fixed positioning (same
+  // approach as FIX-070/FIX-072): the header's backdrop-blur would
+  // otherwise create a stacking context that lets later page content
+  // paint over it, and a fixed overlay never shifts page content.
+  // Close on: picking an item, clicking the backdrop, re-clicking the
+  // hamburger, or pressing Escape.
+  useEffect(() => {
+    if (!mobileOpen) {
+      setDrawerEntered(false);
+      return;
+    }
+    const id = requestAnimationFrame(() => setDrawerEntered(true));
+    return () => cancelAnimationFrame(id);
   }, [mobileOpen]);
 
-  // Close mobile panel on outside click / Escape; follow the header on
-  // scroll / resize. The panel lives in a portal, so the outside check
-  // must cover both the hamburger button and the panel element.
+  // Close drawer on outside click / Escape. The panel lives in a portal,
+  // so the outside check must cover both the hamburger button and the
+  // panel element.
   useEffect(() => {
     if (!mobileOpen) return;
     const onDoc = (e: MouseEvent) => {
@@ -140,18 +129,12 @@ export function PortalHeader() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
-    const onMove = () => placeMobile();
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onMove, true);
-    window.addEventListener("resize", onMove);
     return () => {
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onMove, true);
-      window.removeEventListener("resize", onMove);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobileOpen]);
 
   // Close mobile panel on route change.
@@ -211,7 +194,7 @@ export function PortalHeader() {
   }
 
   return (
-    <header ref={headerRef} className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
+    <header className="relative z-50 border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
       {hasContext && (
         <div className="border-b border-emerald-100/60 bg-emerald-50/80">
           <div className="mx-auto flex min-w-0 max-w-7xl items-center gap-2 overflow-hidden px-4 py-1 text-xs font-medium text-emerald-800 sm:px-6 lg:px-8">
@@ -254,7 +237,7 @@ export function PortalHeader() {
           <button
             ref={mobileButtonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700 lg:hidden"
+            className="order-last inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700 lg:hidden"
             aria-label={t("header.openMenu")}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
@@ -344,19 +327,27 @@ export function PortalHeader() {
         </div>
       </div>
 
-      {/* FIX-072: floating panel below the header, never in document flow. */}
+      {/* FIX-073: mobile drawer slides in from the left over a backdrop,
+          never in document flow; page content does not shift. */}
       {mobileOpen &&
         createPortal(
-          <div
-            ref={mobilePanelRef}
-            style={
-              mobilePos
-                ? { top: mobilePos.top, right: mobilePos.right }
-                : { top: 0, right: 0, visibility: "hidden" }
-            }
-            className="fixed z-50 w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-emerald-100 bg-white/80 shadow-lg backdrop-blur-xl lg:hidden"
-          >
-            <nav className="flex flex-col gap-1 p-1">
+          <>
+            <div
+              aria-hidden="true"
+              className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-200 ease-out lg:hidden ${
+                drawerEntered ? "opacity-100" : "opacity-0"
+              }`}
+              onClick={() => setMobileOpen(false)}
+            />
+            <div
+              ref={mobilePanelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("header.openMenu")}
+              className={`fixed left-0 top-0 z-50 flex h-full w-[280px] max-w-[calc(100vw-3rem)] flex-col gap-1 overflow-y-auto border-r border-emerald-100 bg-white/80 p-3 shadow-xl backdrop-blur-xl transition-transform duration-200 ease-out lg:hidden ${
+                drawerEntered ? "translate-x-0" : "-translate-x-full"
+              }`}
+            >
               <Link
                 href="/portal"
                 onClick={() => setMobileOpen(false)}
@@ -371,8 +362,8 @@ export function PortalHeader() {
               >
                 {t("nav.invoices")}
               </Link>
-            </nav>
-          </div>,
+            </div>
+          </>,
           document.body,
         )}
     </header>
