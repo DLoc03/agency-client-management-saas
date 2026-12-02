@@ -79,9 +79,8 @@ class PortalInvoiceController extends Controller
 
     public function pdf(int $invoiceId): Response
     {
-        $invoice = $this->scopedQuery()
-            ->with(['project', 'items', 'agency'])
-            ->findOrFail($invoiceId);
+        // InvoicePdf::download() loads the relations it needs.
+        $invoice = $this->scopedQuery()->findOrFail($invoiceId);
 
         // DEC-036 D3: only issued invoices may leave the system —
         // derived status sent / overdue / paid. A draft or cancelled

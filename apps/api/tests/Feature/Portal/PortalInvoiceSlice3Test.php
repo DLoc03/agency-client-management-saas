@@ -234,4 +234,45 @@ class PortalInvoiceSlice3Test extends TestCase
         // No filter keeps the pre-slice behaviour: everything shows.
         $this->assertCount(5, $this->filteredIds($portal, 'per_page=100'));
     }
+
+    public function test_filter_overdue_keeps_partially_paid_invoice(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $agencyId = $owner->agency_id;
+        $client = Client::factory()->create(['agency_id' => $agencyId]);
+        $overdue = $this->makeInvoice($agencyId, $client->id, [
+            'due_date' => now()->subDays(5)->toDateString(),
+        ]);
+        // Partial payment (200 of 500): a balance remains, so the
+        // invoice is still derived-overdue (QA-013 probe case).
+        $overdue->payments()->create([
+            'agency_id' => $agencyId,
+            'amount' => 200,
+            'paid_on' => now()->toDateString(),
+            'method' => 'bank_transfer',
+            'recorded_by' => $owner->id,
+        ]);
+        $portal = $this->makePortalIdentity($agencyId, $client->id);
+
+        $this->assertSame([$overdue->id], $this->filteredIds($portal, 'status=overdue'));
+        $this->assertSame([$overdue->id], $this->filteredIds($portal, 'status=unpaid'));
+    }
+
+    public function test_filter_overdue_excludes_fully_paid_invoice_still_stored_as_sent(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $agencyId = $owner->agency_id;
+        $client = Client::factory()->create(['agency_id' => $agencyId]);
+        // Past due and stored "sent", but the payments cover the total:
+        // nothing is outstanding, so it is NOT derived-overdue even
+        // before refreshStatusFromPayments flips the stored status.
+        $settled = $this->makeInvoice($agencyId, $client->id, [
+            'due_date' => now()->subDays(5)->toDateString(),
+        ]);
+        $this->payInFull($settled, $owner->id);
+        $portal = $this->makePortalIdentity($agencyId, $client->id);
+
+        $this->assertSame([], $this->filteredIds($portal, 'status=overdue'));
+        $this->assertSame([$settled->id], $this->filteredIds($portal, 'status=sent'));
+    }
 }
