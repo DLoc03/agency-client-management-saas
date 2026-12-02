@@ -101,19 +101,21 @@ class AnalyticsController extends Controller
     private function projectsSection(User $user, string $today): array
     {
         // Scope follows the caller's data scope (DEC-029 supplement):
-        // callers with unrestricted project visibility — the
-        // Project::scopeVisibleTo basis — get agency-wide figures;
-        // a Team-Member-only caller gets the same section computed
-        // over the projects they are a member of only, so an overdue
-        // task in a project they do not belong to is never counted.
+        // callers with unrestricted project visibility get
+        // agency-wide figures; a Team-Member-only caller gets the
+        // same section computed over exactly the projects the
+        // Project::scopeVisibleTo basis shows them — projects they
+        // are a member of OR hold an assigned task in (BE-020
+        // unification: this section previously counted membership
+        // only, so a project visible to the member via an assigned
+        // task was missing from their figures). The scope call is a
+        // no-op for unrestricted callers.
         $unrestricted = Project::hasUnrestrictedVisibility($user);
 
-        $projects = Project::query();
+        $projects = Project::query()->visibleTo($user);
         $tasks = Task::query();
         if (! $unrestricted) {
-            $memberOf = fn ($q) => $q->whereHas('members', fn ($m) => $m->where('users.id', $user->id));
-            $projects->where($memberOf);
-            $tasks->whereHas('project', $memberOf);
+            $tasks->whereHas('project', fn ($q) => $q->visibleTo($user));
         }
 
         $byStatus = (clone $projects)
