@@ -24,8 +24,8 @@ function clampPercent(value: number | undefined): number {
 function DashboardSkeleton() {
   return (
     <div aria-hidden className="space-y-6">
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className={`${portalGlassClass} p-6 sm:p-7 lg:col-span-2`}>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className={`${portalGlassClass} p-4 sm:p-6 lg:col-span-2`}>
           <Skeleton className="h-8 w-56 max-w-full" />
           <Skeleton className="mt-4 h-4 w-72 max-w-full" />
           <Skeleton className="mt-2 h-4 w-60 max-w-full" />
@@ -34,7 +34,7 @@ function DashboardSkeleton() {
             <Skeleton className="h-6 w-32 rounded-full" />
           </div>
         </div>
-        <div className={`${portalGlassClass} flex items-center justify-between gap-5 p-6 sm:p-7`}>
+        <div className={`${portalGlassClass} flex items-center justify-between gap-6 p-4 sm:p-6`}>
           <div className="space-y-3">
             <Skeleton className="h-4 w-20" />
             <Skeleton className="h-8 w-16" />
@@ -43,22 +43,22 @@ function DashboardSkeleton() {
           <Skeleton className="h-24 w-24 rounded-full sm:h-32 sm:w-32" />
         </div>
       </div>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className={`${portalGlassClass} p-6`}>
+          <div key={i} className={`${portalGlassClass} p-4 sm:p-6`}>
             <Skeleton className="h-5 w-32" />
             <Skeleton className="mt-4 h-7 w-20" />
             <Skeleton className="mt-3 h-3 w-full" />
           </div>
         ))}
       </div>
-      <div className={`${portalGlassClass} p-6 sm:p-7`}>
+      <div className={`${portalGlassClass} p-4 sm:p-6`}>
         <Skeleton className="h-5 w-36" />
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className={`${portalGlassClass} min-w-0 p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+              className={`${portalGlassClass} min-w-0 p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
             >
               <Skeleton className="h-5 w-2/3" />
               <Skeleton className="mt-5 h-2 w-full rounded-full" />
@@ -129,8 +129,8 @@ export default function PortalDashboardPage() {
         <div className="min-h-[60vh]" />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-5 lg:grid-cols-3">
-            <PortalGlassCard className="relative min-w-0 overflow-hidden p-6 sm:p-7 lg:col-span-2">
+          <div className="grid gap-6 lg:grid-cols-3">
+            <PortalGlassCard className="relative min-w-0 overflow-hidden p-4 sm:p-6 lg:col-span-2">
               <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-200/30 blur-3xl" />
               <div className="relative min-w-0">
                 <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("dashboard.title")}</h1>
@@ -148,7 +148,7 @@ export default function PortalDashboardPage() {
               </div>
             </PortalGlassCard>
 
-            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-6 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</p>
                 <p className="mt-2 text-sm text-slate-600">{tp("tasksDone", { done: doneTasks, total: totalTasks })}</p>
@@ -158,9 +158,9 @@ export default function PortalDashboardPage() {
             </PortalGlassCard>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
               {data.pending_approvals.count > 0 && (
-                <PortalGlassCard className="min-w-0 p-6">
+                <PortalGlassCard className="min-w-0 p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="min-w-0 truncate text-base font-semibold text-slate-900">{t("pendingApprovals")}</h2>
                     <span className="whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">{data.pending_approvals.count}</span>
@@ -177,7 +177,7 @@ export default function PortalDashboardPage() {
                 </PortalGlassCard>
               )}
 
-              <PortalGlassCard className="min-w-0 p-6">
+              <PortalGlassCard className="min-w-0 p-4 sm:p-6">
                 <h2 className="truncate text-base font-semibold text-slate-900">{t("login.tileInvoicesTitle")}</h2>
                 {data.unpaid_invoices.count > 0 ? (
                   <>
@@ -199,7 +199,7 @@ export default function PortalDashboardPage() {
               </PortalGlassCard>
 
               {data.recent_files.length > 0 && (
-                <PortalGlassCard className="min-w-0 p-6">
+                <PortalGlassCard className="min-w-0 p-4 sm:p-6">
                   <h2 className="truncate text-base font-semibold text-slate-900">{t("recentFiles")}</h2>
                   <ul className="mt-3 min-w-0 space-y-1">
                     {data.recent_files.map((f) => (
@@ -210,7 +210,7 @@ export default function PortalDashboardPage() {
               )}
             </div>
 
-          <PortalGlassCard className="min-w-0 p-6 sm:p-7">
+          <PortalGlassCard className="min-w-0 p-4 sm:p-6">
             <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
             {projects.length === 0 ? (
               <div className="mt-4 rounded-2xl bg-emerald-100/60 px-5 py-10 text-center">
@@ -226,7 +226,7 @@ export default function PortalDashboardPage() {
                     <Link
                       key={p.id}
                       href={`/portal/projects/${p.id}`}
-                      className={`${portalGlassClass} group min-w-0 p-6 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                      className={`${portalGlassClass} group min-w-0 p-4 sm:p-6 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
                     >
                       <div className="flex min-w-0 items-start justify-between gap-3">
                         <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>

@@ -1,6 +1,66 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-075 — Drawer mobile Portal: Mẫu D (khối ngữ cảnh khách hàng + hồ sơ trong Drawer)
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-075-078-portal-ui-batch · PR: —
+- Blocked by: —
+- Nguồn: Đợt UI Portal 2 (FIX-075 + FIX-076 + FIX-077 + FIX-078), mẫu PO đã duyệt (Space `mau-mau-portal` / `mau-drawer-portal`, hex Tailwind production). Đợt UI v1 FIX-073 + FIX-074 đã merge PR #173; không tạo lại số FIX-073/FIX-074.
+- File chính: `apps/web/src/components/portal/PortalHeader.tsx`.
+- **Mẫu D:** đầu Drawer là khối ngữ cảnh khách hàng **emerald-600** (#059669, chữ trắng) chứa avatar + tên khách hàng; mục điều hướng có **icon từng mục**; trạng thái active dạng **pill emerald-50** (`bg-emerald-50 text-emerald-800`).
+- **Hồ sơ dọn vào trong Drawer (mobile):** khối tài khoản (avatar + tên + email); mục **Hồ sơ** → `/portal/account`; dòng chuyển ngôn ngữ **EN/VI**; nút **Đăng xuất** kiểu nút nguy hiểm (nền đỏ nhạt + viền đỏ + chữ đỏ đậm, đúng quy ước danger §7); vẫn đi qua **ConfirmDialog dùng chung** (FE-032/FIX-070).
+- **Header mobile gọn:** khi Drawer tồn tại, header mobile chỉ còn **logo Brewbase + nút hamburger** — bỏ nút avatar + nút cờ ngôn ngữ khỏi header ở bề ngang mobile. Desktop + trạng thái guest không đổi.
+- Đóng Drawer khi: chọn một mục · bấm backdrop · bấm lại hamburger · bấm Escape. Nội dung trang **không dịch chuyển** (`createPortal(..., document.body)` + `fixed`, FIX-070/FIX-072). Bề rộng ~280px (tối đa `calc(100vw - 3rem)`), trượt 280ms, backdrop `slate-900/50`. Không đụng dropdown avatar desktop.
+- Không đổi API/backend/middleware; không thêm dependency; không thêm/không đổi khoá i18n (dùng khoá hiện có `Shell.userMenu.profile`, `Common.language`, `Common.switchLanguage`, `Portal.header.signOut`, `Portal.nav.*`); parity en == vi giữ nguyên.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity 1100 = 1100; quét i18n NONE missing; byte-check; trình duyệt thật 375px + 1440px theo checklist đợt. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+- Handoff: PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS.
+
+---
+
+## FIX-076 — Tab chi tiết dự án Portal: mẫu phẳng đã duyệt (Files / Discussion / Approvals / History)
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-075-078-portal-ui-batch · PR: —
+- Blocked by: —
+- Nguồn: Đợt UI Portal 2; mẫu tab phẳng PO đã duyệt. Phạm vi chỉ khu vực tab trang chi tiết dự án Portal.
+- File chính: `apps/web/src/app/[locale]/portal/projects/[projectId]/page.tsx` (+ component tab dùng chung nếu có).
+- **Tab đang chọn:** không còn nền bạc hà `emerald-100` — chữ **emerald-700** (#047857) + **gạch chân emerald-600** (#059669) trên nền trắng. Tab chưa chọn: chữ `slate-500`, hover `slate-700`.
+- **Mỗi tab là một card trắng** `bg-white` + `border-slate-200` độc lập; chuyển tab không nạp lại trang; trạng thái rỗng rõ ràng từng tab.
+  - **Files:** dropzone viền đứt **slate-300** (#CBD5E1) trên nền trắng, icon Upload **emerald-600**; trạng thái trống giữ nguyên vị trí; file rows hàng phẳng chia `border-slate-100`, icon theo loại (§12), tên + avatar người tải lên (§12).
+  - **Discussion:** luồng bình luận hai phía §12 — hai tông nền mềm khác nhau cho hai phía; khối phản hồi kèm icon **Reply**; nút gửi icon **send** (§11).
+  - **Approvals / History:** danh sách phẳng, ngăn bằng `border-slate-100`; mỗi mục tên + avatar người thực hiện (§12); phản hồi phê duyệt khối riêng icon **Reply** (§12).
+- Không đổi API/backend; không thêm dependency; không thêm/không đổi khoá i18n.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity 1100 = 1100; quét i18n NONE missing; byte-check; trình duyệt thật bấm qua lại 4 tab không reload; không còn card lồng card; không hồi quy. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+- Handoff: PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS.
+
+---
+
+## FIX-077 — Vòng Progress mobile: giảm cỡ một nấc, tăng độ dày nét vòng
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-075-078-portal-ui-batch · PR: —
+- Blocked by: —
+- Nguồn: Đợt UI Portal 2; góp ý nghiệm thu FIX-074 v1. File chính: trang chi tiết dự án Portal `apps/web/src/app/[locale]/portal/projects/[projectId]/page.tsx`; thẻ Tổng quan `apps/web/src/app/[locale]/portal/page.tsx`; vòng tiến độ dùng chung `apps/web/src/components/portal/PortalGlass.tsx` (`PortalProgressRing`).
+- **Giảm kích thước một nấc** so với FIX-074 v1 (trước vòng chi tiết dự án mobile tối đa ~360px → nay tối đa **~300px**, vẫn full hàng trên mobile); **tăng độ dày nét vòng khoảng 1.5×** so với hiện tại (10 → 15; số % bên trong vẫn đọc rõ, không bị nét vòng lấn).
+- Vòng Progress thẻ Tổng quan khi xếp full hàng trên mobile áp **cùng cỡ/nét mới**. **Desktop giữ nguyên** (~104px, nét như hiện tại — không đổi stroke desktop).
+- Không đổi API/backend; không thêm dependency; không đổi khoá i18n.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity 1100 = 1100; quét i18n NONE missing; byte-check; kiểm tra bằng mắt trình duyệt thật 375px (vòng vừa mắt, không còn cảm giác quá khổ); không hồi quy. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+- Handoff: PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS.
+
+---
+
+## FIX-078 — Quy định khoảng cách chung (§16) + áp dụng trên trang Portal
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-075-078-portal-ui-batch · PR: —
+- Blocked by: —
+- Nguồn: Đợt UI Portal 2; khắc phục nhịp dọc thưa/dày của ảnh nghiệm thu FIX-074 v1.
+- **Định nghĩa §16 mới trong `docs/UI_GUIDELINES.md`** (thang bám Tailwind, đơn vị 4/8, không số lẻ tự chế; PO có quyền chỉnh khi nghiệm thu): section chính `gap-6` (24px); card xếp chồng `gap-6`; padding trong card `p-6` desktop / `p-4` mobile; hàng nội dung trong card `gap-3`–`gap-4`; tiêu đề section → nội dung `mb-4`.
+- **Áp dụng trong đợt trên trang Portal:** chi tiết dự án (hero → hàng số liệu → Milestones → Tasks → khu vực tab), Tổng quan, danh sách + chi tiết hoá đơn Portal; kiểm bằng mắt desktop 1440px + mobile 375px: nhịp dọc giữa các khối đều 24px; padding trong card đều 24px (mobile 16px). **Phạm vi chỉ trang Portal trong đợt này**; áp dụng toàn hệ thống (bề mặt nội bộ + Super Admin) là đợt riêng sau, ghi rõ trong §16.
+- **Không phá quy ước hiện có**, nhất là §2 (nút full-width mobile căn giữa), §9 (skeleton bản sao hình học + timing + reduced-motion), §11 (icon dẫn đầu nút hành động + icon send), §12 (tên + avatar, hai phía hai tông, phản hồi khối riêng icon Reply, dropzone, một cấp viền §3), §15 (nút Back dạng chữ); các quy ước đó được restate lại trong §16. Skeleton khớp layout mới.
+- Không đổi API/backend; không thêm dependency; không đổi khoá i18n; byte-check TASK/CHANGELOG/UI_GUIDELINES (UTF-8, không U+FFFD, số marker không tăng baseline 4/1/0); tránh viết hoa sai chính tả trong text mới.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity 1100 = 1100; quét i18n NONE missing; trình duyệt thật 1440px + 375px. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+- Handoff: PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS.
+
+---
+
 ## BE-019 — Lát 3 Portal (backend): PDF hoá đơn Portal + lọc trạng thái hoá đơn
 - Assignee: Muse · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-019-portal-slice3 · PR: —

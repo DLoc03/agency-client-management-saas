@@ -70,8 +70,8 @@ export default function PortalInvoicesPage() {
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="flex flex-col gap-1 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               {t("title")}
@@ -100,7 +100,7 @@ export default function PortalInvoicesPage() {
             </p>
           </div>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 space-y-4">
             {invoices.map((invoice) => (
               <li key={invoice.id}>
                 <Link

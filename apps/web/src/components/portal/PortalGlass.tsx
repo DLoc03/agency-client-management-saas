@@ -7,12 +7,15 @@ export function PortalGlassCard({ className = "", children }: { className?: stri
   return <div className={`${portalGlassClass} ${className}`}>{children}</div>;
 }
 
-// FIX-074: on phone widths the ring sits on its own full-width row,
-// enlarged to nearly the full frame (max ~360px, number scales up);
-// from `sm` up it keeps its regular size. Progress uses emerald-600.
+// FIX-074 + FIX-077: on phone widths the ring sits on its own
+// full-width row, enlarged (FIX-077: max ~300px, one step down from
+// ~360px; number scales up); from `sm` up it keeps its regular size
+// (~104px). Progress uses emerald-600. FIX-077: stroke ~1.5× thicker
+// on mobile (15 vs 10); desktop stroke unchanged. The % inside stays
+// readable; stroke never covers it.
 export function PortalProgressRing({
   value,
-  className = "w-full max-w-[360px] aspect-square sm:aspect-auto sm:h-32 sm:w-32 sm:max-w-none",
+  className = "w-full max-w-[300px] aspect-square sm:aspect-auto sm:h-32 sm:w-32 sm:max-w-none",
 }: {
   value: number;
   className?: string;
@@ -21,11 +24,14 @@ export function PortalProgressRing({
   const radius = 52;
   const stroke = 10;
   const circumference = 2 * Math.PI * radius;
+  // Responsive stroke-width via CSS class overrides the attribute.
+  // Literal class names so the Tailwind scanner picks them up.
+  const strokeClass = "stroke-[15] sm:stroke-[10]";
 
   return (
     <div className={`relative shrink-0 ${className}`}>
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#d1fae5" strokeWidth={stroke} />
+        <circle cx="60" cy="60" r={radius} fill="none" stroke="#d1fae5" strokeWidth={stroke} className={strokeClass} />
         <circle
           cx="60"
           cy="60"
@@ -33,6 +39,7 @@ export function PortalProgressRing({
           fill="none"
           stroke="#059669"
           strokeWidth={stroke}
+          className={strokeClass}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - percent / 100)}

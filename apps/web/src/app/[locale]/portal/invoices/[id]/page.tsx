@@ -87,7 +87,7 @@ export default function PortalInvoiceDetailPage() {
   if (error || !invoice) {
     return (
       <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-8 shadow-sm text-center">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 shadow-sm sm:p-6 text-center">
           <h2 className="text-lg font-bold text-red-800">
             {t("notFound")}
           </h2>
@@ -108,8 +108,8 @@ export default function PortalInvoiceDetailPage() {
         <Icon name="chevron-left" className="h-4 w-4" />
         {t("detail.back")}
       </Link>
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between mb-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between mb-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               {invoice.number}
@@ -169,8 +169,8 @@ export default function PortalInvoiceDetailPage() {
         )}
 
         {/* Line items */}
-        <div className="mt-8">
-          <h2 className="text-lg font-semibold text-slate-900 mb-3">
+        <div className="mt-6">
+          <h2 className="text-lg font-semibold text-slate-900 mb-4">
             {t("detail.lineItems")}
           </h2>
           <table className="w-full text-sm divide-y divide-slate-200">
@@ -205,8 +205,8 @@ export default function PortalInvoiceDetailPage() {
 
         {/* Bank / VietQR details for the client to transfer */}
         {invoice.payment_details && (
-          <div className="mt-8 rounded-lg border border-emerald-100 bg-emerald-50 p-6">
-            <h2 className="text-lg font-semibold text-emerald-900 mb-3">
+          <div className="mt-6 rounded-lg border border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+            <h2 className="text-lg font-semibold text-emerald-900 mb-4">
               {t("detail.bankDetails")}
             </h2>
             <dl className="space-y-2 text-sm">

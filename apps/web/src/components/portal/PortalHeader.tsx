@@ -1,20 +1,71 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/shell/Logo";
 import { Icon } from "@/components/shell/Icon";
 import { LocaleSwitcher } from "@/components/auth/LocaleSwitcher";
 import { PortalNav } from "@/components/portal/PortalNav";
-import { usePortalAuth } from "@/lib/portal-auth";
+import { updateProfileLocale, usePortalAuth } from "@/lib/portal-auth";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 
 function initialOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const last = words[words.length - 1] ?? "?";
   return last.charAt(0).toUpperCase();
+}
+
+// FIX-075: "Hồ sơ" menu item label (existing key, no new i18n keys).
+function DrawerProfileLabel() {
+  const t = useTranslations("Shell.userMenu");
+  return <>{t("profile")}</>;
+}
+
+// FIX-075: language switch row (EN/VI) inside the mobile drawer.
+// Reuses the existing switch mechanics of LocaleSwitcher
+// (router.replace + profile locale write-through, FIX-054).
+function DrawerLanguageRow() {
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname() || "/portal";
+  const t = useTranslations("Common");
+  const { session } = usePortalAuth();
+  const [isPending, startTransition] = useTransition();
+
+  const switchTo = (next: string) => {
+    if (next === locale || isPending) return;
+    startTransition(() => {
+      router.replace(pathname, { locale: next });
+    });
+    if (session) {
+      void updateProfileLocale(next);
+    }
+  };
+
+  const optionClass = (active: boolean) =>
+    `rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+      active ? "bg-emerald-600 text-white" : "text-slate-600 hover:bg-slate-100"
+    }`;
+
+  return (
+    <div className="flex items-center justify-between gap-3 px-3 py-2">
+      <span className="text-sm text-slate-700">{t("language")}</span>
+      <div
+        role="group"
+        aria-label={t("switchLanguage")}
+        className="flex items-center gap-1 rounded-lg border border-slate-200 p-0.5"
+      >
+        <button type="button" onClick={() => switchTo("en")} aria-pressed={locale === "en"} className={optionClass(locale === "en")}>
+          EN
+        </button>
+        <button type="button" onClick={() => switchTo("vi")} aria-pressed={locale === "vi"} className={optionClass(locale === "vi")}>
+          VI
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function PortalHeader() {
@@ -39,6 +90,8 @@ export function PortalHeader() {
   const userName = session?.client?.name ?? "";
   const userEmail = session?.client?.email ?? "";
   const hasContext = Boolean(clientCompany || agencyName);
+  // FIX-075 Mẫu D: customer context block at the top of the mobile drawer.
+  const customerName = clientCompany || agencyName || userName || "";
 
   // FIX-070: the dropdown renders through a portal with fixed
   // positioning (same approach as the shared ActionMenu, FIX-020).
@@ -144,6 +197,7 @@ export function PortalHeader() {
 
   const handleSignOut = async () => {
     setDropdownOpen(false);
+    setMobileOpen(false);
     const ok = await confirm(t("header.signOutConfirmMessage"), {
       title: t("header.signOutConfirmTitle"),
       confirmLabel: t("header.signOut"),
@@ -158,9 +212,11 @@ export function PortalHeader() {
   const isOverview = pathname === "/portal" || pathname === "/portal/";
   const isInvoices = pathname === "/portal/invoices" || pathname.startsWith("/portal/invoices/");
 
+  // FIX-075 Mẫu D: drawer nav items carry a per-item icon; active state
+  // is an emerald-50 pill (bg-emerald-50 text-emerald-800).
   const mobileItemClass = (active: boolean) =>
-    `block w-full rounded-lg px-3 py-2 text-center text-sm font-medium transition-colors ${
-      active ? "bg-emerald-100 text-emerald-800" : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+    `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+      active ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
     }`;
 
   if (!session) {
@@ -245,9 +301,13 @@ export function PortalHeader() {
             <Icon name="menu" className="h-5 w-5" />
           </button>
 
-          <LocaleSwitcher />
+          {/* FIX-075: on mobile the header keeps only logo + hamburger;
+              language switching + account live inside the drawer. */}
+          <span className="hidden lg:inline-flex">
+            <LocaleSwitcher />
+          </span>
 
-          <div ref={avatarRootRef} className="relative">
+          <div ref={avatarRootRef} className="relative hidden lg:block">
             <button
               ref={avatarButtonRef}
               type="button"
@@ -327,14 +387,22 @@ export function PortalHeader() {
         </div>
       </div>
 
-      {/* FIX-073: mobile drawer slides in from the left over a backdrop,
-          never in document flow; page content does not shift. */}
+      {/* FIX-073 + FIX-075 Mẫu D: mobile drawer slides in from the left
+          over a backdrop, never in document flow; page content does not
+          shift. Top block = emerald-600 customer context (avatar +
+          customer name, white text); nav items carry icons; active is an
+          emerald-50 pill. Account block (avatar + name + email),
+          Hồ sơ → /portal/account, EN/VI language row and a danger
+          Đăng xuất button sit at the bottom inside the drawer.
+          Close on: picking an item · clicking backdrop · re-clicking
+          hamburger · Escape. 280px wide, 280ms slide, slate-900/50
+          backdrop. Sign-out still goes through the shared ConfirmDialog. */}
       {mobileOpen &&
         createPortal(
           <>
             <div
               aria-hidden="true"
-              className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-200 ease-out lg:hidden ${
+              className={`fixed inset-0 z-40 bg-slate-900/50 transition-opacity duration-[280ms] ease-out lg:hidden ${
                 drawerEntered ? "opacity-100" : "opacity-0"
               }`}
               onClick={() => setMobileOpen(false)}
@@ -344,24 +412,75 @@ export function PortalHeader() {
               role="dialog"
               aria-modal="true"
               aria-label={t("header.openMenu")}
-              className={`fixed left-0 top-0 z-50 flex h-full w-[280px] max-w-[calc(100vw-3rem)] flex-col gap-1 overflow-y-auto border-r border-emerald-100 bg-white/80 p-3 shadow-xl backdrop-blur-xl transition-transform duration-200 ease-out lg:hidden ${
+              className={`fixed left-0 top-0 z-50 flex h-full w-[280px] max-w-[calc(100vw-3rem)] flex-col overflow-y-auto bg-white shadow-xl transition-transform duration-[280ms] ease-out lg:hidden ${
                 drawerEntered ? "translate-x-0" : "-translate-x-full"
               }`}
             >
-              <Link
-                href="/portal"
-                onClick={() => setMobileOpen(false)}
-                className={mobileItemClass(isOverview)}
-              >
-                {t("nav.overview")}
-              </Link>
-              <Link
-                href="/portal/invoices"
-                onClick={() => setMobileOpen(false)}
-                className={mobileItemClass(isInvoices)}
-              >
-                {t("nav.invoices")}
-              </Link>
+              {/* Customer context block */}
+              <div className="flex shrink-0 items-center gap-3 bg-emerald-600 px-4 py-4 text-white">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold text-white"
+                >
+                  {initialOf(customerName || "?")}
+                </span>
+                <p className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+                  {customerName || t("brand")}
+                </p>
+              </div>
+
+              {/* Navigation */}
+              <nav className="flex flex-col gap-1 px-2 py-3">
+                <Link
+                  href="/portal"
+                  onClick={() => setMobileOpen(false)}
+                  className={mobileItemClass(isOverview)}
+                >
+                  <Icon name="layout-dashboard" className="h-4 w-4 shrink-0" />
+                  {t("nav.overview")}
+                </Link>
+                <Link
+                  href="/portal/invoices"
+                  onClick={() => setMobileOpen(false)}
+                  className={mobileItemClass(isInvoices)}
+                >
+                  <Icon name="receipt" className="h-4 w-4 shrink-0" />
+                  {t("nav.invoices")}
+                </Link>
+              </nav>
+
+              {/* Account block */}
+              <div className="mt-auto flex flex-col gap-1 border-t border-slate-100 px-2 py-3">
+                <div className="flex items-center gap-3 px-3 py-2">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white"
+                  >
+                    {initialOf(userName || "?")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">{userName}</p>
+                    <p className="truncate text-xs text-slate-500">{userEmail}</p>
+                  </div>
+                </div>
+                <Link
+                  href="/portal/account"
+                  onClick={() => setMobileOpen(false)}
+                  className={mobileItemClass(pathname === "/portal/account" || pathname.startsWith("/portal/account/"))}
+                >
+                  <Icon name="user" className="h-4 w-4 shrink-0" />
+                  <DrawerProfileLabel />
+                </Link>
+                <DrawerLanguageRow />
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100"
+                >
+                  <Icon name="log-out" className="h-4 w-4 shrink-0" />
+                  {t("header.signOut")}
+                </button>
+              </div>
             </div>
           </>,
           document.body,
