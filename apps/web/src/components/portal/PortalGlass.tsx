@@ -7,9 +7,12 @@ export function PortalGlassCard({ className = "", children }: { className?: stri
   return <div className={`${portalGlassClass} ${className}`}>{children}</div>;
 }
 
+// FIX-074: on phone widths the ring sits on its own full-width row,
+// enlarged to nearly the full frame (max ~360px, number scales up);
+// from `sm` up it keeps its regular size. Progress uses emerald-600.
 export function PortalProgressRing({
   value,
-  className = "h-24 w-24 sm:h-32 sm:w-32",
+  className = "w-full max-w-[360px] aspect-square sm:aspect-auto sm:h-32 sm:w-32 sm:max-w-none",
 }: {
   value: number;
   className?: string;
@@ -36,7 +39,7 @@ export function PortalProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-2xl font-bold tracking-tight text-emerald-700 sm:text-3xl">{percent}%</span>
+        <span className="text-4xl font-bold tracking-tight text-emerald-700 sm:text-3xl">{percent}%</span>
       </div>
     </div>
   );

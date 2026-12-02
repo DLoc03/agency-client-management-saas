@@ -148,7 +148,7 @@ export default function PortalDashboardPage() {
               </div>
             </PortalGlassCard>
 
-            <PortalGlassCard className="flex min-w-0 items-center justify-between gap-5 p-6 sm:p-7">
+            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</p>
                 <p className="mt-2 text-sm text-slate-600">{tp("tasksDone", { done: doneTasks, total: totalTasks })}</p>
