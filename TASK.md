@@ -1,6 +1,19 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-072 — /portal khách không bị đá sang login + menu mobile nổi không đẩy nội dung
+- Assignee: Frontend (phiên FIX-072, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-072-portal-landing-access · PR: —
+- Blocked by: —
+- Nguồn: nghiệm thu FE-034 (PR #171 đã merge) PO phát hiện 2 lỗi: (1) khách chưa đăng nhập vào `/portal` thấy landing NHÁY một thoáng rồi bị đẩy sang trang login; (2) menu hamburger mobile mở dạng panel trong luồng trang, đẩy toàn bộ nội dung bên dưới xuống, PO yêu cầu panel NỔI phủ nội dung.
+- **Nguyên nhân Phần 1 (đã xác định trong code, sửa đúng chỗ):** `apps/web/src/app/[locale]/portal/page.tsx` còn một **guard cấp trang** tồn tại từ trước FE-034 (quanh dòng 88): `if (!isLoading && !session) router.replace("/portal/login");` — FE-034 đã thêm nhánh render `!session → <PortalLanding/>` + miễn trừ `/portal` ở `PortalAuthProvider` (FIX-064) và middleware, nhưng guard riêng của trang này vẫn chạy và đá khách đi ngay sau khi landing vừa hiện (đúng triệu chứng "nháy rồi chuyển"). FIX-072 **xoá/vo hiệu hoá redirect này cho trang gốc `/portal`** (trang này GIỜ LÀ trang công khai: có phiên → Tổng quan, không phiên → landing); việc bảo vệ các trang con đã có middleware + provider guard + guard riêng của từng trang con lo — KHÔNG đụng guard account/projects/invoices; `router.replace(...)` trong `PortalHeader` là của nút Đăng xuất (không phải redirect khách chưa đăng nhập) — giữ nguyên; RIÊNG đích đến sau Đăng xuất theo nghiệm thu FIX-072 Phần (b): `router.replace("/portal")` về landing. Giữ nguyên hành vi đã đạt: đã đăng nhập `/portal` → Tổng quan ngay; token chết ở trang con → về login (FIX-064/069).
+- **Phạm vi Phần 2:** khối menu mobile (Tổng quan / Hoá đơn) trong `PortalHeader.tsx` đổi từ panel trong luồng sang **panel nổi**: `createPortal(..., document.body)` + `position: fixed` ngay dưới header, bám mẫu dropdown avatar FIX-070 (nổi trên nội dung, nền kính `bg-white/80 backdrop-blur-xl`, bóng đổ, bo góc `rounded-xl` đồng bộ), bề rộng gọn trong khung nhìn (`w-64 max-w-[calc(100vw-1rem)]`, kẹp `right` trong viewport), mở/đóng KHÔNG làm nội dung trang dịch chuyển (vị trí cuộn + toạ độ khối nội dung đầu tiên không đổi — kiểm chứng). Đóng khi: chọn một mục, bấm ra ngoài (mousedown ngoài cả nút hamburger lẫn panel), hoặc bấm lại nút hamburger (+ Escape); định vị lại khi scroll (capture) + resize; mục active vẫn tô nổi `bg-emerald-100 text-emerald-800`; `lg:hidden`, trạng thái desktop pill neo giữa không đổi; áp dụng cùng khối menu cho cả hai trạng thái header nếu dùng chung.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS; parse JSON thật `messages/en.json` + `messages/vi.json` + parity en == vi (1100 key không đổi, không thêm khoá i18n); quét khoá i18n NONE missing; byte-check TASK.md/CHANGELOG.md (UTF-8 hợp lệ, không U+FFFD, marker double-encoding không tăng); trình duyệt thật prod: (a) profile sạch không cookie `/portal` landing hiện + Ở YÊN ≥5s không chuyển login cả /vi + /en; (b) đăng nhập client@demo.test/password → Tổng quan; đăng xuất → về landing; (c) chưa đăng nhập mở `/portal/invoices` → về login như cũ; (d) mobile 375px mở hamburger → panel nổi phủ nội dung, nội dung KHÔNG dịch chuyển, chọn mục điều hướng đúng, bấm ngoài panel đóng.
+- Không đổi API/backend; không thêm dependency; không đụng guard các trang con khác.
+- Handoff: Muse rà soát branch trước; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS. KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
+
+---
+
 ## FE-034 — Portal Landing Page công khai (Mẫu 1 "Chia đôi")
 - Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-034-portal-landing
