@@ -1,6 +1,19 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-079 — Thang khoảng cách §16 v2 (tách ngang/dọc, siết mobile, cụm header chi tiết)
+- Assignee: Frontend (phiên FIX-079, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-079-portal-spacing-v2 · PR: —
+- Blocked by: —
+- Nguồn: PR #175 (FIX-075–078) đã merge; PO nghiệm thu bằng mắt chưa đạt hoàn toàn phần khoảng cách; PO chốt thang v2 (2026-12-02): (1) mobile vẫn thưa; (2) §16 v1 dùng một số 24px mọi chiều, gutter ngang giữa các card kề nhau phải khác và nhỏ hơn nhịp dọc; (3) cụm header → nút Back → khối tiêu đề đang cách kiểu section, phải gần hơn.
+- **Thang §16 v2 (PO chốt):** nhịp dọc giữa các section desktop **24px** / mobile **16px**; gutter ngang giữa các card kề nhau (tách riêng, khác + nhỏ hơn nhịp dọc) desktop **16px** / mobile **12px**; padding trong card desktop **24px** / mobile **16px**; cụm đầu trang chi tiết header → nút Back **16px** · nút Back → khối tiêu đề **12px** · trong khối tiêu đề (tiêu đề → mô tả → hàng meta) **4–8px**; khoảng cách giữa các hàng/dòng trong một card **12px**; bám lưới Tailwind 4/8, không số lẻ tự chế. **Sửa §16 tại chỗ** (không tạo section mới, không viết lại section khác), ghi "v2, PO chốt 2026-12-02 sau nghiệm thu PR #175".
+- **Áp thang v2 các trang Portal đã chạm đợt UI 2:** `apps/web/src/app/[locale]/portal/page.tsx` (Tổng quan); `apps/web/src/app/[locale]/portal/projects/[projectId]/page.tsx` (chi tiết dự án: cụm header → Back 16 → tiêu đề 12; hàng 4 thẻ thống kê gutter ngang 16/12; nhịp dọc section 24/16); `apps/web/src/app/[locale]/portal/invoices/page.tsx` + `apps/web/src/app/[locale]/portal/invoices/[id]/page.tsx` (nhịp dọc 24/16, gutter ngang 16/12, padding card 24/16; trang detail cụm Back → tiêu đề 12); skeleton khớp cấu trúc + khoảng cách mới §9.
+- **Cấm:** không đổi màu/viền/typography/nội dung — chỉ khoảng cách (margin/gap/padding/space); không đụng PortalHeader; không đổi hành vi FIX-072 (landing khách) / FIX-073-075 (Drawer) / FIX-076 (tab phẳng) / FIX-077 (vòng Progress); không đụng backend/API/middleware; không thêm dependency; không thêm/đổi khoá i18n.
+- Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS (53/53, 7 files); parity en == vi không đổi; không đổi khoá i18n; byte-check TASK/CHANGELOG/UI_GUIDELINES (UTF-8, không U+FFFD, số marker không tăng baseline 4/1/0, tránh viết hoa sai chính tả); `grep -c "^## FIX-079" TASK.md` == 1; **trình duyệt thật (prod build + API seed) đo px THẬT bảng số đo 1440px + 375px** cho chi tiết dự án (header→Back 16, Back→tiêu đề 12, gutter hàng 4 thẻ 16/12, nhịp dọc section 24/16) + Tổng quan + Hoá đơn list/detail (nhịp dọc 24/16, gutter ngang 16/12, padding card 24/16); **merge thử vào main hiện tại 0 conflict**. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự merge; commit + lệnh push cho PO; task giữ IN_PROGRESS.
+- Handoff: PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS.
+
+---
+
 ## FIX-075 — Drawer mobile Portal: Mẫu D (khối ngữ cảnh khách hàng + hồ sơ trong Drawer)
 - Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-075-078-portal-ui-batch · PR: —

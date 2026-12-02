@@ -69,9 +69,9 @@ function DetailSkeleton() {
   // FIX-074 §9: geometric twin of the new flat structure — flat header
   // + independent white cards on slate-50, no nested cards, no tints.
   return (
-    <div aria-hidden className="space-y-6">
+    <div aria-hidden className="space-y-4 sm:space-y-6">
       <Skeleton className="h-4 w-28" />
-      <div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1 space-y-3">
           <Skeleton className="h-8 w-2/3 max-w-full" />
           <Skeleton className="h-4 w-full" />
@@ -86,7 +86,7 @@ function DetailSkeleton() {
           <Skeleton className="h-3 w-16" />
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className={`${portalCardClass} p-4 sm:p-6`}>
             <Skeleton className="h-3 w-16" />
@@ -316,31 +316,31 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <main className="w-full flex-1 bg-slate-50">
-      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-14 pt-4 sm:px-6 sm:pt-4 lg:px-8">
       <Link href="/portal" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
         <Icon name="chevron-left" className="h-4 w-4" />
         {tp("back")}
       </Link>
 
       {loadError ? (
-        <p className="mt-6 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-xl">{tp("loadError")}</p>
+        <p className="mt-3 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-xl">{tp("loadError")}</p>
       ) : showSkeleton ? (
-        <div className="mt-6"><DetailSkeleton /></div>
+        <div className="mt-2"><DetailSkeleton /></div>
       ) : !project ? (
         <div className="min-h-[60vh]" />
       ) : (
-        <div className="mt-6 space-y-6">
+        <div className="mt-2 space-y-4 sm:space-y-6">
           {/* FIX-074: header (title + progress ring + stats) is flat, no
               parent card; on mobile the ring drops to its own full-width
               row, enlarged. */}
           <section className="min-w-0">
-            <div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 flex-1">
                 <h1 className="min-w-0 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{project.name}</h1>
                 {project.description && (
-                  <p className="mt-3 whitespace-pre-line text-sm text-slate-500">{project.description}</p>
+                  <p className="mt-2 whitespace-pre-line text-sm text-slate-500">{project.description}</p>
                 )}
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                   {project.start_date && <span>{tProject("startDate")}: {project.start_date.slice(0, 10)}</span>}
                   {project.due_date && <span>{tProject("dueDate")}: {project.due_date.slice(0, 10)}</span>}
                 </div>
@@ -353,7 +353,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
           </section>
 
           {/* FIX-074: stat cells are independent white cards, no parent. */}
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
             <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{tProject("milestones")}</p>
               <p className="mt-1 text-lg font-semibold text-emerald-700">{doneMilestones}/{milestones.length}</p>
@@ -391,7 +391,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                       ? "border-emerald-500 bg-white"
                       : "border-slate-300 bg-white";
                   return (
-                    <li key={m.id} className="flex min-w-0 gap-3 py-4">
+                    <li key={m.id} className="flex min-w-0 gap-3 py-3">
                       <span className={`mt-1 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${dotClass}`}>
                         {done && <Icon name="check" className="h-3 w-3 text-white" />}
                       </span>
@@ -553,7 +553,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
               ) : (
                 <ul className="divide-y divide-slate-100 border-t border-slate-100">
                   {approvals.map((a) => (
-                    <li key={a.id} className="min-w-0 py-4">
+                    <li key={a.id} className="min-w-0 py-3">
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
                         <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`approvalStatuses.${a.status}`)}</span>

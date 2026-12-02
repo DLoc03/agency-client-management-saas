@@ -102,18 +102,19 @@ Tài liệu ràng buộc cho mọi công việc Frontend của dự án, theo DE
 - Nút Back trong các trang chi tiết chỉ là **nút dạng chữ** (text button): icon chevron-left + nhãn, không viền, không nền hộp, hover đổi màu chữ. Áp dụng toàn hệ thống cho mọi màn hình chi tiết.
 
 
-## 16. Khoảng cách (spacing scale) (FIX-078, PO chốt 2026-12-02)
+## 16. Khoảng cách (spacing scale) (FIX-078 v1 → FIX-079 v2, PO chốt 2026-12-02 sau nghiệm thu PR #175)
 
 - Thang bám Tailwind, đơn vị 4/8, KHÔNG số lẻ tự chế (không `m-[13px]`, `gap-[7px]`, số không nằm trên lưới 4px, giá trị ngoài thang Tailwind...). Dùng đúng nấc quy định ở §16; trường hợp khác chọn nấc Tailwind gần nhất trên lưới 4/8.
-- Khoảng cách giữa các **section chính**: `gap-6` (24px).
-- Khoảng cách giữa các **card xếp chồng**: `gap-6` (24px).
-- **Padding trong card**: `p-6` (24px) desktop, `p-4` (16px) mobile.
-- Các **hàng nội dung trong card**: cách nhau `gap-3`–`gap-4` (12–16px).
-- Khoảng cách **tiêu đề section → nội dung**: `mb-4` (16px).
-- **Phạm vi đợt FIX-078:** áp dụng ngay trên các trang Portal trong đợt này — chi tiết dự án Portal (hero → hàng số liệu → Milestones → Tasks → khu vực tab), Tổng quan, danh sách + chi tiết hoá đơn Portal. **Không có nghĩa là đã áp dụng toàn hệ thống**: bề mặt nội bộ + Super Admin và các trang Portal khác sẽ được áp dụng trong đợt riêng sau; đợt này không phủ hết.
-- §16 chỉ quy định khoảng cách; không đổi màu, viền, kiểu nút, và **không phá các quy ước hiện có**, nhất là:
+- **v2, PO chốt 2026-12-02 sau nghiệm thu PR #175** — tách bạch gutter ngang khỏi nhịp dọc (không còn một số cho mọi chiều):
+  - **Nhịp dọc giữa các section** (các khối chính xếp chồng; khoảng cách giữa các card xếp chồng): desktop **24px** (`gap-6` / `space-y-6` / `mb-6`), mobile **16px** (`gap-4` / `space-y-4` / `mb-4`).
+  - **Gutter ngang giữa các card kề nhau** (tách riêng khỏi chiều dọc; KHÁC và nhỏ hơn nhịp dọc): desktop **16px** (`gap-4`), mobile **12px** (`gap-3`).
+  - **Padding trong card**: desktop **24px** (`p-6`), mobile **16px** (`p-4`).
+  - **Cụm đầu trang chi tiết**: header → nút Back **16px** (`mb-4`); nút Back → khối tiêu đề **12px** (`mb-3`); trong khối tiêu đề (tiêu đề → mô tả → hàng meta) **4–8px** (`gap-1`–`gap-2` / `mt-1` / `mt-2`); nút Back giữ quy ước §15.
+  - **Khoảng cách giữa các hàng/dòng trong một card**: **12px** (`gap-3`; dòng phẳng chia `divide-y` giữ `py` đều).
+- **Phạm vi đợt FIX-079:** áp dụng thang v2 trên các trang Portal đã chạm đợt UI 2 — Tổng quan (`portal/page.tsx`), chi tiết dự án Portal (`portal/projects/[projectId]/page.tsx`, gồm cụm header → Back → tiêu đề + hàng thẻ thống kê + skeleton), danh sách + chi tiết hoá đơn Portal (`portal/invoices/page.tsx`, `portal/invoices/[id]/page.tsx`, gồm cụm Back → tiêu đề + skeleton). **Không có nghĩa là đã áp dụng toàn hệ thống**: bề mặt nội bộ + Super Admin và các trang Portal khác vẫn theo đợt riêng; FIX-079 chỉ thang khoảng cách, không phủ hết. Đợt FIX-078 trước đó chỉ là v1, được thay thế bằng v2 này.
+- §16 chỉ quy định khoảng cách; **không đổi màu, viền, typography, nội dung**, không đụng `PortalHeader`, không phá các quy ước hiện có, nhất là:
   - §2: trên mobile, nút full-width phải căn giữa nhãn (`text-center`/`justify-center`); tự kiểm ít nhất 3 bề rộng.
-  - §9: skeleton là bản sao hình học của nội dung thật (cùng khung/độ cao/vị trí avatar/chip), số skeleton cố định, chỉ hiện sau ~200ms, giữ tối thiểu ~300–400ms, `prefers-reduced-motion`, trang chi tiết cũng có skeleton đúng hình khối.
+  - §9: skeleton là bản sao hình học của nội dung thật (cùng khung/độ cao/vị trí avatar/chip), số skeleton cố định, chỉ hiện sau ~200ms, giữ tối thiểu ~300–400ms, `prefers-reduced-motion`, trang chi tiết cũng có skeleton đúng hình khối; skeleton khớp khoảng cách mới.
   - §11: nút chính + nút hành động luôn **icon dẫn đầu** từ bộ dùng chung `components/shell/Icon.tsx`, không thay nhãn (trừ icon-only đã quy ước), không đổi kích thước giữa trạng thái; **nút gửi bình luận/tin nhắn dùng icon send**; miễn trừ tab, phân trang, menu, dòng/card bấm toàn bộ, nút Huỷ/Đóng trong form/modal.
   - §12: nội dung người dùng tạo luôn kèm **tên + avatar** người thực hiện; luồng trao đổi hai phía dùng hai tông nền mềm khác nhau, khối nền mềm thay viền lồng; **phản hồi phê duyệt là khối riêng** (avatar + tên + thời gian + nội dung + icon Reply); dropzone viền dashed + trạng thái kéo + click chọn + hiện tên file + icon theo định dạng; **một khối dữ liệu = một cấp viền** (§3).
   - §15: nút **Back dạng chữ** — icon chevron-left + nhãn, không viền, không nền hộp, hover đổi màu chữ.
