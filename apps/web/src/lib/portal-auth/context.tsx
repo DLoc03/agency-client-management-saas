@@ -136,29 +136,6 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // FIX-064: dead-session recovery at the provider level. When the
-  // bootstrap ends without a session while the user stands on a
-  // protected Portal page, send them to the login page — the staff
-  // surface gets the same result from its per-page guards, and the
-  // Portal invoices page has no guard of its own. The BFF proxy
-  // clears the dead portal_token cookie when the bootstrap /me
-  // answers 401, so by the time this fires the middleware no longer
-  // bounces /portal/login back to /portal (the blank-shell trap:
-  // layout + a page rendering null). Auth pages are exempt — a
-  // signed-out visitor must be able to stay on them. (The auth-path
-  // list mirrors FIX-063's isPortalAuthPath; dedup when both land.)
-  useEffect(() => {
-    if (isLoading || session) return;
-    const onAuthPage = PORTAL_AUTH_PATHS.some(
-      (base) => pathname === base || pathname.startsWith(`${base}/`)
-    );
-    if (onAuthPage) return;
-    // FE-034: the Portal landing page at /portal is public — do not
-    // bounce a session-less visitor to login from the root path.
-    if (pathname === "/portal" || pathname === "/portal/") return;
-    router.replace("/portal/login");
-  }, [isLoading, session, pathname, router]);
-
   const login = useCallback(
     async (req: PortalLoginRequest): Promise<PortalLoginResult> => {
       try {
@@ -213,6 +190,39 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     }
     setSession(null);
   }, []);
+
+  // FIX-064: dead-session recovery at the provider level. When the
+  // bootstrap ends without a session while the user stands on a
+  // protected Portal page, send them to the login page — the staff
+  // surface gets the same result from its per-page guards, and the
+  // Portal invoices page has no guard of its own. The BFF proxy
+  // clears the dead portal_token cookie when the bootstrap /me
+  // answers 401; we ALSO await logout() (BFF logout, idempotent)
+  // before navigating so middleware no longer bounces /portal/login
+  // back to public /portal via `isPortalAuthOnly && isPortalAuthenticated`
+  // — previously the now-removed /portal page-level guard was the
+  // backstop for that bounce (FIX-064 preserved by FIX-072; /portal
+  // root itself stays public). Auth pages are exempt — a signed-out
+  // visitor must be able to stay on them. (The auth-path list mirrors
+  // FIX-063's isPortalAuthPath; dedup when both land.)
+  useEffect(() => {
+    if (isLoading || session) return;
+    const onAuthPage = PORTAL_AUTH_PATHS.some(
+      (base) => pathname === base || pathname.startsWith(`${base}/`)
+    );
+    if (onAuthPage) return;
+    // FE-034: the Portal landing page at /portal is public — do not
+    // bounce a session-less visitor to login from the root path.
+    if (pathname === "/portal" || pathname === "/portal/") return;
+    void (async () => {
+      await logout();
+      // Full reload: middleware must read the portal_token cookie
+      // already cleared by the BFF logout — an in-app replace can
+      // race `isPortalAuthOnly && isPortalAuthenticated` bouncing
+      // /portal/login back to public /portal (FIX-064 preserved).
+      window.location.replace(`/${locale}/portal/login`);
+    })();
+  }, [isLoading, session, pathname, router, logout, locale]);
 
   // FIX-069: dead-session recovery for 401s that arrive AFTER the
   // bootstrap — e.g. the token was revoked because the client changed

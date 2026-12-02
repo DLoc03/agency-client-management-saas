@@ -2,7 +2,6 @@
 
 import { usePortalAuth } from "@/lib/portal-auth";
 import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -74,7 +73,6 @@ function DashboardSkeleton() {
 
 export default function PortalDashboardPage() {
   const { session, isLoading } = usePortalAuth();
-  const router = useRouter();
   const t = useTranslations("Portal");
   const tp = useTranslations("Portal.projects");
   const ts = useTranslations("Projects");
@@ -84,10 +82,11 @@ export default function PortalDashboardPage() {
   const [loading, setLoading] = useState(true);
   const showSkeleton = useDelayedSkeleton(loading && !data && !error);
 
-  useEffect(() => {
-    if (!isLoading && !session) router.replace("/portal/login");
-  }, [isLoading, session, router]);
-
+  // FIX-072: no page-level guard here. `/portal` is public (FE-034):
+  // no session → <PortalLanding/>, session → overview. A previous
+  // `router.replace("/portal/login")` for session-less visitors
+  // briefly rendered the landing then kicked guests to login;
+  // protection for sub-pages stays with middleware + PortalAuthProvider.
   useEffect(() => {
     if (!session) return;
     let cancelled = false;
