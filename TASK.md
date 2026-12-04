@@ -135,9 +135,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-035 — Lát 3 Portal (frontend): nút tải PDF + chip lọc hoá đơn + tìm kiếm dự án
-- Assignee: Frontend (phiên FE, PO giao) · Level: L1 · Status: TODO
+- Assignee: Frontend (phiên FE, PO giao) · Level: L1 · Status: IN_PROGRESS
 - Branch: fe/FE-035-portal-slice3 · PR: —
-- Blocked by: QA-013
+- Blocked by: —
+- Progress: BE-019 đã merge lên `main` (PR #174); làm 3 mục trên bề mặt Portal: (1) nút Download PDF đầy đủ ở chi tiết + nút icon tải nhanh ở từng hàng danh sách (chỉ hoá đơn đã phát hành), BFF `GET /api/portal/invoices/{id}/pdf` proxy nhị phân giữ `Content-Disposition`, lỗi bản địa hoá tại chỗ; (2) hàng chip All · Unpaid · Overdue · Paid gọi `?status=` (Unpaid = stored `sent`, gồm overdue suy ra), đổi lọc tải lại danh sách; (3) ô tìm kiếm dự án ở Tổng quan lọc phía FE theo tên, không phân biệt dấu (helper FIX-068), trạng thái rỗng + nút xoá lọc. i18n EN+VI trong namespace `Portal`.
 - Phạm vi: (1) Nút Download PDF (icon download, dạng nút đầy đủ) ở trang chi tiết hoá đơn Portal + nút icon tải nhanh ở từng hàng danh sách hoá đơn — chỉ hiện với hoá đơn đã phát hành (`sent`/`overdue`/`paid`); file đi qua BFF Portal giữ nguyên `Content-Disposition`. (2) Hàng chip lọc phía trên danh sách hoá đơn Portal: All · Unpaid · Overdue · Paid, gọi `GET /portal/invoices?status=`; đổi lọc về trang 1 (pattern phân trang chuẩn), khung/skeleton giữ nguyên §9. (3) Ô tìm kiếm phía trên mục Projects ở dashboard Portal: lọc theo tên dự án phía FE trên payload sẵn có, không phân biệt dấu tiếng Việt (helper chuẩn hoá như FIX-068), có trạng thái rỗng rõ ràng khi không khớp. i18n EN+VI đầy đủ cho mọi chuỗi mới.
 - Acceptance Criteria: tsc `--noEmit` PASS; `next build` PASS; `vitest run` PASS; parity en == vi (mọi khoá mới có đủ hai ngôn ngữ); quét i18n NONE missing; byte-check TASK/CHANGELOG; trình duyệt thật prod: khách tải PDF từ chi tiết + từ danh sách và mở được file đúng số hoá đơn; chip lọc đổi danh sách đúng trạng thái (kể cả Overdue suy ra nằm trong Unpaid); tìm kiếm dự án lọc ngay khi gõ, không khớp thì hiện trạng thái rỗng; không hồi quy các luồng Portal đã chốt (landing công khai, Drawer Mẫu D khi đợt UI gộp làm, đăng nhập/đăng xuất).
 

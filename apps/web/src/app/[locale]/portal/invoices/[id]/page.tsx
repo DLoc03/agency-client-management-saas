@@ -9,6 +9,10 @@ import { useTranslations, useLocale } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { statusBadgeClass } from "@/lib/status-colors";
 import { formatMoney } from "@/lib/currency";
+import {
+  downloadPortalInvoicePdf,
+  isInvoiceDownloadable,
+} from "@/lib/portal-invoices/pdf";
 
 export default function PortalInvoiceDetailPage() {
   const params = useParams();
@@ -46,6 +50,8 @@ export default function PortalInvoiceDetailPage() {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [pdfError, setPdfError] = useState(false);
 
   const fmtMoney = (value: string | number | null | undefined) =>
     formatMoney(value, currency, locale) || "0";
@@ -81,6 +87,19 @@ export default function PortalInvoiceDetailPage() {
       cancelled = true;
     };
   }, [session, id]);
+
+  const handleDownloadPdf = async () => {
+    if (!invoice) return;
+    setPdfError(false);
+    setDownloading(true);
+    try {
+      await downloadPortalInvoicePdf(invoice.id, invoice.number);
+    } catch {
+      setPdfError(true);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   if (isLoading || loading) return null;
 
@@ -129,6 +148,25 @@ export default function PortalInvoiceDetailPage() {
             </div>
           </div>
         </div>
+
+        {isInvoiceDownloadable(invoice.status) && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              disabled={downloading}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-50"
+            >
+              <Icon name="download" className="h-4 w-4" />
+              {t("actions.downloadPdf")}
+            </button>
+            {pdfError && (
+              <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+                {t("downloadError")}
+              </p>
+            )}
+          </div>
+        )}
 
         <dl className="grid gap-2 sm:grid-cols-3 text-sm">
           <div className="col-span-3 sm:col-span-1">
