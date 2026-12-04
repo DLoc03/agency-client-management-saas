@@ -1,0 +1,81 @@
+import type { NotificationItem } from "@/lib/notifications/types";
+
+export type NotificationTranslate = (
+  key: string,
+  values?: Record<string, string>,
+) => string;
+
+function safeTaskStatus(tp: NotificationTranslate, key: string): string {
+  try {
+    return tp(`taskStatuses.${key}`);
+  } catch {
+    return key;
+  }
+}
+
+function safeFinanceStatus(tf: NotificationTranslate, key: string): string {
+  try {
+    return tf(`statuses.${key}`);
+  } catch {
+    return key;
+  }
+}
+
+export function buildNotificationContent(
+  n: NotificationItem,
+  t: NotificationTranslate,
+  tp: NotificationTranslate,
+  tf: NotificationTranslate,
+): string {
+  const d = (n.data || {}) as Record<string, unknown>;
+  const actor = String(d.actor_name ?? "");
+  const task = String(d.task_title ?? "");
+  const invoice = String(d.invoice_number ?? "");
+  const milestone = String(d.milestone_name ?? d.milestone_title ?? "");
+  const lead = String(d.lead_name ?? "");
+  const from = d.from_status
+    ? safeTaskStatus(tp, String(d.from_status))
+    : String(d.from_status ?? "");
+  const to = d.to_status
+    ? safeTaskStatus(tp, String(d.to_status))
+    : String(d.to_status ?? "");
+  const status = d.to_status
+    ? safeFinanceStatus(tf, String(d.to_status))
+    : String(d.to_status ?? "");
+  switch (n.type) {
+    case "task.assigned":
+      return t("types.task_assigned", { actor, task });
+    case "task.status_changed":
+      return t("types.task_status_changed", { actor, task, from, to });
+    case "task.commented":
+      return t("types.task_commented", { actor, task });
+    case "invoice.status_changed":
+      return t("types.invoice_status_changed", { invoice, status });
+    case "reminder.task_due":
+      return t("types.reminder_task_due", { task });
+    case "reminder.task_overdue":
+      return t("types.reminder_task_overdue", { task });
+    case "reminder.milestone_due":
+      return t("types.reminder_milestone_due", { milestone });
+    case "reminder.milestone_overdue":
+      return t("types.reminder_milestone_overdue", { milestone });
+    case "reminder.lead_followup":
+      return t("types.reminder_lead_followup", { lead });
+    case "reminder.invoice_overdue":
+      return t("types.reminder_invoice_overdue", { invoice });
+    case "portal.comment":
+      return t("types.portal_comment", {
+        actor: String((n.data || {}).actor_name ?? ""),
+        project: String((n.data || {}).project_name ?? ""),
+      });
+    case "portal.approval_response":
+      return t("types.portal_approval_response", {
+        actor: String((n.data || {}).actor_name ?? ""),
+        project: String((n.data || {}).project_name ?? ""),
+        approval: String((n.data || {}).approval_title ?? ""),
+        decision: String((n.data || {}).decision ?? ""),
+      });
+    default:
+      return n.type;
+  }
+}

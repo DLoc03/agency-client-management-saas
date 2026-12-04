@@ -22,12 +22,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-080 — Gộp khối render nội dung thông báo (chuông Topbar + trang danh sách)
-- Assignee: Frontend · Level: L1 · Status: TODO
-- Branch: — · PR: —
+- Assignee: Frontend (phiên FIX-080) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-080-notification-renderer · PR: —
 - Blocked by: —
 - Nguồn: Kế hoạch Lát 4 (DEC-037) — nợ kỹ thuật ghi nhận từ Nhóm 6: khối render nội dung thông báo (switch theo `type`) đang viết trùng ở `components/shell/NotificationBell.tsx` và trang `/notifications`.
 - Phạm vi: Trích khối render thành component/helper dùng chung, hai nơi cùng gọi; giao diện và hành vi giữ nguyên, không đổi khoá i18n (nếu buộc phải đổi thì báo PO trước).
+- Progress: Đã trích `apps/web/src/components/notifications/NotificationContent.tsx` + helper `content.ts` (12 loại, khoá i18n giữ nguyên), hai bề mặt cùng gọi; thêm test đơn vị `content.test.ts`.
 - Acceptance Criteria: tsc + build + Vitest PASS; hai bề mặt hiển thị thông báo giống hệt trước khi gộp ở cả EN và VI; parity messages giữ nguyên.
+- Handoff: Muse rà soát branch trước; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS. KHÔNG tự push / KHÔNG tự mở PR / KHÔNG tự review / KHÔNG tự merge.
 
 ---
 
