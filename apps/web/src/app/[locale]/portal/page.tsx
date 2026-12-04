@@ -9,6 +9,8 @@ import { PortalGlassCard, PortalProgressRing, portalGlassClass } from "@/compone
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { statusBadgeClass } from "@/lib/status-colors";
 import { PortalLanding } from "@/components/portal/PortalLanding";
+import { Icon } from "@/components/shell/Icon";
+import { normalizeForSearch } from "@/lib/select";
 
 interface DashboardData {
   projects: Array<{ id: number; name: string; status: string; progress_percent?: number; tasks_count?: number; tasks_done_count?: number }>;
@@ -80,6 +82,7 @@ export default function PortalDashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [projectQuery, setProjectQuery] = useState("");
   const showSkeleton = useDelayedSkeleton(loading && !data && !error);
 
   // FIX-072: no page-level guard here. `/portal` is public (FE-034):
@@ -110,6 +113,10 @@ export default function PortalDashboardPage() {
   if (!session) return <PortalLanding />;
 
   const projects = data?.projects ?? [];
+  const normalizedQuery = normalizeForSearch(projectQuery);
+  const filteredProjects = normalizedQuery
+    ? projects.filter((p) => normalizeForSearch(p.name).includes(normalizedQuery))
+    : projects;
   const overallProgress = projects.length
     ? Math.round(projects.reduce((sum, p) => sum + clampPercent(p.progress_percent), 0) / projects.length)
     : 0;
@@ -218,37 +225,63 @@ export default function PortalDashboardPage() {
                 <p className="mt-1 text-xs text-slate-600">{tp("emptyHint")}</p>
               </div>
             ) : (
-              <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {projects.map((p, i) => {
-                  const progress = clampPercent(p.progress_percent);
-                  const featured = i === 0 || i % 5 === 3;
-                  return (
-                    <Link
-                      key={p.id}
-                      href={`/portal/projects/${p.id}`}
-                      className={`${portalGlassClass} group min-w-0 p-4 sm:p-6 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
+              <>
+                <div className="mt-3">
+                  <input
+                    type="search"
+                    value={projectQuery}
+                    onChange={(e) => setProjectQuery(e.target.value)}
+                    placeholder={tp("searchPlaceholder")}
+                    aria-label={tp("searchPlaceholder")}
+                    className="h-10 w-full max-w-md rounded-xl border border-slate-200 bg-white/80 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+                  />
+                </div>
+                {filteredProjects.length === 0 ? (
+                  <div className="mt-4 rounded-2xl bg-emerald-100/60 px-5 py-10 text-center">
+                    <p className="text-sm font-medium text-slate-700">{tp("searchEmpty")}</p>
+                    <button
+                      type="button"
+                      onClick={() => setProjectQuery("")}
+                      className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50"
                     >
-                      <div className="flex min-w-0 items-start justify-between gap-3">
-                        <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>
-                        <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
-                          {ts(`statuses.${p.status}`)}
-                        </span>
-                      </div>
-                      <div className="mt-6 flex min-w-0 items-end gap-3">
-                        <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-emerald-100/70">
-                          <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
-                        </div>
-                        <span className="shrink-0 text-sm font-semibold text-emerald-700">{progress}%</span>
-                      </div>
-                      {(p.tasks_count ?? 0) > 0 && (
-                        <p className="mt-3 truncate text-xs text-slate-600">
-                          {tp("tasksDone", { done: p.tasks_done_count ?? 0, total: p.tasks_count ?? 0 })}
-                        </p>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
+                      <Icon name="x" className="h-4 w-4" />
+                      {tp("clearSearch")}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {filteredProjects.map((p, i) => {
+                      const progress = clampPercent(p.progress_percent);
+                      const featured = i === 0 || i % 5 === 3;
+                      return (
+                        <Link
+                          key={p.id}
+                          href={`/portal/projects/${p.id}`}
+                          className={`${portalGlassClass} group min-w-0 p-4 sm:p-6 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                        >
+                          <div className="flex min-w-0 items-start justify-between gap-3">
+                            <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>
+                            <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
+                              {ts(`statuses.${p.status}`)}
+                            </span>
+                          </div>
+                          <div className="mt-6 flex min-w-0 items-end gap-3">
+                            <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-emerald-100/70">
+                              <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
+                            </div>
+                            <span className="shrink-0 text-sm font-semibold text-emerald-700">{progress}%</span>
+                          </div>
+                          {(p.tasks_count ?? 0) > 0 && (
+                            <p className="mt-3 truncate text-xs text-slate-600">
+                              {tp("tasksDone", { done: p.tasks_done_count ?? 0, total: p.tasks_count ?? 0 })}
+                            </p>
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
             )}
           </PortalGlassCard>
         </div>

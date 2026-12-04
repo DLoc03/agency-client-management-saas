@@ -5,6 +5,16 @@ import { INVITATION_TOKEN_STORAGE_KEY } from "@/lib/auth/types";
 import { PORTAL_TOKEN_STORAGE_KEY } from "@/lib/portal-auth/types";
 import type { ProxyOptions } from "./proxy";
 
+export type PortalProxyOptions = ProxyOptions & {
+  /**
+   * Forward the backend response as raw bytes instead of text. Required
+   * for binary bodies (e.g. the invoice PDF) — decoding them as UTF-8
+   * would corrupt the file. When set, the backend's `Content-Disposition`
+   * is forwarded so the browser can use the server-provided filename.
+   */
+  binary?: boolean;
+};
+
 /**
  * BFF proxy for the Client Portal API (/api/v1/portal/*).
  * Reads the portal_token from the httpOnly cookie (set by the portal
@@ -14,7 +24,7 @@ import type { ProxyOptions } from "./proxy";
 export async function portalProxyToBackend(
   request: NextRequest,
   backendPath: string,
-  options?: ProxyOptions
+  options?: PortalProxyOptions
 ): Promise<NextResponse> {
   const cookieStore = await cookies();
   let token = cookieStore.get(PORTAL_TOKEN_STORAGE_KEY)?.value;
@@ -66,6 +76,22 @@ export async function portalProxyToBackend(
     // Null-body statuses must not carry a body (Node fetch throws otherwise).
     if (res.status === 204 || res.status === 205 || res.status === 304) {
       return new NextResponse(null, { status: res.status });
+    }
+    if (options?.binary) {
+      // Raw bytes: never decode a PDF (or other binary) as text. Forward
+      // the backend's Content-Disposition so the filename survives.
+      const buffer = await res.arrayBuffer();
+      const contentType =
+        res.headers.get("content-type") || "application/octet-stream";
+      const binaryHeaders: Record<string, string> = {
+        "Content-Type": contentType,
+      };
+      const disposition = res.headers.get("content-disposition");
+      if (disposition) binaryHeaders["Content-Disposition"] = disposition;
+      return new NextResponse(buffer, {
+        status: res.status,
+        headers: binaryHeaders,
+      });
     }
     const text = await res.text();
     const contentType = res.headers.get("content-type") || "application/json";

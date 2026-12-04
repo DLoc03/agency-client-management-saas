@@ -323,7 +323,10 @@
       "milestones": "Milestones",
       "noMilestones": "No milestones yet.",
       "tasks": "Tasks",
-      "noTasks": "No tasks yet."
+      "noTasks": "No tasks yet.",
+      "searchPlaceholder": "Search projects…",
+      "searchEmpty": "No matching projects",
+      "clearSearch": "Clear search"
     },
     "invoices": {
       "title": "Your invoices",
@@ -333,6 +336,18 @@
       "emptyHint": "Invoices the agency issues to you will appear here.",
       "notFound": "Invoice not found.",
       "portalPayHint": "Please transfer the exact invoice amount to the account above.",
+      "actions": {
+        "downloadPdf": "Download PDF"
+      },
+      "downloadError": "Could not download this invoice. Please try again.",
+      "filters": {
+        "label": "Filter invoices",
+        "all": "All",
+        "unpaid": "Unpaid",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "empty": "No invoices match this filter."
+      },
       "fields": {
         "amount": "Amount",
         "balanceDue": "Balance due",

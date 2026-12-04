@@ -8,6 +8,19 @@ import { useTranslations, useLocale } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { statusBadgeClass } from "@/lib/status-colors";
 import { formatMoney } from "@/lib/currency";
+import {
+  downloadPortalInvoicePdf,
+  isInvoiceDownloadable,
+} from "@/lib/portal-invoices/pdf";
+
+type InvoiceFilter = "" | "unpaid" | "overdue" | "paid";
+
+const INVOICE_FILTERS: Array<{ value: InvoiceFilter; key: string }> = [
+  { value: "", key: "filters.all" },
+  { value: "unpaid", key: "filters.unpaid" },
+  { value: "overdue", key: "filters.overdue" },
+  { value: "paid", key: "filters.paid" },
+];
 
 export default function PortalInvoicesPage() {
   const { session, isLoading } = usePortalAuth();
@@ -29,6 +42,9 @@ export default function PortalInvoicesPage() {
   }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<InvoiceFilter>("");
+  const [downloadingId, setDownloadingId] = useState<number | null>(null);
+  const [downloadError, setDownloadError] = useState(false);
 
   const fmtMoney = (value: string | number | null | undefined) =>
     formatMoney(value, "USD", locale) || "0";
@@ -47,14 +63,19 @@ export default function PortalInvoicesPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/portal/invoices?per_page=100", {
+        const params = new URLSearchParams({ per_page: "100" });
+        if (statusFilter) params.set("status", statusFilter);
+        const path = `/api/portal/invoices?${params.toString()}`;
+        const res = await fetch(path, {
           headers: { Accept: "application/json" },
         });
-        expireSessionIfUnauthorized("portal", res.status, "/api/portal/invoices?per_page=100");
+        expireSessionIfUnauthorized("portal", res.status, path);
         if (!res.ok) throw new Error("load failed");
         const body = await res.json();
-        if (!cancelled)
+        if (!cancelled) {
           setInvoices(Array.isArray(body.data) ? body.data : []);
+          setError(false);
+        }
       } catch {
         if (!cancelled) setError(true);
       } finally {
@@ -64,7 +85,19 @@ export default function PortalInvoicesPage() {
     return () => {
       cancelled = true;
     };
-  }, [session]);
+  }, [session, statusFilter]);
+
+  const handleDownload = async (invoice: { id: number; number: string }) => {
+    setDownloadError(false);
+    setDownloadingId(invoice.id);
+    try {
+      await downloadPortalInvoicePdf(invoice.id, invoice.number);
+    } catch {
+      setDownloadError(true);
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   if (isLoading || loading) return null;
 
@@ -85,6 +118,37 @@ export default function PortalInvoicesPage() {
           </div>
         </div>
 
+        <div
+          className="mt-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label={t("filters.label")}
+        >
+          {INVOICE_FILTERS.map((filter) => {
+            const active = statusFilter === filter.value;
+            return (
+              <button
+                key={filter.value || "all"}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setStatusFilter(filter.value)}
+                className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  active
+                    ? "border-emerald-600 bg-emerald-600 text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:text-emerald-700"
+                }`}
+              >
+                {t(filter.key)}
+              </button>
+            );
+          })}
+        </div>
+
+        {downloadError && (
+          <p role="alert" className="mt-4 text-sm font-medium text-red-600">
+            {t("downloadError")}
+          </p>
+        )}
+
         {error ? (
           <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {t("loadError")}
@@ -93,7 +157,7 @@ export default function PortalInvoicesPage() {
           <div className="my-10 flex flex-col items-center justify-center text-center">
             <Icon name="receipt" className="mb-4 h-12 w-12 text-emerald-600" />
             <p className="text-sm font-medium text-slate-700">
-              {t("empty")}
+              {statusFilter ? t("filters.empty") : t("empty")}
             </p>
             <p className="mt-1 max-w-md text-sm text-slate-500">
               {t("emptyHint")}
@@ -101,51 +165,71 @@ export default function PortalInvoicesPage() {
           </div>
         ) : (
           <ul className="mt-4 space-y-3">
-            {invoices.map((invoice) => (
-              <li key={invoice.id}>
-                <Link
-                  href={`/portal/invoices/${invoice.id}`}
-                  className="block rounded-xl border border-slate-200 p-4 transition hover:border-emerald-300 hover:shadow-sm"
+            {invoices.map((invoice) => {
+              const downloadable = isInvoiceDownloadable(invoice.status);
+              return (
+                <li
+                  key={invoice.id}
+                  className="flex items-stretch rounded-xl border border-slate-200 transition hover:border-emerald-300 hover:shadow-sm"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="font-medium text-slate-900">
-                        {invoice.number}
+                  <Link
+                    href={`/portal/invoices/${invoice.id}`}
+                    className="min-w-0 flex-1 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="font-medium text-slate-900">
+                          {invoice.number}
+                        </div>
+                        {invoice.project && (
+                          <p className="text-xs text-slate-500 truncate max-w-[200px]">
+                            {invoice.project.name}
+                          </p>
+                        )}
                       </div>
-                      {invoice.project && (
-                        <p className="text-xs text-slate-500 truncate max-w-[200px]">
-                          {invoice.project.name}
-                        </p>
-                      )}
+                      <div className="flex items-end gap-2">
+                        <div className="text-right">
+                          <div className="font-semibold text-slate-900">
+                            {fmtMoney(invoice.total)}
+                          </div>
+                          <div className="text-xs text-slate-500">
+                            {t("fields.balanceDue")}: {fmtMoney(invoice.balance_due)}
+                          </div>
+                        </div>
+                        <span
+                          className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                        >
+                          {t(`statuses.${invoice.status}`)}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-end gap-2">
-                      <div className="text-right">
-                        <div className="font-semibold text-slate-900">
-                          {fmtMoney(invoice.total)}
-                        </div>
-                        <div className="text-xs text-slate-500">
-                          {t("fields.balanceDue")}: {fmtMoney(invoice.balance_due)}
-                        </div>
-                      </div>
-                      <span
-                        className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                    <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                      <span>{t("fields.dueDate")}: {fmtDate(invoice.due_date)}</span>
+                      <span>
+                        {t("fields.balanceDue")}:{" "}
+                        <span className="font-semibold text-slate-900">
+                          {fmtMoney(invoice.balance_due)}
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                  {downloadable && (
+                    <div className="flex items-center pr-3">
+                      <button
+                        type="button"
+                        onClick={() => handleDownload(invoice)}
+                        disabled={downloadingId === invoice.id}
+                        aria-label={t("actions.downloadPdf")}
+                        title={t("actions.downloadPdf")}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-emerald-300 hover:text-emerald-700 disabled:opacity-50"
                       >
-                        {t(`statuses.${invoice.status}`)}
-                      </span>
+                        <Icon name="download" className="h-4 w-4" />
+                      </button>
                     </div>
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                    <span>{t("fields.dueDate")}: {fmtDate(invoice.due_date)}</span>
-                    <span>
-                      {t("fields.balanceDue")}:{" "}
-                      <span className="font-semibold text-slate-900">
-                        {fmtMoney(invoice.balance_due)}
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

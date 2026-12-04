@@ -323,7 +323,10 @@
       "milestones": "Cột mốc",
       "noMilestones": "Chưa có cột mốc nào.",
       "tasks": "Công việc",
-      "noTasks": "Chưa có công việc nào."
+      "noTasks": "Chưa có công việc nào.",
+      "searchPlaceholder": "Tìm kiếm dự án…",
+      "searchEmpty": "Không tìm thấy dự án nào",
+      "clearSearch": "Xoá bộ lọc"
     },
     "invoices": {
       "title": "Hoá đơn của bạn",
@@ -333,6 +336,18 @@
       "emptyHint": "Các hoá đơn agency phát hành cho bạn sẽ hiện ở đây.",
       "notFound": "Không tìm thấy hoá đơn.",
       "portalPayHint": "Vui lòng chuyển đúng số tiền hoá đơn vào tài khoản trên.",
+      "actions": {
+        "downloadPdf": "Tải PDF"
+      },
+      "downloadError": "Không tải được hoá đơn. Vui lòng thử lại.",
+      "filters": {
+        "label": "Lọc hoá đơn",
+        "all": "Tất cả",
+        "unpaid": "Chưa thanh toán",
+        "overdue": "Quá hạn",
+        "paid": "Đã thanh toán",
+        "empty": "Không có hoá đơn nào khớp bộ lọc."
+      },
       "fields": {
         "amount": "Số tiền",
         "balanceDue": "Còn phải trả",
