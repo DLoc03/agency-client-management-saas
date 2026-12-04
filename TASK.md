@@ -1,6 +1,46 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-020 — Lát 4 (backend): gói nhất quán hoá — resend lời mời theo kind, gộp logic quá hạn, thống nhất cơ sở đếm Analytics
+- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Branch: be/BE-020-slice4-consistency · PR: —
+- Blocked by: —
+- Nguồn: Kế hoạch Lát 4 được PO duyệt theo đề xuất ngày 2026-12-02 (DEC-037). Lát dọn nợ kỹ thuật, không thêm chức năng mới.
+- Phạm vi: (1) Link resend lời mời dựng theo `kind` của invitation — client về `/portal/accept-invitation` như đường tạo trong `ClientPortalAccountController`, staff giữ `/accept-invitation`; trước đây `InvitationController::sendMail` luôn dựng link staff kể cả cho lời mời client; kèm test hồi quy cho cả hai kind. (2) Gộp điều kiện hoá đơn quá hạn suy ra (lưu `sent` + `due_date` trước ngày workspace hiện tại + còn dư nợ theo tổng thanh toán) đang viết trùng ở `InvoiceController` và `PortalInvoiceController` thành scope dùng chung `Invoice::scopeWhereDerivedOverdue`; hành vi API giữ nguyên. (3) Thống nhất cơ sở đếm `mine` của Analytics (`AnalyticsController::projectsSection`) về `Project::scopeVisibleTo` — member HOẶC có task được giao — thay cơ sở chỉ-membership; trường `scope` giữ nguyên ngữ nghĩa; test cũ mã hoá cơ sở membership được cập nhật sang cơ sở mới kèm ca dự án chỉ-được-giao-task.
+- Acceptance Criteria: PHPUnit PASS trên SQLite VÀ MySQL 8 (test mới: resend staff ra link `/accept-invitation`, resend client ra link `/portal/accept-invitation`; Team Member có task được giao ở dự án không thuộc membership thì dự án đó được đếm trong section `mine`); toàn bộ test hoá đơn staff + Portal không hồi quy; Pint PASS trên file đã chạm; byte-check TASK/CHANGELOG/DECISIONS (UTF-8 hợp lệ, không U+FFFD, số marker không tăng baseline 4/1/0).
+- Handoff: QA-014 review độc lập sau khi PR mở; PO (Nguyen) nghiệm thu + merge; task giữ IN_PROGRESS tới khi đóng gói release.
+
+---
+
+## QA-014 — QA review BE-020 (Lát 4: gói nhất quán backend)
+- Assignee: OpenCode · Level: L1 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-020
+- Phạm vi: Review độc lập PR của BE-020 theo DEC-037 — kiểm chứng: resend hai kind ra đúng link chấp nhận (kể cả thử chấp nhận thật bằng link resend của lời mời client); lọc `overdue` ở staff và Portal cho kết quả khớp nhau trên cùng dữ liệu (gồm ca trả một phần, trả đủ nhưng trạng thái lưu còn `sent`); section `projects` của Analytics với Team Member chỉ-được-giao-task khớp danh sách dự án họ nhìn thấy; suite chạy trên SQLite và MySQL 8.
+- Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng file/dòng cho từng điểm; không tự sửa code BE.
+
+---
+
+## FIX-080 — Gộp khối render nội dung thông báo (chuông Topbar + trang danh sách)
+- Assignee: Frontend · Level: L1 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: —
+- Nguồn: Kế hoạch Lát 4 (DEC-037) — nợ kỹ thuật ghi nhận từ Nhóm 6: khối render nội dung thông báo (switch theo `type`) đang viết trùng ở `components/shell/NotificationBell.tsx` và trang `/notifications`.
+- Phạm vi: Trích khối render thành component/helper dùng chung, hai nơi cùng gọi; giao diện và hành vi giữ nguyên, không đổi khoá i18n (nếu buộc phải đổi thì báo PO trước).
+- Acceptance Criteria: tsc + build + Vitest PASS; hai bề mặt hiển thị thông báo giống hệt trước khi gộp ở cả EN và VI; parity messages giữ nguyên.
+
+---
+
+## FIX-081 — TASK.md: đổi tên block BE-009 phần danh tính thành BE-009-DEC018 (hết trùng ID)
+- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Branch: be/BE-020-slice4-consistency · PR: —
+- Blocked by: —
+- Nguồn: Kế hoạch Lát 4 (DEC-037) — TASK.md còn đúng một ID trùng: `BE-009` cho cả Workflow & Notifications (BE-009 thật) và block tái cấu trúc danh tính DEC-018.
+- Phạm vi: Đổi heading block danh tính thành `## BE-009-DEC018` kèm dòng ghi chú đổi tên ngay trong block; nội dung task giữ nguyên; kiểm tra các tham chiếu `BE-009` còn lại trong repo vẫn hợp lý. Phần đổi tên thực hiện ngay trong branch của BE-020; task đóng khi PR đó merge.
+- Acceptance Criteria: `grep -c "^## BE-009 "` trên TASK.md == 1 (chỉ còn block Workflow); block BE-009-DEC018 có ghi chú đổi tên trỏ về DEC-018/DEC-037; byte-check TASK.md đạt chuẩn như các task khác.
+
+---
+
 ## FIX-079 — Thang khoảng cách §16 v2 (tách ngang/dọc, siết mobile, cụm header chi tiết)
 - Assignee: Frontend (phiên FIX-079, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-079-portal-spacing-v2 · PR: —
@@ -1320,7 +1360,8 @@ Progress: 2026-11-27 — Đóng gói trong release 0.7.0.
 
 ---
 
-## BE-009 — Tái cấu trúc danh tính: một identity cho nhiều agency (DEC-018)
+## BE-009-DEC018 — Tái cấu trúc danh tính: một identity cho nhiều agency (DEC-018)
+- Ghi chú đổi tên (FIX-081, 2026-12-02): heading này trước đây là `## BE-009` — trùng ID với BE-009 Workflow & Notifications. Đổi thành `BE-009-DEC018` để mỗi ID trong TASK.md là duy nhất; nội dung task bên dưới giữ nguyên không đổi. Xem DEC-018 và DEC-037.
 - Assignee: Muse · Level: L5 (DEC-018) · Status: DONE
 - Branch: be/BE-009-identity-memberships · PR: (Muse mở PR vào main, chờ Nguyen review)
 - Blocked by: —

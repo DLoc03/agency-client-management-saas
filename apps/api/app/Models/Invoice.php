@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToAgency;
 use App\Support\Notifier;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -140,6 +141,23 @@ class Invoice extends Model
     public function isOverdue(): bool
     {
         return $this->derivedStatus() === self::STATUS_OVERDUE;
+    }
+
+    /**
+     * Query form of the derived-overdue rule (contract 4.3), shared
+     * by the staff and Portal invoice lists (BE-020 — the condition
+     * previously lived as two identical copies, one per controller):
+     * stored "sent", a due date before $today (the workspace-local
+     * current date, resolved by the caller), and a balance still due
+     * per the live payments sum. Composes with the BelongsToAgency
+     * global scope like any other constraint.
+     */
+    public function scopeWhereDerivedOverdue(Builder $query, string $today): Builder
+    {
+        return $query->where('status', self::STATUS_SENT)
+            ->whereNotNull('due_date')
+            ->whereDate('due_date', '<', $today)
+            ->whereRaw('invoices.total > (SELECT COALESCE(SUM(amount), 0) FROM payments WHERE payments.invoice_id = invoices.id AND payments.deleted_at IS NULL)');
     }
 
     /**

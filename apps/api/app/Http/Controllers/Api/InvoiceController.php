@@ -70,12 +70,9 @@ class InvoiceController extends Controller
             ->when($request->filled('status'), function ($q) use ($request) {
                 $status = $request->string('status')->toString();
                 if ($status === Invoice::STATUS_OVERDUE) {
-                    // Derived status (contract 4.3): stored "sent",
-                    // past the due date, with a balance still due.
-                    $q->where('status', Invoice::STATUS_SENT)
-                        ->whereNotNull('due_date')
-                        ->whereDate('due_date', '<', $this->workspaceToday())
-                        ->whereRaw('invoices.total > (SELECT COALESCE(SUM(amount), 0) FROM payments WHERE payments.invoice_id = invoices.id AND payments.deleted_at IS NULL)');
+                    // Derived status (contract 4.3) — the shared
+                    // scope on the Invoice model (BE-020).
+                    $q->whereDerivedOverdue($this->workspaceToday());
                 } else {
                     $q->where('status', $status);
                 }

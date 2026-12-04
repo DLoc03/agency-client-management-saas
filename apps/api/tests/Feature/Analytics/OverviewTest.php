@@ -150,14 +150,15 @@ class OverviewTest extends TestCase
         // The stock Team Member holds projects.view (DEC-016) and no
         // leads/invoices permission, so it receives exactly the
         // projects section under the contract section 4 mapping —
-        // scoped to its own member projects (DEC-029 supplement).
+        // scoped to the projects visible to it (DEC-029 supplement,
+        // scopeVisibleTo basis since BE-020).
         $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $agencyId);
         $data = $this->as($member)->getJson('/api/v1/analytics/overview')->assertOk()->json('data');
         $this->assertSame(['projects'], array_keys($data));
         $this->assertSame('mine', $data['projects']['scope']);
     }
 
-    public function test_team_member_projects_section_counts_member_projects_only(): void
+    public function test_team_member_projects_section_counts_visible_projects_member_or_assigned(): void
     {
         $this->travelTo(Carbon::parse('2026-11-28 12:00:00', 'UTC'));
         $agencyId = Agency::factory()->create()->id;
@@ -170,19 +171,29 @@ class OverviewTest extends TestCase
         Task::factory()->create(['agency_id' => $agencyId, 'project_id' => $own->id, 'status' => Task::STATUS_TODO, 'due_date' => '2026-11-01']);
         Task::factory()->create(['agency_id' => $agencyId, 'project_id' => $own->id, 'status' => Task::STATUS_DONE, 'due_date' => '2026-11-01']);
 
-        // Project B: the member does NOT belong to it. Also overdue,
-        // with an overdue open task that is even assigned to the
-        // member — membership, not assignment, is the scope basis.
+        // Project B: the member does NOT belong to it, but holds an
+        // assigned task in it. Since BE-020 the section follows the
+        // Project::scopeVisibleTo basis (member OR assignee — the
+        // same basis as the project list), so project B and its
+        // overdue task count too. (Before BE-020 this test asserted
+        // the membership-only basis: draft 0, overdue_tasks 1,
+        // overdue_projects 1.)
         $other = Project::factory()->create(['agency_id' => $agencyId, 'status' => Project::STATUS_DRAFT, 'due_date' => '2026-11-01']);
         Task::factory()->create(['agency_id' => $agencyId, 'project_id' => $other->id, 'assignee_id' => $member->id, 'status' => Task::STATUS_TODO, 'due_date' => '2026-11-01']);
+
+        // Project C: the member neither belongs to it nor holds a
+        // task in it — it must stay invisible to the section.
+        $invisible = Project::factory()->create(['agency_id' => $agencyId, 'status' => Project::STATUS_COMPLETED, 'due_date' => '2026-11-01']);
+        Task::factory()->create(['agency_id' => $agencyId, 'project_id' => $invisible->id, 'status' => Task::STATUS_TODO, 'due_date' => '2026-11-01']);
 
         $response = $this->as($member)->getJson('/api/v1/analytics/overview')->assertOk();
         $this->assertSame(['projects'], array_keys($response->json('data')));
         $response->assertJsonPath('data.projects.scope', 'mine');
         $response->assertJsonPath('data.projects.projects_by_status.in_progress', 1);
-        $response->assertJsonPath('data.projects.projects_by_status.draft', 0);
-        $response->assertJsonPath('data.projects.overdue_tasks', 1);
-        $response->assertJsonPath('data.projects.overdue_projects', 1);
+        $response->assertJsonPath('data.projects.projects_by_status.draft', 1);
+        $response->assertJsonPath('data.projects.projects_by_status.completed', 0);
+        $response->assertJsonPath('data.projects.overdue_tasks', 2);
+        $response->assertJsonPath('data.projects.overdue_projects', 2);
     }
 
     public function test_personal_section_only_when_no_section_is_permitted(): void

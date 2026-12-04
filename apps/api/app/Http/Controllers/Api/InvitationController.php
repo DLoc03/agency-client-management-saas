@@ -298,7 +298,17 @@ class InvitationController extends Controller
     private function sendMail(Invitation $invitation, string $rawToken): void
     {
         $invitation->loadMissing(['agency', 'inviter']);
-        $acceptUrl = rtrim(config('app.frontend_url'), '/').'/accept-invitation?token='.$rawToken;
+        // BE-020: the accept path follows the invitation's kind,
+        // mirroring the two creation paths — staff invitations land
+        // on /accept-invitation (this controller's store), client
+        // invitations on /portal/accept-invitation
+        // (ClientPortalAccountController). Resending a client
+        // invitation previously mailed the staff path, which cannot
+        // complete a Portal acceptance.
+        $acceptPath = $invitation->kind === Invitation::KIND_CLIENT
+            ? '/portal/accept-invitation'
+            : '/accept-invitation';
+        $acceptUrl = rtrim(config('app.frontend_url'), '/').$acceptPath.'?token='.$rawToken;
         try {
             Mail::to($invitation->email)->send(new InvitationMail($invitation, $acceptUrl));
         } catch (Throwable $e) {
