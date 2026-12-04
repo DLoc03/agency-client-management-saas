@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-082 — Dockerfile web đa tầng (Lát 4, hạng mục cuối)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-082-dockerfile-multistage-web · PR: —
+- Blocked by: —
+- Nguồn: Kế hoạch Lát 4 được PO duyệt theo đề xuất ngày 2026-12-02 (DEC-037). Dockerfile web hiện chỉ là runtime shell — app cài/build trong container lúc khởi động từ source bind-mounted, nên nghiệm thu phải xoá `.next` và chờ build.
+- Phạm vi: (1) `apps/web/Dockerfile` đa tầng base → deps → builder → runner (Node 20 LTS, pnpm@10.0.0): bản build prod nhúng sẵn trong image tại `/srv/brewbase-web` (chỉ `.next` + `public` + dependencies production); `apps/web/.dockerignore` mới (node_modules, .next, .env*). (2) `docker-compose.yml`: lệnh web ở prod chuyển sang `pnpm --dir /srv/brewbase-web start`, có đường lui về build-lúc-khởi-động nếu image cũ không có bản build sẵn; dev mode giữ nguyên (`pnpm install && pnpm dev` từ source bind-mounted); không đổi cổng, không đụng service api. (3) `docs/LOCAL_RUN_GUIDE.md` viết lại các bước nghiệm thu/khởi động/xử lý sự cố theo luồng mới (A1/B1 dùng `up -d --build web`, C1/C3, D1), khung theo hệ điều hành giữ nguyên; bản sao trong goal đồng bộ y hệt.
+- Acceptance Criteria: `docker build` thành công cả hai target (dev/prod) nếu Docker có sẵn; nếu không, build local `pnpm build` + mô phỏng đúng bố cục runner (prod install + `.next` + `public`) rồi `pnpm start` phục vụ được trang; dev mode hot reload từ bind mount giữ nguyên hoặc ghi rõ chưa kiểm chứng được; byte-check TASK/CHANGELOG/LOCAL_RUN_GUIDE (UTF-8 hợp lệ, không U+FFFD, số marker không tăng baseline 4/1/0).
+- Handoff: PO nghiệm thu lại luồng chạy local trên cả hai máy sau khi merge (đây là hạng mục cuối Lát 4, làm cuối lát đúng kế hoạch); task giữ IN_PROGRESS tới khi đóng gói release.
+
+---
+
 ## BE-020 — Lát 4 (backend): gói nhất quán hoá — resend lời mời theo kind, gộp logic quá hạn, thống nhất cơ sở đếm Analytics
 - Assignee: Muse · Level: L3 · Status: IN_PROGRESS
 - Branch: be/BE-020-slice4-consistency · PR: —
