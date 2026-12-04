@@ -81,13 +81,17 @@ services:
     depends_on:
       api:
         condition: service_healthy
-    # WEB_MODE=dev (default): hot-reload dev server. Pages compile on first
-    # visit, separately per locale, so navigation feels slow in this mode;
-    # use it for development only.
-    # WEB_MODE=prod: full production build + start. Use it for acceptance
-    # testing so page transitions behave like the real deployment:
-    #   WEB_MODE=prod docker compose up -d web
-    command: sh -c "pnpm install && if [ \"$${WEB_MODE}\" = \"prod\" ]; then pnpm build && pnpm start; else pnpm dev; fi"
+    # WEB_MODE=dev (default): hot-reload dev server from the bind-mounted
+    # source. Pages compile on first visit, separately per locale, so
+    # navigation feels slow in this mode; use it for development only.
+    # WEB_MODE=prod: serves the app pre-built INTO the image at
+    # /srv/brewbase-web (multi-stage Dockerfile, FIX-082). Use it for
+    # acceptance testing so page transitions behave like the real deployment.
+    # After pulling web changes, rebuild the image first:
+    #   WEB_MODE=prod docker compose up -d --build web
+    # (If the image has no pre-built app — e.g. built from an older
+    # Dockerfile — prod falls back to building at container start.)
+    command: sh -c "if [ \"$${WEB_MODE}\" = \"prod\" ]; then if [ -d /srv/brewbase-web/.next ]; then pnpm --dir /srv/brewbase-web start; else pnpm install && pnpm build && pnpm start; fi; else pnpm install && pnpm dev; fi"
 
   mysql:
     image: mysql:8
