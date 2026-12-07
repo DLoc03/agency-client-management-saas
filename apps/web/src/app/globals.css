@@ -3,40 +3,43 @@
 /* Design tokens (shadcn/ui style) — DEC-013 / UI_GUIDELINES.md */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* Workspace design language (DEC-038 / UI_GUIDELINES §17): light slate
+       surfaces — app background slate-50, cards white, slate-900 text. */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 222 47% 11%;
     --primary: 250 100% 69%;
     --primary-foreground: 0 0% 100%;
     /* Primary as TEXT (links, titles): the surface primary is too light to
        read as text on white, so text uses a deeper shade of the same hue
        (PO feedback, FIX-012). Surfaces keep --primary unchanged. */
     --primary-text: 250 84% 60%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
     --ring: 250 100% 69%;
     --radius: 0.5rem;
 
-    /* Sidebar: deep violet-charcoal (cool, brand-tinted) instead of the old
-       warm brown-black, so it sits in tone with the violet brand and with
-       the many colors of future dashboards (PO feedback, FIX-012). */
-    --sidebar-background: 250 24% 11%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-muted: 250 12% 68%;
-    --sidebar-accent: 250 20% 17%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 250 18% 19%;
+    /* Sidebar (DEC-038): light — white surface, slate text, the active nav
+       item is a soft violet pill (accent) with deep violet text
+       (accent-foreground). The border token is a near-invisible slate-100
+       hairline, kept only where a functional divider is needed (§17). */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-muted: 215 16% 47%;
+    --sidebar-accent: 252 100% 96%;
+    --sidebar-accent-foreground: 250 84% 60%;
+    --sidebar-border: 210 40% 96%;
   }
 
   .dark {
@@ -94,6 +97,15 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Cards/panels use 16px (DEC-038 §17); controls keep --radius (8px). */
+  --radius-card: 1rem;
+  /* Soft, layered, slate-tinted shadow scale (DEC-038 §17): separation by
+     background + soft shadow instead of borders. */
+  --shadow-soft-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-soft: 0 1px 3px rgb(15 23 42 / 0.05), 0 4px 12px -2px rgb(15 23 42 / 0.06),
+    0 12px 32px -12px rgb(15 23 42 / 0.1);
+  --shadow-soft-lg: 0 2px 6px rgb(15 23 42 / 0.05), 0 12px 24px -6px rgb(15 23 42 / 0.08),
+    0 24px 48px -16px rgb(15 23 42 / 0.14);
 }
 
 @layer base {

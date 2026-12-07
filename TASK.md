@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-036 — Trau chuốt giao diện Workspace theo ngôn ngữ thiết kế Mẫu B (DEC-038)
+- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Branch: feat/FE-036-workspace-visual-refresh · PR: —
+- Blocked by: —
+- Nguồn: Nhận xét của đồng nghiệp cấp trên sau demo (UI giống "bài tập lớn", chưa đủ chuyên nghiệp cho hồ sơ/Live Demo); PO chốt trau chuốt ngay sau MVP và chốt Mẫu B "Sáng hiện đại" ngày 2026-12-07 (DEC-038). Audit: tài liệu audit giao diện Workspace trong thư mục goal. PO giao trực tiếp cho Muse làm tiên phong (ngoại lệ phân vai FE) vì các phiên FE trước hay làm lệch yêu cầu giao diện; OpenCode giữ vai QA review, PO nghiệm thu bằng mắt + merge.
+- Phạm vi (theo đợt, mỗi đợt một PR): Đợt 0 — giấy tờ: DEC-038, entry này, `docs/UI_GUIDELINES.md` §17 (chuẩn ngôn ngữ thiết kế mới). Đợt 1 — token + khung: `globals.css` theo Mẫu B (nền `#F8FAFC`, sidebar sáng, thang bóng đổ mềm), Sidebar sáng có nhãn nhóm + thẻ user ở chân + full-height, Topbar trắng + vạch xám dọc mờ tại giao điểm với sidebar, nền vùng nội dung trong AppShell. Đợt 2 — component dùng chung: card không viền + bóng theo tầng, nút/input/bảng/chip theo chuẩn §17. Đợt 3 — màn hình mặt tiền: đăng nhập chia đôi (khối thương hiệu + form, tông sáng, lớp nền riêng sẵn cho hiệu ứng động sau này), Dashboard/Overview với thẻ số liệu kiểu Salesly. Đợt 4 — quét toàn bộ trang Workspace còn lại theo khuôn + tổng duyệt. KHÔNG đụng Portal, Super Admin, cấu trúc điều hướng/route, nghiệp vụ.
+- Acceptance Criteria: mỗi đợt — tsc + Vitest + build PASS, parity messages EN/VI giữ nguyên (khóa mới phải thêm đủ hai ngôn ngữ), byte-check các file giấy tờ đạt chuẩn; nghiệm thu bằng mắt của PO trên bản demo chạy từ branch này: sidebar sáng full-height có nhãn nhóm + thẻ user, vạch giao mờ, card không viền tách bằng bóng mềm, đúng legend màu production của Mẫu B.
+- Handoff: Muse triển khai từng đợt và đẩy branch; demo nghiệm thu chạy ngay trên branch này, không chờ merge; thứ tự merge: sau khi release 1.1.0 merge trước, branch này rebase lên main mới rồi mới mở các PR.
+
+---
+
 ## FIX-082 — Dockerfile web đa tầng (Lát 4, hạng mục cuối)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-082-dockerfile-multistage-web · PR: —

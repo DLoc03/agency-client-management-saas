@@ -137,7 +137,7 @@ export function AgencySwitcher() {
       )}
 
       {(error || switchError) && !showSkeleton && (
-        <p className="px-1 pb-1 text-[11px] text-red-300">
+        <p className="px-1 pb-1 text-[11px] text-red-600">
           {t("agencySwitcher.error")}
         </p>
       )}
@@ -146,7 +146,7 @@ export function AgencySwitcher() {
         <div
           role="menu"
           aria-label={t("agencySwitcher.label")}
-          className="absolute left-3 right-3 top-full z-20 mt-1 overflow-hidden rounded-md border border-sidebar-border bg-sidebar-background shadow-lg"
+          className="absolute left-3 right-3 top-full z-20 mt-1 overflow-hidden rounded-lg border border-sidebar-border bg-sidebar-background shadow-soft-lg"
         >
           {memberships.map((membership) => {
             const isCurrent = membership.agency.id === currentAgencyId;

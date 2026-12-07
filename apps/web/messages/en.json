@@ -140,6 +140,11 @@
       "invoices": "Invoices",
       "reports": "Reports"
     },
+    "navGroups": {
+      "overview": "Overview",
+      "management": "Management",
+      "finance": "Finance"
+    },
     "roles": {
       "agency_owner": "Agency Owner",
       "admin": "Admin",

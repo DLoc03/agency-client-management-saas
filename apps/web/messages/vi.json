@@ -140,6 +140,11 @@
       "invoices": "Hoá đơn",
       "reports": "Báo cáo"
     },
+    "navGroups": {
+      "overview": "Tổng quan",
+      "management": "Quản lý",
+      "finance": "Tài chính"
+    },
     "roles": {
       "agency_owner": "Chủ agency",
       "admin": "Quản trị viên",
