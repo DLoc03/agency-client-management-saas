@@ -7,12 +7,12 @@
  * the sign-in form on a white column on the right. The page backdrop is a
  * separate decorative layer so motion can be attached to it later without
  * touching the layout; its drift is very slow and fully disabled under
- * prefers-reduced-motion. The decorative layer is hidden below lg: on
- * mobile its large blurred, animated blobs bled past their clip and
- * painted over the brand strip / form area (mobile overlay defect,
- * FE-036 batch 4) — on small screens the brand column collapses to a
- * static strip stacked above the form instead. The form itself
- * (LoginForm) is unchanged.
+ * prefers-reduced-motion, and the layer is hidden below lg.
+ * Mobile layout note (FE-036 batch 4 fix): the single-column grid must
+ * use grid-cols-1 (minmax(0,1fr)) and its items min-w-0 — with an
+ * implicit auto column, the 392px form block's min-content blew the
+ * column out to 423px on a 375px viewport and every child overflowed
+ * to the right (measured with headless Chromium).
  */
 
 import { getLocale, getTranslations } from "next-intl/server";
@@ -62,8 +62,7 @@ export default async function LoginPage({
 
       {/* Decorative background layer — purely visual, kept separate from
           the content so animation can be attached here later (§17).
-          Hidden below lg: the blurred animated blobs escaped their
-          overflow clip on mobile browsers and overlaid the content. */}
+          Hidden below lg to keep small screens clean. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
         <div className="login-decor-blob absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-primary/10 blur-3xl" />
         <div className="login-decor-blob absolute -right-32 -top-24 h-[420px] w-[420px] rounded-full bg-violet-300/20 blur-3xl [animation-delay:-18s]" />
@@ -89,7 +88,7 @@ export default async function LoginPage({
       </header>
 
       {/* Split: brand column + form column */}
-      <main className="relative z-10 grid flex-1 lg:grid-cols-[46%_54%]">
+      <main className="relative z-10 grid flex-1 grid-cols-1 lg:grid-cols-[46%_54%]">
         {/* Brand column (desktop) */}
         <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-violet-100 via-[#F1EDFF] to-slate-50 px-10 py-10 lg:flex xl:px-14">
           <div className="flex items-center gap-3">
@@ -144,7 +143,7 @@ export default async function LoginPage({
         </section>
 
         {/* Brand strip (mobile / tablet) */}
-        <div className="flex items-center gap-3 px-6 pt-2 lg:hidden">
+        <div className="flex min-w-0 items-center gap-3 px-6 pt-2 lg:hidden">
           <Logo variant="violet" className="h-9 w-9 shrink-0" />
           <div className="min-w-0">
             <p className="truncate text-base font-extrabold tracking-tight">{shell("brand")}</p>
@@ -153,9 +152,9 @@ export default async function LoginPage({
         </div>
 
         {/* Form column */}
-        <section className="flex flex-col bg-white px-4 py-6 sm:px-8">
-          <div className="flex flex-1 items-center justify-center">
-            <div className="w-full max-w-[392px] py-6">
+        <section className="flex min-w-0 flex-col bg-white px-4 py-6 sm:px-8">
+          <div className="flex min-w-0 flex-1 items-center justify-center">
+            <div className="w-full min-w-0 max-w-[392px] py-6">
               <h1 className="text-2xl font-bold tracking-tight">{t("heading")}</h1>
               <p className="mt-1.5 text-sm text-muted-foreground">{t("subtitle")}</p>
 
