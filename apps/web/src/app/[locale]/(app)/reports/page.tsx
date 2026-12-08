@@ -253,7 +253,7 @@ function RevenueTab({
             type="date"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-border bg-white px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -262,7 +262,7 @@ function RevenueTab({
             type="date"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-border bg-white px-3 py-2 text-sm"
           />
         </div>
         <button

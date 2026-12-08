@@ -318,7 +318,7 @@ export default function TaskDetailPage() {
               value={newChecklist}
               onChange={(e) => setNewChecklist(e.target.value)}
               placeholder={t("actions.addChecklist")}
-              className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+              className="flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
             />
             <button
               type="submit"
@@ -378,7 +378,7 @@ export default function TaskDetailPage() {
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               rows={3}
-              className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+              className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
               placeholder={t("actions.addComment")}
             />
             <div className="flex justify-end">

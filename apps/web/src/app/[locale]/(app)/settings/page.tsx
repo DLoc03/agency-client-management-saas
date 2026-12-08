@@ -20,7 +20,7 @@ import {
 import { AgencyPaymentDetails } from "@/lib/invoices/types";
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function SettingsPage() {
@@ -271,7 +271,7 @@ export default function SettingsPage() {
           </div>
           <div className="flex flex-col gap-1.5 lg:col-span-2">
             <label className={labelCls}>{t("general.slug")}</label>
-            <input value={settings?.slug ?? ""} readOnly className={`${inputCls} bg-muted`} />
+            <input value={settings?.slug ?? ""} readOnly className={inputCls} />
           </div>
           <div className="grid gap-4 lg:grid-cols-2 lg:col-span-2">
             <div className="flex flex-col gap-1.5">

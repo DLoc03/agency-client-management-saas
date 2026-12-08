@@ -283,7 +283,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -291,7 +291,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.job_title}
                   onChange={(e) => setForm({ ...form, job_title: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -299,7 +299,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
             </div>

@@ -1157,7 +1157,7 @@ export default function ProjectDetailPage() {
                 required
                 value={milestoneForm.name}
                 onChange={(e) => setMilestoneForm({ ...milestoneForm, name: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
               />
             </div>
             <div className="space-y-2">
@@ -1165,7 +1165,7 @@ export default function ProjectDetailPage() {
               <textarea
                 value={milestoneForm.description}
                 onChange={(e) => setMilestoneForm({ ...milestoneForm, description: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 rows={2}
               />
             </div>
@@ -1176,7 +1176,7 @@ export default function ProjectDetailPage() {
                   type="date"
                   value={milestoneForm.due_date}
                   onChange={(e) => setMilestoneForm({ ...milestoneForm, due_date: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -1340,7 +1340,7 @@ export default function ProjectDetailPage() {
               const res = await fetch(`/api/projects/${id}/portal-comments`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body: portalCommentDraft.trim() }) });
               if (res.ok) { const b = await res.json(); setPortalComments((prev) => [...prev, b.data]); setPortalCommentDraft(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Comment failed"); }
             }} className="space-y-2">
-              <textarea value={portalCommentDraft} onChange={(e) => setPortalCommentDraft(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" placeholder={t("portal.comment")} />
+              <textarea value={portalCommentDraft} onChange={(e) => setPortalCommentDraft(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("portal.comment")} />
               <div className="flex justify-end">
                 <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
                   <Icon name="send" className="h-4 w-4" />
@@ -1360,8 +1360,8 @@ export default function ProjectDetailPage() {
                 const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim(), description: portalApprovalDesc.trim() || undefined }) });
                 if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
               }} className="space-y-2 rounded-md bg-muted/30 p-3">
-                <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
-                <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" placeholder={t("fields.description")} />
+                <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" />
+                <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("fields.description")} />
                 <div className="flex justify-end">
                   <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
                 </div>
@@ -1471,7 +1471,7 @@ export default function ProjectDetailPage() {
                 required
                 value={taskForm.title}
                 onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
               />
             </div>
             <div className="space-y-2">
@@ -1479,7 +1479,7 @@ export default function ProjectDetailPage() {
               <textarea
                 value={taskForm.description}
                 onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 rows={3}
               />
             </div>
@@ -1532,7 +1532,7 @@ export default function ProjectDetailPage() {
                   type="date"
                   value={taskForm.due_date}
                   onChange={(e) => setTaskForm({ ...taskForm, due_date: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
             </div>

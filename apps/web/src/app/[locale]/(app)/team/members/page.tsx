@@ -130,7 +130,7 @@ export default function MembersPage() {
           placeholder={t("filters.search")}
           value={q}
           onChange={(e) => { setQ(e.target.value); setPage(1); }}
-          className="min-w-[180px] flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+          className="min-w-[180px] flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
         />
         <Select
           value={role}

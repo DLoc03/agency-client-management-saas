@@ -212,7 +212,7 @@ function AcceptInvitationInner() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="space-y-2">
@@ -225,7 +225,7 @@ function AcceptInvitationInner() {
                     minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <button

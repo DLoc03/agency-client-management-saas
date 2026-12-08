@@ -40,7 +40,7 @@ const LEAD_SOURCES: LeadSource[] = [
 ];
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function LeadsPage() {
@@ -223,7 +223,7 @@ export default function LeadsPage() {
           placeholder={t("filters.search")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="min-w-[180px] flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+          className="min-w-[180px] flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
         />
         <Select
           value={source}

@@ -34,7 +34,7 @@ const INVOICE_STATUSES: InvoiceStatus[] = [
 ];
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 type InvoiceRow = {
@@ -350,7 +350,7 @@ export default function InvoicesPage() {
           placeholder={t("filters.search")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm sm:min-w-[180px] sm:flex-1"
+          className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm sm:min-w-[180px] sm:flex-1"
         />
         <Select
           value={status}

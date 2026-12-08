@@ -165,7 +165,7 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
             "placeholder:text-muted-foreground focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-input bg-background focus:border-primary focus:ring-primary/25",
+              : "border-input bg-white focus:border-primary focus:ring-primary/25",
           ].join(" ")}
           {...register("email")}
         />
@@ -203,7 +203,7 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
             "placeholder:text-muted-foreground focus:ring-2",
             errors.password
               ? "border-red-400 focus:ring-red-300"
-              : "border-input bg-background focus:border-primary focus:ring-primary/25",
+              : "border-input bg-white focus:border-primary focus:ring-primary/25",
           ].join(" ")}
           {...register("password")}
         />
