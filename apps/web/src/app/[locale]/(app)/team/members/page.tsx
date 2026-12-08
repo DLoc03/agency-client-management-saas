@@ -163,7 +163,7 @@ export default function MembersPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       <div className="min-h-[320px]">
@@ -257,7 +257,7 @@ export default function MembersPage() {
               <div
                 key={u.id}
                 onClick={() => router.push(`/team/members/${u.id}`)}
-                className="flex cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm transition-shadow hover:shadow-md"
+                className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-soft-lg"
               >
                 <div className="flex items-start justify-between gap-2">
                   <Avatar name={u.name} seed={u.id} className="h-10 w-10 text-sm" />

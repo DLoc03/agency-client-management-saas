@@ -11,6 +11,8 @@ import { updateProfile, changePassword } from "@/lib/auth";
 
 const inputCls =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
+// Fixed read-only fields (account email) use a muted surface per §17.
+const readOnlyCls = inputCls.replace("bg-white", "bg-muted");
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function ProfilePage() {
@@ -190,10 +192,10 @@ export default function ProfilePage() {
 
   if (showSkeleton) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6 p-4 md:p-6">
+      <div className="max-w-2xl space-y-6 p-4 md:p-6">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-4 w-72" />
-        <div className="space-y-4 rounded-lg border border-border bg-card p-6">
+        <div className="space-y-4 rounded-card bg-card shadow-soft p-6">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-full" />
@@ -203,7 +205,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-4 md:p-6">
+    <div className="max-w-2xl space-y-6 p-4 md:p-6">
       <div>
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
@@ -212,7 +214,7 @@ export default function ProfilePage() {
       {/* Personal info */}
       <form
         onSubmit={handleSaveProfile}
-        className="space-y-4 rounded-lg border border-border bg-card p-6"
+        className="space-y-4 rounded-card bg-card shadow-soft p-6"
       >
         <div>
           <h2 className="text-lg font-medium">{t("sections.personal")}</h2>
@@ -248,7 +250,7 @@ export default function ProfilePage() {
           </label>
           <input
             id="email"
-            className={`${inputCls} cursor-not-allowed opacity-70`}
+            className={`${readOnlyCls} cursor-not-allowed opacity-70`}
             value={email}
             readOnly
             disabled
@@ -263,7 +265,7 @@ export default function ProfilePage() {
         </p>
 
         {/* Workspace info */}
-        <div className="border-t border-border pt-4">
+        <div className="border-t border-slate-100 pt-4">
           <h2 className="text-lg font-medium">{t("sections.workspace")}</h2>
           <p className="text-sm text-muted-foreground">
             {t("sections.workspaceHint")}
@@ -330,7 +332,7 @@ export default function ProfilePage() {
       {/* Change password */}
       <form
         onSubmit={handleSavePassword}
-        className="space-y-4 rounded-lg border border-border bg-card p-6"
+        className="space-y-4 rounded-card bg-card shadow-soft p-6"
       >
         <div>
           <h2 className="text-lg font-medium">{t("sections.password")}</h2>

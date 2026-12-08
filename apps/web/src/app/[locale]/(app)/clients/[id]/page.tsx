@@ -47,7 +47,7 @@ const CLIENT_STATUSES: ClientStatus[] = ["active", "paused", "churned"];
 const inputCls =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
-const cardCls = "space-y-4 rounded-lg border border-border bg-card p-5";
+const cardCls = "space-y-4 rounded-card bg-card shadow-soft p-5";
 const sectionTitleCls = "text-base font-semibold text-foreground";
 
 export default function ClientDetailPage() {
@@ -348,7 +348,7 @@ export default function ClientDetailPage() {
           <Forbidden />
         ) : (
           error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )
@@ -368,7 +368,7 @@ export default function ClientDetailPage() {
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold tracking-tight">{client.name}</h1>
-          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
+          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
             {t(`statuses.${client.status}`)}
           </span>
           <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-xs">
@@ -387,7 +387,7 @@ export default function ClientDetailPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -444,7 +444,7 @@ export default function ClientDetailPage() {
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
             {editError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {editError}
               </div>
             )}
@@ -529,7 +529,7 @@ export default function ClientDetailPage() {
             </div>
 
             {client.type === "company" && (
-              <fieldset className="space-y-3 rounded-md border border-border p-4">
+              <fieldset className="space-y-3 rounded-xl bg-slate-50/60 p-4">
                 <legend className="px-1 text-sm font-medium">
                   {t("fields.organization")}
                 </legend>
@@ -606,7 +606,7 @@ export default function ClientDetailPage() {
         )}
 
         {org && !editing && (
-          <div className="border-t border-border pt-4">
+          <div className="border-t border-slate-100 pt-4">
             <h3 className="mb-2 text-sm font-semibold text-foreground">
               {t("fields.organization")}
             </h3>
@@ -635,7 +635,7 @@ export default function ClientDetailPage() {
       <section className={cardCls}>
         <h2 className={sectionTitleCls}>{t("detail.contacts")}</h2>
         {contactError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {contactError}
           </div>
         )}
@@ -644,7 +644,7 @@ export default function ClientDetailPage() {
             {t("detail.noContacts")}
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-slate-100">
             {contacts.map((contact) => (
               <li
                 key={contact.id}
@@ -707,7 +707,7 @@ export default function ClientDetailPage() {
         {canUpdate && (
           <form
             onSubmit={handleContactSubmit}
-            className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2"
+            className="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2"
           >
             <input
               required
@@ -788,7 +788,7 @@ export default function ClientDetailPage() {
           {t("detail.notesHint")}
         </p>
         {noteError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {noteError}
           </div>
         )}
@@ -801,7 +801,7 @@ export default function ClientDetailPage() {
             {notes.map((note) => (
               <li
                 key={note.id}
-                className="rounded-md border border-border p-3 text-sm"
+                className="rounded-lg bg-slate-50 p-3 text-sm"
               >
                 <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">
@@ -851,7 +851,7 @@ export default function ClientDetailPage() {
       <section className={cardCls}>
         <h2 className={sectionTitleCls}>{t("detail.portalAccounts")}</h2>
         {portalError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {portalError}
           </div>
         )}
@@ -860,7 +860,7 @@ export default function ClientDetailPage() {
             {t("detail.noPortalAccounts")}
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-slate-100">
             {pendingInvitations.map((invitation) => (
               <li
                 key={`pending-${invitation.id}`}
@@ -869,7 +869,7 @@ export default function ClientDetailPage() {
                 <span className="font-medium text-foreground">
                   {invitation.email}
                 </span>
-                <span className="whitespace-nowrap rounded-full border border-border px-2 py-0.5 text-xs font-medium">
+                <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium">
                   {t("portal.pending")}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -894,7 +894,7 @@ export default function ClientDetailPage() {
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1 text-right sm:flex-row sm:items-center sm:gap-3">
                   <div className="flex flex-col items-end gap-0.5">
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(account.is_active ? "active" : "inactive")}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(account.is_active ? "active" : "inactive")}`}>
                       {account.is_active ? t("portal.active") : t("portal.disabled")}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -928,7 +928,7 @@ export default function ClientDetailPage() {
         {canPortal && (
           <form
             onSubmit={handleAccountSubmit}
-            className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2"
+            className="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2"
           >
             <p className="text-xs text-muted-foreground sm:col-span-2">
               {t("portal.grantHint")}

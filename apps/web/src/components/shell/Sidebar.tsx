@@ -132,7 +132,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         {menuOpen && (
           <div
             role="menu"
-            className="absolute bottom-full left-3 right-3 mb-2 overflow-hidden rounded-lg border border-sidebar-border bg-sidebar-background shadow-soft-lg"
+            className="absolute bottom-full left-3 right-3 mb-2 overflow-hidden rounded-xl bg-sidebar-background shadow-soft-lg"
           >
             <button
               type="button"

@@ -246,7 +246,7 @@ export default function LeadsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -254,10 +254,10 @@ export default function LeadsPage() {
       {showCreate && canCreate && (
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-lg border border-border bg-card p-5"
+          className="space-y-4 rounded-card bg-card shadow-soft p-5"
         >
           {formError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
             </div>
           )}
@@ -386,7 +386,7 @@ export default function LeadsPage() {
 
       {/* Due follow-ups */}
       {due.length > 0 && (
-        <section className="space-y-3 rounded-lg border border-border bg-card p-5">
+        <section className="space-y-3 rounded-card bg-card shadow-soft p-5">
           <h2 className="text-base font-semibold text-foreground">
             {t("due.title")} ({due.length})
           </h2>
@@ -394,7 +394,7 @@ export default function LeadsPage() {
             {due.map((activity) => (
               <li
                 key={activity.id}
-                className="rounded-md border border-border p-3 text-sm"
+                className="rounded-lg bg-slate-50 p-3 text-sm"
               >
                 <div className="flex items-center gap-2">
                   <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-xs">
@@ -458,17 +458,15 @@ export default function LeadsPage() {
                     setDragLeadId(null);
                     setDragOver(null);
                   }}
-                  className={`flex min-h-[280px] flex-col gap-3 rounded-lg border bg-card/50 p-3 ${
-                    dragOver === status
-                      ? "border-primary"
-                      : "border-border"
+                  className={`flex min-h-[280px] flex-col gap-3 rounded-card bg-slate-100/60 p-3 ${
+                    dragOver === status ? "ring-2 ring-inset ring-primary" : ""
                   }`}
                 >
                   <header className="flex items-center justify-between gap-2 px-1">
                     <h2 className="text-sm font-semibold text-foreground">
                       {t(`statuses.${status}`)}
                     </h2>
-                    <span className="whitespace-nowrap rounded-full border border-border px-2 py-0.5 text-xs font-medium">
+                    <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium">
                       {sum ? sum.leads_count : columnLeads.length}
                     </span>
                   </header>
@@ -486,7 +484,7 @@ export default function LeadsPage() {
                           setDragLeadId(null);
                           setDragOver(null);
                         }}
-                        className={`space-y-2 rounded-md border border-border bg-card p-3 shadow-sm ${
+                        className={`space-y-2 rounded-lg bg-card p-3 shadow-soft-sm ${
                           canUpdate && !lead.converted_client_id ? "cursor-grab active:cursor-grabbing" : ""
                         }`}
                       >
@@ -513,7 +511,7 @@ export default function LeadsPage() {
                             </span>
                           )}
                           {lead.converted_client_id && (
-                            <span className="whitespace-nowrap rounded-full border border-border px-2 py-0.5">
+                            <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5">
                               {t("detail.convert")}
                             </span>
                           )}

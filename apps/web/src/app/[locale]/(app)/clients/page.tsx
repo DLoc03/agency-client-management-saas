@@ -297,13 +297,13 @@ export default function ClientsPage() {
         </form>
       )}
       {tagError && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {tagError}
         </div>
       )}
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -311,10 +311,10 @@ export default function ClientsPage() {
       {showCreate && canCreate && (
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-lg border border-border bg-card p-5"
+          className="space-y-4 rounded-card bg-card shadow-soft p-5"
         >
           {formError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
             </div>
           )}
@@ -405,7 +405,7 @@ export default function ClientsPage() {
           </div>
 
           {form.type === "company" && (
-            <fieldset className="space-y-3 rounded-md border border-border p-4">
+            <fieldset className="space-y-3 rounded-xl bg-slate-50/60 p-4">
               <legend className="px-1 text-sm font-medium">
                 {t("fields.organization")}
               </legend>
@@ -562,7 +562,7 @@ export default function ClientsPage() {
                     header: t("fields.status"),
                     width: "w-[11%]",
                     render: (client) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
                         {t(`statuses.${client.status}`)}
                       </span>
                     ),
@@ -621,12 +621,12 @@ export default function ClientsPage() {
               <div
                 key={client.id}
                 onClick={() => router.push(`/clients/${client.id}`)}
-                className="flex cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-5 transition-shadow hover:shadow-md"
+                className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-5 shadow-soft transition-shadow hover:shadow-soft-lg"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-semibold text-foreground">{client.name}</span>
                   <div className="flex shrink-0 items-start gap-1">
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
                       {t(`statuses.${client.status}`)}
                     </span>
                     {canDelete && (

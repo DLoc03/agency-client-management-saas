@@ -254,7 +254,7 @@ export default function ProjectsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -305,7 +305,7 @@ export default function ProjectsPage() {
                     header: t("fields.status"),
                     width: "w-[13%]",
                     render: (p) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
                         {t(`statuses.${p.status}`)}
                       </span>
                     ),
@@ -369,7 +369,7 @@ export default function ProjectsPage() {
                 <div
                   key={p.id}
                   onClick={() => router.push(`/projects/${p.id}`)}
-                  className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm transition-shadow hover:shadow-md"
+                  className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-card bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-soft-lg"
                 >
                   <div className="flex min-w-0 items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -379,7 +379,7 @@ export default function ProjectsPage() {
                       </p>
                     </div>
                     <div className="flex shrink-0 items-start gap-1">
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
                         {t(`statuses.${p.status}`)}
                       </span>
                       <ActionMenu
@@ -444,7 +444,7 @@ export default function ProjectsPage() {
           >
             <h2 className="text-lg font-semibold">{t("newProject")}</h2>
             {formError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {formError}
               </div>
             )}

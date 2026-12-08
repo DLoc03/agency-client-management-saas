@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 {Object.entries(overview.sales.leads_by_stage).map(([stage, count]) => (
                   <span
                     key={stage}
-                    className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(stage)}`}
+                    className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(stage)}`}
                   >
                     {tLeads(`statuses.${stage}`)} {count}
                   </span>
@@ -166,7 +166,7 @@ export default function DashboardPage() {
                 {Object.entries(overview.projects.projects_by_status).map(([status, count]) => (
                   <span
                     key={status}
-                    className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(status)}`}
+                    className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(status)}`}
                   >
                     {tProjects(`statuses.${status}`)} {count}
                   </span>

@@ -388,7 +388,7 @@ export default function InvoicesPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -400,7 +400,7 @@ export default function InvoicesPage() {
             {[...Array(perPage)].map((_, i) => (
               <div
                 key={i}
-                className="flex gap-4 rounded-lg border border-border bg-card p-4 animate-pulse"
+                className="flex gap-4 rounded-card bg-card p-4 shadow-soft animate-pulse"
               >
                 <div className="flex-1 h-4 bg-secondary rounded w-1/2" />
                 <div className="h-4 bg-secondary rounded w-1/3" />
@@ -424,9 +424,9 @@ export default function InvoicesPage() {
         ) : (
           <>
             {/* Desktop table (6 core columns + kebab). Row click opens detail. */}
-            <div className="hidden lg:block">
-            <table className="w-full text-sm border border-border">
-              <thead className="bg-muted">
+            <div className="hidden overflow-hidden rounded-card bg-card shadow-soft lg:block">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50/60">
                 <tr>
                   <th className="p-3 text-left text-muted-foreground font-medium">
                     {t("fields.invoiceNumber")}
@@ -449,12 +449,12 @@ export default function InvoicesPage() {
                   <th className="p-3 text-right shrink-0"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-slate-100">
                 {invoices.map((invoice) => {
                   return (
                     <tr
                       key={invoice.id}
-                      className="group cursor-pointer hover:bg-accent transition-colors"
+                      className="group cursor-pointer transition-colors hover:bg-slate-50"
                       onClick={() => router.push(`/invoices/${invoice.id}`)}
                     >
                       <td className="p-3 font-medium text-foreground whitespace-nowrap">
@@ -474,7 +474,7 @@ export default function InvoicesPage() {
                       </td>
                       <td className="p-3">
                         <span
-                          className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
                         >
                           {t(`statuses.${invoice.status}`)}
                         </span>
@@ -495,7 +495,7 @@ export default function InvoicesPage() {
                 return (
                   <div
                     key={invoice.id}
-                    className="flex cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 hover:shadow-md transition-colors"
+                    className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-4 shadow-soft transition-shadow hover:shadow-soft-lg"
                     onClick={() => router.push(`/invoices/${invoice.id}`)}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -514,7 +514,7 @@ export default function InvoicesPage() {
                       </div>
                       <div className="flex shrink-0 items-start gap-1">
                         <span
-                          className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
                         >
                           {t(`statuses.${invoice.status}`)}
                         </span>

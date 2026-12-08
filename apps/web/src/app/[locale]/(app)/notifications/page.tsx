@@ -158,7 +158,7 @@ export default function NotificationsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -170,7 +170,7 @@ export default function NotificationsPage() {
               {[...Array(perPage)].map((_, i) => (
                 <div
                   key={i}
-                  className="flex gap-3 rounded-lg border border-border bg-card p-4 animate-pulse"
+                  className="flex gap-3 rounded-card bg-card p-4 shadow-soft animate-pulse"
                 >
                   <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-secondary" />
                   <div className="flex-1 space-y-2">
@@ -190,7 +190,7 @@ export default function NotificationsPage() {
           </div>
         ) : (
           <div aria-busy={refetching} className={refetching ? "pointer-events-none opacity-60 transition-opacity" : undefined}>
-            <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+            <ul className="divide-y divide-slate-100 rounded-card bg-card shadow-soft">
               {items.map((n) => {
                 const unread = !n.read_at;
                 return (

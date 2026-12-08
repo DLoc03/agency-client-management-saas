@@ -218,7 +218,7 @@ export default function TaskDetailPage() {
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-bold tracking-tight">{task.title}</h1>
-          <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${task.client_visible !== false ? "border-slate-200 bg-slate-100 text-slate-700" : "border-slate-200 bg-slate-50 text-slate-400"}`}>
+          <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${task.client_visible !== false ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
             <Icon name={task.client_visible !== false ? "eye" : "eye-off"} className="h-3 w-3" />
             {task.client_visible !== false ? t("portal.clientVisible") : t("portal.clientHidden")}
           </span>
@@ -250,12 +250,12 @@ export default function TaskDetailPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("detail.overview")}</h2>
         {!canAct && (
           <p className="mb-4 text-sm text-muted-foreground">{t("task.readOnlyNote")}</p>
@@ -277,7 +277,7 @@ export default function TaskDetailPage() {
           <div>
             <p className="text-xs text-muted-foreground">{t("fields.priority")}</p>
             <p className="mt-1">
-              <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
+              <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
                 {t(`priorities.${task.priority}`)}
               </span>
             </p>
@@ -305,10 +305,10 @@ export default function TaskDetailPage() {
       </section>
 
       {/* Checklist */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("task.checklist")}</h2>
         {checklistError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {checklistError}
           </div>
         )}
@@ -365,10 +365,10 @@ export default function TaskDetailPage() {
       </section>
 
       {/* Comments */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("task.comments")}</h2>
         {commentError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {commentError}
           </div>
         )}

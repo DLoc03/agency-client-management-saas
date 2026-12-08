@@ -58,7 +58,7 @@ const ACTIVITY_TYPES = ["call", "message", "meeting", "other"] as const;
 const inputCls =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
-const cardCls = "space-y-4 rounded-lg border border-border bg-card p-5";
+const cardCls = "space-y-4 rounded-card bg-card shadow-soft p-5";
 const sectionTitleCls = "text-base font-semibold text-foreground";
 
 export default function LeadDetailPage() {
@@ -365,7 +365,7 @@ export default function LeadDetailPage() {
           <Forbidden />
         ) : (
           error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )
@@ -384,7 +384,7 @@ export default function LeadDetailPage() {
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold tracking-tight">{lead.name}</h1>
-          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(lead.status)}`}>
+          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(lead.status)}`}>
             {t(`statuses.${lead.status}`)}
           </span>
           {lead.source && (
@@ -410,13 +410,13 @@ export default function LeadDetailPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {converted && (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-accent/50 px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg bg-accent/50 px-4 py-3 text-sm">
           <span className="font-medium text-foreground">
             {t("detail.convertedBanner")}
           </span>
@@ -471,7 +471,7 @@ export default function LeadDetailPage() {
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
             {editError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {editError}
               </div>
             )}
@@ -609,12 +609,12 @@ export default function LeadDetailPage() {
             {t("convert.description")}
           </p>
           {duplicateWarning && (
-            <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <div className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
               {t("convert.duplicateWarning")}
             </div>
           )}
           {convertError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {convertError}
             </div>
           )}
@@ -657,7 +657,7 @@ export default function LeadDetailPage() {
       <section className={cardCls}>
         <h2 className={sectionTitleCls}>{t("detail.contacts")}</h2>
         {contactError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {contactError}
           </div>
         )}
@@ -666,7 +666,7 @@ export default function LeadDetailPage() {
             {t("detail.noContacts")}
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-slate-100">
             {contacts.map((contact) => (
               <li
                 key={contact.id}
@@ -729,7 +729,7 @@ export default function LeadDetailPage() {
         {canUpdate && !converted && (
           <form
             onSubmit={handleContactSubmit}
-            className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2"
+            className="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2"
           >
             <input
               required
@@ -807,7 +807,7 @@ export default function LeadDetailPage() {
       <section className={cardCls}>
         <h2 className={sectionTitleCls}>{t("detail.activities")}</h2>
         {activityError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {activityError}
           </div>
         )}
@@ -816,7 +816,7 @@ export default function LeadDetailPage() {
             {t("detail.noActivities")}
           </div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-slate-100">
             {activities.map((activity) => (
               <li
                 key={activity.id}
@@ -833,7 +833,7 @@ export default function LeadDetailPage() {
                     {activity.note}
                   </span>
                 )}
-                <span className="whitespace-nowrap rounded-full border border-border px-2 py-0.5 text-xs font-medium">
+                <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium">
                   {activity.is_done
                     ? t("activities.done")
                     : t("activities.pending")}
@@ -865,7 +865,7 @@ export default function LeadDetailPage() {
         {canActivities && (
           <form
             onSubmit={handleActivitySubmit}
-            className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2"
+            className="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2"
           >
             <Select
               value={activityForm.type}
@@ -908,7 +908,7 @@ export default function LeadDetailPage() {
       <section className={cardCls}>
         <h2 className={sectionTitleCls}>{t("detail.notes")}</h2>
         {noteError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {noteError}
           </div>
         )}
@@ -924,7 +924,7 @@ export default function LeadDetailPage() {
             {notes.map((note) => (
               <li
                 key={note.id}
-                className="rounded-md border border-border p-3 text-sm"
+                className="rounded-lg bg-slate-50 p-3 text-sm"
               >
                 <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">

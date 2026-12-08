@@ -79,7 +79,7 @@ export default function PaymentDetailsPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-4 rounded-lg border border-border bg-card p-5 max-w-2xl">
+      <form onSubmit={handleSave} className="space-y-4 rounded-card bg-card shadow-soft p-5 max-w-2xl">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className={labelCls}>{t("paymentDetails.bankName")}</label>
@@ -131,12 +131,12 @@ export default function PaymentDetailsPage() {
           </div>
         </div>
         {error && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
           </div>
         )}
         {saved && (
-          <div className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+          <div className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
             {t("paymentDetails.saved")}
           </div>
         )}

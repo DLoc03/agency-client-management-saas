@@ -7,8 +7,12 @@
  * the sign-in form on a white column on the right. The page backdrop is a
  * separate decorative layer so motion can be attached to it later without
  * touching the layout; its drift is very slow and fully disabled under
- * prefers-reduced-motion. On small screens the brand column collapses to
- * a short strip above the form. The form itself (LoginForm) is unchanged.
+ * prefers-reduced-motion. The decorative layer is hidden below lg: on
+ * mobile its large blurred, animated blobs bled past their clip and
+ * painted over the brand strip / form area (mobile overlay defect,
+ * FE-036 batch 4) — on small screens the brand column collapses to a
+ * static strip stacked above the form instead. The form itself
+ * (LoginForm) is unchanged.
  */
 
 import { getLocale, getTranslations } from "next-intl/server";
@@ -57,8 +61,10 @@ export default async function LoginPage({
       `}</style>
 
       {/* Decorative background layer — purely visual, kept separate from
-          the content so animation can be attached here later (§17). */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          the content so animation can be attached here later (§17).
+          Hidden below lg: the blurred animated blobs escaped their
+          overflow clip on mobile browsers and overlaid the content. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
         <div className="login-decor-blob absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-primary/10 blur-3xl" />
         <div className="login-decor-blob absolute -right-32 -top-24 h-[420px] w-[420px] rounded-full bg-violet-300/20 blur-3xl [animation-delay:-18s]" />
       </div>

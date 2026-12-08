@@ -171,7 +171,7 @@ export function Select({
         aria-label={ariaLabel}
         onClick={() => !disabled && (open ? close() : setOpen(true))}
         onKeyDown={onKeyDown}
-        className="flex h-10 w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground shadow-sm transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-10 w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className={`truncate ${selected ? "" : "text-muted-foreground"}`}>
           {selected ? selectedLabel : placeholder ?? ""}

@@ -136,15 +136,15 @@ export default function TeamDetailPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       {canUpdate && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.edit")}</h2>
           <form onSubmit={handleSave} className="space-y-4">
             {editError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {editError}
               </div>
             )}
@@ -207,10 +207,10 @@ export default function TeamDetailPage() {
         </section>
       )}
 
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("teamsDetail.members")}</h2>
         {memberError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {memberError}
           </div>
         )}

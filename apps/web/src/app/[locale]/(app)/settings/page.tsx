@@ -21,6 +21,8 @@ import { AgencyPaymentDetails } from "@/lib/invoices/types";
 
 const inputCls =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
+// Fixed read-only fields (workspace slug) use a muted surface per §17.
+const readOnlyCls = inputCls.replace("bg-white", "bg-muted");
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function SettingsPage() {
@@ -219,9 +221,9 @@ export default function SettingsPage() {
   if (isLoading || loading) {
     if (showSkeleton) {
       return (
-        <div className="mx-auto w-full max-w-3xl px-6 py-8 space-y-6">
+        <div className="w-full max-w-3xl px-6 py-8 space-y-6">
           <Skeleton className="h-8 w-48" />
-          <div className="rounded-lg border border-border bg-card p-6 space-y-4">
+          <div className="rounded-card bg-card shadow-soft p-6 space-y-4">
             <Skeleton className="h-5 w-24" />
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
@@ -234,26 +236,26 @@ export default function SettingsPage() {
   }
 
   if (loadError) {
-    return <div className="mx-auto max-w-5xl px-6 py-6 text-red-700">{loadError}</div>;
+    return <div className="max-w-5xl px-6 py-6 text-red-700">{loadError}</div>;
   }
 
   const timezones = getTimezones();
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-6 py-6 space-y-8">
+    <div className="w-full max-w-5xl px-6 py-6 space-y-8">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       {!canEdit && (
-        <p className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
           {t("readOnlyHint")}
         </p>
       )}
 
       {/* General settings */}
-      <section className="rounded-lg border border-border bg-card p-6 space-y-4">
+      <section className="rounded-card bg-card shadow-soft p-6 space-y-4">
         <div>
           <h2 className="text-lg font-semibold">{t("sections.general")}</h2>
           <p className="text-xs text-muted-foreground">{t("sections.generalHint")}</p>
@@ -271,7 +273,7 @@ export default function SettingsPage() {
           </div>
           <div className="flex flex-col gap-1.5 lg:col-span-2">
             <label className={labelCls}>{t("general.slug")}</label>
-            <input value={settings?.slug ?? ""} readOnly className={inputCls} />
+            <input value={settings?.slug ?? ""} readOnly className={readOnlyCls} />
           </div>
           <div className="grid gap-4 lg:grid-cols-2 lg:col-span-2">
             <div className="flex flex-col gap-1.5">
@@ -325,7 +327,7 @@ export default function SettingsPage() {
       </section>
 
       {/* Payment settings */}
-      <section className="rounded-lg border border-border bg-card p-6 space-y-4">
+      <section className="rounded-card bg-card shadow-soft p-6 space-y-4">
         <div>
           <h2 className="text-lg font-semibold">{t("sections.payment")}</h2>
           <p className="text-xs text-muted-foreground">{t("sections.paymentHint")}</p>
@@ -394,7 +396,7 @@ export default function SettingsPage() {
               <img
                 src={`${paymentQrUrl}?v=${qrVersion}`}
                 alt={t("payment.qrTitle")}
-                className="max-h-48 rounded-md border border-border"
+                className="max-h-48 rounded-md"
               />
               {canEdit && (
                 <div className="flex gap-2">

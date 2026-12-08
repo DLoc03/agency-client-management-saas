@@ -80,9 +80,9 @@ function DropzoneInternal({ onFile, label }: { onFile: (f: File) => void; label:
 
 function approvalStatusClass(status: string): string {
   switch (status) {
-    case "approved": return "border-emerald-200 bg-emerald-100 text-emerald-800";
-    case "changes_requested": return "border-rose-200 bg-rose-100 text-rose-800";
-    default: return "border-amber-200 bg-amber-100 text-amber-800";
+    case "approved": return "bg-emerald-100 text-emerald-800";
+    case "changes_requested": return "bg-rose-100 text-rose-800";
+    default: return "bg-amber-100 text-amber-800";
   }
 }
 
@@ -451,13 +451,13 @@ export default function ProjectDetailPage() {
           </div>
           <Skeleton className="h-6 w-20 rounded-full" />
         </div>
-        <section className="space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm">
+        <section className="space-y-3 rounded-card bg-card p-6 shadow-soft">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-5/6" />
           <Skeleton className="h-4 w-2/3" />
         </section>
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6 shadow-sm">
+        <section className="space-y-4 rounded-card bg-card p-6 shadow-soft">
           <Skeleton className="h-5 w-32" />
           <div className="space-y-2">
             <Skeleton className="h-4 w-1/3" />
@@ -465,7 +465,7 @@ export default function ProjectDetailPage() {
             <Skeleton className="h-1.5 w-full rounded-full" />
           </div>
         </section>
-        <section className="space-y-4 rounded-lg border border-border bg-card p-6 shadow-sm">
+        <section className="space-y-4 rounded-card bg-card p-6 shadow-soft">
           <Skeleton className="h-5 w-24" />
           <div className="hidden lg:block">
             <DataTableSkeleton
@@ -528,19 +528,19 @@ export default function ProjectDetailPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {openTasks > 0 && project.status === "completed" && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
           {t("detail.progressWarning")}
         </div>
       )}
 
       {/* Overview */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("detail.overview")}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -604,7 +604,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Budget reconciliation (read-only, BE-008 / FINANCE_CONTRACT §6). */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{t("detail.budgetReconciliation")}</h2>
           <p className="text-xs text-muted-foreground">
@@ -643,11 +643,11 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Members */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{t("detail.members")}</h2>
           {memberError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {memberError}
             </div>
           )}
@@ -706,10 +706,10 @@ export default function ProjectDetailPage() {
 
       {/* Team assignment (FE-009) */}
       {session.user.permissions.includes("projects.update") && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("teamAssignment.title")}</h2>
           {teamError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {teamError}
             </div>
           )}
@@ -764,11 +764,11 @@ export default function ProjectDetailPage() {
       )}
 
       {/* Milestones */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{t("detail.milestones")}</h2>
           {milestoneError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {milestoneError}
             </div>
           )}
@@ -790,7 +790,7 @@ export default function ProjectDetailPage() {
         {milestones.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("detail.noMilestones")}</p>
         ) : (
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-slate-100">
             {milestones.map((m) => {
               const mpct = m.progress_percent ?? 0;
               const mdone = m.tasks_done_count ?? 0;
@@ -861,11 +861,11 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Tasks */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">{t("detail.tasks")}</h2>
           {taskError && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {taskError}
             </div>
           )}
@@ -940,7 +940,7 @@ export default function ProjectDetailPage() {
                     header: t("fields.status"),
                     width: "w-[14%]",
                     render: (task) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
                         {t(`taskStatuses.${task.status}`)}
                       </span>
                     ),
@@ -950,7 +950,7 @@ export default function ProjectDetailPage() {
                     header: t("fields.priority"),
                     width: "w-[12%]",
                     render: (task) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
                         {t(`priorities.${task.priority}`)}
                       </span>
                     ),
@@ -1018,7 +1018,7 @@ export default function ProjectDetailPage() {
                 rowKey={(task) => task.id}
               />
             </div>
-            <div className="divide-y divide-border lg:hidden">
+            <div className="divide-y divide-slate-100 lg:hidden">
             {tasks.map((task) => (
               <div
                 key={task.id}
@@ -1036,14 +1036,14 @@ export default function ProjectDetailPage() {
                     <p className="mt-1 text-xs text-muted-foreground">{task.due_date.slice(0, 10)}</p>
                   ) : null}
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
                       {t(`taskStatuses.${task.status}`)}
                     </span>
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${priorityBadgeClass(task.priority)}`}>
                       {t(`priorities.${task.priority}`)}
                     </span>
                     {canUpdateTask && (
-                      <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${task.client_visible !== false ? "border-slate-200 bg-slate-100 text-slate-700" : "border-slate-200 bg-slate-50 text-slate-400"}`}>
+                      <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${task.client_visible !== false ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
                         <Icon name={task.client_visible !== false ? "eye" : "eye-off"} className="h-3 w-3" />
                         {task.client_visible !== false ? t("portal.clientVisible") : t("portal.clientHidden")}
                       </span>
@@ -1075,7 +1075,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Timeline */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="text-lg font-semibold">{t("detail.timeline")}</h2>
         {timeline.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">{t("detail.noTasks")}</p>
@@ -1113,7 +1113,7 @@ export default function ProjectDetailPage() {
           <form onSubmit={handleAddMember} className="w-full max-w-sm space-y-4 rounded-lg bg-background p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("actions.addMember")}</h2>
             {memberError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {memberError}
               </div>
             )}
@@ -1147,7 +1147,7 @@ export default function ProjectDetailPage() {
               {editingMilestone ? t("actions.edit") : t("actions.addMilestone")}
             </h2>
             {milestoneError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {milestoneError}
               </div>
             )}
@@ -1204,10 +1204,10 @@ export default function ProjectDetailPage() {
 
       {/* Task modal */}
       {/* Client Portal (FE-023) */}
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-1 text-lg font-semibold">{t("portal.portalSection")}</h2>
         <p className="mb-4 text-sm text-muted-foreground">{t("portal.sectionDescription")}</p>
-        <div className="flex flex-wrap gap-2 border-b border-border mb-4">
+        <div className="flex flex-wrap gap-2 border-b border-slate-100 mb-4">
           {(["files","discussion","approvals","history"] as const).map((tb) => (
             <button
               key={tb}
@@ -1222,7 +1222,7 @@ export default function ProjectDetailPage() {
           ))}
         </div>
         {portalError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{portalError}</div>
+          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{portalError}</div>
         )}
 
         {portalTab === "files" && (
@@ -1246,7 +1246,7 @@ export default function ProjectDetailPage() {
             {portalFiles.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("portal.noFiles")}</p>
             ) : (
-              <ul className="divide-y divide-border">
+              <ul className="divide-y divide-slate-100">
                 {portalFiles.map((f: any) => (
                   <li key={f.id} className="flex items-start gap-3 py-3 text-sm">
                     <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
@@ -1370,12 +1370,12 @@ export default function ProjectDetailPage() {
             {portalApprovals.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("portal.noApprovals")}</p>
             ) : (
-              <ul className="divide-y divide-border">
+              <ul className="divide-y divide-slate-100">
                 {portalApprovals.map((a: any) => (
                   <li key={a.id} className="py-4 text-sm first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">{a.title}</p>
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
                     </div>
                     {a.description && <p className="mt-1 text-muted-foreground">{a.description}</p>}
                     {a.response_comment && a.responded_at && (
@@ -1461,7 +1461,7 @@ export default function ProjectDetailPage() {
           <form onSubmit={handleCreateTask} className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("actions.addTask")}</h2>
             {taskError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {taskError}
               </div>
             )}

@@ -146,7 +146,7 @@ export function AgencySwitcher() {
         <div
           role="menu"
           aria-label={t("agencySwitcher.label")}
-          className="absolute left-3 right-3 top-full z-20 mt-1 overflow-hidden rounded-lg border border-sidebar-border bg-sidebar-background shadow-soft-lg"
+          className="absolute left-3 right-3 top-full z-20 mt-1 overflow-hidden rounded-xl bg-sidebar-background shadow-soft-lg"
         >
           {memberships.map((membership) => {
             const isCurrent = membership.agency.id === currentAgencyId;
