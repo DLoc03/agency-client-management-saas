@@ -136,15 +136,15 @@ export function Select({
         aria-selected={isSelected}
         onMouseEnter={() => setHighlighted(i)}
         onClick={() => choose(option)}
-        className={`relative flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm ${
-          i === highlighted ? "bg-accent text-accent-foreground" : ""
+        className={`relative flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm ${
+          i === highlighted ? "bg-primary/10" : ""
         } ${isSelected ? "font-medium" : ""}`}
       >
         <span className="truncate">{option.label}</span>
         {isSelected && (
           <svg
             aria-hidden="true"
-            className="h-4 w-4 shrink-0"
+            className="h-4 w-4 shrink-0 text-primary-text"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -171,7 +171,7 @@ export function Select({
         aria-label={ariaLabel}
         onClick={() => !disabled && (open ? close() : setOpen(true))}
         onKeyDown={onKeyDown}
-        className="flex h-10 w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-10 w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className={`truncate ${selected ? "" : "text-muted-foreground"}`}>
           {selected ? selectedLabel : placeholder ?? ""}
@@ -190,9 +190,9 @@ export function Select({
         </svg>
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[8rem] overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-md">
+        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[8rem] overflow-hidden rounded-xl bg-card text-card-foreground shadow-soft-lg">
           {searchable && (
-            <div className="border-b border-border p-1">
+            <div className="border-b border-slate-100 p-1">
               <input
                 ref={searchRef}
                 type="text"
@@ -202,7 +202,7 @@ export function Select({
                 placeholder={t("select.searchPlaceholder")}
                 aria-label={t("select.searchPlaceholder")}
                 autoComplete="off"
-                className="w-full rounded-sm border border-input bg-background px-2 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               />
             </div>
           )}

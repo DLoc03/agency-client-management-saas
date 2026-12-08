@@ -54,7 +54,7 @@ export function useDelayedSkeleton(active: boolean, delayMs = 200, minMs = 350):
 /** Twin of a standard data card (list grid cell) while loading. */
 export function SkeletonCard({ lines = 3 }: { lines?: number }) {
   return (
-    <div aria-hidden className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm">
+    <div aria-hidden className="flex flex-col gap-3 rounded-card bg-card p-4 shadow-soft">
       <div className="flex items-start justify-between gap-2">
         <Skeleton className="h-5 w-2/3" />
         <Skeleton className="h-5 w-16 rounded-full" />
