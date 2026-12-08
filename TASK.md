@@ -16,8 +16,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 
+---
+
 ## FIX-082 — Dockerfile web đa tầng (Lát 4, hạng mục cuối)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-082-dockerfile-multistage-web · PR: —
 - Blocked by: —
 - Nguồn: Kế hoạch Lát 4 được PO duyệt theo đề xuất ngày 2026-12-02 (DEC-037). Dockerfile web hiện chỉ là runtime shell — app cài/build trong container lúc khởi động từ source bind-mounted, nên nghiệm thu phải xoá `.next` và chờ build.
@@ -28,7 +30,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-020 — Lát 4 (backend): gói nhất quán hoá — resend lời mời theo kind, gộp logic quá hạn, thống nhất cơ sở đếm Analytics
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: be/BE-020-slice4-consistency · PR: —
 - Blocked by: —
 - Nguồn: Kế hoạch Lát 4 được PO duyệt theo đề xuất ngày 2026-12-02 (DEC-037). Lát dọn nợ kỹ thuật, không thêm chức năng mới.
@@ -39,16 +41,17 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## QA-014 — QA review BE-020 (Lát 4: gói nhất quán backend)
-- Assignee: OpenCode · Level: L1 · Status: TODO
+- Assignee: OpenCode · Level: L1 · Status: DONE
 - Branch: — · PR: —
 - Blocked by: BE-020
 - Phạm vi: Review độc lập PR của BE-020 theo DEC-037 — kiểm chứng: resend hai kind ra đúng link chấp nhận (kể cả thử chấp nhận thật bằng link resend của lời mời client); lọc `overdue` ở staff và Portal cho kết quả khớp nhau trên cùng dữ liệu (gồm ca trả một phần, trả đủ nhưng trạng thái lưu còn `sent`); section `projects` của Analytics với Team Member chỉ-được-giao-task khớp danh sách dự án họ nhìn thấy; suite chạy trên SQLite và MySQL 8.
 - Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng file/dòng cho từng điểm; không tự sửa code BE.
+QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói release 1.1.0.
 
 ---
 
 ## FIX-080 — Gộp khối render nội dung thông báo (chuông Topbar + trang danh sách)
-- Assignee: Frontend (phiên FIX-080) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-080) · Level: L1 · Status: DONE
 - Branch: fix/FIX-080-notification-renderer · PR: —
 - Blocked by: —
 - Nguồn: Kế hoạch Lát 4 (DEC-037) — nợ kỹ thuật ghi nhận từ Nhóm 6: khối render nội dung thông báo (switch theo `type`) đang viết trùng ở `components/shell/NotificationBell.tsx` và trang `/notifications`.
@@ -60,7 +63,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-081 — TASK.md: đổi tên block BE-009 phần danh tính thành BE-009-DEC018 (hết trùng ID)
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: be/BE-020-slice4-consistency · PR: —
 - Blocked by: —
 - Nguồn: Kế hoạch Lát 4 (DEC-037) — TASK.md còn đúng một ID trùng: `BE-009` cho cả Workflow & Notifications (BE-009 thật) và block tái cấu trúc danh tính DEC-018.
@@ -70,7 +73,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-079 — Thang khoảng cách §16 v2 (tách ngang/dọc, siết mobile, cụm header chi tiết)
-- Assignee: Frontend (phiên FIX-079, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-079, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-079-portal-spacing-v2 · PR: —
 - Blocked by: —
 - Nguồn: PR #175 (FIX-075–078) đã merge; PO nghiệm thu bằng mắt chưa đạt hoàn toàn phần khoảng cách; PO chốt thang v2 (2026-12-02): (1) mobile vẫn thưa; (2) §16 v1 dùng một số 24px mọi chiều, gutter ngang giữa các card kề nhau phải khác và nhỏ hơn nhịp dọc; (3) cụm header → nút Back → khối tiêu đề đang cách kiểu section, phải gần hơn.
@@ -83,7 +86,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-075 — Drawer mobile Portal: Mẫu D (khối ngữ cảnh khách hàng + hồ sơ trong Drawer)
-- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-075-078-portal-ui-batch · PR: —
 - Blocked by: —
 - Nguồn: Đợt UI Portal 2 (FIX-075 + FIX-076 + FIX-077 + FIX-078), mẫu PO đã duyệt (Space `mau-mau-portal` / `mau-drawer-portal`, hex Tailwind production). Đợt UI v1 FIX-073 + FIX-074 đã merge PR #173; không tạo lại số FIX-073/FIX-074.
@@ -99,7 +102,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-076 — Tab chi tiết dự án Portal: mẫu phẳng đã duyệt (Files / Discussion / Approvals / History)
-- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-075-078-portal-ui-batch · PR: —
 - Blocked by: —
 - Nguồn: Đợt UI Portal 2; mẫu tab phẳng PO đã duyệt. Phạm vi chỉ khu vực tab trang chi tiết dự án Portal.
@@ -116,7 +119,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-077 — Vòng Progress mobile: giảm cỡ một nấc, tăng độ dày nét vòng
-- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-075-078-portal-ui-batch · PR: —
 - Blocked by: —
 - Nguồn: Đợt UI Portal 2; góp ý nghiệm thu FIX-074 v1. File chính: trang chi tiết dự án Portal `apps/web/src/app/[locale]/portal/projects/[projectId]/page.tsx`; thẻ Tổng quan `apps/web/src/app/[locale]/portal/page.tsx`; vòng tiến độ dùng chung `apps/web/src/components/portal/PortalGlass.tsx` (`PortalProgressRing`).
@@ -129,7 +132,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-078 — Quy định khoảng cách chung (§16) + áp dụng trên trang Portal
-- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-075-078, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-075-078-portal-ui-batch · PR: —
 - Blocked by: —
 - Nguồn: Đợt UI Portal 2; khắc phục nhịp dọc thưa/dày của ảnh nghiệm thu FIX-074 v1.
@@ -143,7 +146,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-019 — Lát 3 Portal (backend): PDF hoá đơn Portal + lọc trạng thái hoá đơn
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: be/BE-019-portal-slice3 · PR: —
 - Blocked by: —
 - Nguồn: Đề xuất Lát 3 được PO duyệt cả 5 điểm theo đề xuất ngày 2026-12-02 (DEC-036, `docs/PORTAL_COMPLETION_CONTRACT.md`). Phần thị giác của Lát 3 đã xong (FE-032/FE-034/FIX-072/FIX-073/FIX-074); task này là phần backend chức năng còn lại.
@@ -154,16 +157,17 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## QA-013 — QA review BE-019 (Lát 3 Portal: PDF + lọc trạng thái)
-- Assignee: OpenCode · Level: L1 · Status: TODO
+- Assignee: OpenCode · Level: L1 · Status: DONE
 - Branch: — · PR: —
 - Blocked by: BE-019
 - Phạm vi: Review độc lập PR của BE-019 theo `docs/PORTAL_COMPLETION_CONTRACT.md` + DEC-036: chạy lại PHPUnit trên SQLite và MySQL 8; dò các biên — hoá đơn khách khác/agency khác qua route PDF, draft/cancelled của chính khách, token staff/app và token hết hạn trên route Portal, hoá đơn overdue suy ra với thanh toán một phần (vẫn overdue) và thanh toán đủ nhưng trạng thái lưu còn `sent` (không overdue), lọc `status=sent` có gồm hoá đơn overdue suy ra như staff hay không; đối chiếu PDF Portal và PDF staff cùng một hoá đơn phải cùng nội dung dựng (bộ dựng chung D1).
 - Acceptance Criteria: Báo cáo QA ghi rõ PASS/FAIL kèm bằng chứng (số test hai DB, probe từng biên); finding mức blocking thì BE-019 sửa trước khi FE-035 bắt đầu.
+QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói release 1.1.0.
 
 ---
 
 ## FE-035 — Lát 3 Portal (frontend): nút tải PDF + chip lọc hoá đơn + tìm kiếm dự án
-- Assignee: Frontend (phiên FE, PO giao) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FE, PO giao) · Level: L1 · Status: DONE
 - Branch: fe/FE-035-portal-slice3 · PR: —
 - Blocked by: —
 - Progress: BE-019 đã merge lên `main` (PR #174); làm 3 mục trên bề mặt Portal: (1) nút Download PDF đầy đủ ở chi tiết + nút icon tải nhanh ở từng hàng danh sách (chỉ hoá đơn đã phát hành), BFF `GET /api/portal/invoices/{id}/pdf` proxy nhị phân giữ `Content-Disposition`, lỗi bản địa hoá tại chỗ; (2) hàng chip All · Unpaid · Overdue · Paid gọi `?status=` (Unpaid = stored `sent`, gồm overdue suy ra), đổi lọc tải lại danh sách; (3) ô tìm kiếm dự án ở Tổng quan lọc phía FE theo tên, không phân biệt dấu (helper FIX-068), trạng thái rỗng + nút xoá lọc. i18n EN+VI trong namespace `Portal`.
@@ -173,7 +177,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-073 — Menu mobile Portal đổi sang Drawer trượt từ bên trái
-- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-073-074-portal-drawer-card-colors · PR: —
 - Blocked by: —
 - Nguồn: PO nghiệm thu FIX-072 đạt 99%, chốt FIX-073: menu mobile Portal hiện là panel nổi (`createPortal` + `fixed`, `w-64`, `bg-white/80 backdrop-blur-xl`, `lg:hidden`, `apps/web/src/components/portal/PortalHeader.tsx` ~dòng 349 sau FIX-072); PO yêu cầu đổi sang **Drawer trượt từ bên trái**.
@@ -184,7 +188,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-074 — Chi tiết dự án Portal: bố cục phẳng, card trắng (mẫu đã duyệt)
-- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-073-074, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-073-074-portal-drawer-card-colors · PR: —
 - Blocked by: —
 - Nguồn: PO nghiệm thu FIX-072 đạt 99%, chốt FIX-074: trang chi tiết dự án Portal đổi sang bố cục phẳng theo mẫu đã duyệt (Space `mau-mau-portal`, PO duyệt 2026-12-02 kèm sửa vòng Progress mobile); phương án tạm nền card emerald-50 trước đó bị thay thế (không làm emerald-50). Phạm vi chỉ trang chi tiết dự án Portal + vòng Progress ở thẻ Tổng quan trên mobile; không đổi Landing, không đổi cấu trúc các trang Portal khác.
@@ -200,7 +204,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-072 — /portal khách không bị đá sang login + menu mobile nổi không đẩy nội dung
-- Assignee: Frontend (phiên FIX-072, PO giao trực tiếp) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (phiên FIX-072, PO giao trực tiếp) · Level: L1 · Status: DONE
 - Branch: fix/FIX-072-portal-landing-access · PR: —
 - Blocked by: —
 - Nguồn: nghiệm thu FE-034 (PR #171 đã merge) PO phát hiện 2 lỗi: (1) khách chưa đăng nhập vào `/portal` thấy landing NHÁY một thoáng rồi bị đẩy sang trang login; (2) menu hamburger mobile mở dạng panel trong luồng trang, đẩy toàn bộ nội dung bên dưới xuống, PO yêu cầu panel NỔI phủ nội dung.
@@ -213,7 +217,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-034 — Portal Landing Page công khai (Mẫu 1 "Chia đôi")
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FE-034-portal-landing
 - Nguồn: PO tổng duyệt Lát 2 — Portal khách chưa đăng nhập vào /portal bị đẩy thẳng login và header FE-032 render avatar "?" khó coi. PO duyệt thêm landing page công khai theo Mẫu 1 "Chia đôi" trong Space `mau-landing-page-portal`.
 - Progress: `/portal` gốc trở thành trang công khai (khách → landing; đã đăng nhập → Tổng quan như cũ; sub-path /portal/* vẫn protected). Middleware exempt đúng `/portal` gốc; PortalAuthProvider guard FIX-064 exempt `/portal` gốc nhưng vẫn đá ở sub-path. Header FE-032 hai trạng thái (chưa đăng nhập: dải emerald mảnh + logo + cờ + nút Đăng nhập pill, không avatar/pill nav; đã đăng nhập: y nguyên). Nội dung landing Mẫu 1: hero hai cột, thẻ xem trước tĩnh, lưới Bento 4 tính năng, dải 3 bước nền emerald đậm, footer có sẵn. i18n `Portal.landing` EN+VI. Không đổi API/backend/staff/Super Admin; không thêm dependency.
@@ -223,7 +227,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát branch; PO nghiệm thu + merge. Task giữ IN_PROGRESS.
 
 ## FIX-071 — Khoá nút submit của form login cho tới khi hydration xong (phòng ngừa submit native lộ thông tin đăng nhập lên URL)
-- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-071-login-hydration-guard
 - Nguồn: PO tổng duyệt Lát 2 (2026-12-01), mục 1.3 — login Super Admin ở trình duyệt mới vẫn phải submit 2 lần. FIX-063 đã xử lý cơ chế locale-replace cho staff + Portal (đã nghiệm thu đạt); bề mặt Super Admin không có cơ chế đó trong code. PO duyệt áp dụng bản vá phòng ngừa này ngày 2026-12-01.
 - **Cơ chế đã xác nhận (hiện tượng thật, kiểm chứng được):** form login được bấm TRƯỚC khi React hydration hoàn tất (trang tải chậm; nặng nhất ở dev mode khi route ít dùng phải biên dịch ở lần mở đầu) thì trình duyệt thực hiện submit NATIVE theo mặc định của thẻ `<form>`: trang nạp lại như chưa từng bấm, và thông tin đăng nhập lọt lên query của URL dạng `?email=...&password=...`. Lần bấm thứ hai (sau khi hydration xong) mới chạy qua React như bình thường — triệu chứng khớp với báo cáo "phải submit 2 lần" của PO ở bề mặt Super Admin (bề mặt ít được mở nhất).
@@ -232,7 +236,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Không đổi bất kỳ hành vi login nào khác (logic FIX-063/064/069 giữ nguyên), không đổi styling ngoài trạng thái disabled sẵn có của lúc đang submit, không thêm khoá i18n (parity giữ nguyên 1058).
 - Kiểm chứng: tsc + next build + vitest PASS; parse JSON thật 2 file messages; quét i18n NONE missing; byte-check TASK/CHANGELOG (UTF-8 hợp lệ, marker double-encoding giữ baseline 4/1, U+FFFD = 0); kiểm thực tế nút submit có `disabled` trong HTML server-render của cả 3 trang login và tự enable sau khi mount (Playwright).
 ## FIX-070 — Dropdown avatar Portal bị cắt + avatar nhỏ ở header dropdown + nút cờ lớn hơn
-- Assignee: Frontend (Muse) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse) · Level: L1 · Status: DONE
 - Branch: fix/FIX-070-portal-dropdown
 - Nguồn: PO tổng duyệt Lát 2 (2026-12-01), mục 2.1/3.3/3.4 — mở dropdown avatar ở Portal thì chỉ thấy khối tên + email, các mục menu (Tài khoản / Đổi mật khẩu / Đăng xuất) bị CẮT, không bấm Đăng xuất được. PO bổ sung: khối header của dropdown thêm avatar nhỏ (chữ cái đầu, emerald, giống nút avatar) ở BÊN TRÁI tên + email; nút cờ tăng thêm kích thước (~44px).
 - Nguyên nhân gốc (xác minh trong code): dropdown trong PortalHeader render tại chỗ kiểu `absolute right-0 top-full z-50` bên trong `<header>` có `backdrop-blur-xl` — backdrop-filter tạo stacking context nên z-50 của dropdown chỉ có hiệu lực bên trong header; các thẻ nội dung Portal (portalGlassClass cũng có backdrop-blur, stacking context riêng, đứng sau trong DOM) sơn đè lên nửa dưới của dropdown đúng như ảnh PO chụp (chỉ phần nằm trên hàng thẻ đầu tiên mới thấy).
@@ -243,7 +247,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 ## FIX-069 — Phiên chết giữa chừng: 401 ở fetch dữ liệu phải về trang login, không hiện lỗi thô
-- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-069-dead-session-401
 - Nguồn: PO tổng duyệt Lát 2 (2026-12-01), mục 2.1/2.2/2.4 — sau khi đổi mật khẩu ở trình duyệt A (mọi token khác bị thu hồi), phiên đang mở sẵn ở trình duyệt B không tự hồi phục: staff /clients hiện banner đỏ chứa text thô của API "Unauthenticated." kèm empty state trong khi shell vẫn hiện phiên cũ; Portal /portal/invoices hiện banner lỗi tải dữ liệu thay vì về trang login. FIX-064 mới xử lý đường RELOAD (bootstrap /me 401); lỗ hổng còn lại là 401 đến MUỘN, trong lúc điều hướng/fetch dữ liệu, khi provider vẫn giữ session đã cache.
 - Nguyên nhân gốc (xác minh trong code): (1) proxy BFF staff `proxyToBackend` (lib/bff/proxy.ts) KHÔNG xoá cookie app_token khi backend trả 401 — chỉ riêng route /api/auth/me tự xoá, còn proxy Portal/SA đã xoá từ FIX-064; (2) không provider nào biết về 401 đến muộn: các helper fetch của từng module (lib/clients, leads, projects, team, invoices, notifications, analytics, reports, settings) ném lỗi kèm message thô của backend cho trang render, còn AuthProvider/PortalAuthProvider/SuperAdminAuthProvider vẫn giữ nguyên session.
@@ -254,7 +258,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 ## FE-033 — Super Admin: giao diện đổi mật khẩu (BE-016 đã có API)
-- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: DONE
 - Branch: fe/FE-033-super-admin-change-password
 - Nguồn: PO tổng duyệt Lát 2 mục 2.3 — backend Super Admin đã có endpoint `POST /api/v1/super-admin/auth/change-password` (QA xong) nhưng bề mặt Super Admin chưa có UI. Task này bổ sung UI; API đã có từ BE-016, đây là phần còn thiếu.
 - Progress: BFF route đã có sẵn (`/api/super-admin/auth/change-password` qua proxy). Thêm trang `/super-admin/account` (tên + email chỉ đọc + form đổi mật khẩu dùng `PasswordInput`, validate client tối thiểu, map `CURRENT_PASSWORD_MISMATCH` sang chuỗi bản địa hoá, ghi chú các phiên khác bị đăng xuất) và link "Account" ở header shell Super Admin. Chuỗi mới vào namespace `SuperAdmin.account` (EN+VI). Không đụng staff/Portal, không đổi backend.
@@ -264,7 +268,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát branch; PO nghiệm thu + merge. Task giữ IN_PROGRESS.
 
 ## FIX-068 — Select dùng chung có tìm kiếm + Timezone form tạo agency hiện chọn sẵn
-- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: DONE
 - Branch: fix/FIX-068-searchable-select
 - Phạm vi (PO, 2 phần):
   - **Phần 1 — Select dùng chung `apps/web/src/components/ui/Select.tsx` có tìm kiếm toàn hệ thống.** Khi popover mở, một ô nhập ở đầu danh sách; gõ để lọc theo label, KHÔNG phân biệt hoa/thường và KHÔNG phân biệt dấu tiếng Việt (NFD + bỏ dấu + đ→d; phân tách từ `_`/`-`/`.`/`/`/khoảng trắng chuẩn hoá nên "ho chi" khớp `Asia/Ho_Chi_Minh`, "dong" khớp `VND — Vietnamese Dong`, "Đồng" khớp "Dong"). Logic lọc tách ở `apps/web/src/lib/select.ts` (`normalizeForSearch`, `filterOptions`) + test Vitest `select.test.ts`. **Cơ chế đã chọn (một cơ chế duy nhất): mặc định bật tìm kiếm khi số option được render > 10 (`SEARCHABLE_THRESHOLD` = 10); danh sách ngắn giữ nguyên hành vi cũ; KHÔNG đổi/phá API props hiện có, không thêm prop mới.** Bàn phím trên danh sách đã lọc: ↑/↓ di chuyển highlight, Enter chọn, Escape đóng, click ngoài đóng như cũ; khi lọc không ra kết quả hiện một dòng trạng thái rỗng đã bản địa hoá; Enter trong ô tìm không submit form bao ngoài. Chuỗi mới vào namespace `Common`: `Common.select.searchPlaceholder` + `Common.select.noResults`, EN + VI đầy đủ. Mọi nơi đang dùng `Select` dùng chung tự được hưởng (~13 trang + InvoiceForm; đã grep toàn bộ điểm gọi). KHÔNG đụng trang Workspace Settings (vẫn `<select>` native, ngoài phạm vi).
@@ -276,7 +280,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-032 — Header Portal mới (pill neo giữa + hàng ngữ cảnh + avatar dropdown)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FE-032-portal-header
 - Nguồn: PO nghiệm thu FE-031 và chốt thiết kế Header Portal sau 4 mẫu (Space `mau-header-portal`): **Mẫu 1 (pill neo giữa tuyệt đối) + thêm hàng ngữ cảnh phía trên lấy từ Mẫu 3**. FE-032 hiện thực hoá header mới.
 - Progress: H1 hàng ngữ cảnh (client company + agency từ session, emerald đậm trên nền nhạt, ellipsis, ẩn nếu thiếu dữ liệu, mobile một dòng); H2 thanh header pill neo giữa absolute (Overview + Invoices, Account rời pill), cờ tăng kích thước ~40px; H3 avatar tròn + dropdown (tên+email, Tài khoản, Đổi mật khẩu → #change-password, vạch ngăn, Đăng xuất qua ConfirmDialog dùng chung); H4 mobile hamburger panel; thêm id `change-password` ở section đổi mật khẩu trang account. Không đổi route/logic auth/staff. i18n khoá `Portal.header.*` EN+VI.
@@ -285,14 +289,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát branch; PO nghiệm thu + merge.
 
 ## FIX-064 — Portal kẹt màn hình trắng (blank shell) sau khi token bị thu hồi
-- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-064-portal-dead-session
 - Nguồn: PO nghiệm thu Lát 2 (2026-12-01), mục 2.5 — client đổi mật khẩu ở trình duyệt này; phiên Portal ở trình duyệt còn lại không bị đăng xuất ngay (chấp nhận được, token auth không có kênh push), nhưng sau khi RELOAD thì Portal chỉ còn layout/header, không nội dung, không form login (blank shell). Bề mặt staff tự hồi phục đúng (về form login).
 - Progress: Nguyên nhân gốc (đã xác minh trong code): route BFF staff GET /api/auth/me xoá cookie app_token khi backend trả 401, còn proxy BFF của Portal (portalProxyToBackend) và Super Admin (superAdminProxyToBackend) thì không bao giờ xoá cookie khi 401. Cookie chết nhưng vẫn còn đó khiến middleware vẫn coi khách là đã đăng nhập và bounce /portal/login ngược về /portal, trong khi guard của các trang Portal lại đẩy về /portal/login — vòng lặp chốt ở trang render null khi không có session: chỉ còn khung layout. Trang invoices của Portal còn không có guard riêng nên kẹt trắng kể cả khi đứng một mình; trang agencies của Super Admin cũng không có guard, token chết thì kẹt skeleton vĩnh viễn (cùng bẫy, đã sửa cùng lúc). Cách sửa: (1) hai proxy xoá cookie phiên tương ứng khi backend trả 401 cho request mang cookie phiên thật (không áp cho luồng invitation fallback); (2) PortalAuthProvider và SuperAdminAuthProvider có guard cấp provider: bootstrap kết thúc mà không có session và đang đứng ở trang cần đăng nhập thì replace về trang login tương ứng (trang auth được miễn trừ) — lúc đó cookie chết đã bị proxy xoá nên middleware cho qua. Hành vi live (không reload) giữ nguyên theo ý PO.
 - Blocked by: —
 - Acceptance Criteria: client đổi mật khẩu ở trình duyệt A; reload phiên Portal ở trình duyệt B thì về thẳng form /portal/login (không blank shell); Super Admin với token chết cũng về form login thay vì kẹt skeleton; đăng nhập/đăng xuất bình thường không hồi quy; tsc/build/vitest PASS; parity en == vi giữ nguyên.
 ## FIX-063 — Đăng nhập phải submit 2 lần ở trình duyệt mới (staff + Portal)
-- Assignee: Frontend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-063-login-double-submit
 - Nguồn: PO nghiệm thu Lát 2 (2026-12-01), mục 1.8 — ở tab ẩn danh/trình duyệt chưa có cookie, submit đăng nhập lần đầu không vào được (bị trả về form login), submit lần hai mới vào; nếu cookie NEXT_LOCALE trùng locale của tài khoản thì một lần là vào.
 - Progress: Nguyên nhân gốc (đã xác minh trong code): login() và selectAgency() của staff context (và login() của Portal context) gọi applyStoredLocale ngay trong lúc xử lý đăng nhập — hàm này router.replace chính trang auth hiện tại (/login, /select-agency, /portal/login) sang locale đã lưu của tài khoản, đua với replace của form tới trang đích (vốn đã mang theo locale từ FIX-049). Khi replace của trang auth thắng, cây [locale] remount và nuốt điều hướng của form, người dùng kẹt ở form login bằng ngôn ngữ còn lại dù cookie phiên đã hợp lệ; lần submit hai thì locale đã khớp nên applyStoredLocale no-op và điều hướng đích thắng. Cách sửa: applyStoredLocale không bao giờ replace khi đang đứng trên trang auth (isStaffAuthPath / isPortalAuthPath trong lib/auth/login-nav.ts, có test Vitest); bootstrap phiên trên các trang trong app vẫn áp locale đã lưu như cũ, FIX-049 và FIX-054 giữ nguyên. Bề mặt Super Admin đã rà soát: applyStoredLocale ở đó là no-op và login() không gọi nó, luồng server (middleware + RSC) kiểm bằng curl sạch — không có cơ chế tương tự, không sửa.
@@ -303,7 +307,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-062 — Củng cố profile PATCH theo 2 finding non-blocking của QA-012
-- Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-062-profile-hardening
 - Nguồn: QA-012 (rà soát BE-018, DEC-035) kết luận PASS kèm 2 finding NON-BLOCKING; PO chỉ đạo xử lý triệt để.
 - Progress: (1) tokenBoundMembership cộng kiểm tra sở hữu — membership chỉ được nhận khi membership->user_id khớp người gọi (giống ResolveTenant); token bị đóng dấu membership của người khác thì resolve thành null: không ghi job_title/phone vào membership lạ, không trả block membership. (2) Response PATCH profile ở cả hai bề mặt xây identity payload kèm membership như login và /me — Portal hết trả data.client_id = null, staff hết trả roles/permissions rỗng. Kèm 3 test mới trong ProfileUpdateTest khoá cả hai hành vi.
@@ -314,21 +318,21 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-061 — Layout trang Workspace Settings gọn hơn
-- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: DONE
 - Branch: fix/FIX-061-settings-layout
 - Progress: S1 — container py-8→py-6, max-w-3xl→max-w-5xl; form Thông tin chung grid gap-4 lg:grid-cols-2, Name/Slug full-width (lg:col-span-2), Currency+Timezone pair; payment form giữ nguyên.
 - Blocked by: —
 - Acceptance Criteria: ở ~1440px Currency+Timezone cùng hàng, trang gọn hơn; ở ~900px/375px về 1 cột không vỡ; lưu thử không đổi hành vi; tsc/build/vitest PASS.
 - Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
 ## FIX-060 — Portal dùng nút cờ tròn chuyển ngữ giống bên staff
-- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: DONE
 - Branch: fix/FIX-060-portal-flag-toggle
 - Progress: S1 — LocaleSwitcher rewritten as circular flag toggle; FIX-054 write-through preserved; aria-label/title use Common.switchLanguage.
 - Blocked by: —
 - Acceptance Criteria: nút cờ đúng locale; bấm đổi ngữ + URL prefix; reload không giật; tsc/build/vitest PASS.
 - Handoff: Muse review, KHÔNG tự review, KHÔNG merge, KHÔNG mở PR.
 ## BE-018 — Profile mở rộng + đổi mật khẩu Portal (Lát 2 Phase 2)
-- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L3 · Status: DONE
 - Branch: be/BE-018-profile-change-password
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Mở rộng UpdateProfileRequest dùng chung (locale chuyển required → sometimes giữ tương thích ngược; cộng name + job_title/phone bám rule thư mục thành viên; PATCH không mang trường nào → 422 VALIDATION_FAILED). Staff PATCH: name/locale ghi identity, job_title/phone ghi đúng membership mà token ghim (tra qua Tenant::bypass kèm comment lý do — route cố ý ngoài tenant middleware như BE-013); Portal PATCH chỉ áp name/locale, không bao giờ ghi job_title/phone cho client membership. membershipPayload cộng job_title + phone (D2); response PATCH hai bề mặt cộng block membership; identityPayload hai bề mặt cộng last_login_at (D7). Thêm POST /portal/auth/change-password sao chép đúng ngữ nghĩa staff (chung ChangePasswordRequest, CURRENT_PASSWORD_MISMATCH, thu hồi mọi token khác giữ token hiện tại, tenant middleware). Không migration, không khoá quyền mới. Tests: tests/Feature/Auth/ProfileUpdateTest.php (10 test) — ghi đúng chỗ + membership workspace khác không đổi, xoá bằng chuỗi rỗng, validate độ dài, payload membership, Portal không áp job_title, đổi mật khẩu Portal (đúng/sai/ngắn + chính sách token + đăng nhập lại bằng mật khẩu mới), regression token staff, token chéo bề mặt 403, token select/invitation 403.
@@ -399,7 +403,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc/build/Vitest xanh; mở chi tiết hoá đơn Portal thấy Back ở trên thẻ, bấm quay về danh sách.
 - Handoff: Nguyen nghiệm thu trực tiếp, KHÔNG tự merge.
 ## FIX-053 — Super Admin form agency dùng dropdown Currency/Timezone
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fix/FIX-053-super-admin-dropdowns
 - Progress: S1 — đổi input currency/timezone sang Select dùng CURRENCIES/getTimezones từ lib/settings/currency-timezone.ts; S2 — giấy tờ. Bổ sung theo quyết định PO (2026-11-30, commit follow-up của Muse): form đặt mặc định sẵn VND + Asia/Ho_Chi_Minh (vẫn đổi được qua dropdown).
 - Blocked by: FE-029 (#146 merged)
@@ -409,7 +413,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-056 — Chi tiết hoá đơn Portal văng lỗi + khối thanh toán không hiện ở cả hai trang chi tiết hoá đơn
-- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: DONE
 - Branch: fix/FIX-056-portal-invoice-detail-contract
 - Progress: Lộ ra khi nghiệm thu FE-029/FIX-055 — dữ liệu API tải thành công nhưng trang chi tiết hoá đơn Portal báo Application error. Nguyên nhân: trang đọc lệch shape của PortalInvoiceResource ở 3 điểm: (1) `invoice.client.name` — resource Portal không trả `client` (khách đang xem chính hoá đơn của mình) → undefined.name ném TypeError, sập trang; (2) trang đọc `agency_payment_details` trong khi cả hai resource (Portal + nội bộ) đều đặt tên `payment_details` → khối thông tin thanh toán + ảnh QR (FE-029) không bao giờ hiện, ở CẢ trang Portal lẫn trang chi tiết hoá đơn nội bộ (bên nội bộ không sập vì có client thật và khối bị ẩn âm thầm sau điều kiện &&); (3) type thừa `stored_status` Portal không trả. Sửa phía FE, bám đúng resource: Portal lấy tên khách từ session; đổi tên field thành `payment_details` ở types dùng chung + cả hai trang chi tiết; bỏ field thừa. Backend không đổi.
 - Blocked by: —
@@ -419,7 +423,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-054 — Portal nhảy ngôn ngữ liên tục khi trình duyệt có cả phiên staff
-- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Frontend (Muse, theo yêu cầu trực tiếp của PO) · Level: L3 · Status: DONE
 - Branch: fix/FIX-054-portal-locale-oscillation
 - Progress: Triệu chứng lộ ra khi nghiệm thu FE-029: mở Portal trong trình duyệt đang có phiên staff thì ngôn ngữ lật qua lại vô hạn trên URL và header. Nguyên nhân: AuthProvider staff gắn ở layout gốc nên chạy cả trên trang Portal/Super Admin, applyStoredLocale áp locale đã lưu của tài khoản staff lên mọi bề mặt; PortalAuthProvider làm ngược lại với locale của tài khoản client — hai provider giành nhau, mỗi lần đổi locale cây giao diện dựng lại và bootstrap chạy lại. Sửa: (1) applyStoredLocale phía staff bỏ qua khi pathname thuộc /portal hoặc /super-admin (chặn một điểm duy nhất, mọi nơi gọi đều qua đây); (2) LocaleSwitcher của Portal lưu lựa chọn vào tài khoản client qua updateProfileLocale sẵn có (trước đây không ai gọi nên khách đổi ngôn ngữ xong bị kéo về locale cũ ở lần dựng lại sau).
 - Blocked by: —
@@ -429,7 +433,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-017 — Workspace Settings API: settings chung, QR thanh toán, PDF nhúng QR
-- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L3 · Status: DONE
 - Branch: be/BE-017-workspace-settings
 - Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
 - Progress: Đang triển khai. Migration thêm cột nullable `payment_qr_path` vào agencies; permission mới `agencies.settings.manage` (Owner + Admin) trong config/rbac.php; endpoints theo tenant context (không nhận agency id từ client): GET/PATCH `/agencies/current/settings` (payment_details nhúng cùng shape FIX-031, cờ `payment_qr.present`, không bao giờ lộ stored path), POST/DELETE/GET `/agencies/current/payment-qr` (private disk theo mẫu ProjectFileStore, chỉ png/jpg/webp ≤ 5MB, thay ảnh xoá file cũ), GET `/portal/payment-qr` ghim agency của membership client; PDF hoá đơn nhúng QR dạng data URI khi agency có ảnh. Test: tests/Feature/Settings/WorkspaceSettingsTest (quyền, validate, tenant isolation, vòng đời QR, Portal, PDF).
@@ -440,13 +444,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## QA-011 — QA BE-017 Workspace Settings API
-- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
+- Assignee: QA (OpenCode) · Level: L2 · Status: DONE
 - Branch: —
 - Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
 - Progress: Chưa bắt đầu. Rà soát BE-017: diff đúng phạm vi contract; PHPUnit xanh trên SQLite + MySQL 8; probe đối kháng — token agency A đọc/stream QR của B → 404; vai trò ngoài Owner/Admin sửa settings/tải QR → 403; file giả mạo (đổi đuôi, quá 5MB) → 422; stored path không xuất hiện trong bất kỳ response nào; PDF có/không QR đều xuất được.
 - Blocked by: BE-017.
 - Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng từng probe; giấy tờ + byte check sạch.
 - Handoff: Báo cáo về Muse qua Nguyen, KHÔNG tự sửa code, KHÔNG merge.
+QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói release 1.1.0.
 
 ---
 
@@ -462,7 +467,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-028 — Portal visual Bento A+C: kính mờ, hero tiến độ, timeline cột mốc
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: DONE
 - Branch: fe/FE-028-portal-visual-bento
 - Contract: DEC-028 (hướng UI Portal do PO duyệt) / docs/UI_GUIDELINES.md
 - Progress: Đang triển khai: khoác diện mạo Bento kính mờ emerald cho trang chủ Portal và chi tiết dự án; dashboard có thẻ chào + hero tiến độ tổng quan và lưới dự án nhịp bento; chi tiết có hero kính lớn + timeline cột mốc dọc, giữ nguyên nội dung/hành vi 4 tab Files/Discussion/Approvals/History. Cập nhật skeleton lần tải đầu theo khung mới, kiểm responsive 375/820/desktop. Chỉ đổi diện mạo — không đụng API, luồng dữ liệu, khu nội bộ hay Super Admin.
@@ -473,7 +478,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-051 — Super Admin follow-ups: i18n VI đầy đủ, ConfirmDialog title, Back link Icon, slug tự sinh
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fix/FIX-051-super-admin-followups
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
 - Progress: S1 dịch toàn bộ namespace SuperAdmin sang tiếng Việt (đóng mục VI pending D5); S2 mở rộng ConfirmDialog option title tuỳ chọn (tương thích ngược), trang chi tiết truyền title/confirmLabel bản địa hoá cho Lock/Unlock; S3 back link dùng Icon chevron-left; S4 slug tự sinh từ tên (bỏ dấu tiếng Việt) + validation client đầy đủ; giấy tờ TASK/CHANGELOG cập nhật.
@@ -482,7 +487,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge.
 
 ## FE-029 — Trang Workspace Settings
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: DONE
 - Branch: fe/FE-029-workspace-settings
 - Contract: DEC-034 / docs/WORKSPACE_SETTINGS_CONTRACT.md
 - Progress: BFF routes + lib/settings; trang /settings (general + payment + QR dropzone); hằng số currency/timezone dùng chung; Sidebar kích hoạt; QR hiển thị trên chi tiết hoá đơn nội bộ/Portal; i18n Settings EN+VI.
@@ -491,7 +496,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát; Nguyen nghiệm thu + merge.
 
 ## FIX-055 — Portal không có đường vào trang Hoá đơn
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fix/FIX-055-portal-invoices-nav
 - Progress: Thêm nav cố định trên header Portal (Tổng quan/Hoá đơn) + thẻ Hoá đơn luôn hiện ở Dashboard Portal kể cả khi không có hoá đơn chưa trả.
 - Blocked by: —
@@ -499,7 +504,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Handoff: Muse rà soát; Nguyen nghiệm thu + merge.
 
 ## BE-016 — System Admin API: guard riêng, quản lý agency, khoá/mở khoá, lệnh tạo tài khoản
-- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L3 · Status: DONE
 - Branch: be/BE-016-system-admin-api
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md
 - Progress: Đã triển khai xong (chờ QA-010). Guard `super_admin` (driver sanctum, provider `super_admins`) + ghim guard `sanctum` mặc định vào provider `users` để provider check của Sanctum chặn token chéo bề mặt ở mức 401 cả hai chiều; SuperAdmin dùng HasApiTokens, token chỉ mang ability `super_admin`, agency_id/membership_id để NULL. Đủ 9 endpoint theo contract: /super-admin/auth/login (throttle 5/phút, sai thông tin 401 INVALID_CREDENTIALS) /logout /me /change-password (đúng khuôn nội bộ: CURRENT_PASSWORD_MISMATCH 422, thu hồi các token khác); lệnh Artisan `super-admin:create` tương tác (validate + chống trùng email, không có đường đăng ký công khai); GET /super-admin/agencies phân trang + chi tiết — mỗi agency kèm 4 số đếm (staff/client/project/invoice) tính bằng grouped query trong Tenant::bypass kèm comment lý do, không N+1; POST /super-admin/agencies tạo agency + Owner đầu tiên trong MỘT transaction (slug trùng / email Owner trùng → 422 VALIDATION_FAILED qua FormRequest, rollback toàn bộ, không gửi email); POST lock/unlock — lock ghi locked_by/locked_at (migration thêm 2 cột nullable, không raw SQL), xoá toàn bộ token theo agency_id để thu hồi ngay, unlock xoá metadata và KHÔNG khôi phục token cũ; create/lock/unlock đều ghi Log::info. Kiểm chứng riêng: login Portal vào agency bị khoá đã bị chặn sẵn bởi loginOutcome (AGENCY_LOCKED) — có test xác nhận, không cần sửa code. Test mới tests/Feature/SystemAdmin (17 test): đăng nhập/me/logout/đổi mật khẩu, cross-guard 401 hai chiều + token Super Admin trên route nghiệp vụ, lệnh Artisan, tạo agency (Owner đăng nhập nội bộ được ngay) + trùng slug/email kèm rollback, số đếm khớp fixture, lock chặn cả staff + Portal và thu hồi token đang sống, 404 cho agency không tồn tại, guest 401.
@@ -510,18 +515,19 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## QA-010 — QA BE-016 System Admin API
-- Assignee: QA (OpenCode) · Level: L2 · Status: TODO
+- Assignee: QA (OpenCode) · Level: L2 · Status: DONE
 - Branch: —
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md
 - Progress: Chưa bắt đầu. Rà soát BE-016: diff đúng phạm vi contract; PHPUnit xanh trên SQLite + MySQL 8; probe đối kháng — token nội bộ/Portal gọi API Super Admin → 401 và ngược lại; khoá agency thu hồi token đang sống ngay lập tức; tạo agency lỗi giữa chừng thì rollback toàn bộ (không sót agency không Owner); không tồn tại đường tạo Super Admin công khai.
 - Blocked by: BE-016.
 - Acceptance Criteria: Báo cáo PASS/FAIL kèm bằng chứng từng probe; giấy tờ + byte check sạch.
 - Handoff: Báo cáo về Muse qua Nguyen, KHÔNG tự sửa code, KHÔNG merge.
+QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói release 1.1.0.
 
 ---
 
 ## FE-027 — System Admin UI: đăng nhập riêng + quản lý agency
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: DONE
 - Branch: fe/FE-027-system-admin-ui
 - Contract: DEC-033 / docs/SYSTEM_ADMIN_CONTRACT.md §5
 - Progress: Đang triển khai (branch fe/FE-027-system-admin-ui): BFF routes + proxy super-admin, lib/super-admin, middleware, layout/login/list/detail/new pages, i18n SuperAdmin.* (EN; VI đã dịch đầy đủ trong FIX-051). Gồm: /super-admin/login (route riêng ngoài app layout); /super-admin/agencies (bảng: tên, slug, trạng thái Active/Locked, 4 số đếm, ngày tạo; bấm cả row vào chi tiết theo DEC-023); /super-admin/agencies/[id] (chi tiết + nút Lock/Unlock kiểu danger §7/§11); /super-admin/agencies/new (form tạo agency + Owner đầu tiên, lỗi inline tại điểm tương tác theo DEC-025, không hiện thông điệp mặc định thô của API). Giao diện EN trước (D5) — khoá i18n vẫn thêm đủ EN; VI bổ sung sau không chặn nghiệm thu.
@@ -532,7 +538,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-015 — Chuyển quyền Owner: người chuyển tự động nhận vai trò Admin
-- Assignee: Backend (Muse) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L3 · Status: DONE
 - Branch: be/BE-015-transfer-grants-admin
 - Contract: DEC-032 (sửa DEC-020 / docs/TEAM_CONTRACT.md §8.3)
 - Progress: Bổ sung vào transaction của `POST /ownership/transfer`: sau khi gỡ vai trò Owner khỏi membership người chuyển, gắn thêm vai trò Admin cho chính membership đó (syncWithoutDetaching — giữ nguyên các vai trò khác đang có). Phát hiện từ nghiệm thu FE-026 (PO, 2026-11-30): Owner cũ chỉ có duy nhất vai trò Owner thì sau khi chuyển bị trắng vai trò, mất quyền truy cập gần như toàn bộ hệ thống; PO duyệt phương án A — người chuyển tự động thành Admin trong cùng transaction. Mở rộng `OwnerInvarianceTest` thêm 2 test: người chuyển chỉ có Owner → còn đúng [admin]; người chuyển có thêm vai trò khác (project_manager) → [admin, project_manager], không còn Owner.
@@ -543,7 +549,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-050 — Trang chi tiết member bị khoá bởi danh mục vai trò + chân sidebar in khoá thô khi không có vai trò
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: DONE
 - Branch: fix/FIX-050-member-detail-roles-decoupling
 - Contract: —
 - Progress: Tách `listRoles()` khỏi `Promise.all` tải trang chi tiết member: chỉ gọi khi phiên có `users.roles.manage`; lỗi danh mục hạ cấp xuống dạng chỉ đọc, không Forbidden toàn trang. Chân sidebar chỉ render nhãn vai trò khi có vai trò; AgencySwitcher đã kiểm, không in khoá thô.
@@ -553,7 +559,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-048 — Danh mục vai trò lấy từ endpoint, không suy từ thành viên hiện có
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: DONE
 - Branch: fe/FE-026-ownership-transfer-ui
 - Contract: BE-014 (`GET /api/v1/roles`)
 - Progress: Thay cơ chế gom `roles` từ `listUsers` bằng helper `listRoles()` gọi `GET /roles` ở cả trang Lời mời (`team/invitations`) và form vai trò ở chi tiết member (`team/members/[id]`); thêm BFF mỏng `GET /api/roles`. Giữ nguyên các bộ lọc hiển thị hiện hữu (ẩn `agency_owner`; Admin không cấp được `admin`). Agency mới chỉ có Owner vẫn thấy đủ vai trò khi mời.
@@ -563,7 +569,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-026 — Giao diện chuyển quyền Owner
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: DONE
 - Branch: fe/FE-026-ownership-transfer-ui
 - Contract: BE-010 (`POST /api/v1/ownership/transfer`), DEC-020
 - Progress: Thêm BFF mỏng `POST /api/ownership/transfer` + helper `transferOwnership(membershipId)`; section "Chuyển quyền Owner" ở trang chi tiết member (chỉ Owner, member đang hoạt động, không phải chính mình) với nút danger-soft; ConfirmDialog với nội dung ngôn ngữ người dùng; sau thành công logout + redirect `/login?notice=ownership_transferred`. Ánh xạ mã lỗi OWNER_REQUIRED / VALIDATION_FAILED / 404 sang i18n.
@@ -573,7 +579,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-014 — Endpoint danh mục vai trò (GET /roles)
-- Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L2 · Status: DONE
 - Branch: be/BE-014-roles-catalogue
 - Contract: —
 - Progress: Thêm `GET /v1/roles` trong nhóm staff (auth:sanctum + ability:app + tenant) trả toàn bộ vai trò toàn cục từ bảng roles (RoleResource: id/key/name, sắp theo id tăng dần = thứ tự seed) — nguồn dữ liệu chuẩn cho modal mời và form vai trò ở chi tiết member, thay cách FE tự gom vai trò từ danh sách member hiện có (agency mới chỉ có Owner thì gom được 0 vai trò chọn được, không mời nổi thành viên đầu tiên). Quyền truy cập: membership hiện tại phải có `invitations.manage` HOẶC `users.roles.manage`; middleware `permission:` chỉ nhận một key nên RoleController tự kiểm tra either và ném AuthorizationException (vẫn ra shape 403 FORBIDDEN chuẩn). Lưu ý dữ kiện: RoleSeeder chỉ seed 6 vai trò nội bộ (agency_owner, admin, sales_manager, project_manager, team_member, accountant) — client KHÔNG phải một role (là loại membership, DEC-018) nên danh mục có 6 mục. Thêm `RolesCatalogueTest` (6 test: Owner nhận đủ 6 vai trò đúng thứ tự seed; membership chỉ có một trong hai quyền vẫn xem được — không role gốc nào tách riêng hai quyền này nên test thu hẹp danh sách quyền của một role gốc qua config để kiểm nhánh either; Team Member không có quyền nào → 403 FORBIDDEN; token Portal → 403; guest → 401).
@@ -584,7 +590,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## BE-013 — Endpoint cập nhật locale theo tài khoản (PATCH /auth/profile + bản Portal)
-- Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L2 · Status: DONE
 - Branch: be/BE-013-profile-locale
 - Contract: DEC-031
 - Progress: Thêm `PATCH /v1/auth/profile` (staff) và `PATCH /v1/portal/auth/profile` (Portal) — endpoint cấp danh tính (identity-level, không qua tenant middleware, cùng vị trí với logout trong nhóm ability tương ứng) nhận `{ locale }`, validate theo nguồn sự thật locale hiện có (`Rule::in(['en', 'vi'])` như SetApiLocale và các FormRequest khác, sai → 422 VALIDATION_FAILED), ghi vào `users.locale` của chính người gọi và trả identity payload đúng khuôn login (`identityPayload` của từng bề mặt). Guard ability của nhóm route chặn sẵn token `select` / `invitation` và token khác bề mặt bằng 403. Thêm `ProfileLocaleTest` (7 test: staff cập nhật + thông điệp API sau đó theo locale mới, Portal cập nhật, locale sai/thiếu → 422, guest → 401, token chéo bề mặt → 403, token select/invitation → 403). Toàn bộ PHPUnit 252 test / 1526 assertions xanh trên SQLite + MySQL 8; Pint PASS.
@@ -595,7 +601,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-045 — Email lời mời chịu lỗi transport (không 500 thao tác chính)
-- Assignee: Backend (Muse) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Backend (Muse) · Level: L2 · Status: DONE
 - Branch: fix/FIX-045-invitation-mail-resilience
 - Progress: Bọc try/catch quanh điểm gửi mail dùng chung `InvitationController::sendMail` (áp cho cả store + resend) và điểm gửi inline trong `ClientPortalAccountController::store` (cấp Portal qua lời mời): lỗi transport bị nuốt + ghi `Log::warning` kèm invitation_id/recipient/error theo mẫu Notifier; thao tác chính trả response thành công như cũ, lời mời giữ trạng thái pending để gửi lại khi mail hồi phục. Thêm `InvitationMailResilienceTest` (3 test: store staff, resend, portal grant — mail hỏng vẫn 201/200 và lời mời tồn tại ở trạng thái pending).
 - Blocked by: —
@@ -696,7 +702,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FE-025 — Ngôn ngữ đi theo tài khoản (persist locale + apply on session start)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FE-025-locale-persistence
 - Progress: S1 — BFF PATCH profile routes + updateProfileLocale helpers; S2 — LanguageToggle ghi xuyên khi có session; S3 — auth context áp locale đã lưu khi session set.
 - Blocked by: BE-013 (PR #131 merged)
@@ -706,7 +712,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-047 — Portal accept refetch dứt điểm (refetch invitation preview sau login nhúng)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FIX-047-portal-accept-refetch
 - Progress: S1 — thêm prop onInvitationLogin cho LoginForm/PortalLoginForm, gọi trong nhánh invitationOnly; trang accept Portal + nội bộ tăng refreshKey và đưa vào deps của effect fetch preview. S2 — sửa interpolation subtitle Portal accept (truyền agency từ preview).
 - Blocked by: —
@@ -716,7 +722,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 ---
 
 ## FIX-046 — Post-acceptance fixes (Portal accept state, localized validation, login trim, invite pending state)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FIX-046-acceptance-followups
 - Progress: Đang thực hiện S1–S4: (1) Portal accept auto-refetch on session change, (2) localized validation errors + Common.errors.validationFailed, (3) trim email/password on login, (4) invite modal pending state.
 - Blocked by: —
