@@ -31,8 +31,16 @@ FROM base AS builder
 # compose setup this value is only a fallback: the BFF routes read
 # INTERNAL_API_URL (runtime, non-public) first — see src/lib/auth/api.ts.
 ARG NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+# Build stamp (FIX-083): the commit + build time baked into the image as
+# public/build-info.json, served at /build-info.json by the prod runner,
+# so an acceptance run can prove WHICH code the container serves.
+# scripts/web-prod.* pass the real values; a manual build stamps
+# "unknown", which itself signals an unstamped build.
+ARG BUILD_SHA=unknown
+ARG BUILD_TIME=
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+RUN printf '{"sha":"%s","builtAt":"%s"}\n' "$BUILD_SHA" "$BUILD_TIME" > public/build-info.json
 RUN pnpm build
 # The webpack cache is build-time only and is ~95% of .next by size;
 # dropping it keeps the runner image small without affecting `next start`.

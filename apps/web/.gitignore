@@ -5,3 +5,5 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .pnpm-store/
+# Build stamp generated into the Docker image (FIX-083); never commit a local copy.
+public/build-info.json
