@@ -69,7 +69,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="truncate text-2xl font-bold tracking-tight">
+          <h1 className="truncate text-xl font-semibold tracking-tight">
             {t("welcome", { name: session.user.name })}
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -79,7 +79,7 @@ export default function DashboardPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -89,13 +89,17 @@ export default function DashboardPage() {
           <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-lg border border-border bg-card p-4 shadow-sm">
-                  <Skeleton className="h-3 w-24" />
-                  <Skeleton className="mt-3 h-8 w-16" />
+                <div key={i} className="rounded-card bg-card p-5 shadow-soft">
+                  <div className="flex items-center gap-3">
+                    <Skeleton className="h-10 w-10 rounded-full" />
+                    <Skeleton className="h-3 w-24" />
+                  </div>
+                  <Skeleton className="mt-4 h-8 w-16" />
+                  <Skeleton className="mt-2 h-3 w-28" />
                 </div>
               ))}
             </div>
-            <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
+            <div className="rounded-card bg-card p-5 shadow-soft">
               <Skeleton className="h-40 w-full" />
             </div>
           </div>
@@ -106,16 +110,21 @@ export default function DashboardPage() {
         <div className="space-y-8">
           {overview?.sales && (
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold tracking-tight">{t("sections.sales")}</h2>
+              <h2 className="text-base font-semibold tracking-tight">{t("sections.sales")}</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <StatCard
                   label={t("sales.newLeadsThisMonth")}
                   value={overview.sales.new_leads_this_month}
                   delta={overview.sales.new_leads_delta_percent}
+                  icon="user-plus"
+                  tint="bg-primary/10 text-primary-text"
+                  comparison={t("comparison.vsLastMonth")}
                 />
                 <StatCard
                   label={t("sales.activeClients")}
                   value={overview.sales.active_clients}
+                  icon="users"
+                  tint="bg-sky-100 text-sky-700"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -137,7 +146,7 @@ export default function DashboardPage() {
           {overview?.projects && (
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold tracking-tight">
+                <h2 className="text-base font-semibold tracking-tight">
                   {overview.projects.scope === "mine"
                     ? t("sections.projectsMine")
                     : t("sections.projects")}
@@ -164,26 +173,20 @@ export default function DashboardPage() {
                 ))}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
-                  <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {t("projects.tasksOverdue")}
-                  </span>
-                  <div
-                    className={`mt-2 text-3xl font-bold tabular-nums ${
-                      overview.projects.overdue_tasks > 0 ? "text-red-600" : "text-foreground"
-                    }`}
-                  >
-                    {overview.projects.overdue_tasks}
-                  </div>
-                </div>
-                <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
-                  <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {t("projects.projectsOverdue")}
-                  </span>
-                  <div className="mt-2 text-3xl font-bold tabular-nums text-foreground">
-                    {overview.projects.overdue_projects}
-                  </div>
-                </div>
+                <StatCard
+                  label={t("projects.tasksOverdue")}
+                  value={overview.projects.overdue_tasks}
+                  icon="check-square"
+                  tint="bg-red-100 text-red-600"
+                  valueClassName={overview.projects.overdue_tasks > 0 ? "text-red-600" : undefined}
+                />
+                <StatCard
+                  label={t("projects.projectsOverdue")}
+                  value={overview.projects.overdue_projects}
+                  icon="folder-kanban"
+                  tint="bg-amber-100 text-amber-700"
+                  valueClassName={overview.projects.overdue_projects > 0 ? "text-red-600" : undefined}
+                />
               </div>
             </section>
           )}
@@ -191,7 +194,7 @@ export default function DashboardPage() {
           {overview?.finance && (
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold tracking-tight">{t("sections.finance")}</h2>
+                <h2 className="text-base font-semibold tracking-tight">{t("sections.finance")}</h2>
                 <Link
                   href="/reports?tab=revenue"
                   className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
@@ -205,19 +208,26 @@ export default function DashboardPage() {
                   label={t("finance.collectedThisMonth")}
                   value={formatMoney(overview.finance.collected_this_month, currency, locale) || "0"}
                   delta={overview.finance.collected_delta_percent}
+                  icon="chart-bar"
+                  tint="bg-emerald-100 text-emerald-700"
+                  comparison={t("comparison.vsLastMonth")}
                 />
                 <StatCard
                   label={t("finance.invoicedThisMonth")}
                   value={formatMoney(overview.finance.invoiced_this_month, currency, locale) || "0"}
+                  icon="receipt"
+                  tint="bg-primary/10 text-primary-text"
                 />
                 <StatCard
                   label={t("finance.outstanding")}
                   value={formatMoney(overview.finance.outstanding_total, currency, locale) || "0"}
+                  icon="file-text"
+                  tint="bg-amber-100 text-amber-700"
                 />
               </div>
 
-              <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
-                <div className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <div className="rounded-card bg-card p-5 shadow-soft">
+                <div className="mb-3 text-sm font-semibold text-foreground">
                   {t("finance.monthlySeries")}
                 </div>
                 {(() => {
@@ -236,12 +246,12 @@ export default function DashboardPage() {
                             <div key={p.month} className="flex flex-1 flex-col items-center gap-1">
                               <div className="flex w-full items-end justify-center gap-1 h-36">
                                 <div
-                                  className="w-1/2 rounded-t bg-blue-400/70"
+                                  className="w-1/2 rounded-t-md bg-violet-300"
                                   style={{ height: `${invH}%` }}
                                   title={`${p.month}: ${formatMoney(p.invoiced, currency, locale)}`}
                                 />
                                 <div
-                                  className="w-1/2 rounded-t bg-green-500/70"
+                                  className="w-1/2 rounded-t-md bg-primary"
                                   style={{ height: `${colH}%` }}
                                   title={`${p.month}: ${formatMoney(p.collected, currency, locale)}`}
                                 />
@@ -253,11 +263,11 @@ export default function DashboardPage() {
                       </div>
                       <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="inline-block h-3 w-3 rounded-sm bg-blue-400/70" />
+                          <span className="inline-block h-3 w-3 rounded-sm bg-violet-300" />
                           {t("finance.legendInvoiced")}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="inline-block h-3 w-3 rounded-sm bg-green-500/70" />
+                          <span className="inline-block h-3 w-3 rounded-sm bg-primary" />
                           {t("finance.legendCollected")}
                         </span>
                       </div>
@@ -270,10 +280,21 @@ export default function DashboardPage() {
 
           {overview?.personal && (
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold tracking-tight">{t("sections.personal")}</h2>
+              <h2 className="text-base font-semibold tracking-tight">{t("sections.personal")}</h2>
               <div className="grid gap-4 sm:grid-cols-2">
-                <StatCard label={t("personal.myOpenTasks")} value={overview.personal.my_open_tasks} />
-                <StatCard label={t("personal.myOverdueTasks")} value={overview.personal.my_overdue_tasks} />
+                <StatCard
+                  label={t("personal.myOpenTasks")}
+                  value={overview.personal.my_open_tasks}
+                  icon="check-square"
+                  tint="bg-sky-100 text-sky-700"
+                />
+                <StatCard
+                  label={t("personal.myOverdueTasks")}
+                  value={overview.personal.my_overdue_tasks}
+                  icon="check-square"
+                  tint="bg-red-100 text-red-600"
+                  valueClassName={overview.personal.my_overdue_tasks > 0 ? "text-red-600" : undefined}
+                />
               </div>
             </section>
           )}
@@ -287,20 +308,41 @@ function StatCard({
   label,
   value,
   delta,
+  icon,
+  tint,
+  comparison,
+  valueClassName,
 }: {
   label: string;
   value: string | number;
   delta?: number | null;
+  icon: string;
+  tint: string;
+  comparison?: string;
+  valueClassName?: string;
 }) {
+  const hasDelta = delta !== null && delta !== undefined;
   return (
-    <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+    <div className="rounded-card bg-card p-5 shadow-soft">
+      <div className="flex items-center gap-3">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tint}`}>
+          <Icon name={icon} className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 truncate text-sm font-medium text-muted-foreground">
           {label}
         </span>
-        {delta !== null && delta !== undefined && (
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span
+          className={`text-[28px] font-semibold leading-none tabular-nums ${
+            valueClassName ?? "text-foreground"
+          }`}
+        >
+          {value}
+        </span>
+        {hasDelta && (
           <span
-            className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${
               delta > 0
                 ? "bg-green-100 text-green-800"
                 : delta < 0
@@ -308,12 +350,20 @@ function StatCard({
                 : "bg-secondary text-secondary-foreground"
             }`}
           >
+            {delta !== 0 && (
+              <Icon
+                name="arrow-right"
+                className={`h-3 w-3 ${delta > 0 ? "-rotate-90" : "rotate-90"}`}
+              />
+            )}
             {delta > 0 ? "+" : ""}
             {delta}%
           </span>
         )}
       </div>
-      <div className="mt-2 text-3xl font-bold tabular-nums text-foreground">{value}</div>
+      {hasDelta && comparison && (
+        <div className="mt-2 text-xs text-muted-foreground">{comparison}</div>
+      )}
     </div>
   );
 }

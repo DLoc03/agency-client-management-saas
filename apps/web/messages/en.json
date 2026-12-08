@@ -87,7 +87,25 @@
         "NO_ACTIVE_MEMBERSHIP": "Your account has no active workspace membership. Please contact your workspace owner.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
       },
-      "ownershipTransferredNotice": "Ownership has been transferred. Please sign in again with your updated account."
+      "ownershipTransferredNotice": "Ownership has been transferred. Please sign in again with your updated account.",
+      "brand": {
+        "headline": "Your whole agency, one calm workspace.",
+        "subline": "Brewbase brings clients, projects and billing together, so your team can focus on the work instead of the admin.",
+        "features": {
+          "projectsTitle": "Projects & tasks",
+          "projectsBody": "Track progress, deadlines and who owns what.",
+          "billingTitle": "Invoicing & payments",
+          "billingBody": "Send invoices and see what has been paid at a glance.",
+          "insightsTitle": "Reports & insights",
+          "insightsBody": "Revenue, workload and pipeline — always up to date."
+        },
+        "previewCaption": "Workspace preview",
+        "preview": {
+          "projectsLabel": "Active projects",
+          "paidLabel": "Invoices paid",
+          "tasksLabel": "Tasks completed"
+        }
+      }
     },
     "selectAgency": {
       "heading": "Choose a workspace",
@@ -1182,6 +1200,9 @@
     },
     "links": {
       "viewReport": "View report"
+    },
+    "comparison": {
+      "vsLastMonth": "vs last month"
     },
     "errors": {
       "loadFailed": "Failed to load dashboard."

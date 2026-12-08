@@ -87,7 +87,25 @@
         "NO_ACTIVE_MEMBERSHIP": "Tài khoản của bạn không có tư cách thành viên nào còn hoạt động. Vui lòng liên hệ chủ sở hữu không gian làm việc.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       },
-      "ownershipTransferredNotice": "Quyền sở hữu đã được chuyển. Vui lòng đăng nhập lại bằng tài khoản cập nhật của bạn."
+      "ownershipTransferredNotice": "Quyền sở hữu đã được chuyển. Vui lòng đăng nhập lại bằng tài khoản cập nhật của bạn.",
+      "brand": {
+        "headline": "Toàn bộ agency, trong một không gian làm việc gọn gàng.",
+        "subline": "Brewbase gom khách hàng, dự án và hoá đơn về một nơi, để đội ngũ tập trung vào công việc thay vì giấy tờ.",
+        "features": {
+          "projectsTitle": "Dự án & công việc",
+          "projectsBody": "Theo dõi tiến độ, deadline và người phụ trách.",
+          "billingTitle": "Hoá đơn & thanh toán",
+          "billingBody": "Gửi hoá đơn và nắm ngay tình hình thu tiền.",
+          "insightsTitle": "Báo cáo & phân tích",
+          "insightsBody": "Doanh thu, khối lượng việc và pipeline — luôn cập nhật."
+        },
+        "previewCaption": "Xem trước không gian làm việc",
+        "preview": {
+          "projectsLabel": "Dự án đang chạy",
+          "paidLabel": "Hoá đơn đã thanh toán",
+          "tasksLabel": "Việc đã hoàn thành"
+        }
+      }
     },
     "selectAgency": {
       "heading": "Chọn không gian làm việc",
@@ -1182,6 +1200,9 @@
     },
     "links": {
       "viewReport": "Xem báo cáo"
+    },
+    "comparison": {
+      "vsLastMonth": "so với tháng trước"
     },
     "errors": {
       "loadFailed": "Không tải được bảng điều khiển."
