@@ -53,7 +53,7 @@ export function Pagination({
   const to = total === 0 ? 0 : Math.min(current * perPage, total);
 
   const buttonCls =
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg bg-white px-2.5 text-sm shadow-soft-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm shadow-soft-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -84,7 +84,7 @@ export function Pagination({
           aria-label={c("prev")}
           disabled={disabled || current <= 1}
           onClick={() => onPageChange(current - 1)}
-          className={`${buttonCls} hover:bg-slate-50`}
+          className={`${buttonCls} bg-white hover:bg-slate-50`}
         >
           <Icon name="chevron-left" className="h-4 w-4" />
         </button>
@@ -100,7 +100,7 @@ export function Pagination({
               className={`${buttonCls} ${
                 item === current
                   ? "bg-primary text-primary-foreground"
-                  : "hover:bg-slate-50"
+                  : "bg-white hover:bg-slate-50"
               }`}
             >
               {item}
@@ -121,7 +121,7 @@ export function Pagination({
           aria-label={c("next")}
           disabled={disabled || current >= last}
           onClick={() => onPageChange(current + 1)}
-          className={`${buttonCls} hover:bg-slate-50`}
+          className={`${buttonCls} bg-white hover:bg-slate-50`}
         >
           <Icon name="chevron-left" className="h-4 w-4 rotate-180" />
         </button>
