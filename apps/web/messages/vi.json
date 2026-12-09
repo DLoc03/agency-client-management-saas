@@ -335,6 +335,27 @@
       "clientId": "Mã khách hàng: #{id}",
       "signOut": "Đăng xuất khỏi Portal"
     },
+    "overview": {
+      "greeting": "Chào {name}",
+      "summaryWaiting": "Có {count} việc đang chờ bạn. Mọi thứ khác đang đúng tiến độ.",
+      "summaryOnTrack": "Mọi thứ đang đúng tiến độ — hiện không có việc nào đang chờ bạn.",
+      "approvalsMore": "và {count} việc nữa đang chờ",
+      "reviewButton": "Xem và duyệt",
+      "invoiceDue": "{count} hoá đơn chưa thanh toán",
+      "payButton": "Xem và thanh toán",
+      "paidUpTitle": "Bạn đã thanh toán đủ",
+      "paidUpHint": "Bạn có thể xem lại lịch sử thanh toán bất cứ lúc nào.",
+      "paymentHistoryLink": "Xem lịch sử thanh toán",
+      "onTrackTitle": "Mọi thứ đang đúng tiến độ",
+      "onTrackText": "Hiện không có việc duyệt hay thanh toán nào đang chờ bạn.",
+      "activeCount": "{count} đang thực hiện",
+      "phaseLine": "Giai đoạn {current}/{total}",
+      "nextMilestone": "Mốc kế tiếp: {name}",
+      "recentTitle": "Cập nhật gần đây",
+      "recentApproval": "Đã gửi {title} để bạn duyệt",
+      "recentFileShared": "{author} đã chia sẻ tệp {file}",
+      "recentFileUploaded": "Bạn đã tải lên tệp {file}"
+    },
     "projects": {
       "title": "Dự án của bạn",
       "empty": "Chưa có dự án nào",

@@ -335,6 +335,27 @@
       "clientId": "Client ID: #{id}",
       "signOut": "Sign out of Portal"
     },
+    "overview": {
+      "greeting": "Hello, {name}",
+      "summaryWaiting": "{count, plural, one {# item is waiting for you} other {# items are waiting for you}}. Everything else is on track.",
+      "summaryOnTrack": "Everything is on track — nothing is waiting for you right now.",
+      "approvalsMore": "{count, plural, one {# more item waiting} other {# more items waiting}}",
+      "reviewButton": "Review & approve",
+      "invoiceDue": "{count, plural, one {# unpaid invoice} other {# unpaid invoices}}",
+      "payButton": "View & pay",
+      "paidUpTitle": "You're all paid up",
+      "paidUpHint": "Your payment history is always available.",
+      "paymentHistoryLink": "View payment history",
+      "onTrackTitle": "Everything is on track",
+      "onTrackText": "There are no approvals or payments waiting for you right now.",
+      "activeCount": "{count, plural, one {# project in progress} other {# projects in progress}}",
+      "phaseLine": "Phase {current}/{total}",
+      "nextMilestone": "Next milestone: {name}",
+      "recentTitle": "Recent updates",
+      "recentApproval": "Sent for your approval: {title}",
+      "recentFileShared": "{author} shared the file {file}",
+      "recentFileUploaded": "You uploaded the file {file}"
+    },
     "projects": {
       "title": "Your projects",
       "empty": "No projects yet",
