@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Link, useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/lib/auth";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Icon } from "./Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { Logo } from "./Logo";
@@ -20,6 +21,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
   const items = useNavItems();
   const { session, logout } = useAuth();
+  const confirm = useConfirm();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -161,6 +163,14 @@ export function Sidebar({ onNavigate }: SidebarProps) {
               role="menuitem"
               onClick={async () => {
                 setMenuOpen(false);
+                // FIX-059: same confirmation pattern as the Portal sign-out.
+                const ok = await confirm(t("userMenu.signOutConfirmMessage"), {
+                  title: t("userMenu.signOutConfirmTitle"),
+                  confirmLabel: t("userMenu.signOut"),
+                  intent: "revoke",
+                  icon: "log-out",
+                });
+                if (!ok) return;
                 await logout();
                 router.replace("/login");
               }}
