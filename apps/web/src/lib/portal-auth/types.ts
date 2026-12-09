@@ -28,6 +28,11 @@ export interface PortalAgency {
   id: number;
   name: string;
   slug: string;
+  /** BE-021: white-label branding from the viewed agency — the
+   *  brand colour hex (null → Portal default) and whether a logo
+   *  image exists (streamed via /api/portal/agency-logo). */
+  brand_color?: string | null;
+  has_logo?: boolean;
 }
 
 /** Membership block riding login / `me` / profile payloads (DEC-035 D2). */
@@ -126,6 +131,9 @@ export interface PortalProject {
   name: string;
   description: string | null;
   status: string;
+  /** BE-021: the agency-side contact for this project (display
+   *  name only), null while no manager is assigned. */
+  project_manager?: { id: number; name: string } | null;
   start_date: string | null;
   due_date: string | null;
   tasks_count?: number;

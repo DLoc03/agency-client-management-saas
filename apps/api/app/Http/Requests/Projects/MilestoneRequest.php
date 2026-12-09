@@ -26,6 +26,9 @@ abstract class MilestoneRequest extends FormRequest
             'status' => ['sometimes', Rule::in(Milestone::STATUSES)],
             // Group 7 (DEC-028 Q1): per-milestone Portal visibility.
             'client_visible' => ['sometimes', 'boolean'],
+            // BE-021 (DEC-039): PM-set progress override for the
+            // Portal; null clears it back to the task-derived value.
+            'manual_progress_percent' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:100'],
         ];
     }
 }

@@ -85,12 +85,14 @@ function DrawerLanguageRow() {
 
 /**
  * FE-038: white-label agency block at the left of the Portal header.
- * Tile = agency initial on the brand colour (agencies have no logo
- * data yet); beside it the agency name — a bordered switcher button
- * with a dropdown ONLY when the identity holds 2+ client memberships
- * (list from GET /api/portal/auth/memberships, switch via the existing
- * backend switch-agency endpoint through the Portal BFF). With a
- * single membership the name is plain text, per the PO brief.
+ * Tile = the agency's logo image when it has uploaded one (BE-021,
+ * streamed via /api/portal/agency-logo; a failed load falls back to
+ * the tile), otherwise the agency initial on the brand colour;
+ * beside it the agency name — a bordered switcher button with a
+ * dropdown ONLY when the identity holds 2+ client memberships
+ * (list from GET /api/portal/auth/memberships, switch via the
+ * existing backend switch-agency endpoint through the Portal BFF).
+ * With a single membership the name is plain text, per the PO brief.
  */
 function AgencyBlock() {
   const t = useTranslations("Portal");
@@ -100,6 +102,7 @@ function AgencyBlock() {
   const [open, setOpen] = useState(false);
   const [switchingId, setSwitchingId] = useState<number | null>(null);
   const [switchError, setSwitchError] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const agencyName = session?.agency?.name ?? session?.membership?.agency?.name ?? "";
@@ -160,14 +163,26 @@ function AgencyBlock() {
     setSwitchError(true);
   };
 
+  const showLogo = !!session?.agency?.has_logo && !logoFailed;
+
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)] text-base font-bold text-white"
-      >
-        {firstInitialOf(agencyName || "?")}
-      </span>
+      {showLogo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/api/portal/agency-logo"
+          alt=""
+          onError={() => setLogoFailed(true)}
+          className="h-10 w-10 shrink-0 rounded-lg object-contain"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)] text-base font-bold text-white"
+        >
+          {firstInitialOf(agencyName || "?")}
+        </span>
+      )}
 
       {canSwitch ? (
         <div ref={wrapperRef} className="relative min-w-0">

@@ -29,6 +29,9 @@ class PortalProjectController extends Controller
     private function scopedQuery(Request $request)
     {
         return Project::query()
+            // BE-021: the resource exposes the project manager's
+            // display name; eager-load it with the project rows.
+            ->with('projectManager')
             ->where('client_id', Tenant::membership()->client_id)
             ->whereNotIn('status', [Project::STATUS_DRAFT, Project::STATUS_CANCELLED])
             ->withCount([

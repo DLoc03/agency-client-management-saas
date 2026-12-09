@@ -11,6 +11,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\UpdateProfileRequest;
 use App\Models\Membership;
 use App\Models\User;
+use App\Support\AgencyLogoStore;
 use App\Support\Tenant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -148,11 +149,7 @@ class PortalAuthController extends Controller
         return response()->json([
             'data' => [
                 'client' => $this->identityPayload($user, $membership),
-                'agency' => [
-                    'id' => $membership->agency->id,
-                    'name' => $membership->agency->name,
-                    'slug' => $membership->agency->slug,
-                ],
+                'agency' => $this->agencyPayload($membership),
                 'membership' => $this->membershipPayload($membership),
             ],
         ]);
@@ -163,12 +160,28 @@ class PortalAuthController extends Controller
         return [
             'token' => $token,
             'client' => $this->identityPayload($user, $membership),
-            'agency' => [
-                'id' => $membership->agency->id,
-                'name' => $membership->agency->name,
-                'slug' => $membership->agency->slug,
-            ],
+            'agency' => $this->agencyPayload($membership),
             'membership' => $this->membershipPayload($membership),
+        ];
+    }
+
+    /**
+     * The viewed agency's identity + white-label branding (BE-021,
+     * DEC-039): the brand colour is a plain display value, and the
+     * logo is exposed only as a presence flag — the image itself is
+     * streamed by GET /portal/agency-logo, its storage path never
+     * leaves the backend.
+     */
+    private function agencyPayload(Membership $membership): array
+    {
+        $agency = $membership->agency;
+
+        return [
+            'id' => $agency->id,
+            'name' => $agency->name,
+            'slug' => $agency->slug,
+            'brand_color' => $agency->brand_color,
+            'has_logo' => AgencyLogoStore::presentPath($agency) !== null,
         ];
     }
 

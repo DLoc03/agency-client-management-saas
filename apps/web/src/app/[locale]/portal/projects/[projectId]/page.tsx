@@ -477,17 +477,31 @@ function ProjectDetail({ projectId }: { projectId: string }) {
           {/* Header card: identity + the phase strip. Progress is
               shown ONLY here, per milestone — no stat cards, no
               progress ring, no task-based percent. The project
-              manager block from the mockup is absent: the Portal
-              payload does not expose a project manager (Part 4). */}
+              manager (BE-021) sits at the card's right edge when
+              the payload carries one — name + avatar only, there
+              is deliberately no message action on the Portal. */}
           <PortalCard className="mt-4 p-5 sm:p-6">
-            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="min-w-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">{project.name}</h1>
-              <StatusDot tone={projectStatusTone(project.status)} label={ts(`statuses.${project.status}`)} className="shrink-0" />
+            <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-6 gap-y-4">
+              <div className="min-w-0">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+                  <h1 className="min-w-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[28px]">{project.name}</h1>
+                  <StatusDot tone={projectStatusTone(project.status)} label={ts(`statuses.${project.status}`)} className="shrink-0" />
+                </div>
+                {project.description && (
+                  <p className="mt-2 whitespace-pre-line text-[15px] text-slate-600">{project.description}</p>
+                )}
+                {dateRange && <p className="mt-1.5 text-sm text-slate-500">{dateRange}</p>}
+              </div>
+              {project.project_manager && (
+                <div className="flex shrink-0 items-center gap-3">
+                  <Avatar name={project.project_manager.name} seed={project.project_manager.id} className="h-10 w-10 text-sm" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">{project.project_manager.name}</p>
+                    <p className="truncate text-xs text-slate-500">{td("projectManager")}</p>
+                  </div>
+                </div>
+              )}
             </div>
-            {project.description && (
-              <p className="mt-2 whitespace-pre-line text-[15px] text-slate-600">{project.description}</p>
-            )}
-            {dateRange && <p className="mt-1.5 text-sm text-slate-500">{dateRange}</p>}
 
             {milestones.length === 0 ? (
               <p className="mt-5 text-sm text-slate-500">{tProject("noMilestones")}</p>

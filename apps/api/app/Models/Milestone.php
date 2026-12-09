@@ -29,6 +29,9 @@ class Milestone extends Model
     protected $fillable = [
         'agency_id', 'project_id', 'name', 'description', 'due_date', 'status',
         'client_visible',
+        // PM-set progress override (BE-021, DEC-039): wins over the
+        // task-derived percent on the Client Portal when present.
+        'manual_progress_percent',
     ];
 
     protected function casts(): array
@@ -36,6 +39,7 @@ class Milestone extends Model
         return [
             'due_date' => 'date',
             'client_visible' => 'boolean',
+            'manual_progress_percent' => 'integer',
         ];
     }
 

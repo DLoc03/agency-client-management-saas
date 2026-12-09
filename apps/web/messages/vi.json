@@ -337,6 +337,7 @@
     },
     "detail": {
       "breadcrumbProjects": "Dự án",
+      "projectManager": "Người phụ trách dự án",
       "deliverablesTab": "Sản phẩm bàn giao",
       "openReview": "Mở để duyệt",
       "deliverablesEmpty": "Chưa có sản phẩm bàn giao nào.",
@@ -369,6 +370,7 @@
       "approvalsMore": "và {count} việc nữa đang chờ",
       "reviewButton": "Xem và duyệt",
       "invoiceDue": "{count} hoá đơn chưa thanh toán",
+      "invoiceNextDue": "hạn kế tiếp {date}",
       "payButton": "Xem và thanh toán",
       "paidUpTitle": "Bạn đã thanh toán đủ",
       "paidUpHint": "Bạn có thể xem lại lịch sử thanh toán bất cứ lúc nào.",
@@ -378,6 +380,7 @@
       "activeCount": "{count} đang thực hiện",
       "phaseLine": "Giai đoạn {current}/{total}",
       "nextMilestone": "Mốc kế tiếp: {name}",
+      "managedBy": "Phụ trách: {name}",
       "recentTitle": "Cập nhật gần đây",
       "recentApproval": "Đã gửi {title} để bạn duyệt",
       "recentFileShared": "{author} đã chia sẻ tệp {file}",
@@ -592,7 +595,10 @@
       "assignee": "Người được gán",
       "priority": "Ưu tiên",
       "title": "Tiêu đề",
-      "milestone": "Cột mốc"
+      "milestone": "Cột mốc",
+      "manualProgress": "% tiến độ trên Portal",
+      "manualProgressPlaceholder": "Tự động",
+      "manualProgressHint": "Tuỳ chọn. Khi đặt, Cổng khách hàng hiện % này cho cột mốc thay vì tính từ công việc. Để trống để tính tự động."
     },
     "actions": {
       "create": "Tạo",
@@ -1469,7 +1475,9 @@
       "general": "Thông tin chung",
       "generalHint": "Tên workspace, tiền tệ và múi giờ.",
       "payment": "Thanh toán",
-      "paymentHint": "Thông tin ngân hàng và mã QR chuyển khoản dùng trên hoá đơn."
+      "paymentHint": "Thông tin ngân hàng và mã QR chuyển khoản dùng trên hoá đơn.",
+      "branding": "Thương hiệu",
+      "brandingHint": "Logo và màu thương hiệu khách hàng nhìn thấy trong Cổng khách hàng."
     },
     "general": {
       "name": "Tên workspace",
@@ -1477,7 +1485,20 @@
       "baseCurrency": "Tiền tệ cơ sở",
       "timezone": "Múi giờ",
       "currencyWarning": "Đổi tiền tệ chỉ ảnh hưởng cách hiển thị số tiền từ nay về sau. Các số tiền đã lưu không được quy đổi.",
-      "timezoneWarning": "Đổi múi giờ áp dụng ngay cho mọi tính toán sau đó. Lịch sử không được tính lại."
+      "timezoneWarning": "Đổi múi giờ áp dụng ngay cho mọi tính toán sau đó. Lịch sử không được tính lại.",
+      "brandColor": "Màu thương hiệu",
+      "brandColorHint": "Màu nhấn dùng khắp Cổng khách hàng của bạn. Để trống để dùng màu mặc định."
+    },
+    "branding": {
+      "logoTitle": "Logo agency",
+      "logoHint": "Tuỳ chọn. Tải lên ảnh PNG/JPG/WebP tối đa 5 MB.",
+      "logoEmpty": "Chưa có logo.",
+      "logoChange": "Thay ảnh",
+      "logoDelete": "Xoá ảnh",
+      "logoConfirmDelete": "Xoá logo này sẽ đưa header Cổng khách hàng về ô chữ cái đầu mặc định. Tiếp tục?",
+      "logoInvalidType": "Chỉ chấp nhận ảnh PNG, JPG hoặc WebP.",
+      "logoTooLarge": "Ảnh phải không quá 5 MB.",
+      "logoUploadFailed": "Tải lên thất bại. Vui lòng thử lại."
     },
     "payment": {
       "qrTitle": "Mã QR chuyển khoản",

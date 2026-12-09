@@ -10,6 +10,9 @@ export interface SettingsPaymentQr {
   url: string;
 }
 
+/** Same presence + stream-url shape as the payment QR (BE-021). */
+export type SettingsLogo = SettingsPaymentQr;
+
 export interface WorkspaceSettings {
   name: string;
   slug: string;
@@ -17,15 +20,21 @@ export interface WorkspaceSettings {
   timezone: string;
   payment_details: AgencyPaymentDetails;
   payment_qr: SettingsPaymentQr;
+  /** BE-021: Portal branding — brand colour hex (null = default). */
+  brand_color: string | null;
+  logo: SettingsLogo;
 }
 
 export interface UpdateSettingsInput {
   name: string;
   base_currency: string;
   timezone: string;
+  /** BE-021: #RRGGBB, or null to clear back to the Portal default. */
+  brand_color: string | null;
 }
 
 export const paymentQrUrl = "/api/agencies/current/payment-qr";
+export const logoUrl = "/api/agencies/current/logo";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -94,4 +103,33 @@ export async function deletePaymentQr(): Promise<SettingsPaymentQr> {
     method: "DELETE",
   });
   return res.data.payment_qr;
+}
+
+export async function uploadLogo(file: File): Promise<SettingsLogo> {
+  const fd = new FormData();
+  fd.append("file", file);
+  const res = await fetch("/api/agencies/current/logo", {
+    method: "POST",
+    body: fd,
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const err = new Error(body?.error?.message || `Request failed (${res.status})`) as Error & {
+      code?: string;
+      status?: number;
+      details?: Record<string, string[]> | null;
+    };
+    err.code = body?.error?.code;
+    err.status = res.status;
+    err.details = body?.error?.details;
+    throw err;
+  }
+  return (body as { data: { logo: SettingsLogo } }).data.logo;
+}
+
+export async function deleteLogo(): Promise<SettingsLogo> {
+  const res = await request<{ data: { logo: SettingsLogo } }>("/api/agencies/current/logo", {
+    method: "DELETE",
+  });
+  return res.data.logo;
 }

@@ -19,15 +19,17 @@ import { formatMoney } from "@/lib/currency";
  * from the dashboard payload (GET /api/portal/dashboard); milestone
  * phases come from the per-project Portal payload, which only ever
  * carries client-visible milestones. There is deliberately NO
- * project-manager card and NO internal-task data on this page: the
- * Portal project payload does not expose a project manager, and
- * progress is phase-based, never a task counter.
+ * single agency-contact card in the side column and NO
+ * internal-task data on this page: managers differ per project, so
+ * each project card names its own manager (BE-021), and progress is
+ * phase-based, never a task counter.
  */
 
 interface DashboardProject {
   id: number;
   name: string;
   status: string;
+  project_manager?: { id: number; name: string } | null;
   start_date: string | null;
   due_date: string | null;
 }
@@ -46,7 +48,14 @@ interface DashboardData {
     count: number;
     items: Array<{ id: number; project_id: number; project_name: string; title: string; created_at: string }>;
   };
-  unpaid_invoices: { count: number; total_due: number };
+  unpaid_invoices: {
+    count: number;
+    total_due: number;
+    /** BE-021: earliest due date among the open invoices + the
+     *  workspace base currency, both from the dashboard payload. */
+    next_due_date?: string | null;
+    currency?: string;
+  };
   recent_files: Array<{
     id: number;
     original_name: string;
@@ -225,10 +234,11 @@ export default function PortalDashboardPage() {
   const unpaid = data?.unpaid_invoices;
   const waitingCount = (approvals?.count ?? 0) + (unpaid?.count ?? 0);
   const activeProjects = projects.filter((p) => p.status === "in_progress").length;
-  // The dashboard payload carries no currency; the Portal invoice
-  // list already formats with USD, so the card follows that existing
-  // Portal convention until the payload grows a currency field.
-  const currency = "USD";
+  // BE-021: the invoice card formats with the workspace currency the
+  // dashboard payload now carries (USD only as a legacy fallback —
+  // other Portal surfaces keep their existing convention).
+  const currency = unpaid?.currency ?? "USD";
+  const nextDueLong = unpaid?.next_due_date ? formatDateLong(unpaid.next_due_date, locale) : null;
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:px-8">
@@ -294,7 +304,10 @@ export default function PortalDashboardPage() {
                     <p className="mt-3 text-2xl font-semibold text-slate-900">
                       {formatMoney(unpaid.total_due, currency, locale) ?? unpaid.total_due}
                     </p>
-                    <p className="mt-1.5 text-sm text-slate-600">{to("invoiceDue", { count: unpaid.count })}</p>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      {to("invoiceDue", { count: unpaid.count })}
+                      {nextDueLong && <> · {to("invoiceNextDue", { date: nextDueLong })}</>}
+                    </p>
                     <Link
                       href="/portal/invoices"
                       className="mt-5 inline-flex items-center justify-center rounded-lg border border-[#D0D5DD] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
@@ -363,6 +376,11 @@ export default function PortalDashboardPage() {
                           />
                         </div>
                         {dateRange && <p className="mt-1.5 text-sm text-slate-500">{dateRange}</p>}
+                        {project.project_manager && (
+                          <p className="mt-1 truncate text-sm text-slate-500">
+                            {to("managedBy", { name: project.project_manager.name })}
+                          </p>
+                        )}
 
                         {phases === undefined ? (
                           <div aria-hidden className="mt-5">

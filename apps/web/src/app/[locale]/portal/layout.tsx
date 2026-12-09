@@ -16,6 +16,7 @@
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
 import { PortalAuthProvider } from "@/lib/portal-auth";
 import { PortalHeader } from "@/components/portal/PortalHeader";
+import { PortalBrandVars } from "@/components/portal/PortalBrandVars";
 import { getTranslations } from "next-intl/server";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
@@ -35,6 +36,10 @@ export default async function PortalLayout({ children }: { children: ReactNode }
         <div
           className={`portal-scope ${inter.variable} flex min-h-screen flex-col bg-[#F6F7F9] text-slate-900`}
         >
+          {/* BE-021: override --brand* from the viewed agency's
+              brand colour when it has one (defaults otherwise). */}
+          <PortalBrandVars />
+
           {/* Portal-specific top navigation bar */}
           <PortalHeader />
 

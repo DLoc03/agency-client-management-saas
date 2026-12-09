@@ -141,9 +141,10 @@
 /* FE-038 Portal redesign: the Portal is white-label — the agency being
    viewed brands the surface through these variables, scoped to the
    Portal layout subtree only (never the Workspace / Super Admin).
-   Agencies carry no logo / brand colour yet, so the values are the
-   agreed default brand; when agency branding data lands, the layout
-   can override the variables per agency without touching components.
+   The values below are the default brand; since BE-021 an agency's
+   own brand colour overrides them per session (PortalBrandVars sets
+   the variables inline from the session payload) and its logo
+   replaces the initial tile in the header.
    Font: Inter is loaded by the Portal layout (next/font) into
    --font-portal; the stack keeps system fallbacks. */
 .portal-scope {

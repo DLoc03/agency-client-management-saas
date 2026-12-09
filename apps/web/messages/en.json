@@ -337,6 +337,7 @@
     },
     "detail": {
       "breadcrumbProjects": "Projects",
+      "projectManager": "Project manager",
       "deliverablesTab": "Deliverables",
       "openReview": "Open to review",
       "deliverablesEmpty": "Nothing has been delivered for review yet.",
@@ -369,6 +370,7 @@
       "approvalsMore": "{count, plural, one {# more item waiting} other {# more items waiting}}",
       "reviewButton": "Review & approve",
       "invoiceDue": "{count, plural, one {# unpaid invoice} other {# unpaid invoices}}",
+      "invoiceNextDue": "next due {date}",
       "payButton": "View & pay",
       "paidUpTitle": "You're all paid up",
       "paidUpHint": "Your payment history is always available.",
@@ -378,6 +380,7 @@
       "activeCount": "{count, plural, one {# project in progress} other {# projects in progress}}",
       "phaseLine": "Phase {current}/{total}",
       "nextMilestone": "Next milestone: {name}",
+      "managedBy": "Managed by {name}",
       "recentTitle": "Recent updates",
       "recentApproval": "Sent for your approval: {title}",
       "recentFileShared": "{author} shared the file {file}",
@@ -592,7 +595,10 @@
       "assignee": "Assignee",
       "priority": "Priority",
       "title": "Title",
-      "milestone": "Milestone"
+      "milestone": "Milestone",
+      "manualProgress": "Portal progress (%)",
+      "manualProgressPlaceholder": "Auto",
+      "manualProgressHint": "Optional. When set, the Client Portal shows this percent for the milestone instead of computing it from tasks. Leave empty to compute automatically."
     },
     "actions": {
       "create": "Create",
@@ -1469,7 +1475,9 @@
       "general": "General",
       "generalHint": "Workspace name, currency and timezone.",
       "payment": "Payment",
-      "paymentHint": "Bank details and transfer QR used on invoices."
+      "paymentHint": "Bank details and transfer QR used on invoices.",
+      "branding": "Branding",
+      "brandingHint": "Logo and brand colour your clients see in the Client Portal."
     },
     "general": {
       "name": "Workspace name",
@@ -1477,7 +1485,20 @@
       "baseCurrency": "Base currency",
       "timezone": "Timezone",
       "currencyWarning": "Changing the currency only affects how amounts are displayed from now on. Existing amounts are not converted.",
-      "timezoneWarning": "Changing the timezone applies immediately to all future calculations. History is not recomputed."
+      "timezoneWarning": "Changing the timezone applies immediately to all future calculations. History is not recomputed.",
+      "brandColor": "Brand colour",
+      "brandColorHint": "Accent colour used across your Client Portal. Leave empty to use the default."
+    },
+    "branding": {
+      "logoTitle": "Agency logo",
+      "logoHint": "Optional. Upload a PNG/JPG/WebP image up to 5 MB.",
+      "logoEmpty": "No logo uploaded.",
+      "logoChange": "Change image",
+      "logoDelete": "Delete image",
+      "logoConfirmDelete": "Deleting this logo will return the Client Portal header to the default initial tile. Continue?",
+      "logoInvalidType": "Only PNG, JPG or WebP images are allowed.",
+      "logoTooLarge": "Image must be 5 MB or smaller.",
+      "logoUploadFailed": "Upload failed. Please try again."
     },
     "payment": {
       "qrTitle": "Bank transfer QR",

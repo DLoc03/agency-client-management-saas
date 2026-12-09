@@ -27,6 +27,8 @@ class PortalDashboardController extends Controller
         $clientId = Tenant::membership()->client_id;
 
         $projects = Project::query()
+            // BE-021: project cards show the manager's display name.
+            ->with('projectManager')
             ->where('client_id', $clientId)
             ->whereNotIn('status', [Project::STATUS_DRAFT, Project::STATUS_CANCELLED])
             ->withCount([
@@ -91,6 +93,18 @@ class PortalDashboardController extends Controller
                 'unpaid_invoices' => [
                     'count' => $openInvoices->count(),
                     'total_due' => round($openInvoices->sum(fn (Invoice $invoice) => $invoice->balanceDue()), 2),
+                    // BE-021 (FE-038 Part 4 item 4, DEC-039): the
+                    // earliest due date among the still-open invoices
+                    // above (null when none carries one or none is
+                    // open) and the workspace base currency from the
+                    // token's agency, so the Portal formats the card
+                    // without assuming a currency.
+                    'next_due_date' => $openInvoices
+                        ->map(fn (Invoice $invoice) => $invoice->due_date)
+                        ->filter()
+                        ->min()
+                        ?->toDateString(),
+                    'currency' => Tenant::membership()->agency->base_currency,
                 ],
                 'recent_files' => ProjectFileResource::collection($recentFiles)->resolve($request),
             ],

@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\MilestoneController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OwnershipController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PortalAgencyLogoController;
 use App\Http\Controllers\Api\PortalApprovalController;
 use App\Http\Controllers\Api\PortalAuthController;
 use App\Http\Controllers\Api\PortalCommentController;
@@ -296,6 +297,11 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'showQr']);
     Route::post('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'uploadQr'])->middleware('permission:agencies.settings.manage');
     Route::delete('/agencies/current/payment-qr', [WorkspaceSettingsController::class, 'destroyQr'])->middleware('permission:agencies.settings.manage');
+    // Portal branding logo (BE-021, DEC-039) — same pattern as the
+    // payment QR: read open to staff, writes carry the permission.
+    Route::get('/agencies/current/logo', [WorkspaceSettingsController::class, 'showLogo']);
+    Route::post('/agencies/current/logo', [WorkspaceSettingsController::class, 'uploadLogo'])->middleware('permission:agencies.settings.manage');
+    Route::delete('/agencies/current/logo', [WorkspaceSettingsController::class, 'destroyLogo'])->middleware('permission:agencies.settings.manage');
 });
 
 // Workflow & Notifications (docs/WORKFLOW_CONTRACT.md, DEC-026) —
@@ -338,6 +344,10 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
     // The agency's payment QR image (DEC-034 D5) — pinned to the
     // agency of the caller's client membership; 404 when absent.
     Route::get('/payment-qr', [PortalPaymentQrController::class, 'show']);
+
+    // The agency's branding logo (BE-021, DEC-039) — same pinning
+    // and 404 semantics as the payment QR above.
+    Route::get('/agency-logo', [PortalAgencyLogoController::class, 'show']);
 
     // Group 7 — Client Portal & Collaboration (docs/
     // PORTAL_CONTRACT.md section 3.1, DEC-028): dashboard aggregate,
