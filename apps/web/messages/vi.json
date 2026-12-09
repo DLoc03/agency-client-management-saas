@@ -2,6 +2,7 @@
   "Common": {
     "language": "Ngôn ngữ",
     "loading": "Đang tải…",
+    "saved": "Đã lưu",
     "prev": "Trước",
     "next": "Tiếp",
     "or": "hoặc",
@@ -1163,7 +1164,6 @@
       "bankAccountHolder": "Chủ tài khoản",
       "vietqrPayload": "VietQR payload",
       "onlyOwnerAdmin": "Chỉ Agency Owner và Admin được truy cập trang này.",
-      "saved": "Đã lưu thông tin chuyển khoản.",
       "saveFailed": "Lưu thông tin chuyển khoản thất bại.",
       "forbidden": "Bạn không có quyền truy cập trang này."
     },
@@ -1466,7 +1466,6 @@
     "title": "Cài đặt workspace",
     "subtitle": "Quản lý thông tin workspace.",
     "readOnlyHint": "Bạn có thể xem cài đặt này, nhưng chỉ Owner và Admin mới được chỉnh sửa.",
-    "saved": "Đã lưu",
     "saving": "Đang lưu…",
     "actions": {
       "save": "Lưu thay đổi"

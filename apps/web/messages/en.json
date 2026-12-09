@@ -2,6 +2,7 @@
   "Common": {
     "language": "Language",
     "loading": "Loading…",
+    "saved": "Saved",
     "prev": "Previous",
     "next": "Next",
     "or": "or",
@@ -1163,7 +1164,6 @@
       "bankAccountHolder": "Account holder",
       "vietqrPayload": "VietQR payload",
       "onlyOwnerAdmin": "Only Agency Owner and Admin can access this page.",
-      "saved": "Payment details saved.",
       "saveFailed": "Failed to save payment details.",
       "forbidden": "You don't have permission to access this page."
     },
@@ -1466,7 +1466,6 @@
     "title": "Workspace settings",
     "subtitle": "Manage your workspace details.",
     "readOnlyHint": "You can view these settings, but only Owners and Admins can edit them.",
-    "saved": "Saved",
     "saving": "Saving…",
     "actions": {
       "save": "Save changes"
