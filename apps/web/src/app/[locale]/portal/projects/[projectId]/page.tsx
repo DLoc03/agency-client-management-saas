@@ -11,6 +11,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/shell/Icon";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { PortalCard } from "@/components/portal/PortalCard";
+import { CardIcon } from "@/components/portal/CardIcon";
 import { StatusDot, projectStatusTone, type StatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 
@@ -572,7 +573,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       the single action that is blocking the agency. */}
                   {pendingApprovals.length > 0 && (
                     <div className="rounded-[var(--portal-card-radius)] border border-[#F79009] bg-[#FFFAEB] p-5 shadow-[var(--portal-card-shadow)] sm:p-6">
-                      <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
+                      <div className="flex items-center gap-3">
+                        <CardIcon icon="check-square" tone="action" />
+                        <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
+                      </div>
                       <h3 className="mt-3 text-lg font-semibold text-slate-900">{pendingApprovals[0].title}</h3>
                       {pendingApprovals[0].description && (
                         <p className="mt-1 line-clamp-2 text-sm text-slate-600">{pendingApprovals[0].description}</p>
@@ -625,7 +629,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                 <aside className="min-w-0 space-y-6">
                   {nextMilestone && (
                     <PortalCard className="p-5">
-                      <p className="text-sm text-slate-500">{td("upcomingTitle")}</p>
+                      <div className="flex items-center gap-2.5">
+                        <CardIcon icon="flag" tone="progress" size="sm" />
+                        <p className="text-sm text-slate-500">{td("upcomingTitle")}</p>
+                      </div>
                       <p className="mt-2 text-base font-semibold text-slate-900">{nextMilestone.name}</p>
                       {(nextMilestone.due_date || nextDaysText) && (
                         <p className="mt-1 text-sm text-slate-500">
@@ -637,7 +644,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
 
                   {finance && (
                     <PortalCard className="p-5">
-                      <p className="text-sm text-slate-500">{td("financeTitle")}</p>
+                      <div className="flex items-center gap-2.5">
+                        <CardIcon icon="wallet" tone="brand" size="sm" />
+                        <p className="text-sm text-slate-500">{td("financeTitle")}</p>
+                      </div>
                       <p className="mt-2 text-2xl font-semibold text-slate-900">
                         {formatMoney(finance.total, "USD", locale) ?? finance.total}
                       </p>
@@ -655,7 +665,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                   )}
 
                   <PortalCard className="p-5">
-                    <p className="text-sm text-slate-500">{td("documentsTitle")}</p>
+                    <div className="flex items-center gap-2.5">
+                      <CardIcon icon="folder" tone="idle" size="sm" />
+                      <p className="text-sm text-slate-500">{td("documentsTitle")}</p>
+                    </div>
                     {files.length === 0 ? (
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">{td("documentsEmpty")}</p>
                     ) : (

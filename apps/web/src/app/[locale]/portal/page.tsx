@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { PortalCard, portalCardClass } from "@/components/portal/PortalCard";
+import { CardIcon } from "@/components/portal/CardIcon";
 import { PhaseBar } from "@/components/portal/PhaseBar";
 import { StatusDot, projectStatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
@@ -101,7 +102,10 @@ function OverviewSkeleton() {
       <div className="grid gap-4 md:grid-cols-2">
         {Array.from({ length: 2 }).map((_, i) => (
           <PortalCard key={i} className="p-5">
-            <Skeleton className="h-4 w-32" />
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-10 w-10 shrink-0 rounded-[10px]" />
+              <Skeleton className="h-4 w-32" />
+            </div>
             <Skeleton className="mt-4 h-6 w-2/3" />
             <Skeleton className="mt-3 h-4 w-1/2" />
             <Skeleton className="mt-5 h-9 w-32" />
@@ -267,14 +271,20 @@ export default function PortalDashboardPage() {
           {/* Action cards: only what genuinely waits on the client */}
           {waitingCount === 0 ? (
             <PortalCard className="p-5 sm:p-6">
-              <StatusDot tone="done" label={to("onTrackTitle")} className="font-medium text-slate-900" />
+              <div className="flex items-center gap-3">
+                <CardIcon icon="check" tone="done" />
+                <StatusDot tone="done" label={to("onTrackTitle")} className="font-medium text-slate-900" />
+              </div>
               <p className="mt-3 text-sm text-slate-600">{to("onTrackText")}</p>
             </PortalCard>
           ) : (
             <div className={`grid gap-4 ${approvals && approvals.count > 0 ? "md:grid-cols-2" : ""}`}>
               {approvals && approvals.count > 0 && (
                 <PortalCard className="min-w-0 p-5 sm:p-6">
-                  <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
+                  <div className="flex items-center gap-3">
+                    <CardIcon icon="check-square" tone="action" />
+                    <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
+                  </div>
                   <h2 className="mt-3 line-clamp-2 text-lg font-semibold text-slate-900">
                     {approvals.items[0]?.title}
                   </h2>
@@ -294,11 +304,14 @@ export default function PortalDashboardPage() {
               )}
 
               <PortalCard className="min-w-0 p-5 sm:p-6">
-                <StatusDot
-                  tone={unpaid && unpaid.count > 0 ? "action" : "done"}
-                  label={t("login.tileInvoicesTitle")}
-                  className="font-medium"
-                />
+                <div className="flex items-center gap-3">
+                  <CardIcon icon="receipt" tone={unpaid && unpaid.count > 0 ? "action" : "done"} />
+                  <StatusDot
+                    tone={unpaid && unpaid.count > 0 ? "action" : "done"}
+                    label={t("login.tileInvoicesTitle")}
+                    className="font-medium"
+                  />
+                </div>
                 {unpaid && unpaid.count > 0 ? (
                   <>
                     <p className="mt-3 text-2xl font-semibold text-slate-900">
@@ -421,7 +434,10 @@ export default function PortalDashboardPage() {
             {recentEvents.length > 0 && (
               <aside className="min-w-0">
                 <PortalCard className="p-5 sm:p-6">
-                  <h3 className="text-base font-semibold text-slate-900">{to("recentTitle")}</h3>
+                  <div className="flex items-center gap-2.5">
+                    <CardIcon icon="clock" tone="progress" size="sm" />
+                    <h3 className="text-base font-semibold text-slate-900">{to("recentTitle")}</h3>
+                  </div>
                   <ul className="mt-2 divide-y divide-slate-100">
                     {recentEvents.map((event) => (
                       <li key={event.key} className="py-3 first:pt-2 last:pb-0">
