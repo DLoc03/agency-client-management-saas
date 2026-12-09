@@ -301,7 +301,7 @@ export default function InvoiceDetailPage() {
       </button>
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">{invoice.number}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{invoice.number}</h1>
           <span
             className={`inline-flex items-center gap-1.5 self-start whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium sm:self-center ${statusBadgeClass(invoice.status)}`}
           >

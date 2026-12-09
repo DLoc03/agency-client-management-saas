@@ -148,7 +148,7 @@ export default function InvitationsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("invitations")}</p>
         </div>
         <Forbidden />
@@ -160,7 +160,7 @@ export default function InvitationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("invitations")}</p>
         </div>
         {canManage && (
@@ -232,7 +232,7 @@ export default function InvitationsPage() {
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleInvite} className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl">
+          <form onSubmit={handleInvite} className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("invite")}</h2>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t("invitationsForm.email")} <span className="text-red-500" aria-hidden="true">*</span></label>

@@ -71,7 +71,7 @@ export default function PaymentDetailsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-xl font-semibold tracking-tight">
           {t("paymentDetails.title")}
         </h1>
         <p className="text-sm text-muted-foreground">

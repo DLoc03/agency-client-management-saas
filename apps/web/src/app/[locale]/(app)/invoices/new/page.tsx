@@ -20,7 +20,7 @@ export default function NewInvoicePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-xl font-semibold tracking-tight">
           {t("actions.newInvoice")}
         </h1>
         <p className="text-sm text-muted-foreground">

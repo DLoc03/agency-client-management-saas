@@ -188,7 +188,7 @@ export default function ProjectsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Forbidden />
@@ -200,7 +200,7 @@ export default function ProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         {canCreate && (
@@ -440,7 +440,7 @@ export default function ProjectsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <form
             onSubmit={handleCreate}
-            className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl"
+            className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl"
           >
             <h2 className="text-lg font-semibold">{t("newProject")}</h2>
             {formError && (

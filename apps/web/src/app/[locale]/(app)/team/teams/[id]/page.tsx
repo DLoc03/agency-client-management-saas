@@ -132,7 +132,7 @@ export default function TeamDetailPage() {
         <button type="button" onClick={() => router.push("/team/teams")} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"><Icon name="chevron-left" className="h-4 w-4" /> 
           {t("actions.back")}
         </button>
-        <h1 className="text-2xl font-bold tracking-tight">{team.name}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{team.name}</h1>
       </div>
 
       {error && (

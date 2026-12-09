@@ -328,7 +328,7 @@ function StatCard({
         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tint}`}>
           <Icon name={icon} className="h-5 w-5" />
         </span>
-        <span className="min-w-0 truncate text-sm font-medium text-muted-foreground">
+        <span className="line-clamp-2 min-h-10 min-w-0 text-sm font-medium leading-5 text-muted-foreground">
           {label}
         </span>
       </div>

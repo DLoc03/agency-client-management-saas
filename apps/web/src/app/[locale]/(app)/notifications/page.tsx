@@ -126,7 +126,7 @@ export default function NotificationsPage() {
   if (forbidden) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <Forbidden />
       </div>
     );
@@ -135,7 +135,7 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input

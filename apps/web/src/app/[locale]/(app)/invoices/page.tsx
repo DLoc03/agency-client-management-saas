@@ -317,7 +317,7 @@ export default function InvoicesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -335,7 +335,7 @@ export default function InvoicesPage() {
             <button
               type="button"
               onClick={() => router.push("/settings")}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-border bg-white px-4 py-2 text-sm font-medium hover:bg-accent"
             ><Icon name="receipt" className="h-4 w-4" /> 
               {t("paymentDetails.title")}
             </button>

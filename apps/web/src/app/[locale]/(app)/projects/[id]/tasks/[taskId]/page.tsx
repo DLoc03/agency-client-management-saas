@@ -217,7 +217,7 @@ export default function TaskDetailPage() {
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">{task.title}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{task.title}</h1>
           <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${task.client_visible !== false ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
             <Icon name={task.client_visible !== false ? "eye" : "eye-off"} className="h-3 w-3" />
             {task.client_visible !== false ? t("portal.clientVisible") : t("portal.clientHidden")}

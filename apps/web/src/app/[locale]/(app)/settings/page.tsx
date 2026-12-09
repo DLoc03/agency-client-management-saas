@@ -244,7 +244,7 @@ export default function SettingsPage() {
   return (
     <div className="w-full max-w-5xl px-6 py-6 space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 

@@ -368,7 +368,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
             </div>
             <div className={`${portalCardClass} min-w-0 p-4 sm:p-6`}>
               <p className="truncate text-[11px] font-medium uppercase tracking-wide text-emerald-700">{ts("fields.status")}</p>
-              <span className={`mt-1 inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(project.status)}`}>
+              <span className={`mt-1 inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(project.status)}`}>
                 {ts(`statuses.${project.status}`)}
               </span>
             </div>
@@ -398,7 +398,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                       <div className="min-w-0 flex-1">
                         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                           <p className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900">{m.name}</p>
-                          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(m.status)}`}>
+                          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(m.status)}`}>
                             {ts(`milestoneStatuses.${m.status}`)}
                           </span>
                         </div>
@@ -429,7 +429,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                       <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
                       {task.due_date && <p className="mt-1 text-xs text-slate-500">{tProject("dueDate")}: {task.due_date.slice(0, 10)}</p>}
                     </div>
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(task.status)}`}>
                       {ts(`taskStatuses.${task.status}`)}
                     </span>
                   </li>
@@ -556,7 +556,7 @@ export default function PortalProjectDetailPage({ params }: { params: Promise<{ 
                     <li key={a.id} className="min-w-0 py-3">
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
-                        <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`approvalStatuses.${a.status}`)}</span>
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`approvalStatuses.${a.status}`)}</span>
                       </div>
                       {/* §12: name + avatar of the person behind the item */}
                       {a.created_by && (

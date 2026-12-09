@@ -367,7 +367,7 @@ export default function ClientDetailPage() {
           ← {t("actions.back")}
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight">{client.name}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{client.name}</h1>
           <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(client.status)}`}>
             {t(`statuses.${client.status}`)}
           </span>

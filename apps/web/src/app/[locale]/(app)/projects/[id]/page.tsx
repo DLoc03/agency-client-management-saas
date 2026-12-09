@@ -520,7 +520,7 @@ export default function ProjectDetailPage() {
         )}
         </div>
         <div className="min-w-0">
-          <h1 className="break-words text-2xl font-bold tracking-tight">{project.name}</h1>
+          <h1 className="break-words text-xl font-semibold tracking-tight">{project.name}</h1>
           <p className="text-sm text-muted-foreground">
             {project.client?.name ?? "—"} · {t(`statuses.${project.status}`)}
           </p>
@@ -1110,7 +1110,7 @@ export default function ProjectDetailPage() {
       {/* Member modal */}
       {showMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleAddMember} className="w-full max-w-sm space-y-4 rounded-lg bg-background p-6 shadow-xl">
+          <form onSubmit={handleAddMember} className="w-full max-w-sm space-y-4 rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("actions.addMember")}</h2>
             {memberError && (
               <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -1142,7 +1142,7 @@ export default function ProjectDetailPage() {
       {/* Milestone modal */}
       {showMilestone && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleSaveMilestone} className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl">
+          <form onSubmit={handleSaveMilestone} className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">
               {editingMilestone ? t("actions.edit") : t("actions.addMilestone")}
             </h2>
@@ -1458,7 +1458,7 @@ export default function ProjectDetailPage() {
 
       {showTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleCreateTask} className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl">
+          <form onSubmit={handleCreateTask} className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("actions.addTask")}</h2>
             {taskError && (
               <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
