@@ -42,6 +42,19 @@ export interface PortalMembership {
   phone: string | null;
 }
 
+/**
+ * One client membership of the signed-in identity, as returned by
+ * GET /api/portal/auth/memberships (FE-038) — the agency switcher in
+ * the Portal header lists these; the switch control only appears when
+ * the identity holds two or more.
+ */
+export interface PortalAgencyMembership {
+  id: number;
+  kind: string;
+  agency: PortalAgency & { base_currency?: string; timezone?: string };
+  client: { id: number; name: string } | null;
+}
+
 /** Raw backend response of POST /api/v1/portal/auth/login (server-side only). */
 export interface PortalLoginResponse {
   data: {

@@ -6,6 +6,9 @@ Only OpenCode may package an `[Unreleased]` section into a release and bump `VER
 
 ## [Unreleased]
 
+### Added
+- FE-038 (Portal redesign, Part 1): white-label Portal header + shared foundation — the header now leads with the viewed agency (brand-coloured initial tile; the agency name becomes an agency switcher dropdown only when the client identity holds 2+ client memberships, wired through new Portal BFF routes `GET /api/portal/auth/memberships` and `POST /api/portal/auth/switch-agency` onto the existing backend switch-agency endpoint, staff-mirror pattern), the Brewbase logo, "Partner Access" chip and FE-032 context strip are gone, the centre nav lists only real pages (Overview, Invoices), the language switch is plain "VI / EN" text, and the footer reads "Powered by Brewbase" (new `Portal.footer.poweredBy`, `Portal.header.switchAgency`, `Portal.header.switchFailed` keys, EN + VI). The Portal layout scope now carries the flat `#F6F7F9` background (emerald gradient backdrop removed), Inter scoped to the Portal, and `--brand` / `--brand-hover` / `--brand-tint` variables (default `#0E7C66` — agencies have no logo/brand-colour data yet); new shared `PortalCard` component on the Workspace card tokens (`rounded-card` + `shadow-soft`). Overview / project-detail page contents are unchanged in Part 1. (branch fe/FE-038-portal-redesign)
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

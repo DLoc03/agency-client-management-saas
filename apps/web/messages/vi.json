@@ -219,16 +219,19 @@
       "step3Title": "Theo dõi & phối hợp",
       "step3Desc": "Theo dõi dự án, hoá đơn và phê duyệt theo thời gian thực."
     },
-
-  "header": {
-    "openMenu": "Mở menu điều hướng",
-    "accountMenu": "Menu tài khoản",
-    "changePassword": "Đổi mật khẩu",
-    "signOut": "Đăng xuất",
-    "signOutConfirmTitle": "Đăng xuất?",
-    "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Cổng khách hàng?"
-  },
-
+    "header": {
+      "openMenu": "Mở menu điều hướng",
+      "accountMenu": "Menu tài khoản",
+      "changePassword": "Đổi mật khẩu",
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Cổng khách hàng?",
+      "switchAgency": "Chuyển agency",
+      "switchFailed": "Không chuyển được agency. Vui lòng thử lại."
+    },
+    "footer": {
+      "poweredBy": "Powered by Brewbase"
+    },
     "login": {
       "title": "Đăng nhập Cổng Khách Hàng",
       "subtitle": "Theo dõi dự án, công việc và hoá đơn từ đơn vị cung cấp dịch vụ.",

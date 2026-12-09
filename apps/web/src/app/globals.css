@@ -137,3 +137,20 @@
     radial-gradient(48rem 28rem at 92% 8%, rgba(220, 252, 231, 0.8), transparent 68%),
     linear-gradient(180deg, #f7fbfa 0%, #f2f7f5 100%);
 }
+
+/* FE-038 Portal redesign: the Portal is white-label — the agency being
+   viewed brands the surface through these variables, scoped to the
+   Portal layout subtree only (never the Workspace / Super Admin).
+   Agencies carry no logo / brand colour yet, so the values are the
+   agreed default brand; when agency branding data lands, the layout
+   can override the variables per agency without touching components.
+   Font: Inter is loaded by the Portal layout (next/font) into
+   --font-portal; the stack keeps system fallbacks. */
+.portal-scope {
+  --brand: #0e7c66;
+  --brand-hover: #0a5f4e;
+  --brand-tint: rgb(14 124 102 / 0.1);
+  font-family:
+    var(--font-portal), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}

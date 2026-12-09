@@ -219,16 +219,19 @@
       "step3Title": "Track & collaborate",
       "step3Desc": "Follow projects, invoices and approvals in real time."
     },
-
-  "header": {
-    "openMenu": "Open navigation menu",
-    "accountMenu": "Account menu",
-    "changePassword": "Change password",
-    "signOut": "Sign out",
-    "signOutConfirmTitle": "Sign out?",
-    "signOutConfirmMessage": "Are you sure you want to sign out of the Portal?"
-  },
-
+    "header": {
+      "openMenu": "Open navigation menu",
+      "accountMenu": "Account menu",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of the Portal?",
+      "switchAgency": "Switch agency",
+      "switchFailed": "Could not switch agency. Please try again."
+    },
+    "footer": {
+      "poweredBy": "Powered by Brewbase"
+    },
     "login": {
       "title": "Sign in to Client Portal",
       "subtitle": "Review projects, tasks, and billing from your agency.",

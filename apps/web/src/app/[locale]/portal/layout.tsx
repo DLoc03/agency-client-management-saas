@@ -1,21 +1,40 @@
 /**
  * Client Portal Layout — FE-003
  * Distinct layout from internal agency app:
- * - Dedicated Portal branding (Client Portal)
+ * - Dedicated Portal branding (white-label per agency, FE-038)
  * - PortalAuthProvider context
  * - Language switcher
+ *
+ * FE-038 (Portal redesign, Part 1): the Portal scope carries the
+ * design foundation for the whole surface — Inter (loaded here and
+ * applied only inside .portal-scope, the Workspace keeps its own
+ * stack), the flat #F6F7F9 page background (the emerald gradient
+ * backdrop is gone) and the --brand / --brand-tint variables the
+ * white-label header runs on.
  */
 
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
 import { PortalAuthProvider } from "@/lib/portal-auth";
 import { PortalHeader } from "@/components/portal/PortalHeader";
+import { getTranslations } from "next-intl/server";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 
-export default function PortalLayout({ children }: { children: ReactNode }) {
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-portal",
+  display: "swap",
+});
+
+export default async function PortalLayout({ children }: { children: ReactNode }) {
+  const t = await getTranslations("Portal");
+
   return (
     <PortalAuthProvider>
       <ConfirmDialogProvider>
-        <div className="portal-backdrop flex min-h-screen flex-col text-slate-900">
+        <div
+          className={`portal-scope ${inter.variable} flex min-h-screen flex-col bg-[#F6F7F9] text-slate-900`}
+        >
           {/* Portal-specific top navigation bar */}
           <PortalHeader />
 
@@ -23,8 +42,8 @@ export default function PortalLayout({ children }: { children: ReactNode }) {
           <div className="flex flex-1 flex-col">{children}</div>
 
           {/* Portal-specific footer */}
-          <footer className="border-t border-emerald-100/80 bg-white/70 py-4 text-center text-xs text-slate-500 backdrop-blur-xl">
-            Brewbase — Client Portal
+          <footer className="py-6 text-center text-xs text-slate-500">
+            {t("footer.poweredBy")}
           </footer>
         </div>
       </ConfirmDialogProvider>
