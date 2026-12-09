@@ -227,7 +227,7 @@ export default function TeamDetailPage() {
               ]}
               className="flex-1"
             />
-            <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Icon name="user-plus" className="h-4 w-4" /> 
+            <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"><Icon name="user-plus" className="h-4 w-4" /> 
               {t("actions.add")}
             </button>
           </form>

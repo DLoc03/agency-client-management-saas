@@ -183,7 +183,7 @@ export function NotificationBell() {
                 type="button"
                 onClick={handleMarkAll}
                 disabled={count === 0}
-                className="inline-flex items-center justify-center gap-2 text-xs font-medium text-primary hover:underline disabled:opacity-50 disabled:no-underline"
+                className="inline-flex items-center justify-center gap-2 text-xs font-medium text-slate-700 hover:underline disabled:opacity-50 disabled:no-underline"
               ><Icon name="check-square" className="h-4 w-4" /> 
                 {t("markAllRead")}
               </button>
@@ -245,7 +245,7 @@ export function NotificationBell() {
                   setOpen(false);
                   router.push("/notifications");
                 }}
-                className="text-xs font-medium text-primary hover:underline"
+                className="text-xs font-medium text-slate-700 hover:underline"
               >
                 {t("viewAll")}
               </button>
