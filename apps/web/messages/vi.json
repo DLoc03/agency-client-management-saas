@@ -335,6 +335,33 @@
       "clientId": "Mã khách hàng: #{id}",
       "signOut": "Đăng xuất khỏi Portal"
     },
+    "detail": {
+      "breadcrumbProjects": "Dự án",
+      "deliverablesTab": "Sản phẩm bàn giao",
+      "openReview": "Mở để duyệt",
+      "deliverablesEmpty": "Chưa có sản phẩm bàn giao nào.",
+      "deliverableStatus": {
+        "pending": "Chờ bạn duyệt",
+        "working": "Agency đang làm",
+        "approved": "Đã duyệt"
+      },
+      "updatesTitle": "Cập nhật từ agency",
+      "updatesEmpty": "Chưa có cập nhật nào.",
+      "weekLabel": "Tuần {start} – {end}",
+      "phaseExpected": "Dự kiến {date}",
+      "phaseDue": "hạn {date}",
+      "upcomingTitle": "Mốc sắp tới",
+      "daysLeft": "còn {count} ngày",
+      "dueToday": "Hạn hôm nay",
+      "overdueDays": "đã quá hạn {count} ngày",
+      "financeTitle": "Tài chính dự án",
+      "financePaid": "Đã trả {amount}",
+      "financeRemaining": "Còn {amount}",
+      "viewInvoices": "Xem hóa đơn",
+      "documentsTitle": "Tài liệu",
+      "documentsEmpty": "Chưa có tài liệu. Tải brief, logo hoặc nội dung lên để agency dùng.",
+      "uploadFile": "Tải tệp lên"
+    },
     "overview": {
       "greeting": "Chào {name}",
       "summaryWaiting": "Có {count} việc đang chờ bạn. Mọi thứ khác đang đúng tiến độ.",

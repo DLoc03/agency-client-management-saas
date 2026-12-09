@@ -335,6 +335,33 @@
       "clientId": "Client ID: #{id}",
       "signOut": "Sign out of Portal"
     },
+    "detail": {
+      "breadcrumbProjects": "Projects",
+      "deliverablesTab": "Deliverables",
+      "openReview": "Open to review",
+      "deliverablesEmpty": "Nothing has been delivered for review yet.",
+      "deliverableStatus": {
+        "pending": "Waiting for your approval",
+        "working": "Agency is working on it",
+        "approved": "Approved"
+      },
+      "updatesTitle": "Updates from the agency",
+      "updatesEmpty": "No updates yet.",
+      "weekLabel": "Week {start} – {end}",
+      "phaseExpected": "Expected {date}",
+      "phaseDue": "due {date}",
+      "upcomingTitle": "Upcoming milestone",
+      "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+      "dueToday": "Due today",
+      "overdueDays": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "financeTitle": "Project finances",
+      "financePaid": "Paid {amount}",
+      "financeRemaining": "Remaining {amount}",
+      "viewInvoices": "View invoices",
+      "documentsTitle": "Documents",
+      "documentsEmpty": "No documents yet. Upload a brief, logo or content for the agency to use.",
+      "uploadFile": "Upload a file"
+    },
     "overview": {
       "greeting": "Hello, {name}",
       "summaryWaiting": "{count, plural, one {# item is waiting for you} other {# items are waiting for you}}. Everything else is on track.",

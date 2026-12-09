@@ -275,7 +275,7 @@ export default function PortalDashboardPage() {
                     )}
                   </p>
                   <Link
-                    href={`/portal/projects/${approvals.items[0]?.project_id}`}
+                    href={`/portal/projects/${approvals.items[0]?.project_id}?tab=approvals`}
                     className="mt-5 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
                   >
                     {to("reviewButton")}
