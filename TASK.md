@@ -1,6 +1,17 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-083 — Tem phiên bản build web + script nghiệm thu một lệnh (chống phục vụ bản cũ)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-083-build-stamp · PR: —
+- Blocked by: —
+- Nguồn: PO yêu cầu khắc phục triệt để (2026-12-08) sau hai ca nghiệm thu tốn thời gian vì không phân định được bản web đang chạy là bản nào: clone Windows thiếu file `.env` ở thư mục gốc nên web rơi về dev; và image web không được build lại sau pull nên container cứ phục vụ bản cũ qua nhiều lần "build lại".
+- Phạm vi: (1) `apps/web/Dockerfile`: stage builder nhận `ARG BUILD_SHA`/`BUILD_TIME` và ghi tem `public/build-info.json` (`{sha, builtAt}`) trước khi build — bản prod phục vụ tem tại `/build-info.json`; `apps/web/.gitignore` bỏ qua file tem sinh tại local. (2) `docker-compose.yml`: service web truyền hai build arg từ biến môi trường (mặc định `unknown`/rỗng). (3) Script một lệnh `scripts/web-prod.ps1` (Windows) + `scripts/web-prod.sh` (Ubuntu/Linux): tự ghim `WEB_MODE=prod` vào `.env` gốc nếu thiếu → pull nhánh hiện tại → build kèm tem commit HEAD → `up -d web` → đọc tem đối chiếu commit, khớp mới báo sẵn sàng. (4) `docs/LOCAL_RUN_GUIDE.md`: trỏ A1/B1 sang script, bổ sung cách kiểm tra tem vào C3 và ca thiếu file `.env` gốc; bản sao trong goal đồng bộ y hệt. (5) CHANGELOG [Unreleased].
+- Acceptance Criteria: cơ chế tem chứng minh được không cần Docker — build local với `public/build-info.json` có sẵn rồi `pnpm start` phục vụ đúng nội dung tem tại `/build-info.json`; hai script qua kiểm tra cú pháp (bash -n; PowerShell rà soát tay nếu máy không có pwsh) và rà logic đối chiếu; tsc/vitest/next build không hồi quy; byte-check các file đã chạm (UTF-8 hợp lệ, không U+FFFD, marker không tăng baseline TASK 4 / CHANGELOG 1 / LOCAL_RUN_GUIDE 0).
+- Handoff: PO chạy thử script ở cả hai máy khi nghiệm thu đợt gần nhất; task giữ IN_PROGRESS tới khi đóng gói release.
+
+---
+
 ## FIX-082 — Dockerfile web đa tầng (Lát 4, hạng mục cuối)
 - Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-082-dockerfile-multistage-web · PR: —

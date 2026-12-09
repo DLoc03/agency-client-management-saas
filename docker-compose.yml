@@ -63,6 +63,11 @@ services:
     build:
       context: ./apps/web
       dockerfile: Dockerfile
+      args:
+        # Build stamp (FIX-083): scripts/web-prod.* export the HEAD commit
+        # + build time; the image serves them at /build-info.json.
+        BUILD_SHA: ${BUILD_SHA:-unknown}
+        BUILD_TIME: ${BUILD_TIME:-}
     working_dir: /app
     volumes:
       - ./apps/web:/app
