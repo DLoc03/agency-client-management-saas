@@ -16,6 +16,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Tiến độ QA-015 follow-up F1–F4 (2026-12-09, theo quyết định PO, chờ gate): (F1) nhãn thẻ số liệu Dashboard bỏ `truncate`, chuyển `line-clamp-2` + `min-h-10`/`leading-5` để nhãn xuống tối đa 2 dòng và mọi thẻ trong hàng có khối nhãn cao bằng nhau, hàng số liệu thẳng hàng; skeleton thẻ giữ nguyên vì hàng đầu vốn cao 40px theo icon. (F2) chuẩn hoá toàn bộ tiêu đề trang `(app)/**` về §17 `text-xl font-semibold`: 30 vị trí `text-2xl font-bold` trên `<h1>` + 1 biến thể `text-2xl font-semibold` ở Profile; giữ nguyên 1 vị trí `text-2xl font-bold` ở Reports vì đó là số liệu tiền trong thẻ (không phải tiêu đề). (F3) ghim nền trắng cho bề mặt bị token nền mới làm ngả xám: 5 input + 1 panel thống kê ở Super Admin, 2 input form đăng nhập Super Admin, 6 form modal trong Workspace (Projects ×4, Team teams/invitations) và 1 nút phụ ở Invoices; nền trang/shell giữ nguyên `#F8FAFC`. (F4) đồng bộ chip/badge toàn hệ thống về không viền + tint mềm + chữ màu: gỡ `border` khỏi vỏ chip trạng thái ở Portal (Invoices list/detail, Overview, Project detail — trạng thái dự án/cột mốc/task/phê duyệt) và Super Admin (danh sách + chi tiết agency), gỡ viền tông màu khỏi các badge trang trí Portal (header, overview, landing); giữ nguyên border ở các control tương tác (nút lọc hoá đơn Portal, nút CTA landing, vòng chứa control ở PortalHeader) và chấm trạng thái cột mốc `border-2` vì là đồ hình, không phải chip. Không thêm khóa i18n (parity giữ 1127 = 1127), không đổi logic/API.
 
 ---
+## FIX-083 — Tem phiên bản build web + script nghiệm thu một lệnh (chống phục vụ bản cũ)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-083-build-stamp · PR: —
+- Blocked by: —
+- Nguồn: PO yêu cầu khắc phục triệt để (2026-12-08) sau hai ca nghiệm thu tốn thời gian vì không phân định được bản web đang chạy là bản nào: clone Windows thiếu file `.env` ở thư mục gốc nên web rơi về dev; và image web không được build lại sau pull nên container cứ phục vụ bản cũ qua nhiều lần "build lại".
+- Phạm vi: (1) `apps/web/Dockerfile`: stage builder nhận `ARG BUILD_SHA`/`BUILD_TIME` và ghi tem `public/build-info.json` (`{sha, builtAt}`) trước khi build — bản prod phục vụ tem tại `/build-info.json`; `apps/web/.gitignore` bỏ qua file tem sinh tại local. (2) `docker-compose.yml`: service web truyền hai build arg từ biến môi trường (mặc định `unknown`/rỗng). (3) Script một lệnh `scripts/web-prod.ps1` (Windows) + `scripts/web-prod.sh` (Ubuntu/Linux): tự ghim `WEB_MODE=prod` vào `.env` gốc nếu thiếu → pull nhánh hiện tại → build kèm tem commit HEAD → `up -d web` → đọc tem đối chiếu commit, khớp mới báo sẵn sàng. (4) `docs/LOCAL_RUN_GUIDE.md`: trỏ A1/B1 sang script, bổ sung cách kiểm tra tem vào C3 và ca thiếu file `.env` gốc; bản sao trong goal đồng bộ y hệt. (5) CHANGELOG [Unreleased].
+- Acceptance Criteria: cơ chế tem chứng minh được không cần Docker — build local với `public/build-info.json` có sẵn rồi `pnpm start` phục vụ đúng nội dung tem tại `/build-info.json`; hai script qua kiểm tra cú pháp (bash -n; PowerShell rà soát tay nếu máy không có pwsh) và rà logic đối chiếu; tsc/vitest/next build không hồi quy; byte-check các file đã chạm (UTF-8 hợp lệ, không U+FFFD, marker không tăng baseline TASK 4 / CHANGELOG 1 / LOCAL_RUN_GUIDE 0).
+- Handoff: PO chạy thử script ở cả hai máy khi nghiệm thu đợt gần nhất; task giữ IN_PROGRESS tới khi đóng gói release.
 
 ---
 
@@ -355,7 +363,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 ---
 
 ## FE-030 — Trang Profile staff (Lát 2)
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_REVIEW
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: DONE
 - Branch: fe/FE-030-profile-page
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Chưa bắt đầu. Trang /profile trong nhóm route (app) (đặt ngoài nhóm là crash — bài học FE-029): mục Thông tin cá nhân (name sửa được, email chỉ-đọc kèm dòng giải thích D4), mục Thông tin trong workspace này (job_title/phone + ghi chú phổ thông bắt buộc của D1), mục Đổi mật khẩu nối endpoint staff sẵn có qua BFF route api/auth/change-password mới, dòng lần đăng nhập gần nhất (D7, gọi đúng là mốc đăng nhập). Kích hoạt mục Profile ở Sidebar theo mẫu FE-029. Không thêm bộ chọn ngôn ngữ (D6). i18n namespace Profile EN+VI đầy đủ.
@@ -366,7 +374,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 ---
 
 ## FE-031 — Trang Tài khoản Portal (Lát 2)
-- Assignee: Frontend (OpenCode) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L3 · Status: DONE
 - Branch: fe/FE-031-portal-account
 - Contract: DEC-035 / docs/PROFILE_CONTRACT.md
 - Progress: Đã bắt đầu (OpenCode, 2026-11-30). Trang /portal/account trong layout Portal hiện có (PortalAuthProvider + header + cờ ngôn ngữ), thẻ kính PortalGlass, max-w-7xl: ngữ cảnh chỉ-đọc (tên client từ membership.client.name + tên agency + email đăng nhập chỉ-đọc D4 + "Lần đăng nhập gần nhất" từ last_login_at D7; không dựa vào field client_id rỗng cấp cao QA-012/FIX-062); sửa tên hiển thị → PATCH /portal/auth/profile qua BFF /api/portal/auth/profile (mở rộng lib/portal-auth/profile.ts, không tạo route trùng), cập nhật session từ response, dòng "đã lưu" dưới Save + icon check tự mờ sau vài giây (FIX-058); đổi mật khẩu Current + New (PasswordInput) → POST /portal/auth/change-password qua BFF Portal MỚI /api/portal/auth/change-password (portalProxyToBackend, cookie portal_token), map CURRENT_PASSWORD_MISMATCH bản địa hoá không hiện message thô, ghi chú các thiết bị khác bị đăng xuất phiên hiện tại giữ nguyên; emerald + chữ emerald đậm trên nền emerald nhạt; responsive 375px không tràn; không bộ chọn ngôn ngữ (D6). i18n Portal.account EN+VI parity. Thêm pill thứ ba "Account" vào PortalNav sau Overview/Invoices (active khi /portal/account). Không đụng bề mặt staff/Super Admin. Làm ở worktree riêng agency-fe031, không chung working tree với FE-030.
@@ -397,7 +405,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 ---
 
 ## FIX-057 — Nút Back ở chi tiết hoá đơn Portal đưa lên trên thẻ chi tiết
-- Assignee: Frontend (OpenCode) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L1 · Status: DONE
 - Branch: fix/FIX-057-portal-invoice-back-top
 - Progress: PO duyệt giao diện chi tiết hoá đơn (FIX-056) với một điểm nhỏ: liên kết Back ở trang chi tiết hoá đơn Portal nằm dưới thẻ chi tiết; đã dời nguyên khối lên trên thẻ (đầu vùng nội dung chính), giữ nguyên style dạng chữ §15 (chevron + nhãn, không viền/nền), href và khoá i18n. Trang chi tiết hoá đơn nội bộ đã có Back ở trên, không đụng. (Entry giấy tờ do Muse bổ sung ở vòng rà soát — phiên FE chỉ nộp code.)
 - Blocked by: —
@@ -457,7 +465,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 ---
 
 ## FIX-052 — Portal polish sau tổng duyệt: bề ngang max-w-7xl + đậm bề mặt card
-- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode — FE dự bị) · Level: L2 · Status: DONE
 - Branch: fix/FIX-052-portal-width-color
 - Contract: docs/UI_GUIDELINES.md §2 / §4 / §9 (tổng duyệt FE-028 của PO)
 - Progress: Hai góp ý sau tổng duyệt của Nguyen: (1) bề ngang Portal đang bó ở `max-w-5xl` (dashboard/chi tiết) và `max-w-4xl` (hoá đơn) → đồng nhất `max-w-7xl` kèm `lg:px-8`, giữ responsive và cấu trúc grid cũ; (2) bề mặt kính/tint (đặc biệt card Tasks) quá nhạt → đậm lên đúng một bậc, nâng chữ phụ `text-slate-500` → `text-slate-600`; chỉ đổi class Tailwind trong khu Portal/PortalGlass.
@@ -692,7 +700,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 
 ---
 ## FIX-049 — Ngôn ngữ đã lưu thua cuộc đua điều hướng sau đăng nhập
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fix/FIX-049-stored-locale-navigation
 - Nguyên nhân gốc: applyStoredLocale fires router.replace locale inside login context, then form login fires router.replace(target) without locale → second wins; nothing reapplies saved locale after landing.
 - Progress: S1 — LoginForm/PortalLoginForm pass locale from login payload on post-login replace; select-agency passes locale from returned session; keep applyStoredLocale; added loginNavOptions helper + test. S2 — test for navigation options.
@@ -1217,7 +1225,7 @@ Progress: 2026-11-27 — Đóng gói trong release 0.7.0.
 - Handoff: —
 
 ## FIX-024 — (Tạm hoãn) Token giới hạn cho người được mời có danh tính nhưng chưa có membership nào
-- Status: IN_PROGRESS — PO chốt 2026-11-26: ghi nhận là giới hạn đã biết, hoãn triển khai, chỉ mở lại khi PO yêu cầu (đã mở lại theo Đợt 1 được PO duyệt 2026-11-28)
+- Status: DONE — PO chốt 2026-11-26: ghi nhận là giới hạn đã biết, hoãn triển khai, chỉ mở lại khi PO yêu cầu (đã mở lại theo Đợt 1 được PO duyệt 2026-11-28)
 - Assignee: Muse (BE) · Reviewer: OpenCode (QA) + Nguyen
 - Progress: 2026-11-28 — BE xong theo hướng đã thống nhất 2026-11-26 (DEC-030): login có 0 membership nhưng có lời mời đang chờ (khớp user_id hoặc email, đúng loại bề mặt staff/portal, chưa chấp nhận/thu hồi/hết hạn) trả payload `invitation_only` + token ability `invitation` (60 phút, không gắn membership/agency) kèm tóm tắt lời mời; token bị xoá ngay khi accept thành công; không có lời mời thì vẫn 403 `NO_ACTIVE_MEMBERSHIP` như cũ. Test mới `InvitationLoginTest` (7 test) phủ: cấp token + shape token, accept bằng token đó rồi login bình thường, token bị xoá sau accept, không lời mời thì từ chối, lời mời hết hạn/thu hồi/đã nhận thì từ chối, lệch loại (client vs staff), token bị chặn ở endpoint nghiệp vụ và select-agency, accept lời mời của người khác thì 403 INVITATION_IDENTITY_MISMATCH. Chờ QA (OpenCode) rà soát; phần FE xử lý cờ `invitation_only` làm tiếp sau khi BE merge.
 - Mô tả: Giới hạn của luồng chấp nhận lời mời (BE-010/DEC-020): người được mời đã có danh tính nhưng đang có 0 membership đang hoạt động (ví dụ khách bị xoá khỏi hệ thống khiến membership bị vô hiệu hoá, sau đó được mời làm nhân viên) rơi vào vòng lặp chết — accept trả 403 `INVITATION_LOGIN_REQUIRED` nhưng đăng nhập lại bị từ chối `NO_ACTIVE_MEMBERSHIP` vì chưa có membership nào, không còn đường hoàn tất. Hướng fix đã thống nhất: khi đăng nhập có 0 membership nhưng tồn tại lời mời đang chờ cho email đó, BE cấp token giới hạn chỉ dùng cho việc xem/xác nhận lời mời (không gắn membership, không vào được app — ResolveTenant chặn), FE đi tiếp `returnTo` về trang accept như bình thường.

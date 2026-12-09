@@ -24,6 +24,8 @@ Nguyên tắc chung cho cả hai hệ điều hành:
 
 ### A1. Chạy nghiệm thu chuẩn (sau khi pull code mới)
 
+> **Cách một lệnh (khuyên dùng, FIX-083):** `bash scripts/web-prod.sh` — tự ghim prod, pull, build kèm tem commit, khởi động, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
+
 ```bash
 git checkout main && git pull
 git log --oneline -1
@@ -59,9 +61,11 @@ docker compose down
 
 - **Docker Desktop phải được mở trước** khi chạy bất kỳ lệnh `docker compose` nào.
 - MySQL cài sẵn trên Windows chiếm cổng 3306, nên dự án có file local `docker-compose.override.yml` (không commit) ánh xạ MySQL sang cổng **3307**. Nếu 3307 cũng bị chiếm thì đổi sang 3308 — xem sự cố C2.
-- Chế độ prod đã được ghim bằng dòng `WEB_MODE=prod` trong file `.env` ở thư mục gốc dự án — `docker compose up -d` là tự chạy prod, không cần đặt biến mỗi lần. Kiểm tra khi cần: `docker compose config | findstr WEB_MODE` phải in `WEB_MODE: prod`.
+- Chế độ prod được ghim bằng dòng `WEB_MODE=prod` trong file `.env` ở thư mục gốc dự án — `docker compose up -d` là tự chạy prod, không cần đặt biến mỗi lần. **Lưu ý: file `.env` này có thể không tồn tại ở một clone** (gặp thật ngày 2026-12-08: thiếu file → compose không thấy biến → web âm thầm chạy dev, biên dịch từng trang). Kiểm tra: file phải tồn tại và có đúng dòng đó; script một lệnh ở B1 tự tạo/ghim khi chạy. Kiểm tra khi cần: `docker compose config | findstr WEB_MODE` phải in `WEB_MODE: prod`.
 
 ### B1. Chạy nghiệm thu chuẩn (sau khi pull code mới)
+
+> **Cách một lệnh (khuyên dùng, FIX-083):** `powershell -ExecutionPolicy Bypass -File scripts\web-prod.ps1` — tự ghim prod, pull, build kèm tem commit, khởi động, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
 
 ```powershell
 git checkout main
@@ -111,7 +115,7 @@ docker compose down
 ### C3. Trang vẫn hiện giao diện/dữ liệu cũ sau khi pull code mới
 
 - **Nguyên nhân:** image web chưa được build lại sau khi pull (bản build prod nằm trong image), hoặc cache trình duyệt.
-- **Xử lý:** build lại image web đúng quy trình nghiệm thu (Phần A1/B1): `up -d --build web` ở prod → chờ **Ready** → hard-refresh Ctrl+Shift+R. Xoá `.next` trong thư mục dự án không còn tác dụng ở prod (bản build nằm trong image, không phải trong `.next` đó). Nếu vừa pull thay đổi backend: `docker compose restart api` và chạy `migrate` nếu có migration mới.
+- **Xử lý:** build lại image web đúng quy trình nghiệm thu (Phần A1/B1): `up -d --build web` ở prod → chờ **Ready** → hard-refresh Ctrl+Shift+R. **Phân định dứt điểm bằng tem build (FIX-083):** mở `http://localhost:3000/build-info.json` (Ubuntu: cổng 3100) — trường `sha` phải khớp commit đầu của `git log --oneline -1` trên máy; lệch hoặc lỗi 404 nghĩa là bản đang chạy không phải bản vừa pull (image chưa build lại, hoặc đang chạy đường build-lúc-khởi-động không đóng tem) — chạy script một lệnh ở A1/B1 thay vì build đi build lại để đoán. Xoá `.next` trong thư mục dự án không còn tác dụng ở prod (bản build nằm trong image, không phải trong `.next` đó). Nếu vừa pull thay đổi backend: `docker compose restart api` và chạy `migrate` nếu có migration mới.
 
 ### C4. Lỗi Next.js "different slug names for the same dynamic path ('id' !== 'projectId')"
 
@@ -171,6 +175,6 @@ docker compose logs -f web
 
 ## Phần D — Việc cần nhớ theo thói quen
 
-1. Pull code mới → migrate → restart api → build lại image web ở prod (`up -d --build web`) → chờ Ready → hard-refresh. Thiếu một bước là triệu chứng giống "lỗi khó hiểu" ở các mục C3/C7.
+1. Pull code mới → migrate → restart api → build lại image web ở prod (`up -d --build web`) → chờ Ready → hard-refresh. Thiếu một bước là triệu chứng giống "lỗi khó hiểu" ở các mục C3/C7. Script một lệnh `scripts/web-prod.*` (FIX-083) tự làm phần web kèm đối chiếu tem build — nên dùng thay cho gõ tay.
 2. Không commit các file local: `docker-compose.override.yml`, `.env`, `.next/` — chúng chỉ thuộc về từng máy.
 3. Gặp lỗi lạ ngoài danh sách này: chụp màn hình/log + ghi lại lệnh vừa chạy, gửi Loc Jr. — đừng tự xoá thư mục hay sửa file cấu hình ngoài các bước đã ghi ở đây.
