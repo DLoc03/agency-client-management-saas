@@ -382,6 +382,7 @@ export function PortalHeader() {
       title: t("header.signOutConfirmTitle"),
       confirmLabel: t("header.signOut"),
       intent: "revoke",
+      icon: "log-out",
     });
     if (!ok) return;
     await logout();

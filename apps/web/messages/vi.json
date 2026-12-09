@@ -175,7 +175,9 @@
     "userMenu": {
       "profile": "Hồ sơ",
       "workspaceSettings": "Cài đặt workspace",
-      "signOut": "Đăng xuất"
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Workspace?"
     },
     "agencySwitcher": {
       "label": "Đổi không gian làm việc",
@@ -1349,6 +1351,9 @@
     "account": {
       "title": "Tài khoản",
       "subtitle": "Quản lý tài khoản super admin và mật khẩu của bạn.",
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi System Admin?",
       "emailLabel": "Email",
       "nameLabel": "Tên",
       "changePasswordTitle": "Đổi mật khẩu",
