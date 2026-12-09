@@ -97,7 +97,7 @@ export default function MembersPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("members")}</p>
         </div>
         <Forbidden />
@@ -109,7 +109,7 @@ export default function MembersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("members")}</p>
         </div>
         {session.user.permissions.includes("invitations.manage") && (
@@ -130,7 +130,7 @@ export default function MembersPage() {
           placeholder={t("filters.search")}
           value={q}
           onChange={(e) => { setQ(e.target.value); setPage(1); }}
-          className="min-w-[180px] flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+          className="min-w-[180px] flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
         />
         <Select
           value={role}
@@ -163,7 +163,7 @@ export default function MembersPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       <div className="min-h-[320px]">
@@ -257,7 +257,7 @@ export default function MembersPage() {
               <div
                 key={u.id}
                 onClick={() => router.push(`/team/members/${u.id}`)}
-                className="flex cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm transition-shadow hover:shadow-md"
+                className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-soft-lg"
               >
                 <div className="flex items-start justify-between gap-2">
                   <Avatar name={u.name} seed={u.id} className="h-10 w-10 text-sm" />

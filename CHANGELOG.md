@@ -6,6 +6,8 @@ Only OpenCode may package an `[Unreleased]` section into a release and bump `VER
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 - FIX-083: web build stamp + one-command acceptance scripts — the web image now bakes the built commit and build time into `public/build-info.json` (Docker build args `BUILD_SHA`/`BUILD_TIME`, wired through `docker-compose.yml`), served at `/build-info.json` in prod mode so an acceptance run can prove exactly which code the container serves; new `scripts/web-prod.ps1` (Windows) and `scripts/web-prod.sh` (Linux) run the whole acceptance flow in one command — pin `WEB_MODE=prod` in the root `.env` if missing, pull the current branch, build the web image stamped with the HEAD commit, start it, then poll the stamp until it matches HEAD and only then report ready. `docs/LOCAL_RUN_GUIDE.md` points the standard acceptance flow (A1/B1) at the scripts and documents the stamp check under C3. (branch fix/FIX-083-build-stamp)
 

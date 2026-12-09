@@ -161,11 +161,11 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "email-error" : undefined}
           className={[
-            "rounded-lg border px-3.5 py-2.5 text-sm shadow-sm outline-none transition",
+            "rounded-lg border px-3.5 py-2.5 text-sm outline-none transition",
             "placeholder:text-muted-foreground focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-input bg-background focus:border-primary focus:ring-primary/25",
+              : "border-input bg-white focus:border-primary focus:ring-primary/25",
           ].join(" ")}
           {...register("email")}
         />
@@ -199,11 +199,11 @@ export function LoginForm({ redirectTo, onInvitationLogin }: { redirectTo?: stri
           aria-invalid={!!errors.password}
           aria-describedby={errors.password ? "password-error" : undefined}
           className={[
-            "rounded-lg border px-3.5 py-2.5 text-sm shadow-sm outline-none transition",
+            "rounded-lg border px-3.5 py-2.5 text-sm outline-none transition",
             "placeholder:text-muted-foreground focus:ring-2",
             errors.password
               ? "border-red-400 focus:ring-red-300"
-              : "border-input bg-background focus:border-primary focus:ring-primary/25",
+              : "border-input bg-white focus:border-primary focus:ring-primary/25",
           ].join(" ")}
           {...register("password")}
         />

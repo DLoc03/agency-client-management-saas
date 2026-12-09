@@ -145,10 +145,10 @@ export default function PortalDashboardPage() {
                 <p className="mt-1 text-sm text-slate-600">{t("dashboard.agency", { agency: session.agency.name })}</p>
                 <p className="mt-1 text-xs text-slate-600">{t("dashboard.clientId", { id: session.client.id })}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700">
+                  <span className="whitespace-nowrap rounded-full bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700">
                     {activeProjects} · {t("login.tileProjectsTitle")}
                   </span>
-                  <span className="whitespace-nowrap rounded-full border border-white/70 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600">
+                  <span className="whitespace-nowrap rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-slate-600">
                     {t("login.tileTasksTitle")}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export default function PortalDashboardPage() {
                 <PortalGlassCard className="min-w-0 p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="min-w-0 truncate text-base font-semibold text-slate-900">{t("pendingApprovals")}</h2>
-                    <span className="whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">{data.pending_approvals.count}</span>
+                    <span className="whitespace-nowrap rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">{data.pending_approvals.count}</span>
                   </div>
                   <ul className="mt-3 min-w-0 space-y-2">
                     {data.pending_approvals.items.map((a) => (
@@ -261,7 +261,7 @@ export default function PortalDashboardPage() {
                         >
                           <div className="flex min-w-0 items-start justify-between gap-3">
                             <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>
-                            <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
+                            <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
                               {ts(`statuses.${p.status}`)}
                             </span>
                           </div>

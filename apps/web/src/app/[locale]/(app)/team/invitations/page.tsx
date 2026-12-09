@@ -148,7 +148,7 @@ export default function InvitationsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("invitations")}</p>
         </div>
         <Forbidden />
@@ -160,7 +160,7 @@ export default function InvitationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("invitations")}</p>
         </div>
         {canManage && (
@@ -176,7 +176,7 @@ export default function InvitationsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       <div className="min-h-[320px]">
@@ -191,7 +191,7 @@ export default function InvitationsPage() {
         ) : (
           <div className="space-y-3">
             {invitations.map((inv) => (
-              <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4">
+              <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-card shadow-soft p-4">
                 <div className="min-w-0">
                   <p className="font-medium">{inv.email}</p>
                   <p className="text-xs text-muted-foreground">
@@ -232,7 +232,7 @@ export default function InvitationsPage() {
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleInvite} className="w-full max-w-lg space-y-4 rounded-lg bg-background p-6 shadow-xl">
+          <form onSubmit={handleInvite} className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("invite")}</h2>
             <div className="space-y-2">
               <label className="text-sm font-medium">{t("invitationsForm.email")} <span className="text-red-500" aria-hidden="true">*</span></label>
@@ -241,7 +241,7 @@ export default function InvitationsPage() {
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
               />
             </div>
             <div className="space-y-2">
@@ -263,7 +263,7 @@ export default function InvitationsPage() {
               </div>
             </div>
             {formError && (
-              <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
                 {formError}
               </p>
             )}

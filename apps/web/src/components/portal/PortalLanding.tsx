@@ -64,7 +64,7 @@ export function PortalLanding() {
             </p>
             <p className="mt-3 text-2xl font-bold text-slate-900">$4,200</p>
             <p className="text-xs text-slate-600">Due in 7 days</p>
-            <span className="mt-3 inline-block rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+            <span className="mt-3 inline-block rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
               Pending
             </span>
           </PortalGlassCard>

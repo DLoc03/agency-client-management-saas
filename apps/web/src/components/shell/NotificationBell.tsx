@@ -175,9 +175,9 @@ export function NotificationBell() {
               right: pos?.right ?? 8,
               width: "min(360px, calc(100vw - 16px))",
             }}
-            className="z-50 overflow-hidden rounded-lg border border-border bg-card shadow-lg"
+            className="z-50 overflow-hidden rounded-card bg-card shadow-soft shadow-lg"
           >
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
               <span className="text-sm font-semibold text-foreground">{t("title")}</span>
               <button
                 type="button"
@@ -207,7 +207,7 @@ export function NotificationBell() {
                   {t("empty")}
                 </div>
               ) : (
-                <ul className="divide-y divide-border">
+                <ul className="divide-y divide-slate-100">
                   {items.map((n) => {
                     const unread = !n.read_at;
                     return (
@@ -238,7 +238,7 @@ export function NotificationBell() {
               )}
             </div>
 
-            <div className="border-t border-border px-4 py-2 text-center">
+            <div className="border-t border-slate-100 px-4 py-2 text-center">
               <button
                 type="button"
                 onClick={() => {

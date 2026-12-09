@@ -18,7 +18,7 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
     <div className="space-y-6">
       <nav
         aria-label={t("title")}
-        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border"
+        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-100"
       >
         {TABS.map((tab) => {
           const active =
@@ -31,7 +31,7 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
               className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
                 active
                   ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                  : "border-transparent text-muted-foreground hover:border-slate-300 hover:text-foreground"
               }`}
             >
               {t(tab.labelKey)}

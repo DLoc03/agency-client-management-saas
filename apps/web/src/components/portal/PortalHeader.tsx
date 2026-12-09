@@ -231,7 +231,7 @@ export function PortalHeader() {
             <span className="truncate text-lg font-bold tracking-tight text-slate-800">
               {t("brand")}
             </span>
-            <span className="hidden whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
+            <span className="hidden whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
               Partner Access
             </span>
           </div>
@@ -276,7 +276,7 @@ export function PortalHeader() {
           <span className="truncate text-lg font-bold tracking-tight text-slate-800">
             {t("brand")}
           </span>
-          <span className="hidden whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
+          <span className="hidden whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
             Partner Access
           </span>
         </div>

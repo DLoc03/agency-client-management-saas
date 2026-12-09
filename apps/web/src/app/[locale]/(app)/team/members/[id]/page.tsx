@@ -227,14 +227,14 @@ export default function MemberDetailPage() {
         <button type="button" onClick={() => router.push("/team/members")} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"><Icon name="chevron-left" className="h-4 w-4" /> 
           {t("actions.back")}
         </button>
-        <h1 className="text-2xl font-bold tracking-tight">{user.name}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{user.name}</h1>
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("membersDetail.title")}</h2>
         <div className="mb-4 grid gap-4 sm:grid-cols-2">
           <div>
@@ -269,11 +269,11 @@ export default function MemberDetailPage() {
       </section>
 
       {canUpdateProfile && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.edit")}</h2>
           <form onSubmit={handleSaveProfile} className="space-y-4">
             {profileError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {profileError}
               </div>
             )}
@@ -283,7 +283,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -291,7 +291,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.job_title}
                   onChange={(e) => setForm({ ...form, job_title: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -299,7 +299,7 @@ export default function MemberDetailPage() {
                 <input
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -313,14 +313,14 @@ export default function MemberDetailPage() {
       )}
 
       {canManageRoles && roles.length > 0 && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.changeRoles")}</h2>
           {adminLimited && (
             <p className="mb-2 text-sm text-amber-700">{t("membersDetail.adminLimited")}</p>
           )}
           <form onSubmit={handleSaveRoles} className="space-y-4">
             {rolesError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {rolesError}
               </div>
             )}
@@ -354,7 +354,7 @@ export default function MemberDetailPage() {
       )}
 
       {canActivate && !(isAdmin && targetIsAdmin) && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("fields.status")}</h2>
           <div className="flex gap-2">
             <button
@@ -378,11 +378,11 @@ export default function MemberDetailPage() {
       )}
 
       {isOwner && user.is_active && user.id !== session?.user.id && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-1 text-lg font-semibold">{t("ownershipTransfer.title")}</h2>
           <p className="mb-4 text-sm text-muted-foreground">{t("ownershipTransfer.description")}</p>
           {transferError && (
-            <div className="mb-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="mb-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
               {transferError}
             </div>
           )}

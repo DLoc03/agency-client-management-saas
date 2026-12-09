@@ -132,19 +132,19 @@ export default function TeamDetailPage() {
         <button type="button" onClick={() => router.push("/team/teams")} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"><Icon name="chevron-left" className="h-4 w-4" /> 
           {t("actions.back")}
         </button>
-        <h1 className="text-2xl font-bold tracking-tight">{team.name}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{team.name}</h1>
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       {canUpdate && (
-        <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.edit")}</h2>
           <form onSubmit={handleSave} className="space-y-4">
             {editError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {editError}
               </div>
             )}
@@ -155,7 +155,7 @@ export default function TeamDetailPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-2">
@@ -176,7 +176,7 @@ export default function TeamDetailPage() {
               <textarea
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 rows={3}
               />
             </div>
@@ -207,10 +207,10 @@ export default function TeamDetailPage() {
         </section>
       )}
 
-      <section className="rounded-lg border border-border bg-card p-6 text-card-foreground shadow-sm">
+      <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">{t("teamsDetail.members")}</h2>
         {memberError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {memberError}
           </div>
         )}

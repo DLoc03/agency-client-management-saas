@@ -59,7 +59,7 @@ export default function WorkloadPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("workload.title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("workload.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("workload.subtitle")}</p>
         </div>
         <Forbidden />
@@ -70,12 +70,12 @@ export default function WorkloadPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("workload.title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("workload.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("workload.subtitle")}</p>
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
       <div className="min-h-[320px]">
@@ -87,7 +87,7 @@ export default function WorkloadPage() {
               </div>
               <div className="space-y-3 lg:hidden">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} aria-hidden className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 shadow-sm">
+                  <div key={i} aria-hidden className="flex items-center gap-3 rounded-card bg-card p-4 shadow-soft">
                     <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
                     <div className="min-w-0 flex-1 space-y-2">
                       <Skeleton className="h-4 w-1/2" />
@@ -167,7 +167,7 @@ export default function WorkloadPage() {
               <div
                 key={r.user_id}
                 onClick={() => router.push(`/team/members/${r.user_id}`)}
-                className="cursor-pointer rounded-lg border border-border bg-card p-4 text-card-foreground shadow-sm transition-shadow hover:shadow-md"
+                className="cursor-pointer rounded-card bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-soft-lg"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">

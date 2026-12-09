@@ -93,7 +93,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                 aria-modal="true"
                 aria-labelledby="confirm-dialog-title"
                 aria-describedby="confirm-dialog-message"
-                className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
+                className="relative w-full max-w-md rounded-card bg-card p-6 text-card-foreground shadow-soft-lg"
               >
                 <h2 id="confirm-dialog-title" className="text-lg font-semibold">
                   {title}
@@ -109,14 +109,14 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                     ref={cancelRef}
                     type="button"
                     onClick={() => settle(false)}
-                    className="cursor-pointer rounded-md border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary motion-reduce:transition-none"
+                    className="cursor-pointer rounded-lg bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-200/70 motion-reduce:transition-none"
                   >
                     {t("actions.cancel")}
                   </button>
                   <button
                     type="button"
                     onClick={() => settle(true)}
-                    className="cursor-pointer rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 motion-reduce:transition-none"
+                    className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 motion-reduce:transition-none"
                   >
                     {confirmLabel}
                   </button>

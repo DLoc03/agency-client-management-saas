@@ -27,7 +27,7 @@ import { statusBadgeClass } from "@/lib/status-colors";
 import { formatMoney } from "@/lib/currency";
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function InvoiceDetailPage() {
@@ -276,7 +276,7 @@ export default function InvoiceDetailPage() {
 
   if (error) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
         {error}
       </div>
     );
@@ -301,9 +301,9 @@ export default function InvoiceDetailPage() {
       </button>
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">{invoice.number}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{invoice.number}</h1>
           <span
-            className={`inline-flex items-center gap-1.5 self-start whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium sm:self-center ${statusBadgeClass(invoice.status)}`}
+            className={`inline-flex items-center gap-1.5 self-start whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium sm:self-center ${statusBadgeClass(invoice.status)}`}
           >
             {t(`statuses.${invoice.status}`)}
             {invoice.status === "overdue" && (
@@ -422,14 +422,14 @@ export default function InvoiceDetailPage() {
       </div>
 
       {/* Line items */}
-      <section className="rounded-lg border border-border bg-card p-5">
+      <section className="rounded-card bg-card shadow-soft p-5">
         <h2 className="text-base font-semibold text-foreground mb-3">
           {t("detail.lineItems")}
         </h2>
         <div className="hidden lg:block">
-        <table className="w-full text-sm divide-y divide-border">
+        <table className="w-full text-sm divide-y divide-slate-100">
           <thead>
-            <tr>
+            <tr className="bg-slate-50/60">
               <th className="p-3 text-left text-muted-foreground font-medium text-[11px] uppercase tracking-wide">
                 {t("fields.description")}
               </th>
@@ -505,7 +505,7 @@ export default function InvoiceDetailPage() {
               {invoice.items.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-md border border-border p-3 text-sm"
+                  className="rounded-lg bg-slate-50 p-3 text-sm"
                 >
                   <p className="break-words font-medium text-foreground">
                     {item.description}
@@ -540,7 +540,7 @@ export default function InvoiceDetailPage() {
               ))}
             </div>
           )}
-          <dl className="space-y-1 border-t border-border pt-3 text-sm">
+          <dl className="space-y-1 border-t border-slate-100 pt-3 text-sm">
             <div className="flex justify-between gap-3">
               <dt className="shrink-0 text-muted-foreground">
                 {t("fields.subtotal")}
@@ -572,7 +572,7 @@ export default function InvoiceDetailPage() {
       </section>
 
       {/* Payments */}
-      <section className="rounded-lg border border-border bg-card p-5">
+      <section className="rounded-card bg-card shadow-soft p-5">
         <h2 className="text-base font-semibold text-foreground mb-3">
           {t("detail.payments")}
         </h2>
@@ -581,9 +581,9 @@ export default function InvoiceDetailPage() {
           {payments.length > 0 ? (
             <>
               <div className="hidden lg:block">
-                <table className="w-full text-sm divide-y divide-border">
+                <table className="w-full text-sm divide-y divide-slate-100">
                   <thead>
-                    <tr>
+                    <tr className="bg-slate-50/60">
                       <th className="p-3 text-left text-muted-foreground font-medium w-[40px]">
                         #
                       </th>
@@ -630,7 +630,7 @@ export default function InvoiceDetailPage() {
                 {payments.map((p) => (
                   <div
                     key={p.id}
-                    className="rounded-md border border-border p-3 text-sm"
+                    className="rounded-lg bg-slate-50 p-3 text-sm"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -680,7 +680,7 @@ export default function InvoiceDetailPage() {
 
         {/* Record payment form (only Sent/Overdue + payments.manage). */}
         {canRecordPayment && (
-          <form onSubmit={handleRecordPayment} className="space-y-4 pt-4 border-t border-border">
+          <form onSubmit={handleRecordPayment} className="space-y-4 pt-4 border-t border-slate-100">
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
                 <label className={labelCls}>{t("fields.amount")} *</label>
@@ -729,7 +729,7 @@ export default function InvoiceDetailPage() {
               />
             </div>
             {payError && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                 {payError}
               </div>
             )}
@@ -746,7 +746,7 @@ export default function InvoiceDetailPage() {
 
       {/* Agency bank / VietQR details */}
       {invoice.payment_details && (
-        <section className="rounded-lg border border-border bg-card p-5">
+        <section className="rounded-card bg-card shadow-soft p-5">
           <h2 className="text-base font-semibold text-foreground mb-3">
             {t("detail.bankDetails")}
           </h2>
@@ -805,7 +805,7 @@ function QrImage({ src, caption }: { src: string; caption: string }) {
       <img
         src={src}
         alt={caption}
-        className="max-h-40 rounded-md border border-border"
+        className="max-h-40 rounded-md"
         onError={() => setVisible(false)}
       />
       <p className="mt-1 text-xs text-muted-foreground">{caption}</p>

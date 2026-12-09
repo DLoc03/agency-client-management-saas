@@ -14,6 +14,8 @@ const VARIANTS = {
   light: { from: "#FFFFFF", to: "#F4F4F5", stroke: "#18181B", ring: "#E4E4E7" as string | undefined },
 };
 
+import { useId } from "react";
+
 export function Logo({
   variant = "violet",
   className = "h-8 w-8",
@@ -22,7 +24,11 @@ export function Logo({
   className?: string;
 }) {
   const v = VARIANTS[variant];
-  const gradientId = `brewbase-logo-${variant}`;
+  // Unique per instance: several Logos can share a page (e.g. the login
+  // brand column + mobile strip); a duplicate gradient id resolves to
+  // the first in the document, which may sit in a display:none subtree
+  // and fail to paint, leaving the tile blank.
+  const gradientId = `brewbase-logo-${variant}-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg viewBox="0 0 48 48" className={className} role="img" aria-label="Brewbase">
       <defs>

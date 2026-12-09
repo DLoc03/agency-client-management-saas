@@ -98,7 +98,7 @@ function ReportsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Forbidden />
@@ -111,11 +111,11 @@ function ReportsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-border">
+      <div className="flex flex-wrap gap-2 border-b border-slate-100">
         {allowedTabs.map((tab) => (
           <button
             key={tab}
@@ -245,7 +245,7 @@ function RevenueTab({
     <div className="space-y-4">
       <form
         onSubmit={handleApply}
-        className="flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-4 shadow-sm"
+        className="flex flex-wrap items-end gap-3 rounded-card bg-card p-4 shadow-soft"
       >
         <div>
           <label className="mb-1 block text-sm font-medium">{t("revenue.from")}</label>
@@ -253,7 +253,7 @@ function RevenueTab({
             type="date"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-border bg-white px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -262,7 +262,7 @@ function RevenueTab({
             type="date"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="rounded-md border border-border bg-white px-3 py-2 text-sm"
           />
         </div>
         <button
@@ -285,19 +285,19 @@ function RevenueTab({
       </form>
 
       {formError && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {formError}
         </div>
       )}
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {loading && !hasLoaded ? (
         showSkeleton ? (
-          <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
+          <div className="rounded-card bg-card p-4 shadow-soft">
             <Skeleton className="h-40 w-full" />
           </div>
         ) : (
@@ -305,10 +305,10 @@ function RevenueTab({
         )
       ) : data ? (
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+          <div className="overflow-hidden rounded-card bg-card shadow-soft">
             <table className="w-full table-fixed border-collapse text-sm">
               <thead>
-                <tr className="border-b border-border">
+                <tr className="bg-slate-50/60">
                   <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("revenue.month")}
                   </th>
@@ -320,7 +320,7 @@ function RevenueTab({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-slate-100">
                 {data.months.map((m) => (
                   <tr key={m.month}>
                     <td className="px-4 py-3">{m.month}</td>
@@ -344,7 +344,7 @@ function RevenueTab({
               </tbody>
             </table>
           </div>
-          <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
+          <div className="rounded-card bg-card p-4 shadow-soft">
             <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               {t("revenue.outstandingCard")}
             </div>
@@ -416,7 +416,7 @@ function ProjectsTab({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -433,7 +433,7 @@ function ProjectsTab({
               <div className="lg:hidden">
                 <div className="grid gap-4 sm:grid-cols-2">
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="rounded-lg border border-border bg-card p-4 shadow-sm">
+                    <div key={i} className="rounded-card bg-card p-4 shadow-soft">
                       <Skeleton className="h-5 w-2/3" />
                       <Skeleton className="mt-3 h-4 w-1/3" />
                       <Skeleton className="mt-3 h-4 w-5/6" />
@@ -472,7 +472,7 @@ function ProjectsTab({
                     header: t("projects.status"),
                     width: "w-[10%]",
                     render: (r) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
                         {tProjects(`statuses.${r.status}`)}
                       </span>
                     ),
@@ -501,7 +501,7 @@ function ProjectsTab({
                       <span className={`block truncate tabular-nums ${r.is_overdue ? "text-red-600 font-medium" : ""}`}>
                         {r.due_date ? new Date(r.due_date).toLocaleDateString(locale) : "—"}
                         {r.is_overdue && (
-                          <span className="ml-1 whitespace-nowrap rounded-full border border-red-200 bg-red-100 px-1.5 py-0.5 text-[10px] font-medium text-red-800">
+                          <span className="ml-1 whitespace-nowrap rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-medium text-red-800">
                             {t("projects.overdue")}
                           </span>
                         )}
@@ -542,14 +542,14 @@ function ProjectsTab({
                   <div
                     key={r.id}
                     onClick={() => router.push(`/projects/${r.id}`)}
-                    className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+                    className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-card bg-card p-4 shadow-soft transition-shadow hover:shadow-soft-lg"
                   >
                     <div className="flex min-w-0 items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="truncate font-semibold text-foreground">{r.name}</h3>
                         <p className="truncate text-xs text-muted-foreground">{r.client?.name ?? "—"}</p>
                       </div>
-                      <span className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
+                      <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
                         {tProjects(`statuses.${r.status}`)}
                       </span>
                     </div>
@@ -660,7 +660,7 @@ function ClientsTab({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -675,7 +675,7 @@ function ClientsTab({
               <div className="lg:hidden">
                 <div className="grid gap-4 sm:grid-cols-2">
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="rounded-lg border border-border bg-card p-4 shadow-sm">
+                    <div key={i} className="rounded-card bg-card p-4 shadow-soft">
                       <Skeleton className="h-5 w-2/3" />
                       <Skeleton className="mt-3 h-4 w-1/3" />
                       <Skeleton className="mt-3 h-4 w-5/6" />
@@ -708,7 +708,7 @@ function ClientsTab({
                     header: t("clients.status"),
                     width: "w-[12%]",
                     render: (r) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
                         {tClients(`statuses.${r.status}`)}
                       </span>
                     ),
@@ -752,13 +752,13 @@ function ClientsTab({
                 <div
                   key={r.id}
                   onClick={() => router.push(`/clients/${r.id}`)}
-                  className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+                  className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-card bg-card p-4 shadow-soft transition-shadow hover:shadow-soft-lg"
                 >
                   <div className="flex min-w-0 items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="truncate font-semibold text-foreground">{r.name}</h3>
                     </div>
-                    <span className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
+                    <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}>
                       {tClients(`statuses.${r.status}`)}
                     </span>
                   </div>

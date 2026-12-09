@@ -15,7 +15,7 @@ import {
 import { formatMoney } from "@/lib/currency";
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 type InvoiceItemForm = {
@@ -176,7 +176,7 @@ export function InvoiceForm({ mode, invoice, onSuccess }: InvoiceFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border border-border bg-card p-5">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-card bg-card shadow-soft p-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className={labelCls}>{t("fields.customer")} *</label>
@@ -253,7 +253,7 @@ export function InvoiceForm({ mode, invoice, onSuccess }: InvoiceFormProps) {
       </div>
 
       {/* Line items */}
-      <div className="border-t border-border pt-4">
+      <div className="border-t border-slate-100 pt-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-base font-semibold text-foreground">
             {t("detail.lineItems")}
@@ -356,13 +356,13 @@ export function InvoiceForm({ mode, invoice, onSuccess }: InvoiceFormProps) {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {/* Totals preview */}
-      <div className="mt-4 border-t border-border pt-4">
+      <div className="mt-4 border-t border-slate-100 pt-4">
         <div className="flex justify-end">
           <table className="text-right text-sm">
             <tbody>

@@ -134,7 +134,7 @@ export default function PortalInvoiceDetailPage() {
               {invoice.number}
             </h1>
             <span
-              className={`inline-flex items-center gap-1.5 mt-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+              className={`inline-flex items-center gap-1.5 mt-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
             >
               {t(`statuses.${invoice.status}`)}
             </span>

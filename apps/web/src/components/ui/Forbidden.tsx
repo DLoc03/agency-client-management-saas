@@ -12,7 +12,7 @@ export function Forbidden() {
   const c = useTranslations("Common");
   return (
     <div className="flex min-h-[50vh] items-center justify-center px-4">
-      <div className="w-full max-w-md space-y-3 rounded-lg border border-border bg-card p-8 text-center shadow-sm">
+      <div className="w-full max-w-md space-y-3 rounded-card bg-card p-8 text-center shadow-soft">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-muted-foreground">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +33,7 @@ export function Forbidden() {
         <p className="text-sm text-muted-foreground">{c("forbidden.body")}</p>
         <Link
           href="/dashboard"
-          className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
           {c("forbidden.back")}
         </Link>

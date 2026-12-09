@@ -55,17 +55,17 @@ export default function EditInvoicePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("editTitle")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("editTitle")}</h1>
       </div>
 
       {notEditable && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {t("errors.INVOICE_NOT_EDITABLE")}
         </div>
       )}
 
       {loadError && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {loadError}
         </div>
       )}

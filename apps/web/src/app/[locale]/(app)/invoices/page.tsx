@@ -34,7 +34,7 @@ const INVOICE_STATUSES: InvoiceStatus[] = [
 ];
 
 const inputCls =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
+  "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
 const labelCls = "mb-1 block text-sm font-medium";
 
 type InvoiceRow = {
@@ -317,7 +317,7 @@ export default function InvoicesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -335,7 +335,7 @@ export default function InvoicesPage() {
             <button
               type="button"
               onClick={() => router.push("/settings")}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-border bg-white px-4 py-2 text-sm font-medium hover:bg-accent"
             ><Icon name="receipt" className="h-4 w-4" /> 
               {t("paymentDetails.title")}
             </button>
@@ -350,7 +350,7 @@ export default function InvoicesPage() {
           placeholder={t("filters.search")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm sm:min-w-[180px] sm:flex-1"
+          className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm sm:min-w-[180px] sm:flex-1"
         />
         <Select
           value={status}
@@ -388,7 +388,7 @@ export default function InvoicesPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -400,7 +400,7 @@ export default function InvoicesPage() {
             {[...Array(perPage)].map((_, i) => (
               <div
                 key={i}
-                className="flex gap-4 rounded-lg border border-border bg-card p-4 animate-pulse"
+                className="flex gap-4 rounded-card bg-card p-4 shadow-soft animate-pulse"
               >
                 <div className="flex-1 h-4 bg-secondary rounded w-1/2" />
                 <div className="h-4 bg-secondary rounded w-1/3" />
@@ -424,9 +424,9 @@ export default function InvoicesPage() {
         ) : (
           <>
             {/* Desktop table (6 core columns + kebab). Row click opens detail. */}
-            <div className="hidden lg:block">
-            <table className="w-full text-sm border border-border">
-              <thead className="bg-muted">
+            <div className="hidden overflow-hidden rounded-card bg-card shadow-soft lg:block">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50/60">
                 <tr>
                   <th className="p-3 text-left text-muted-foreground font-medium">
                     {t("fields.invoiceNumber")}
@@ -449,12 +449,12 @@ export default function InvoicesPage() {
                   <th className="p-3 text-right shrink-0"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-slate-100">
                 {invoices.map((invoice) => {
                   return (
                     <tr
                       key={invoice.id}
-                      className="group cursor-pointer hover:bg-accent transition-colors"
+                      className="group cursor-pointer transition-colors hover:bg-slate-50"
                       onClick={() => router.push(`/invoices/${invoice.id}`)}
                     >
                       <td className="p-3 font-medium text-foreground whitespace-nowrap">
@@ -474,7 +474,7 @@ export default function InvoicesPage() {
                       </td>
                       <td className="p-3">
                         <span
-                          className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
                         >
                           {t(`statuses.${invoice.status}`)}
                         </span>
@@ -495,7 +495,7 @@ export default function InvoicesPage() {
                 return (
                   <div
                     key={invoice.id}
-                    className="flex cursor-pointer flex-col gap-3 rounded-lg border border-border bg-card p-4 hover:shadow-md transition-colors"
+                    className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-4 shadow-soft transition-shadow hover:shadow-soft-lg"
                     onClick={() => router.push(`/invoices/${invoice.id}`)}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -514,7 +514,7 @@ export default function InvoicesPage() {
                       </div>
                       <div className="flex shrink-0 items-start gap-1">
                         <span
-                          className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
+                          className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(invoice.status)}`}
                         >
                           {t(`statuses.${invoice.status}`)}
                         </span>

@@ -126,7 +126,7 @@ export default function NotificationsPage() {
   if (forbidden) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <Forbidden />
       </div>
     );
@@ -135,7 +135,7 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input
@@ -158,7 +158,7 @@ export default function NotificationsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -170,7 +170,7 @@ export default function NotificationsPage() {
               {[...Array(perPage)].map((_, i) => (
                 <div
                   key={i}
-                  className="flex gap-3 rounded-lg border border-border bg-card p-4 animate-pulse"
+                  className="flex gap-3 rounded-card bg-card p-4 shadow-soft animate-pulse"
                 >
                   <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-secondary" />
                   <div className="flex-1 space-y-2">
@@ -190,7 +190,7 @@ export default function NotificationsPage() {
           </div>
         ) : (
           <div aria-busy={refetching} className={refetching ? "pointer-events-none opacity-60 transition-opacity" : undefined}>
-            <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+            <ul className="divide-y divide-slate-100 rounded-card bg-card shadow-soft">
               {items.map((n) => {
                 const unread = !n.read_at;
                 return (

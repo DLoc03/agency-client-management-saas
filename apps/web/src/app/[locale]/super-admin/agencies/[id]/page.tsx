@@ -84,7 +84,7 @@ export default function SuperAdminAgencyDetailPage({ params }: { params: Promise
             <h1 className="text-2xl font-bold tracking-tight">{agency.name}</h1>
             <p className="text-sm text-muted-foreground">{agency.slug}</p>
           </div>
-          <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(agency.is_locked ? "inactive" : "active")}`}>
+          <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(agency.is_locked ? "inactive" : "active")}`}>
             {agency.is_locked ? t("statuses.locked") : t("statuses.active")}
           </span>
         </div>
@@ -125,7 +125,7 @@ export default function SuperAdminAgencyDetailPage({ params }: { params: Promise
               { label: t("counters.projects"), value: agency.counters.projects },
               { label: t("counters.invoices"), value: agency.counters.invoices },
             ].map((c) => (
-              <div key={c.label} className="rounded-md border border-border bg-background p-3 text-center">
+              <div key={c.label} className="rounded-md border border-border bg-white p-3 text-center">
                 <div className="text-2xl font-bold tabular-nums">{c.value}</div>
                 <div className="text-xs text-muted-foreground">{c.label}</div>
               </div>

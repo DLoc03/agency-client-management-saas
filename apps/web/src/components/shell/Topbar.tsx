@@ -13,7 +13,13 @@ export function Topbar({ onMenuClick }: TopbarProps) {
   const t = useTranslations("Shell");
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-white/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      {/* Faint vertical divider where the topbar meets the sidebar
+          (DEC-038 §17); desktop only — mobile has no sidebar edge here. */}
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-1/2 hidden h-8 w-px -translate-y-1/2 bg-slate-300/50 md:block"
+      />
       <button
         type="button"
         className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-accent md:hidden"

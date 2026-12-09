@@ -118,7 +118,7 @@ export function ActionMenu({
                 ? { top: pos.top, bottom: pos.bottom, right: pos.right }
                 : { top: 0, right: 0, visibility: "hidden" }
             }
-            className="fixed z-50 min-w-[10rem] overflow-hidden rounded-md border border-border bg-card p-1 text-card-foreground shadow-md"
+            className="fixed z-50 min-w-[10rem] overflow-hidden rounded-xl bg-card p-1 text-card-foreground shadow-soft-lg"
           >
             {items.map((item, i) => (
               <button
@@ -129,7 +129,7 @@ export function ActionMenu({
                   setOpen(false);
                   item.onClick();
                 }}
-                className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm transition-colors hover:bg-secondary ${
+                className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm transition-colors hover:bg-slate-100/70 ${
                   item.danger ? "font-medium text-red-600" : ""
                 }`}
               >

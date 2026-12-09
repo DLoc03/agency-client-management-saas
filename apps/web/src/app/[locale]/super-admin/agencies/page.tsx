@@ -109,7 +109,7 @@ export default function SuperAdminAgenciesPage() {
                     header: t("fields.status"),
                     width: "w-[12%]",
                     render: (a) => (
-                      <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
                         {a.is_locked ? t("statuses.locked") : t("statuses.active")}
                       </span>
                     ),
@@ -145,7 +145,7 @@ export default function SuperAdminAgenciesPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-semibold">{a.name}</span>
-                    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
                       {a.is_locked ? t("statuses.locked") : t("statuses.active")}
                     </span>
                   </div>

@@ -39,15 +39,17 @@ export function DataTable<T>({
    * standing on its own keeps its card frame (framed, the default);
    * a table inside a section card drops the frame and keeps only the
    * hairline row dividers, with edge cells flush to the section padding.
+   * DEC-038 (§17): the frame itself is borderless — white surface,
+   * 16px radius and a soft shadow; rows split by slate-100 hairlines.
    */
   framed?: boolean;
 }) {
   const edgePad = framed ? "" : "first:pl-0 last:pr-0";
   return (
-    <div className={framed ? "overflow-hidden rounded-lg border border-border bg-card shadow-sm" : undefined}>
+    <div className={framed ? "overflow-hidden rounded-card bg-card shadow-soft" : undefined}>
       <table className="w-full table-fixed border-collapse text-sm">
         <thead>
-          <tr className="border-b border-border">
+          <tr className="bg-slate-50/60">
             {columns.map((col) => (
               <th
                 key={col.key}
@@ -58,12 +60,12 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="divide-y divide-slate-100">
           {rows.map((row) => (
             <tr
               key={rowKey(row)}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={`transition-colors hover:bg-accent/50 ${onRowClick ? "cursor-pointer" : ""}`}
+              className={`transition-colors hover:bg-slate-50 ${onRowClick ? "cursor-pointer" : ""}`}
             >
               {columns.map((col) => (
                 <td key={col.key} className={`px-4 py-3 align-middle ${edgePad} ${col.cellClassName ?? ""}`}>
@@ -90,10 +92,10 @@ export function DataTableSkeleton({
 }) {
   const edgePad = framed ? "" : "first:pl-0 last:pr-0";
   return (
-    <div aria-hidden className={framed ? "overflow-hidden rounded-lg border border-border bg-card shadow-sm" : undefined}>
+    <div aria-hidden className={framed ? "overflow-hidden rounded-card bg-card shadow-soft" : undefined}>
       <table className="w-full table-fixed border-collapse text-sm">
         <thead>
-          <tr className="border-b border-border">
+          <tr className="bg-slate-50/60">
             {columns.map((w, i) => (
               <th key={i} className={`px-4 py-3 ${edgePad} ${w}`}>
                 <Skeleton className="h-3 w-16" />
@@ -101,7 +103,7 @@ export function DataTableSkeleton({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="divide-y divide-slate-100">
           {Array.from({ length: rows }).map((_, r) => (
             <tr key={r}>
               {columns.map((_, c) => (
