@@ -205,6 +205,7 @@ function PortalAcceptInner() {
                   <input
                     id="portal-accept-name"
                     required
+                    placeholder={t("placeholders.name")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className={inputCls}

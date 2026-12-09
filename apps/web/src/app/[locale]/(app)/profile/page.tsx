@@ -230,6 +230,7 @@ export default function ProfilePage() {
           <input
             id="name"
             className={inputCls}
+            placeholder={t("placeholders.name")}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
@@ -279,6 +280,7 @@ export default function ProfilePage() {
           <input
             id="jobTitle"
             className={inputCls}
+            placeholder={t("placeholders.jobTitle")}
             value={jobTitle}
             onChange={(e) => {
               setJobTitle(e.target.value);
@@ -297,6 +299,7 @@ export default function ProfilePage() {
           <input
             id="phone"
             className={inputCls}
+            placeholder={t("placeholders.phone")}
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value);

@@ -210,6 +210,7 @@ function AcceptInvitationInner() {
                   <input
                     id="accept-name"
                     required
+                    placeholder={t("placeholders.name")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"

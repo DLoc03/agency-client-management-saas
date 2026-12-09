@@ -220,6 +220,7 @@ export default function TeamsPage() {
               <label className="text-sm font-medium">{t("fields.teamName")} <span className="text-red-500" aria-hidden="true">*</span></label>
               <input
                 required
+                placeholder={t("placeholders.teamName")}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
@@ -228,6 +229,7 @@ export default function TeamsPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">{t("fields.description")}</label>
               <textarea
+                placeholder={t("placeholders.teamDescription")}
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"

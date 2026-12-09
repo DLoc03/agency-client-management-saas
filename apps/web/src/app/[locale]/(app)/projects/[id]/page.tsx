@@ -1162,6 +1162,7 @@ export default function ProjectDetailPage() {
               <label className="text-sm font-medium">{t("fields.name")} <span className="text-red-500" aria-hidden="true">*</span></label>
               <input
                 required
+                placeholder={t("placeholders.milestoneName")}
                 value={milestoneForm.name}
                 onChange={(e) => setMilestoneForm({ ...milestoneForm, name: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
@@ -1170,6 +1171,7 @@ export default function ProjectDetailPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">{t("fields.description")}</label>
               <textarea
+                placeholder={t("placeholders.milestoneDescription")}
                 value={milestoneForm.description}
                 onChange={(e) => setMilestoneForm({ ...milestoneForm, description: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
@@ -1490,6 +1492,7 @@ export default function ProjectDetailPage() {
               <label className="text-sm font-medium">{t("fields.title")} <span className="text-red-500" aria-hidden="true">*</span></label>
               <input
                 required
+                placeholder={t("placeholders.taskTitle")}
                 value={taskForm.title}
                 onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
@@ -1498,6 +1501,7 @@ export default function ProjectDetailPage() {
             <div className="space-y-2">
               <label className="text-sm font-medium">{t("fields.description")}</label>
               <textarea
+                placeholder={t("placeholders.taskDescription")}
                 value={taskForm.description}
                 onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
