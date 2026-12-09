@@ -1,6 +1,15 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-067 — Favicon riêng theo bề mặt
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-067-surface-favicons · PR: —
+- Blocked by: —
+- Nguồn: Quy tắc FIX-067 đã chốt từ trước — mỗi bề mặt một màu favicon riêng. Bộ màu vốn là đề xuất của Muse chờ duyệt; PO chốt ngày 2026-12-09 theo đúng đề xuất: staff Workspace = violet `#7B61FF`, Portal = emerald `#0E7C66` (màu brand mặc định của Portal), Super Admin = đỏ sẫm. Task vốn thuộc nhóm việc giao cho phiên OpenCode FE; PO quyết định ngày 2026-12-09 chuyển sang Muse làm trực tiếp (cùng ngoại lệ như FE-036/FE-037/FIX-058/059/065) vì OpenCode ở máy công ty liên tục hết quota ("Free usage exceeded", ở nhà thì bình thường).
+- Phạm vi: trước FIX này cả hệ thống dùng chung một favicon — `generateMetadata` ở `[locale]/layout.tsx` gắn `/logo-violet.svg` cho mọi bề mặt. Nay mỗi bề mặt phục vụ favicon của riêng mình qua metadata `icons` theo layout: ba file mới trong `public/` suy từ cùng dấu hiệu logo (ô vuông bo góc + nét chữ B trắng, giữ nguyên hình học của họ `logo-*.svg`) trên nền màu đặc đúng mã bề mặt — `favicon-violet.svg` (`#7B61FF`), `favicon-emerald.svg` (`#0E7C66`), `favicon-red.svg` (đỏ sẫm `#991B1B` — Tailwind red-800, do Muse chọn trong dải "đỏ sẫm trưởng thành" và ghi rõ tại đây theo yêu cầu brief). Gắn: layout gốc `[locale]` giữ violet làm mặc định (trang staff auth — login/accept-invitation/select-agency — và trang không thuộc bề mặt nào như root redirect/not-found dùng mặc định này); layout `(app)` khai báo tường minh violet; layout `portal` override emerald cho toàn bộ route Portal (landing công khai, login, account, accept-invitation); layout `super-admin` override đỏ sẫm. Không đổi logo hiển thị trong trang, không đổi key i18n (parity giữ 1244 = 1244), không đổi logic/API.
+- Kiểm chứng độ đọc ở 16px: raster hoá thật 16×16 cả ba file (Chromium canvas) — nét chữ B trắng đọc rõ trên cả ba nền; không cần biến thể đơn giản hoá.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI giữ nguyên 1244 = 1244; kiểm chứng thật bằng bản build — curl HTML trang login staff / trang Portal / trang login Super Admin cho thấy thẻ `link rel="icon"` trỏ đúng file của từng bề mặt và cả ba file icon trả 200; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## FIX-065 — Placeholder song ngữ cho mọi ô nhập
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-065-bilingual-placeholders · PR: —
