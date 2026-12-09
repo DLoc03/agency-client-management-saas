@@ -19,6 +19,14 @@ class PortalProjectResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'status' => $this->status,
+            // The client's named contact on the agency side (BE-021,
+            // DEC-039): display name only — no email or other
+            // internal user details, per this resource's contract.
+            // Null while the project has no manager assigned.
+            'project_manager' => $this->whenLoaded('projectManager', fn () => $this->projectManager ? [
+                'id' => $this->projectManager->id,
+                'name' => $this->projectManager->name,
+            ] : null),
             'start_date' => $this->start_date?->toDateString(),
             'due_date' => $this->due_date?->toDateString(),
             'tasks_count' => $this->whenCounted('tasks'),
@@ -35,7 +43,10 @@ class PortalProjectResource extends JsonResource
                 'name' => $milestone->name,
                 'due_date' => $milestone->due_date?->toDateString(),
                 'status' => $milestone->status,
-                'progress_percent' => $milestone->progressPercent(),
+                // BE-021 (DEC-039): a PM-set manual percent wins over
+                // the task-derived one; the computed value is used
+                // unchanged while no override is set.
+                'progress_percent' => $milestone->manual_progress_percent ?? $milestone->progressPercent(),
             ])->values()),
             'tasks' => $this->whenLoaded('tasks', fn () => $this->tasks->map(fn ($task) => [
                 'id' => $task->id,

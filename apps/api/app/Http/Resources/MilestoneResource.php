@@ -19,6 +19,10 @@ class MilestoneResource extends JsonResource
             // Group 7 (DEC-028): Portal visibility flag for the
             // internal Client Portal section toggle.
             'client_visible' => (bool) $this->client_visible,
+            // BE-021 (DEC-039): the PM-set progress override, raw —
+            // the staff progress_percent below stays task-derived;
+            // only the Portal resource prefers this value.
+            'manual_progress_percent' => $this->manual_progress_percent,
             'tasks_count' => $this->whenCounted('tasks'),
             'tasks_done_count' => $this->when(
                 isset($this->tasks_done_count),

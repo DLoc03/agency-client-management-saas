@@ -131,7 +131,7 @@ export default function ProjectDetailPage() {
   const [showMember, setShowMember] = useState(false);
   const [memberUserId, setMemberUserId] = useState("");
   const [showMilestone, setShowMilestone] = useState(false);
-  const [milestoneForm, setMilestoneForm] = useState({ name: "", description: "", due_date: "", status: "planned" });
+  const [milestoneForm, setMilestoneForm] = useState({ name: "", description: "", due_date: "", status: "planned", manual_progress_percent: "" });
   const [editingMilestone, setEditingMilestone] = useState<Milestone | null>(null);
   const [showTask, setShowTask] = useState(false);
   const [teamAssignId, setTeamAssignId] = useState("");
@@ -291,6 +291,11 @@ export default function ProjectDetailPage() {
         description: milestoneForm.description || null,
         due_date: milestoneForm.due_date || null,
         status: milestoneForm.status,
+        // BE-021: empty = no override (Portal computes from tasks).
+        manual_progress_percent:
+          milestoneForm.manual_progress_percent.trim() === ""
+            ? null
+            : Number(milestoneForm.manual_progress_percent),
       };
       if (editingMilestone) {
         await updateMilestone(id, editingMilestone.id, payload);
@@ -299,7 +304,7 @@ export default function ProjectDetailPage() {
       }
       setShowMilestone(false);
       setEditingMilestone(null);
-      setMilestoneForm({ name: "", description: "", due_date: "", status: "planned" });
+      setMilestoneForm({ name: "", description: "", due_date: "", status: "planned", manual_progress_percent: "" });
       const ms = await listMilestones(id);
       setMilestones(ms);
       const tl = await getTimeline(id);
@@ -777,7 +782,7 @@ export default function ProjectDetailPage() {
               type="button"
               onClick={() => {
                 setEditingMilestone(null);
-                setMilestoneForm({ name: "", description: "", due_date: "", status: "planned" });
+                setMilestoneForm({ name: "", description: "", due_date: "", status: "planned", manual_progress_percent: "" });
                 setShowMilestone(true);
               }}
               className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
@@ -827,6 +832,8 @@ export default function ProjectDetailPage() {
                                 description: m.description ?? "",
                                 due_date: m.due_date ?? "",
                                 status: m.status,
+                                manual_progress_percent:
+                                  m.manual_progress_percent != null ? String(m.manual_progress_percent) : "",
                               });
                               setShowMilestone(true);
                             },
@@ -1188,6 +1195,20 @@ export default function ProjectDetailPage() {
                   className="w-full"
                 />
               </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t("fields.manualProgress")}</label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step={1}
+                value={milestoneForm.manual_progress_percent}
+                onChange={(e) => setMilestoneForm({ ...milestoneForm, manual_progress_percent: e.target.value })}
+                placeholder={t("fields.manualProgressPlaceholder")}
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
+              />
+              <p className="text-xs text-muted-foreground">{t("fields.manualProgressHint")}</p>
             </div>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setShowMilestone(false)} className="rounded-md border border-border px-4 py-2 text-sm">

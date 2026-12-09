@@ -51,6 +51,9 @@ export interface Milestone {
   due_date: string | null;
   status: MilestoneStatus;
   client_visible?: boolean;
+  /** BE-021: PM-set progress override for the Portal (null = the
+   *  Portal computes progress from the milestone's visible tasks). */
+  manual_progress_percent?: number | null;
   tasks_count: number | null;
   tasks_done_count: number | null;
   progress_percent: number | null;

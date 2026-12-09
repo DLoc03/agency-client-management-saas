@@ -4,17 +4,31 @@ import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "rea
 import { createPortal } from "react-dom";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
-import { Logo } from "@/components/shell/Logo";
 import { Icon } from "@/components/shell/Icon";
 import { LocaleSwitcher } from "@/components/auth/LocaleSwitcher";
 import { PortalNav } from "@/components/portal/PortalNav";
-import { updateProfileLocale, usePortalAuth } from "@/lib/portal-auth";
+import { portalCardClass } from "@/components/portal/PortalCard";
+import {
+  fetchPortalMemberships,
+  updateProfileLocale,
+  usePortalAuth,
+  type PortalAgencyMembership,
+} from "@/lib/portal-auth";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 
 function initialOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const last = words[words.length - 1] ?? "?";
   return last.charAt(0).toUpperCase();
+}
+
+// First word's initial — the agency tile shows the agency name's
+// first letter (mockup: "D" for Demo Agency), unlike the user
+// avatar which follows the last-name-word convention.
+function firstInitialOf(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  const first = words[0] ?? "?";
+  return first.charAt(0).toUpperCase();
 }
 
 // FIX-075: "Hồ sơ" menu item label (existing key, no new i18n keys).
@@ -26,6 +40,7 @@ function DrawerProfileLabel() {
 // FIX-075: language switch row (EN/VI) inside the mobile drawer.
 // Reuses the existing switch mechanics of LocaleSwitcher
 // (router.replace + profile locale write-through, FIX-054).
+// FE-038: the active option now uses the agency brand colour.
 function DrawerLanguageRow() {
   const locale = useLocale();
   const router = useRouter();
@@ -46,7 +61,7 @@ function DrawerLanguageRow() {
 
   const optionClass = (active: boolean) =>
     `rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
-      active ? "bg-emerald-600 text-white" : "text-slate-600 hover:bg-slate-100"
+      active ? "bg-[var(--brand)] text-white" : "text-slate-600 hover:bg-slate-100"
     }`;
 
   return (
@@ -64,6 +79,170 @@ function DrawerLanguageRow() {
           VI
         </button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * FE-038: white-label agency block at the left of the Portal header.
+ * Tile = the agency's logo image when it has uploaded one (BE-021,
+ * streamed via /api/portal/agency-logo; a failed load falls back to
+ * the tile), otherwise the agency initial on the brand colour;
+ * beside it the agency name — a bordered switcher button with a
+ * dropdown ONLY when the identity holds 2+ client memberships
+ * (list from GET /api/portal/auth/memberships, switch via the
+ * existing backend switch-agency endpoint through the Portal BFF).
+ * With a single membership the name is plain text, per the PO brief.
+ */
+function AgencyBlock() {
+  const t = useTranslations("Portal");
+  const locale = useLocale();
+  const { session, switchAgency } = usePortalAuth();
+  const [memberships, setMemberships] = useState<PortalAgencyMembership[]>([]);
+  const [open, setOpen] = useState(false);
+  const [switchingId, setSwitchingId] = useState<number | null>(null);
+  const [switchError, setSwitchError] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  const agencyName = session?.agency?.name ?? session?.membership?.agency?.name ?? "";
+  const currentMembershipId = session?.membership?.id ?? null;
+
+  useEffect(() => {
+    if (!session) return;
+    let mounted = true;
+    void (async () => {
+      const result = await fetchPortalMemberships(locale);
+      if (!mounted) return;
+      if (result.success) setMemberships(result.memberships);
+    })();
+    return () => {
+      mounted = false;
+    };
+    // Refetch when the bound agency changes (post-switch reload also
+    // remounts, this keeps the list correct either way).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.agency?.id]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open ]);
+
+  const canSwitch = memberships.length >= 2;
+
+  const handleSwitch = async (membership: PortalAgencyMembership) => {
+    if (switchingId !== null) return;
+    if (membership.id === currentMembershipId) {
+      setOpen(false);
+      return;
+    }
+    setSwitchError(false);
+    setSwitchingId(membership.id);
+    const ok = await switchAgency(membership.id);
+    if (ok) {
+      // Full reload: every Portal section is agency-scoped, so the
+      // page data must be refetched under the new membership.
+      window.location.reload();
+      return;
+    }
+    setSwitchingId(null);
+    setSwitchError(true);
+  };
+
+  const showLogo = !!session?.agency?.has_logo && !logoFailed;
+
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      {showLogo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/api/portal/agency-logo"
+          alt=""
+          onError={() => setLogoFailed(true)}
+          className="h-10 w-10 shrink-0 rounded-lg object-contain"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)] text-base font-bold text-white"
+        >
+          {firstInitialOf(agencyName || "?")}
+        </span>
+      )}
+
+      {canSwitch ? (
+        <div ref={wrapperRef} className="relative min-w-0">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            aria-label={t("header.switchAgency")}
+            className="flex max-w-[220px] items-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 sm:max-w-[280px]"
+          >
+            <span className="min-w-0 truncate">{agencyName}</span>
+            <Icon name="chevron-down" className="h-4 w-4 shrink-0 text-slate-500" />
+          </button>
+
+          {open && (
+            <div
+              role="menu"
+              className={`${portalCardClass} absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] p-1`}
+            >
+              {memberships.map((membership) => {
+                const isCurrent = membership.id === currentMembershipId;
+                return (
+                  <button
+                    key={membership.id}
+                    type="button"
+                    role="menuitem"
+                    disabled={switchingId !== null}
+                    onClick={() => void handleSwitch(membership)}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors hover:bg-slate-50 disabled:opacity-60"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-slate-900">
+                        {membership.agency.name}
+                      </span>
+                      {membership.client?.name && (
+                        <span className="block truncate text-xs text-slate-500">
+                          {membership.client.name}
+                        </span>
+                      )}
+                    </span>
+                    {isCurrent && (
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--brand)]" />
+                    )}
+                  </button>
+                );
+              })}
+              {switchError && (
+                <p role="alert" className="px-3 py-2 text-xs font-medium text-red-600">
+                  {t("header.switchFailed")}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <span className="min-w-0 truncate text-sm font-semibold text-slate-900">
+          {agencyName}
+        </span>
+      )}
     </div>
   );
 }
@@ -89,7 +268,6 @@ export function PortalHeader() {
   const agencyName = session?.agency?.name ?? session?.membership?.agency?.name ?? "";
   const userName = session?.client?.name ?? "";
   const userEmail = session?.client?.email ?? "";
-  const hasContext = Boolean(clientCompany || agencyName);
   // FIX-075 Mẫu D: customer context block at the top of the mobile drawer.
   const customerName = clientCompany || agencyName || userName || "";
 
@@ -99,7 +277,9 @@ export function PortalHeader() {
   // creates a stacking context, so the dropdown's z-50 only competed
   // inside the header and the Portal glass cards (own stacking
   // contexts, later in DOM order) painted over its lower half — the
-  // menu items, Sign out included, were unreachable.
+  // menu items, Sign out included, were unreachable. FE-038: the
+  // header no longer blurs, but the fixed/portal rendering stays —
+  // page cards below keep their own stacking contexts.
   const placeDropdown = () => {
     const btn = avatarButtonRef.current;
     if (!btn) return;
@@ -212,34 +392,29 @@ export function PortalHeader() {
   const isOverview = pathname === "/portal" || pathname === "/portal/";
   const isInvoices = pathname === "/portal/invoices" || pathname.startsWith("/portal/invoices/");
 
-  // FIX-075 Mẫu D: drawer nav items carry a per-item icon; active state
-  // is an emerald-50 pill (bg-emerald-50 text-emerald-800).
+  // Drawer nav items: active state is a brand-tint pill (FE-038,
+  // replacing the Mẫu D emerald-50 pill).
   const mobileItemClass = (active: boolean) =>
     `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-      active ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+      active ? "bg-[var(--brand-tint)] text-[var(--brand)]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
     }`;
 
   if (!session) {
+    // Guest header (public landing / auth pages): no agency context
+    // exists yet, so no white-label block — just the product wordmark
+    // as plain text (FE-038 removed the Brewbase logo tile and the
+    // "Partner Access" chip), language switch and the sign-in action.
     return (
-      <header className="border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
-        <div className="border-b border-emerald-100/60 bg-emerald-50/80">
-          <div className="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8" />
-        </div>
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <Logo variant="emerald" className="h-8 w-8 shrink-0" />
-            <span className="truncate text-lg font-bold tracking-tight text-slate-800">
-              {t("brand")}
-            </span>
-            <span className="hidden whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
-              Partner Access
-            </span>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <span className="truncate text-lg font-bold tracking-tight text-slate-900">
+            {t("brand")}
+          </span>
+          <div className="flex shrink-0 items-center gap-3">
             <LocaleSwitcher />
             <Link
               href="/portal/login"
-              className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]"
             >
               {t("landing.ctaPrimary")}
             </Link>
@@ -250,50 +425,22 @@ export function PortalHeader() {
   }
 
   return (
-    <header className="relative z-50 border-b border-emerald-100/80 bg-white/70 backdrop-blur-xl">
-      {hasContext && (
-        <div className="border-b border-emerald-100/60 bg-emerald-50/80">
-          <div className="mx-auto flex min-w-0 max-w-7xl items-center gap-2 overflow-hidden px-4 py-1 text-xs font-medium text-emerald-800 sm:px-6 lg:px-8">
-            {clientCompany && (
-              <span className="min-w-0 truncate">{clientCompany}</span>
-            )}
-            {clientCompany && agencyName && (
-              <span className="shrink-0 text-emerald-600" aria-hidden="true">
-                •
-              </span>
-            )}
-            {agencyName && (
-              <span className="min-w-0 truncate">{agencyName}</span>
-            )}
-          </div>
-        </div>
-      )}
+    <header className="relative z-50 border-b border-slate-200 bg-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Left: white-label agency block (tile + name / switcher) */}
+        <AgencyBlock />
 
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-        {/* Left: brand */}
-        <div className="flex min-w-0 items-center gap-3">
-          <Logo variant="emerald" className="h-8 w-8 shrink-0" />
-          <span className="truncate text-lg font-bold tracking-tight text-slate-800">
-            {t("brand")}
-          </span>
-          <span className="hidden whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 sm:inline-block">
-            Partner Access
-          </span>
-        </div>
-
-        {/* Center: pill (desktop only) */}
-        <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div className="rounded-full border border-emerald-200/60 bg-white/60 p-1 backdrop-blur">
-            <PortalNav />
-          </div>
+        {/* Center: nav (desktop only) */}
+        <div className="hidden flex-1 justify-center lg:flex">
+          <PortalNav />
         </div>
 
         {/* Right */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
           <button
             ref={mobileButtonRef}
             type="button"
-            className="order-last inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:hidden"
             aria-label={t("header.openMenu")}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
@@ -301,8 +448,9 @@ export function PortalHeader() {
             <Icon name="menu" className="h-5 w-5" />
           </button>
 
-          {/* FIX-075: on mobile the header keeps only logo + hamburger;
-              language switching + account live inside the drawer. */}
+          {/* On mobile the header keeps only the agency block +
+              hamburger; language switching + account live inside the
+              drawer (FIX-075 behaviour, kept by FE-038). */}
           <span className="hidden lg:inline-flex">
             <LocaleSwitcher />
           </span>
@@ -318,7 +466,7 @@ export function PortalHeader() {
                 if (dropdownOpen) setDropdownPos(null);
                 setDropdownOpen((v) => !v);
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
             >
               {initialOf(userName || "?")}
             </button>
@@ -333,12 +481,12 @@ export function PortalHeader() {
                       ? { top: dropdownPos.top, right: dropdownPos.right }
                       : { top: 0, right: 0, visibility: "hidden" }
                   }
-                  className="fixed z-50 w-64 overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-lg"
+                  className={`${portalCardClass} fixed z-50 w-64 overflow-hidden`}
                 >
-                <div className="flex items-center gap-3 border-b border-emerald-100/60 px-4 py-3">
+                <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white"
                   >
                     {initialOf(userName || "?")}
                   </span>
@@ -354,7 +502,7 @@ export function PortalHeader() {
                     href="/portal/account"
                     role="menuitem"
                     onClick={() => setDropdownOpen(false)}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
                   >
                     <Icon name="user" className="h-4 w-4 shrink-0" />
                     {t("nav.account")}
@@ -363,13 +511,13 @@ export function PortalHeader() {
                     href="/portal/account#change-password"
                     role="menuitem"
                     onClick={() => setDropdownOpen(false)}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
                   >
                     <Icon name="lock" className="h-4 w-4 shrink-0" />
                     {t("header.changePassword")}
                   </Link>
                 </div>
-                <div className="border-t border-emerald-100/60 p-1">
+                <div className="border-t border-slate-100 p-1">
                   <button
                     type="button"
                     role="menuitem"
@@ -387,13 +535,12 @@ export function PortalHeader() {
         </div>
       </div>
 
-      {/* FIX-073 + FIX-075 Mẫu D: mobile drawer slides in from the left
-          over a backdrop, never in document flow; page content does not
-          shift. Top block = emerald-600 customer context (avatar +
-          customer name, white text); nav items carry icons; active is an
-          emerald-50 pill. Account block (avatar + name + email),
-          Hồ sơ → /portal/account, EN/VI language row and a danger
-          Đăng xuất button sit at the bottom inside the drawer.
+      {/* FIX-073 + FIX-075 drawer mechanics kept; FE-038 reskin: the
+          top block uses the agency brand colour (customer context:
+          avatar + customer name, white text); nav items carry icons;
+          active is a brand-tint pill. Account block (avatar + name +
+          email), Hồ sơ → /portal/account, EN/VI language row and a
+          danger Đăng xuất button sit at the bottom inside the drawer.
           Close on: picking an item · clicking backdrop · re-clicking
           hamburger · Escape. 280px wide, 280ms slide, slate-900/50
           backdrop. Sign-out still goes through the shared ConfirmDialog. */}
@@ -417,7 +564,7 @@ export function PortalHeader() {
               }`}
             >
               {/* Customer context block */}
-              <div className="flex shrink-0 items-center gap-3 bg-emerald-600 px-4 py-4 text-white">
+              <div className="flex shrink-0 items-center gap-3 bg-[var(--brand)] px-4 py-4 text-white">
                 <span
                   aria-hidden="true"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold text-white"
@@ -425,7 +572,7 @@ export function PortalHeader() {
                   {initialOf(customerName || "?")}
                 </span>
                 <p className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
-                  {customerName || t("brand")}
+                  {customerName || agencyName}
                 </p>
               </div>
 
@@ -454,7 +601,7 @@ export function PortalHeader() {
                 <div className="flex items-center gap-3 px-3 py-2">
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white"
                   >
                     {initialOf(userName || "?")}
                   </span>

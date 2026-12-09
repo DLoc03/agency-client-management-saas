@@ -36,6 +36,7 @@ import {
   updateProfileName as updateProfileNameRequest,
   type PortalProfilePatchResult,
 } from "./profile";
+import { switchPortalAgency } from "./memberships";
 import { isPortalAuthPath } from "@/lib/auth/login-nav";
 import { subscribeSessionExpired } from "@/lib/auth/session-expired";
 
@@ -49,6 +50,13 @@ interface PortalAuthContextValue {
   resetPassword: (req: PortalResetPasswordRequest) => Promise<PortalResetResult>;
   /** Update the identity display name; refreshes session state from the response. */
   updateProfileName: (name: string) => Promise<PortalProfilePatchResult>;
+  /**
+   * FE-038: switch the session to another client membership of the
+   * same identity (agency switcher in the Portal header). Resolves
+   * true on success; the caller reloads so agency-scoped page data is
+   * refetched under the new membership.
+   */
+  switchAgency: (membershipId: number) => Promise<boolean>;
   isLoading: boolean;
 }
 
@@ -304,6 +312,18 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  // FE-038: agency switch through the Portal BFF (the BFF rotates the
+  // portal_token cookie). On success the caller reloads the page, so
+  // the bootstrap refetches /me and every agency-scoped section under
+  // the new membership; this helper only performs the switch call.
+  const switchAgency = useCallback(
+    async (membershipId: number): Promise<boolean> => {
+      const result = await switchPortalAgency(membershipId, locale);
+      return result.success;
+    },
+    [locale]
+  );
+
   return (
     <PortalAuthContext.Provider
       value={{
@@ -313,6 +333,7 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
         forgotPassword,
         resetPassword,
         updateProfileName,
+        switchAgency,
         isLoading,
       }}
     >

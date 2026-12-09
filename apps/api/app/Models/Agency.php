@@ -21,6 +21,11 @@ class Agency extends Model
         // Bank-transfer QR image path on the private disk (BE-017).
         // Fillable for the settings endpoints only; never serialized.
         'payment_qr_path',
+        // Portal branding (BE-021, DEC-039): the logo image path on
+        // the private disk (settings endpoints only, never
+        // serialized) and the brand colour hex (#RRGGBB) the Portal
+        // session payload exposes for the white-label theme.
+        'logo_path', 'brand_color',
     ];
 
     protected function casts(): array

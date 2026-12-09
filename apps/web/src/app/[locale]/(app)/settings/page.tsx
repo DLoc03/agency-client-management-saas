@@ -15,6 +15,9 @@ import {
   uploadPaymentQr,
   deletePaymentQr,
   paymentQrUrl,
+  uploadLogo,
+  deleteLogo,
+  logoUrl,
   type WorkspaceSettings,
 } from "@/lib/settings/api";
 import { AgencyPaymentDetails } from "@/lib/invoices/types";
@@ -41,6 +44,8 @@ export default function SettingsPage() {
   const [name, setName] = useState("");
   const [baseCurrency, setBaseCurrency] = useState("USD");
   const [timezone, setTimezone] = useState("UTC");
+  // BE-021: Portal brand colour as typed in the form ("" = default).
+  const [brandColor, setBrandColor] = useState("");
   const [paymentDetails, setPaymentDetails] = useState<AgencyPaymentDetails>({
     bank_name: null,
     bank_account_number: null,
@@ -59,6 +64,14 @@ export default function SettingsPage() {
   const [qrUploading, setQrUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
+
+  // BE-021: branding logo block, mirroring the payment QR block.
+  const [logoPresent, setLogoPresent] = useState(false);
+  const [logoVersion, setLogoVersion] = useState(0);
+  const [logoError, setLogoError] = useState<string | null>(null);
+  const [logoUploading, setLogoUploading] = useState(false);
+  const logoFileInputRef = useRef<HTMLInputElement>(null);
+  const [logoDragOver, setLogoDragOver] = useState(false);
 
   const perms = session?.user.permissions ?? [];
   const canEdit = perms.includes("agencies.settings.manage");
@@ -82,8 +95,10 @@ export default function SettingsPage() {
         setName(data.name);
         setBaseCurrency(data.base_currency);
         setTimezone(data.timezone);
+        setBrandColor(data.brand_color ?? "");
         setPaymentDetails(data.payment_details);
         setQrPresent(data.payment_qr.present);
+        setLogoPresent(data.logo.present);
         setHasLoaded(true);
       } catch {
         if (!cancelled) setLoadError(t("errors.loadFailed"));
@@ -106,19 +121,29 @@ export default function SettingsPage() {
       setFieldErrors({ name: t("errors.nameRequired") });
       return;
     }
+    // BE-021: an empty colour clears to the Portal default; anything
+    // else must be a full #RRGGBB hex (the API validates it too).
+    const brandColorValue = brandColor.trim();
+    if (brandColorValue && !/^#[0-9A-Fa-f]{6}$/.test(brandColorValue)) {
+      setFieldErrors({ brandColor: t("errors.invalidValue") });
+      return;
+    }
     setSaving(true);
     try {
       const data = await updateSettings({
         name: name.trim(),
         base_currency: baseCurrency,
         timezone,
+        brand_color: brandColorValue ? brandColorValue : null,
       });
       setSettings(data);
       setName(data.name);
       setBaseCurrency(data.base_currency);
       setTimezone(data.timezone);
+      setBrandColor(data.brand_color ?? "");
       setPaymentDetails(data.payment_details);
       setQrPresent(data.payment_qr.present);
+      setLogoPresent(data.logo.present);
       setSaved(true);
     } catch (err) {
       const e = err as Error & { code?: string; details?: Record<string, string[]> | null };
@@ -128,6 +153,7 @@ export default function SettingsPage() {
           if (k === "name") fe.name = t("errors.invalidValue");
           else if (k === "base_currency") fe.baseCurrency = t("errors.invalidValue");
           else if (k === "timezone") fe.timezone = t("errors.invalidValue");
+          else if (k === "brand_color") fe.brandColor = t("errors.invalidValue");
         }
         setFieldErrors(fe);
         if (Object.keys(fe).length === 0) setSaveError(t("errors.saveFailed"));
@@ -215,6 +241,58 @@ export default function SettingsPage() {
       setQrVersion((v) => v + 1);
     } catch {
       setQrError(t("payment.qrUploadFailed"));
+    }
+  };
+
+  // BE-021: logo handlers mirror the QR ones above, string for string.
+  const validateLogoFile = (file: File): string | null => {
+    const allowed = ["image/png", "image/jpeg", "image/webp"];
+    if (!allowed.includes(file.type)) return t("branding.logoInvalidType");
+    if (file.size > 5 * 1024 * 1024) return t("branding.logoTooLarge");
+    return null;
+  };
+
+  const doUploadLogo = async (file: File) => {
+    const err = validateLogoFile(file);
+    if (err) {
+      setLogoError(err);
+      return;
+    }
+    setLogoError(null);
+    setLogoUploading(true);
+    try {
+      const res = await uploadLogo(file);
+      setLogoPresent(res.present);
+      setLogoVersion((v) => v + 1);
+    } catch {
+      setLogoError(t("branding.logoUploadFailed"));
+    } finally {
+      setLogoUploading(false);
+    }
+  };
+
+  const handleLogoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) doUploadLogo(file);
+    if (logoFileInputRef.current) logoFileInputRef.current.value = "";
+  };
+
+  const handleLogoDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setLogoDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) doUploadLogo(file);
+  };
+
+  const handleDeleteLogo = async () => {
+    if (!(await confirmAction(t("branding.logoConfirmDelete"), { intent: "delete" }))) return;
+    setLogoError(null);
+    try {
+      const res = await deleteLogo();
+      setLogoPresent(res.present);
+      setLogoVersion((v) => v + 1);
+    } catch {
+      setLogoError(t("branding.logoUploadFailed"));
     }
   };
 
@@ -311,6 +389,27 @@ export default function SettingsPage() {
               {fieldErrors.timezone && <p className="text-xs text-red-600">{fieldErrors.timezone}</p>}
             </div>
           </div>
+          <div className="flex flex-col gap-1.5 lg:col-span-2">
+            <label className={labelCls}>{t("general.brandColor")}</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="color"
+                value={/^#[0-9A-Fa-f]{6}$/.test(brandColor.trim()) ? brandColor.trim() : "#0e7c66"}
+                onChange={(e) => setBrandColor(e.target.value)}
+                disabled={!canEdit}
+                className="h-10 w-14 shrink-0 cursor-pointer rounded-md border border-border bg-white px-1 py-1 disabled:cursor-default"
+              />
+              <input
+                value={brandColor}
+                onChange={(e) => setBrandColor(e.target.value)}
+                disabled={!canEdit}
+                placeholder="#0E7C66"
+                className={inputCls}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">{t("general.brandColorHint")}</p>
+            {fieldErrors.brandColor && <p className="text-xs text-red-600">{fieldErrors.brandColor}</p>}
+          </div>
           {saveError && <p className="text-sm text-red-700 lg:col-span-2">{saveError}</p>}
           {saved && <p className="text-sm text-green-700 lg:col-span-2">{t("saved")}</p>}
           {canEdit && (
@@ -324,6 +423,75 @@ export default function SettingsPage() {
             </button>
           )}
         </form>
+      </section>
+
+      {/* Branding (BE-021): logo shown in the Client Portal header */}
+      <section className="rounded-card bg-card shadow-soft p-6 space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold">{t("sections.branding")}</h2>
+          <p className="text-xs text-muted-foreground">{t("sections.brandingHint")}</p>
+        </div>
+
+        <div className="space-y-2">
+          <h3 className="text-sm font-semibold">{t("branding.logoTitle")}</h3>
+          <p className="text-xs text-muted-foreground">{t("branding.logoHint")}</p>
+
+          {logoError && <p className="text-sm text-red-700">{logoError}</p>}
+
+          {logoPresent ? (
+            <div className="space-y-3">
+              <img
+                src={`${logoUrl}?v=${logoVersion}`}
+                alt={t("branding.logoTitle")}
+                className="max-h-48 rounded-md"
+              />
+              {canEdit && (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => logoFileInputRef.current?.click()}
+                    className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent"
+                  >
+                    <Icon name="arrow-right" className="h-4 w-4" /> {t("branding.logoChange")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDeleteLogo}
+                    className="inline-flex items-center gap-2 rounded-md border border-red-300 bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-800 hover:bg-red-100"
+                  >
+                    <Icon name="trash-2" className="h-4 w-4" /> {t("branding.logoDelete")}
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            canEdit ? (
+              <div
+                onDragOver={(e) => { e.preventDefault(); setLogoDragOver(true); }}
+                onDragLeave={() => setLogoDragOver(false)}
+                onDrop={handleLogoDrop}
+                onClick={() => logoFileInputRef.current?.click()}
+                className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-6 py-10 text-center transition ${
+                  logoDragOver ? "border-primary bg-primary/5" : "border-border"
+                }`}
+              >
+                <Icon name="file-text" className="mb-2 h-8 w-8 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">{t("branding.logoEmpty")}</p>
+                {logoUploading && <p className="text-xs text-muted-foreground">{tc("loading")}</p>}
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">{t("branding.logoEmpty")}</p>
+            )
+          )}
+
+          <input
+            ref={logoFileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="hidden"
+            onChange={handleLogoFileChange}
+          />
+        </div>
       </section>
 
       {/* Payment settings */}

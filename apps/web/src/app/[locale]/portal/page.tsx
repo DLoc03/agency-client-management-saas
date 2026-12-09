@@ -2,72 +2,135 @@
 
 import { usePortalAuth } from "@/lib/portal-auth";
 import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
-import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PortalGlassCard, PortalProgressRing, portalGlassClass } from "@/components/portal/PortalGlass";
+import { PortalCard, portalCardClass } from "@/components/portal/PortalCard";
+import { PhaseBar } from "@/components/portal/PhaseBar";
+import { StatusDot, projectStatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
-import { statusBadgeClass } from "@/lib/status-colors";
 import { PortalLanding } from "@/components/portal/PortalLanding";
-import { Icon } from "@/components/shell/Icon";
-import { normalizeForSearch } from "@/lib/select";
+import { formatMoney } from "@/lib/currency";
+
+/**
+ * Portal Overview — FE-038 Part 2 redesign.
+ * The client home answers three questions only: what needs me,
+ * where are my projects, what changed lately. Everything renders
+ * from the dashboard payload (GET /api/portal/dashboard); milestone
+ * phases come from the per-project Portal payload, which only ever
+ * carries client-visible milestones. There is deliberately NO
+ * single agency-contact card in the side column and NO
+ * internal-task data on this page: managers differ per project, so
+ * each project card names its own manager (BE-021), and progress is
+ * phase-based, never a task counter.
+ */
+
+interface DashboardProject {
+  id: number;
+  name: string;
+  status: string;
+  project_manager?: { id: number; name: string } | null;
+  start_date: string | null;
+  due_date: string | null;
+}
+
+interface PortalMilestone {
+  id: number;
+  name: string;
+  due_date: string | null;
+  status: string;
+  progress_percent: number;
+}
 
 interface DashboardData {
-  projects: Array<{ id: number; name: string; status: string; progress_percent?: number; tasks_count?: number; tasks_done_count?: number }>;
-  pending_approvals: { count: number; items: Array<{ id: number; project_id: number; project_name: string; title: string; created_at: string }> };
-  unpaid_invoices: { count: number; total_due: number };
-  recent_files: Array<{ id: number; original_name: string; project_id: number; created_at: string }>;
+  projects: DashboardProject[];
+  pending_approvals: {
+    count: number;
+    items: Array<{ id: number; project_id: number; project_name: string; title: string; created_at: string }>;
+  };
+  unpaid_invoices: {
+    count: number;
+    total_due: number;
+    /** BE-021: earliest due date among the open invoices + the
+     *  workspace base currency, both from the dashboard payload. */
+    next_due_date?: string | null;
+    currency?: string;
+  };
+  recent_files: Array<{
+    id: number;
+    original_name: string;
+    project_id: number;
+    uploader_kind: string;
+    uploaded_by?: { id: number; name: string } | null;
+    created_at: string;
+  }>;
 }
 
-function clampPercent(value: number | undefined): number {
-  return Math.max(0, Math.min(100, Math.round(value ?? 0)));
+/** Date-only values (YYYY-MM-DD) are pinned to local midnight so the
+ *  rendered day never shifts with the viewer's timezone. */
+function parseDate(value: string): Date {
+  return new Date(value.length === 10 ? `${value}T00:00:00` : value);
 }
 
-function DashboardSkeleton() {
+/** Long form per the PO brief: vi → 30/12/2026, en → Dec 30, 2026. */
+function formatDateLong(value: string | null, locale: string): string | null {
+  if (!value) return null;
+  const date = parseDate(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return locale === "vi"
+    ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date)
+    : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+/** Short form for meta lines: vi → 30/12, en → Dec 30. */
+function formatDateShort(value: string, locale: string): string {
+  const date = parseDate(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return locale === "vi"
+    ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit" }).format(date)
+    : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(date);
+}
+
+function OverviewSkeleton() {
   return (
-    <div aria-hidden className="space-y-4 sm:space-y-6">
-      <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
-        <div className={`${portalGlassClass} p-4 sm:p-6 lg:col-span-2`}>
-          <Skeleton className="h-8 w-56 max-w-full" />
-          <Skeleton className="mt-4 h-4 w-72 max-w-full" />
-          <Skeleton className="mt-2 h-4 w-60 max-w-full" />
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Skeleton className="h-6 w-24 rounded-full" />
-            <Skeleton className="h-6 w-32 rounded-full" />
-          </div>
-        </div>
-        <div className={`${portalGlassClass} flex items-center justify-between gap-3 sm:gap-4 p-4 sm:p-6`}>
-          <div className="space-y-3">
-            <Skeleton className="h-4 w-20" />
-            <Skeleton className="h-8 w-16" />
-            <Skeleton className="h-4 w-28" />
-          </div>
-          <Skeleton className="h-24 w-24 rounded-full sm:h-32 sm:w-32" />
-        </div>
+    <div aria-hidden className="space-y-8">
+      <div>
+        <Skeleton className="h-9 w-72 max-w-full" />
+        <Skeleton className="mt-3 h-4 w-96 max-w-full" />
       </div>
-      <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className={`${portalGlassClass} p-4 sm:p-6`}>
-            <Skeleton className="h-5 w-32" />
-            <Skeleton className="mt-4 h-7 w-20" />
-            <Skeleton className="mt-3 h-3 w-full" />
-          </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <PortalCard key={i} className="p-5">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="mt-4 h-6 w-2/3" />
+            <Skeleton className="mt-3 h-4 w-1/2" />
+            <Skeleton className="mt-5 h-9 w-32" />
+          </PortalCard>
         ))}
       </div>
-      <div className={`${portalGlassClass} p-4 sm:p-6`}>
-        <Skeleton className="h-5 w-36" />
-        <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className={`${portalGlassClass} min-w-0 p-4 sm:p-6 ${i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
-            >
-              <Skeleton className="h-5 w-2/3" />
-              <Skeleton className="mt-5 h-2 w-full rounded-full" />
-              <Skeleton className="mt-3 h-3 w-20" />
+      <div className="grid min-w-0 gap-6 lg:grid-cols-3">
+        <div className="min-w-0 lg:col-span-2">
+          <Skeleton className="h-6 w-40" />
+          <div className="mt-4 space-y-4">
+            {Array.from({ length: 2 }).map((_, i) => (
+              <PortalCard key={i} className="p-5">
+                <Skeleton className="h-6 w-2/3" />
+                <Skeleton className="mt-3 h-4 w-1/3" />
+                <Skeleton className="mt-5 h-2 w-full rounded-full" />
+                <Skeleton className="mt-3 h-4 w-1/2" />
+              </PortalCard>
+            ))}
+          </div>
+        </div>
+        <PortalCard className="h-fit p-5">
+          <Skeleton className="h-5 w-32" />
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="mt-4">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="mt-2 h-3 w-1/2" />
             </div>
           ))}
-        </div>
+        </PortalCard>
       </div>
     </div>
   );
@@ -75,21 +138,24 @@ function DashboardSkeleton() {
 
 export default function PortalDashboardPage() {
   const { session, isLoading } = usePortalAuth();
+  const locale = useLocale();
   const t = useTranslations("Portal");
+  const to = useTranslations("Portal.overview");
   const tp = useTranslations("Portal.projects");
   const ts = useTranslations("Projects");
 
   const [data, setData] = useState<DashboardData | null>(null);
+  // Milestones per project, enriched from the Portal project payload:
+  // undefined = still loading, null = unavailable (card renders
+  // without the phase bar rather than with invented phases).
+  const [milestones, setMilestones] = useState<Record<number, PortalMilestone[] | null>>({});
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [projectQuery, setProjectQuery] = useState("");
   const showSkeleton = useDelayedSkeleton(loading && !data && !error);
 
   // FIX-072: no page-level guard here. `/portal` is public (FE-034):
-  // no session → <PortalLanding/>, session → overview. A previous
-  // `router.replace("/portal/login")` for session-less visitors
-  // briefly rendered the landing then kicked guests to login;
-  // protection for sub-pages stays with middleware + PortalAuthProvider.
+  // no session → <PortalLanding/>, session → overview. Protection for
+  // sub-pages stays with middleware + PortalAuthProvider.
   useEffect(() => {
     if (!session) return;
     let cancelled = false;
@@ -109,181 +175,265 @@ export default function PortalDashboardPage() {
     return () => { cancelled = true; };
   }, [session]);
 
+  // Phase data lives on the project payload, not the dashboard one:
+  // enrich each listed project with its client-visible milestones.
+  useEffect(() => {
+    if (!data || data.projects.length === 0) return;
+    let cancelled = false;
+    (async () => {
+      const entries = await Promise.all(
+        data.projects.map(async (project) => {
+          try {
+            const res = await fetch(`/api/portal/projects/${project.id}`, {
+              headers: { Accept: "application/json" },
+            });
+            if (!res.ok) return [project.id, null] as const;
+            const body = await res.json();
+            const list = (body.data?.milestones ?? []) as PortalMilestone[];
+            return [project.id, list] as const;
+          } catch {
+            return [project.id, null] as const;
+          }
+        })
+      );
+      if (!cancelled) setMilestones(Object.fromEntries(entries));
+    })();
+    return () => { cancelled = true; };
+  }, [data]);
+
+  const recentEvents = useMemo(() => {
+    if (!data) return [];
+    const projectName = (id: number) => data.projects.find((p) => p.id === id)?.name;
+    const events = [
+      ...data.pending_approvals.items.map((a) => ({
+        key: `approval-${a.id}`,
+        text: to("recentApproval", { title: a.title }),
+        meta: [projectName(a.project_id) ?? a.project_name, formatDateShort(a.created_at, locale)]
+          .filter(Boolean)
+          .join(" · "),
+        at: parseDate(a.created_at).getTime() || 0,
+      })),
+      ...data.recent_files.map((f) => ({
+        key: `file-${f.id}`,
+        text:
+          f.uploader_kind === "client"
+            ? to("recentFileUploaded", { file: f.original_name })
+            : to("recentFileShared", { author: f.uploaded_by?.name ?? t("unknownAuthor"), file: f.original_name }),
+        meta: [projectName(f.project_id), formatDateShort(f.created_at, locale)].filter(Boolean).join(" · "),
+        at: parseDate(f.created_at).getTime() || 0,
+      })),
+    ];
+    return events.sort((a, b) => b.at - a.at).slice(0, 5);
+  }, [data, locale, t, to]);
+
   if (isLoading) return null;
   if (!session) return <PortalLanding />;
 
   const projects = data?.projects ?? [];
-  const normalizedQuery = normalizeForSearch(projectQuery);
-  const filteredProjects = normalizedQuery
-    ? projects.filter((p) => normalizeForSearch(p.name).includes(normalizedQuery))
-    : projects;
-  const overallProgress = projects.length
-    ? Math.round(projects.reduce((sum, p) => sum + clampPercent(p.progress_percent), 0) / projects.length)
-    : 0;
+  const approvals = data?.pending_approvals;
+  const unpaid = data?.unpaid_invoices;
+  const waitingCount = (approvals?.count ?? 0) + (unpaid?.count ?? 0);
   const activeProjects = projects.filter((p) => p.status === "in_progress").length;
-  const doneTasks = projects.reduce((sum, p) => sum + (p.tasks_done_count ?? 0), 0);
-  const totalTasks = projects.reduce((sum, p) => sum + (p.tasks_count ?? 0), 0);
+  // BE-021: the invoice card formats with the workspace currency the
+  // dashboard payload now carries (USD only as a legacy fallback —
+  // other Portal surfaces keep their existing convention).
+  const currency = unpaid?.currency ?? "USD";
+  const nextDueLong = unpaid?.next_due_date ? formatDateLong(unpaid.next_due_date, locale) : null;
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:px-8">
       {error && (
-        <p className="mb-5 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm text-red-700 backdrop-blur-xl">{tp("loadError")}</p>
+        <p className="mb-5 rounded-[var(--portal-card-radius)] bg-red-50 px-4 py-3 text-sm text-red-700">
+          {tp("loadError")}
+        </p>
       )}
 
       {showSkeleton ? (
-        <DashboardSkeleton />
+        <OverviewSkeleton />
       ) : !data ? (
         <div className="min-h-[60vh]" />
       ) : (
-        <div className="space-y-4 sm:space-y-6">
-          <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
-            <PortalGlassCard className="relative min-w-0 overflow-hidden p-4 sm:p-6 lg:col-span-2">
-              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-200/30 blur-3xl" />
-              <div className="relative min-w-0">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("dashboard.title")}</h1>
-                <p className="mt-3 text-sm font-medium text-emerald-700">{t("dashboard.welcome", { name: session.client.name })}</p>
-                <p className="mt-1 text-sm text-slate-600">{t("dashboard.agency", { agency: session.agency.name })}</p>
-                <p className="mt-1 text-xs text-slate-600">{t("dashboard.clientId", { id: session.client.id })}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="whitespace-nowrap rounded-full bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700">
-                    {activeProjects} · {t("login.tileProjectsTitle")}
-                  </span>
-                  <span className="whitespace-nowrap rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-slate-600">
-                    {t("login.tileTasksTitle")}
-                  </span>
+        <div className="space-y-8">
+          {/* Greeting + waiting summary */}
+          <section>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+              {to("greeting", { name: session.client.name })}
+            </h1>
+            <p className="mt-2 text-[15px] text-slate-600">
+              {waitingCount > 0 ? to("summaryWaiting", { count: waitingCount }) : to("summaryOnTrack")}
+            </p>
+          </section>
+
+          {/* Action cards: only what genuinely waits on the client */}
+          {waitingCount === 0 ? (
+            <PortalCard className="p-5 sm:p-6">
+              <StatusDot tone="done" label={to("onTrackTitle")} className="font-medium text-slate-900" />
+              <p className="mt-3 text-sm text-slate-600">{to("onTrackText")}</p>
+            </PortalCard>
+          ) : (
+            <div className={`grid gap-4 ${approvals && approvals.count > 0 ? "md:grid-cols-2" : ""}`}>
+              {approvals && approvals.count > 0 && (
+                <PortalCard className="min-w-0 p-5 sm:p-6">
+                  <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
+                  <h2 className="mt-3 line-clamp-2 text-lg font-semibold text-slate-900">
+                    {approvals.items[0]?.title}
+                  </h2>
+                  <p className="mt-1.5 truncate text-sm text-slate-600">
+                    {approvals.items[0]?.project_name}
+                    {approvals.count > 1 && (
+                      <span className="text-slate-500"> · {to("approvalsMore", { count: approvals.count - 1 })}</span>
+                    )}
+                  </p>
+                  <Link
+                    href={`/portal/projects/${approvals.items[0]?.project_id}?tab=approvals`}
+                    className="mt-5 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                  >
+                    {to("reviewButton")}
+                  </Link>
+                </PortalCard>
+              )}
+
+              <PortalCard className="min-w-0 p-5 sm:p-6">
+                <StatusDot
+                  tone={unpaid && unpaid.count > 0 ? "action" : "done"}
+                  label={t("login.tileInvoicesTitle")}
+                  className="font-medium"
+                />
+                {unpaid && unpaid.count > 0 ? (
+                  <>
+                    <p className="mt-3 text-2xl font-semibold text-slate-900">
+                      {formatMoney(unpaid.total_due, currency, locale) ?? unpaid.total_due}
+                    </p>
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      {to("invoiceDue", { count: unpaid.count })}
+                      {nextDueLong && <> · {to("invoiceNextDue", { date: nextDueLong })}</>}
+                    </p>
+                    <Link
+                      href="/portal/invoices"
+                      className="mt-5 inline-flex items-center justify-center rounded-lg border border-[#D0D5DD] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                    >
+                      {to("payButton")}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="mt-3 text-lg font-semibold text-slate-900">{to("paidUpTitle")}</h2>
+                    <p className="mt-1.5 text-sm text-slate-600">{to("paidUpHint")}</p>
+                    <Link
+                      href="/portal/invoices"
+                      className="mt-4 inline-block text-sm font-medium text-[var(--brand)] hover:underline"
+                    >
+                      {to("paymentHistoryLink")}
+                    </Link>
+                  </>
+                )}
+              </PortalCard>
+            </div>
+          )}
+
+          {/* Projects (main column) + recent updates (side column) */}
+          <div className="grid min-w-0 gap-6 lg:grid-cols-3">
+            <section className="min-w-0 lg:col-span-2">
+              <div className="flex min-w-0 items-baseline justify-between gap-3">
+                <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
+                {activeProjects > 0 && (
+                  <span className="shrink-0 text-sm text-slate-500">{to("activeCount", { count: activeProjects })}</span>
+                )}
+              </div>
+
+              {projects.length === 0 ? (
+                <PortalCard className="mt-4 p-6 text-center sm:p-8">
+                  <p className="text-sm font-medium text-slate-700">{tp("empty")}</p>
+                  <p className="mt-1 text-sm text-slate-500">{tp("emptyHint")}</p>
+                </PortalCard>
+              ) : (
+                <div className="mt-4 space-y-4">
+                  {projects.map((project) => {
+                    const phases = milestones[project.id];
+                    const start = formatDateLong(project.start_date, locale);
+                    const end = formatDateLong(project.due_date, locale);
+                    const dateRange = [start, end].filter(Boolean).join(" – ");
+                    const total = phases?.length ?? 0;
+                    const firstOpen = phases ? phases.findIndex((m) => m.status !== "completed") : -1;
+                    const currentIdx = phases && total > 0 ? (firstOpen === -1 ? total - 1 : firstOpen) : -1;
+                    const current = currentIdx >= 0 ? phases?.[currentIdx] : undefined;
+                    const next = phases && firstOpen >= 0 ? phases[firstOpen + 1] : undefined;
+                    const nextDate = next ? formatDateLong(next.due_date, locale) : null;
+                    return (
+                      <Link
+                        key={project.id}
+                        href={`/portal/projects/${project.id}`}
+                        className={`${portalCardClass} block min-w-0 p-5 transition-shadow hover:shadow-[0_2px_4px_rgb(16_24_40/0.06),0_8px_24px_rgb(16_24_40/0.10)] sm:p-6`}
+                      >
+                        <div className="flex min-w-0 items-start justify-between gap-3">
+                          <h3 className="min-w-0 truncate text-base font-semibold text-slate-900 sm:text-lg">
+                            {project.name}
+                          </h3>
+                          <StatusDot
+                            tone={projectStatusTone(project.status)}
+                            label={ts(`statuses.${project.status}`)}
+                            className="shrink-0"
+                          />
+                        </div>
+                        {dateRange && <p className="mt-1.5 text-sm text-slate-500">{dateRange}</p>}
+                        {project.project_manager && (
+                          <p className="mt-1 truncate text-sm text-slate-500">
+                            {to("managedBy", { name: project.project_manager.name })}
+                          </p>
+                        )}
+
+                        {phases === undefined ? (
+                          <div aria-hidden className="mt-5">
+                            <Skeleton className="h-2 w-full rounded-full" />
+                            <Skeleton className="mt-3 h-4 w-1/2" />
+                          </div>
+                        ) : phases && phases.length > 0 ? (
+                          <>
+                            <div className="mt-5">
+                              <PhaseBar segments={phases} />
+                            </div>
+                            <div className="mt-3 flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
+                              <p className="min-w-0 text-slate-600">
+                                {to("phaseLine", { current: currentIdx + 1, total })}
+                                {current && (
+                                  <>
+                                    {" · "}
+                                    <span className="font-medium text-slate-900">{current.name}</span>
+                                  </>
+                                )}
+                              </p>
+                              {next && (
+                                <p className="min-w-0 text-slate-500">
+                                  {to("nextMilestone", { name: next.name })}
+                                  {nextDate && <> · {nextDate}</>}
+                                </p>
+                              )}
+                            </div>
+                          </>
+                        ) : null}
+                      </Link>
+                    );
+                  })}
                 </div>
-              </div>
-            </PortalGlassCard>
+              )}
+            </section>
 
-            <PortalGlassCard className="flex w-full min-w-0 flex-col gap-3 sm:gap-4 p-4 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-600">{tp("progress")}</p>
-                <p className="mt-2 text-sm text-slate-600">{tp("tasksDone", { done: doneTasks, total: totalTasks })}</p>
-                <p className="mt-3 text-xs text-emerald-700">{overallProgress}%</p>
-              </div>
-              <PortalProgressRing value={overallProgress} />
-            </PortalGlassCard>
-          </div>
-
-          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-              {data.pending_approvals.count > 0 && (
-                <PortalGlassCard className="min-w-0 p-4 sm:p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="min-w-0 truncate text-base font-semibold text-slate-900">{t("pendingApprovals")}</h2>
-                    <span className="whitespace-nowrap rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">{data.pending_approvals.count}</span>
-                  </div>
-                  <ul className="mt-3 min-w-0 space-y-2">
-                    {data.pending_approvals.items.map((a) => (
-                      <li key={a.id} className="min-w-0">
-                        <Link href={`/portal/projects/${a.project_id}`} className="line-clamp-2 text-sm font-medium text-emerald-700 hover:underline">
-                          {a.project_name} — {a.title}
-                        </Link>
+            {recentEvents.length > 0 && (
+              <aside className="min-w-0">
+                <PortalCard className="p-5 sm:p-6">
+                  <h3 className="text-base font-semibold text-slate-900">{to("recentTitle")}</h3>
+                  <ul className="mt-2 divide-y divide-slate-100">
+                    {recentEvents.map((event) => (
+                      <li key={event.key} className="py-3 first:pt-2 last:pb-0">
+                        <p className="line-clamp-2 text-sm text-slate-900">{event.text}</p>
+                        {event.meta && <p className="mt-0.5 truncate text-xs text-slate-500">{event.meta}</p>}
                       </li>
                     ))}
                   </ul>
-                </PortalGlassCard>
-              )}
-
-              <PortalGlassCard className="min-w-0 p-4 sm:p-6">
-                <h2 className="truncate text-base font-semibold text-slate-900">{t("login.tileInvoicesTitle")}</h2>
-                {data.unpaid_invoices.count > 0 ? (
-                  <>
-                    <p className="mt-3 text-sm text-slate-600">
-                      {data.unpaid_invoices.count} · {data.unpaid_invoices.total_due}
-                    </p>
-                    <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
-                      {t("viewAll")}
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-3 text-sm text-slate-600">{t("noUnpaidInvoices")}</p>
-                    <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-emerald-700 hover:underline">
-                      {t("viewAll")}
-                    </Link>
-                  </>
-                )}
-              </PortalGlassCard>
-
-              {data.recent_files.length > 0 && (
-                <PortalGlassCard className="min-w-0 p-4 sm:p-6">
-                  <h2 className="truncate text-base font-semibold text-slate-900">{t("recentFiles")}</h2>
-                  <ul className="mt-3 min-w-0 space-y-1">
-                    {data.recent_files.map((f) => (
-                      <li key={f.id} className="truncate text-sm text-slate-700">{f.original_name}</li>
-                    ))}
-                  </ul>
-                </PortalGlassCard>
-              )}
-            </div>
-
-          <PortalGlassCard className="min-w-0 p-4 sm:p-6">
-            <h2 className="text-lg font-semibold text-slate-900">{tp("title")}</h2>
-            {projects.length === 0 ? (
-              <div className="mt-4 rounded-2xl bg-emerald-100/60 px-5 py-10 text-center">
-                <p className="text-sm font-medium text-slate-700">{tp("empty")}</p>
-                <p className="mt-1 text-xs text-slate-600">{tp("emptyHint")}</p>
-              </div>
-            ) : (
-              <>
-                <div className="mt-3">
-                  <input
-                    type="search"
-                    value={projectQuery}
-                    onChange={(e) => setProjectQuery(e.target.value)}
-                    placeholder={tp("searchPlaceholder")}
-                    aria-label={tp("searchPlaceholder")}
-                    className="h-10 w-full max-w-md rounded-xl border border-slate-200 bg-white/80 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
-                  />
-                </div>
-                {filteredProjects.length === 0 ? (
-                  <div className="mt-4 rounded-2xl bg-emerald-100/60 px-5 py-10 text-center">
-                    <p className="text-sm font-medium text-slate-700">{tp("searchEmpty")}</p>
-                    <button
-                      type="button"
-                      onClick={() => setProjectQuery("")}
-                      className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50"
-                    >
-                      <Icon name="x" className="h-4 w-4" />
-                      {tp("clearSearch")}
-                    </button>
-                  </div>
-                ) : (
-                  <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {filteredProjects.map((p, i) => {
-                      const progress = clampPercent(p.progress_percent);
-                      const featured = i === 0 || i % 5 === 3;
-                      return (
-                        <Link
-                          key={p.id}
-                          href={`/portal/projects/${p.id}`}
-                          className={`${portalGlassClass} group min-w-0 p-4 sm:p-6 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-white/85 hover:shadow-[0_24px_60px_-28px_rgba(6,95,70,0.55)] ${featured ? "sm:col-span-2 lg:col-span-2" : ""}`}
-                        >
-                          <div className="flex min-w-0 items-start justify-between gap-3">
-                            <h3 className={`min-w-0 flex-1 truncate font-semibold text-slate-900 ${featured ? "text-lg sm:text-xl" : "text-base"}`}>{p.name}</h3>
-                            <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(p.status)}`}>
-                              {ts(`statuses.${p.status}`)}
-                            </span>
-                          </div>
-                          <div className="mt-6 flex min-w-0 items-end gap-3">
-                            <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-emerald-100/70">
-                              <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
-                            </div>
-                            <span className="shrink-0 text-sm font-semibold text-emerald-700">{progress}%</span>
-                          </div>
-                          {(p.tasks_count ?? 0) > 0 && (
-                            <p className="mt-3 truncate text-xs text-slate-600">
-                              {tp("tasksDone", { done: p.tasks_done_count ?? 0, total: p.tasks_count ?? 0 })}
-                            </p>
-                          )}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </>
+                </PortalCard>
+              </aside>
             )}
-          </PortalGlassCard>
+          </div>
         </div>
       )}
     </main>
