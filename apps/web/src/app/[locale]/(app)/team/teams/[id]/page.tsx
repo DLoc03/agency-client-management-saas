@@ -10,6 +10,10 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/shell/Icon";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import {
+  SavedConfirmation,
+  useSavedConfirmation,
+} from "@/components/ui/SavedConfirmation";
 import { getTeam, updateTeam, deleteTeam, addTeamMember, removeTeamMember, listUsers } from "@/lib/team/api";
 import type { DirectoryUser, Team } from "@/lib/team/types";
 
@@ -29,6 +33,8 @@ export default function TeamDetailPage() {
   const [memberError, setMemberError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [form, setForm] = useState({ name: "", description: "", lead_id: "" });
+  // FIX-058: shared saved confirmation for the edit form.
+  const teamSaved = useSavedConfirmation();
   const [newMemberId, setNewMemberId] = useState("");
   const [directory, setDirectory] = useState<DirectoryUser[]>([]);
 
@@ -75,6 +81,7 @@ export default function TeamDetailPage() {
         lead_id: form.lead_id ? Number(form.lead_id) : null,
       });
       setTeam(updated);
+      teamSaved.flashSaved();
     } catch (e) {
       setEditError(e instanceof Error ? e.message : t("errors.updateFailed"));
     }
@@ -205,6 +212,12 @@ export default function TeamDetailPage() {
                 </button>
               )}
             </div>
+            {/* FIX-058: saved confirmation under the Save button. */}
+            <SavedConfirmation
+              saved={teamSaved.saved}
+              fading={teamSaved.fading}
+              className="justify-end"
+            />
           </form>
         </section>
       )}

@@ -2,6 +2,7 @@
   "Common": {
     "language": "Ngôn ngữ",
     "loading": "Đang tải…",
+    "saved": "Đã lưu",
     "prev": "Trước",
     "next": "Tiếp",
     "or": "hoặc",
@@ -175,7 +176,9 @@
     "userMenu": {
       "profile": "Hồ sơ",
       "workspaceSettings": "Cài đặt workspace",
-      "signOut": "Đăng xuất"
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Workspace?"
     },
     "agencySwitcher": {
       "label": "Đổi không gian làm việc",
@@ -1218,7 +1221,6 @@
       "bankAccountHolder": "Chủ tài khoản",
       "vietqrPayload": "VietQR payload",
       "onlyOwnerAdmin": "Chỉ Agency Owner và Admin được truy cập trang này.",
-      "saved": "Đã lưu thông tin chuyển khoản.",
       "saveFailed": "Lưu thông tin chuyển khoản thất bại.",
       "forbidden": "Bạn không có quyền truy cập trang này."
     },
@@ -1404,6 +1406,9 @@
     "account": {
       "title": "Tài khoản",
       "subtitle": "Quản lý tài khoản super admin và mật khẩu của bạn.",
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi System Admin?",
       "emailLabel": "Email",
       "nameLabel": "Tên",
       "changePasswordTitle": "Đổi mật khẩu",
@@ -1527,7 +1532,6 @@
     "title": "Cài đặt workspace",
     "subtitle": "Quản lý thông tin workspace.",
     "readOnlyHint": "Bạn có thể xem cài đặt này, nhưng chỉ Owner và Admin mới được chỉnh sửa.",
-    "saved": "Đã lưu",
     "saving": "Đang lưu…",
     "actions": {
       "save": "Lưu thay đổi"

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
+import { Icon } from "@/components/shell/Icon";
 
 type ConfirmIntent = "delete" | "revoke";
 
@@ -18,6 +19,7 @@ type ConfirmRequest = {
   intent?: ConfirmIntent;
   title?: string;
   confirmLabel?: string;
+  icon?: string;
 };
 
 type ConfirmFn = (message: string, options?: ConfirmRequest) => Promise<boolean>;
@@ -27,6 +29,7 @@ type PendingConfirm = {
   intent: ConfirmIntent;
   title?: string;
   confirmLabel?: string;
+  icon?: string;
 };
 
 const ConfirmContext = createContext<ConfirmFn | null>(null);
@@ -45,6 +48,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
         intent: options.intent ?? "delete",
         title: options.title,
         confirmLabel: options.confirmLabel,
+        icon: options.icon,
       });
     });
   }, []);
@@ -95,6 +99,22 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                 aria-describedby="confirm-dialog-message"
                 className="relative w-full max-w-md rounded-card bg-card p-6 text-card-foreground shadow-soft-lg"
               >
+                <div
+                  aria-hidden="true"
+                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${
+                    pending.intent === "delete"
+                      ? "bg-red-100 text-red-600"
+                      : "bg-primary/10 text-primary"
+                  }`}
+                >
+                  <Icon
+                    name={
+                      pending.icon ??
+                      (pending.intent === "delete" ? "alert-triangle" : "shield-alert")
+                    }
+                    className="h-6 w-6"
+                  />
+                </div>
                 <h2 id="confirm-dialog-title" className="text-lg font-semibold">
                   {title}
                 </h2>

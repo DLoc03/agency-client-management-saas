@@ -7,6 +7,10 @@ import { useRouter as useI18nRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import {
+  SavedConfirmation,
+  useSavedConfirmation,
+} from "@/components/ui/SavedConfirmation";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import {
   getUser,
@@ -35,6 +39,9 @@ export default function MemberDetailPage() {
   const [rolesError, setRolesError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [saving, setSaving] = useState(false);
+  // FIX-058: one saved confirmation per form (shared pattern).
+  const profileSaved = useSavedConfirmation();
+  const rolesSaved = useSavedConfirmation();
   const [transferring, setTransferring] = useState(false);
   const [transferError, setTransferError] = useState<string | null>(null);
 
@@ -107,6 +114,7 @@ export default function MemberDetailPage() {
         locale: form.locale,
       });
       setUser(updated);
+      profileSaved.flashSaved();
     } catch (e) {
       const err = e as Error & { code?: string };
       if (err.code === "VALIDATION_FAILED") {
@@ -130,6 +138,7 @@ export default function MemberDetailPage() {
     try {
       const updated = await updateUserRoles(id, selectedRoles);
       setUser(updated);
+      rolesSaved.flashSaved();
     } catch (e) {
       const err = e as Error & { code?: string };
       if (err.code === "VALIDATION_FAILED") {
@@ -306,10 +315,12 @@ export default function MemberDetailPage() {
                 />
               </div>
             </div>
-            <div className="flex justify-end">
+            <div className="flex flex-col items-end gap-2">
               <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"><Icon name="check" className="h-4 w-4" /> 
                 {saving ? c("loading") : t("actions.save")}
               </button>
+              {/* FIX-058: saved confirmation under the Save button. */}
+              <SavedConfirmation saved={profileSaved.saved} fading={profileSaved.fading} />
             </div>
           </form>
         </section>
@@ -343,7 +354,7 @@ export default function MemberDetailPage() {
                 </label>
               ))}
             </div>
-            <div className="flex justify-end">
+            <div className="flex flex-col items-end gap-2">
               <button
                 type="submit"
                 disabled={saving || adminLimited}
@@ -351,6 +362,8 @@ export default function MemberDetailPage() {
               ><Icon name="check" className="h-4 w-4" /> 
                 {saving ? c("loading") : t("actions.save")}
               </button>
+              {/* FIX-058: saved confirmation under the Save button. */}
+              <SavedConfirmation saved={rolesSaved.saved} fading={rolesSaved.fading} />
             </div>
           </form>
         </section>

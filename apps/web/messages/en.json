@@ -2,6 +2,7 @@
   "Common": {
     "language": "Language",
     "loading": "Loading…",
+    "saved": "Saved",
     "prev": "Previous",
     "next": "Next",
     "or": "or",
@@ -175,7 +176,9 @@
     "userMenu": {
       "profile": "Profile",
       "workspaceSettings": "Workspace settings",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of the Workspace?"
     },
     "agencySwitcher": {
       "label": "Switch workspace",
@@ -1218,7 +1221,6 @@
       "bankAccountHolder": "Account holder",
       "vietqrPayload": "VietQR payload",
       "onlyOwnerAdmin": "Only Agency Owner and Admin can access this page.",
-      "saved": "Payment details saved.",
       "saveFailed": "Failed to save payment details.",
       "forbidden": "You don't have permission to access this page."
     },
@@ -1404,6 +1406,9 @@
     "account": {
       "title": "Account",
       "subtitle": "Manage your super admin account and password.",
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of System Admin?",
       "emailLabel": "Email",
       "nameLabel": "Name",
       "changePasswordTitle": "Change password",
@@ -1527,7 +1532,6 @@
     "title": "Workspace settings",
     "subtitle": "Manage your workspace details.",
     "readOnlyHint": "You can view these settings, but only Owners and Admins can edit them.",
-    "saved": "Saved",
     "saving": "Saving…",
     "actions": {
       "save": "Save changes"

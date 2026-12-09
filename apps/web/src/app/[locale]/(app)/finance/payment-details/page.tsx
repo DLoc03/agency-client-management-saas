@@ -6,6 +6,10 @@ import { useAuth } from "@/lib/auth";
 import { useTranslations } from "next-intl";
 import { Forbidden } from "@/components/ui/Forbidden";
 import {
+  SavedConfirmation,
+  useSavedConfirmation,
+} from "@/components/ui/SavedConfirmation";
+import {
   updateAgencyPaymentDetails,
   type AgencyPaymentDetailsInput,
 } from "@/lib/invoices/api";
@@ -27,7 +31,8 @@ export default function PaymentDetailsPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  // FIX-058: shared saved confirmation (replaces the old banner box).
+  const savedConfirmation = useSavedConfirmation();
 
   const perms = session?.user.permissions ?? [];
   const canUpdate = perms.includes("agencies.payment-details.update");
@@ -44,7 +49,6 @@ export default function PaymentDetailsPage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSaved(false);
     const payload: AgencyPaymentDetailsInput = {
       bank_name: data.bank_name || null,
       bank_account_number: data.bank_account_number || null,
@@ -60,7 +64,7 @@ export default function PaymentDetailsPage() {
         bank_account_holder: res.bank_account_holder ?? "",
         vietqr_payload: res.vietqr_payload ?? "",
       });
-      setSaved(true);
+      savedConfirmation.flashSaved();
     } catch (e) {
       setError(e instanceof Error ? e.message : t("paymentDetails.saveFailed"));
     } finally {
@@ -139,11 +143,6 @@ export default function PaymentDetailsPage() {
             {error}
           </div>
         )}
-        {saved && (
-          <div className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-            {t("paymentDetails.saved")}
-          </div>
-        )}
         <div className="flex gap-3">
           <button
             type="submit"
@@ -153,6 +152,11 @@ export default function PaymentDetailsPage() {
             {loading ? c("loading") : t("actions.save")}
           </button>
         </div>
+        {/* FIX-058: saved confirmation under the Save button. */}
+        <SavedConfirmation
+          saved={savedConfirmation.saved}
+          fading={savedConfirmation.fading}
+        />
       </form>
     </div>
   );
