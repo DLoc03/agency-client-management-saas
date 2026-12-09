@@ -344,7 +344,7 @@ export default function MemberDetailPage() {
               <button
                 type="submit"
                 disabled={saving || adminLimited}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent disabled:opacity-60"
               ><Icon name="check" className="h-4 w-4" /> 
                 {saving ? c("loading") : t("actions.save")}
               </button>

@@ -670,7 +670,7 @@ export default function ProjectDetailPage() {
                   }
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
             >
               <Icon name="user-plus" className="h-3.5 w-3.5" />
               {t("actions.addMember")}
@@ -748,7 +748,7 @@ export default function ProjectDetailPage() {
               type="button"
               onClick={handleAssignTeam}
               disabled={!teamAssignId}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent disabled:opacity-60"
             ><Icon name="user-plus" className="h-4 w-4" /> 
               {t("teamAssignment.assign")}
             </button>
@@ -785,7 +785,7 @@ export default function ProjectDetailPage() {
                 setMilestoneForm({ name: "", description: "", due_date: "", status: "planned", manual_progress_percent: "" });
                 setShowMilestone(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
             >
               <Icon name="plus" className="h-3.5 w-3.5" />
               {t("actions.addMilestone")}
@@ -880,7 +880,7 @@ export default function ProjectDetailPage() {
             <button
               type="button"
               onClick={() => setShowTask(true)}
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
             >
               <Icon name="plus" className="h-3.5 w-3.5" />
               {t("actions.addTask")}
@@ -1363,7 +1363,7 @@ export default function ProjectDetailPage() {
             }} className="space-y-2">
               <textarea value={portalCommentDraft} onChange={(e) => setPortalCommentDraft(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("portal.comment")} />
               <div className="flex justify-end">
-                <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
+                <button type="submit" className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent">
                   <Icon name="send" className="h-4 w-4" />
                   {t("portal.send")}
                 </button>
@@ -1384,7 +1384,7 @@ export default function ProjectDetailPage() {
                 <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" />
                 <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("fields.description")} />
                 <div className="flex justify-end">
-                  <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
+                  <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
                 </div>
               </form>
             )}

@@ -754,7 +754,7 @@ export default function ClientDetailPage() {
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent"
               ><Icon name="check" className="h-4 w-4" /> 
                 {editingContact ? t("actions.save") : t("actions.addContact")}
               </button>
@@ -839,7 +839,7 @@ export default function ClientDetailPage() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent"
             ><Icon name="plus" className="h-4 w-4" /> 
               {t("actions.addNote")}
             </button>
@@ -915,7 +915,7 @@ export default function ClientDetailPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleAccount(account)}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-slate-700 hover:underline"
                     ><Icon name="check" className="h-3.5 w-3.5" /> 
                       {t("actions.activate")}
                     </button>
@@ -955,7 +955,7 @@ export default function ClientDetailPage() {
             <div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent"
               ><Icon name="user-plus" className="h-4 w-4" /> 
                 {t("actions.createAccount")}
               </button>
