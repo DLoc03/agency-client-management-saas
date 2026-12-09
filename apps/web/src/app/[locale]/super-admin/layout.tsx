@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { SuperAdminAuthProvider } from "@/lib/super-admin";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
 import { Logo } from "@/components/shell/Logo";
+import { SuperAdminSignOutButton } from "@/components/super-admin/SuperAdminSignOutButton";
 
 export default function SuperAdminLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("SuperAdmin.account");
@@ -20,12 +21,15 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
                   System Admin
                 </span>
               </div>
-              <Link
-                href="/super-admin/account"
-                className="text-sm font-medium text-slate-600 transition-colors hover:text-violet-700"
-              >
-                {t("title")}
-              </Link>
+              <div className="flex items-center gap-5">
+                <Link
+                  href="/super-admin/account"
+                  className="text-sm font-medium text-slate-600 transition-colors hover:text-violet-700"
+                >
+                  {t("title")}
+                </Link>
+                <SuperAdminSignOutButton />
+              </div>
             </div>
           </header>
           <div className="flex flex-1 flex-col">{children}</div>

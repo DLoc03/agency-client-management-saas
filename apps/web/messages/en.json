@@ -176,7 +176,9 @@
     "userMenu": {
       "profile": "Profile",
       "workspaceSettings": "Workspace settings",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of the Workspace?"
     },
     "agencySwitcher": {
       "label": "Switch workspace",
@@ -1349,6 +1351,9 @@
     "account": {
       "title": "Account",
       "subtitle": "Manage your super admin account and password.",
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of System Admin?",
       "emailLabel": "Email",
       "nameLabel": "Name",
       "changePasswordTitle": "Change password",
