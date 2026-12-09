@@ -6,6 +6,10 @@ import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import {
+  SavedConfirmation,
+  useSavedConfirmation,
+} from "@/components/ui/SavedConfirmation";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { CURRENCIES, getTimezones } from "@/lib/settings/currency-timezone";
@@ -55,7 +59,9 @@ export default function SettingsPage() {
 
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  // FIX-058: one saved confirmation per form (shared pattern).
+  const generalSaved = useSavedConfirmation();
+  const paymentSaved = useSavedConfirmation();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [qrPresent, setQrPresent] = useState(false);
@@ -115,7 +121,6 @@ export default function SettingsPage() {
     e.preventDefault();
     if (!canEdit) return;
     setSaveError(null);
-    setSaved(false);
     setFieldErrors({});
     if (!name.trim()) {
       setFieldErrors({ name: t("errors.nameRequired") });
@@ -144,7 +149,7 @@ export default function SettingsPage() {
       setPaymentDetails(data.payment_details);
       setQrPresent(data.payment_qr.present);
       setLogoPresent(data.logo.present);
-      setSaved(true);
+      generalSaved.flashSaved();
     } catch (err) {
       const e = err as Error & { code?: string; details?: Record<string, string[]> | null };
       if (e.code === "VALIDATION_FAILED" && e.details) {
@@ -169,7 +174,6 @@ export default function SettingsPage() {
     e.preventDefault();
     if (!canEdit) return;
     setSaveError(null);
-    setSaved(false);
     // Payment details still use the legacy endpoint (kept by BE-017).
     // We reuse the agency id from settings? The legacy endpoint needs agencyId.
     // Since session agency id is available:
@@ -185,7 +189,7 @@ export default function SettingsPage() {
         vietqr_payload: paymentDetails.vietqr_payload || null,
       });
       setPaymentDetails(res);
-      setSaved(true);
+      paymentSaved.flashSaved();
     } catch {
       setSaveError(t("errors.saveFailed"));
     } finally {
@@ -411,7 +415,6 @@ export default function SettingsPage() {
             {fieldErrors.brandColor && <p className="text-xs text-red-600">{fieldErrors.brandColor}</p>}
           </div>
           {saveError && <p className="text-sm text-red-700 lg:col-span-2">{saveError}</p>}
-          {saved && <p className="text-sm text-green-700 lg:col-span-2">{t("saved")}</p>}
           {canEdit && (
             <button
               type="submit"
@@ -422,6 +425,12 @@ export default function SettingsPage() {
               <Icon name="check-square" className="h-4 w-4" /> {saving ? t("saving") : t("actions.save")}
             </button>
           )}
+          {/* FIX-058: saved confirmation under the Save button. */}
+          <SavedConfirmation
+            saved={generalSaved.saved}
+            fading={generalSaved.fading}
+            className="lg:col-span-2"
+          />
         </form>
       </section>
 
@@ -550,6 +559,8 @@ export default function SettingsPage() {
               <Icon name="check-square" className="h-4 w-4" /> {saving ? t("saving") : tf("actions.save")}
             </button>
           )}
+          {/* FIX-058: saved confirmation under the Save button. */}
+          <SavedConfirmation saved={paymentSaved.saved} fading={paymentSaved.fading} />
         </form>
 
         {/* QR dropzone */}
