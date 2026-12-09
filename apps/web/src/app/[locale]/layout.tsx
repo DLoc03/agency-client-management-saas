@@ -13,7 +13,9 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Shell" });
-  return { title: t("siteTitle"), icons: { icon: "/logo-violet.svg" } };
+  // FIX-067: the root default favicon is the staff violet; the Portal and
+  // Super Admin layouts override it with their own surface colour.
+  return { title: t("siteTitle"), icons: { icon: "/favicon-violet.svg" } };
 }
 
 export function generateStaticParams() {

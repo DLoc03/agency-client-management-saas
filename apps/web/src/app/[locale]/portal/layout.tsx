@@ -19,7 +19,14 @@ import { PortalHeader } from "@/components/portal/PortalHeader";
 import { PortalBrandVars } from "@/components/portal/PortalBrandVars";
 import { getTranslations } from "next-intl/server";
 import { Inter } from "next/font/google";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+// FIX-067: Portal surface favicon — emerald #0E7C66 (the Portal default
+// brand colour), overriding the root layout's staff violet.
+export const metadata: Metadata = {
+  icons: { icon: "/favicon-emerald.svg" },
+};
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],

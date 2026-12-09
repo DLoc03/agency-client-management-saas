@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -5,6 +6,12 @@ import { SuperAdminAuthProvider } from "@/lib/super-admin";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
 import { Logo } from "@/components/shell/Logo";
 import { SuperAdminSignOutButton } from "@/components/super-admin/SuperAdminSignOutButton";
+
+// FIX-067: Super Admin surface favicon — dark red #991B1B, overriding
+// the root layout's staff violet.
+export const metadata: Metadata = {
+  icons: { icon: "/favicon-red.svg" },
+};
 
 export default function SuperAdminLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("SuperAdmin.account");

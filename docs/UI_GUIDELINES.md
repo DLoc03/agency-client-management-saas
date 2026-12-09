@@ -136,3 +136,13 @@ Chuẩn trình bày cho toàn bộ bề mặt Workspace (staff), thay phần tr�
 - **Chip/badge trạng thái:** chỉ gồm **nền tint mềm + chữ màu** theo ngữ nghĩa (`lib/status-colors.ts`), **không border** — áp cho chip trạng thái, chip ưu tiên và cả chip dựng tại trang.
 - **Chiều rộng vùng nội dung:** khung nội dung **full-width** — AppShell không giới hạn `max-w` và không căn giữa; padding ngang tăng dần theo bề rộng màn hình (tới `2xl:px-12`). Trang danh sách/bảng/dashboard/reports giãn hết chiều rộng; trang form/chi tiết hẹp (Settings, Profile, form tạo/sửa) giữ cột nội dung tối đa vừa đọc nhưng **căn trái** trong khung, không căn giữa.
 - Mọi màn hình Workspace mới (kể cả Phase 3) đi theo mục này; khi một trang cũ chưa kịp chuyển đổi mà phải chạm vào, ưu tiên đưa phần đã chạm về chuẩn §17 trong cùng đợt việc.
+
+## 18. Favicon theo bề mặt (FIX-067, PO chốt 2026-12-09)
+
+Mỗi bề mặt có favicon riêng, cùng một dấu hiệu logo (ô vuông bo góc + nét chữ B trắng, họ file `logo-*.svg` trong `public/`) trên nền màu đặc của bề mặt:
+
+- **Workspace (staff):** violet `#7B61FF` — `public/favicon-violet.svg`. Đây cũng là favicon mặc định ở layout gốc: các trang auth staff và trang không thuộc bề mặt nào (root redirect, not-found) dùng màu này.
+- **Portal:** emerald `#0E7C66` (màu brand mặc định của Portal) — `public/favicon-emerald.svg`.
+- **Super Admin:** đỏ sẫm `#991B1B` — `public/favicon-red.svg`.
+
+Cơ chế: metadata `icons` khai báo theo layout của từng bề mặt (layout con override layout gốc). Đổi màu favicon một bề mặt phải sửa đúng file SVG của bề mặt đó và cập nhật mục này; không dùng chung một file cho hai bề mặt.
