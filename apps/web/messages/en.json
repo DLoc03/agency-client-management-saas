@@ -297,6 +297,9 @@
         "EMAIL_ALREADY_REGISTERED": "This email already has Portal access.",
         "STAFF_CLIENT_MEMBERSHIP_CONFLICT": "This account cannot hold both staff and client access in the same agency.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
+      },
+      "placeholders": {
+        "name": "Jane Smith"
       }
     },
     "forgotPassword": {
@@ -537,6 +540,9 @@
         "CURRENT_PASSWORD_MISMATCH": "Your current password is incorrect.",
         "VALIDATION_FAILED": "Please check your input and try again.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
+      },
+      "placeholders": {
+        "name": "Jane Smith"
       }
     }
   },
@@ -602,6 +608,16 @@
       "manualProgress": "Portal progress (%)",
       "manualProgressPlaceholder": "Auto",
       "manualProgressHint": "Optional. When set, the Client Portal shows this percent for the milestone instead of computing it from tasks. Leave empty to compute automatically."
+    },
+    "placeholders": {
+      "name": "e.g. Website redesign",
+      "description": "Describe the project…",
+      "budget": "e.g. 10000",
+      "clientId": "e.g. 12",
+      "milestoneName": "e.g. Design sign-off",
+      "milestoneDescription": "Describe this milestone…",
+      "taskTitle": "e.g. Design the homepage",
+      "taskDescription": "Describe the task…"
     },
     "actions": {
       "create": "Create",
@@ -754,6 +770,15 @@
       "unqualifiedReason": "Unqualified reason",
       "lastContacted": "Last contacted"
     },
+    "placeholders": {
+      "name": "e.g. Website redesign",
+      "company": "Acme Corporation",
+      "contactName": "Jane Smith",
+      "email": "jane.smith@acme.com",
+      "phone": "+1 555 010 2233",
+      "estimatedValue": "e.g. 5000",
+      "unqualifiedReason": "e.g. Budget too small"
+    },
     "actions": {
       "create": "Create",
       "save": "Save",
@@ -869,6 +894,18 @@
       "size": "Company size",
       "portalAccounts": "Portal accounts"
     },
+    "placeholders": {
+      "name": "Acme Corporation",
+      "email": "contact@acme.com",
+      "phone": "+1 555 010 2233",
+      "website": "https://acme.com",
+      "taxCode": "0123456789",
+      "address": "123 Main Street",
+      "legalName": "Acme Corporation Ltd.",
+      "industry": "e.g. Software services",
+      "size": "e.g. 11–50",
+      "tagName": "e.g. VIP"
+    },
     "actions": {
       "create": "Create",
       "save": "Save",
@@ -977,6 +1014,14 @@
       "overdue": "Overdue",
       "dueNext7": "Due in 7 days",
       "projects": "Projects"
+    },
+    "placeholders": {
+      "email": "colleague@agency.com",
+      "name": "Jane Smith",
+      "jobTitle": "e.g. Project Manager",
+      "phone": "+1 555 010 2233",
+      "teamName": "e.g. Design Team",
+      "teamDescription": "What does this team do…"
     },
     "actions": {
       "create": "Create",
@@ -1126,6 +1171,16 @@
       "taxAmount": "Tax",
       "balanceDue": "Balance due",
       "notes": "Notes"
+    },
+    "placeholders": {
+      "bankName": "e.g. Vietcombank",
+      "bankAccountNumber": "e.g. 0123456789",
+      "bankAccountHolder": "e.g. Acme Co., Ltd.",
+      "vietqrPayload": "Paste the VietQR payload…",
+      "paymentAmount": "e.g. 1000",
+      "paymentNote": "e.g. First instalment",
+      "invoiceNotes": "Add a note to this invoice…",
+      "taxRate": "e.g. 10"
     },
     "actions": {
       "view": "View",
@@ -1446,6 +1501,12 @@
         "ownerEmail": "Owner email",
         "ownerPassword": "Owner password"
       },
+      "placeholders": {
+        "name": "Acme Agency",
+        "slug": "acme-agency",
+        "ownerName": "Jane Smith",
+        "ownerEmail": "owner@acme.com"
+      },
       "ownerTitle": "First owner",
       "actions": {
         "create": "Create agency",
@@ -1521,6 +1582,9 @@
       "saveFailed": "Failed to save. Please try again.",
       "nameRequired": "Name is required.",
       "invalidValue": "Invalid value."
+    },
+    "placeholders": {
+      "agencyName": "Acme Agency"
     }
   },
   "Profile": {
@@ -1541,6 +1605,11 @@
       "phone": "Phone",
       "currentPassword": "Current password",
       "newPassword": "New password"
+    },
+    "placeholders": {
+      "name": "Jane Smith",
+      "jobTitle": "e.g. Project Manager",
+      "phone": "+1 555 010 2233"
     },
     "hints": {
       "nameGlobal": "Your name applies to all of your workspaces.",

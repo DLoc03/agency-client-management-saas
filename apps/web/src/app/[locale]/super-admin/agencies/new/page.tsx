@@ -133,7 +133,7 @@ export default function SuperAdminNewAgencyPage() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5 rounded-lg border border-border bg-card p-6 shadow-sm">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="name" className="text-sm font-medium">{t("fields.name")}</label>
-          <input id="name" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" {...register("name")} />
+          <input id="name" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" placeholder={t("placeholders.name")} {...register("name")} />
           {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
         </div>
         <div className="flex flex-col gap-1.5">
@@ -141,6 +141,7 @@ export default function SuperAdminNewAgencyPage() {
           <input
             id="slug"
             className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm"
+            placeholder={t("placeholders.slug")}
             {...register("slug", {
               onChange: (e) => {
                 if (autoFillingRef.current) return;
@@ -184,12 +185,12 @@ export default function SuperAdminNewAgencyPage() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="owner_name" className="text-sm font-medium">{t("fields.ownerName")}</label>
-              <input id="owner_name" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" {...register("owner_name")} />
+              <input id="owner_name" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" placeholder={t("placeholders.ownerName")} {...register("owner_name")} />
               {errors.owner_name && <p className="text-xs text-red-600">{errors.owner_name.message}</p>}
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="owner_email" className="text-sm font-medium">{t("fields.ownerEmail")}</label>
-              <input id="owner_email" type="email" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" {...register("owner_email")} />
+              <input id="owner_email" type="email" className="rounded-lg border border-input bg-white px-3.5 py-2.5 text-sm" placeholder={t("placeholders.ownerEmail")} {...register("owner_email")} />
               {errors.owner_email && <p className="text-xs text-red-600">{errors.owner_email.message}</p>}
             </div>
             <div className="flex flex-col gap-1.5">

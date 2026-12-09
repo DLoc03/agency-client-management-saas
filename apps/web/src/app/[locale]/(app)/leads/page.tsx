@@ -266,6 +266,7 @@ export default function LeadsPage() {
               <label className={labelCls}>{t("fields.name")} *</label>
               <input
                 required
+                placeholder={t("placeholders.name")}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className={inputCls}
@@ -274,6 +275,7 @@ export default function LeadsPage() {
             <div>
               <label className={labelCls}>{t("fields.company")}</label>
               <input
+                placeholder={t("placeholders.company")}
                 value={form.company_name}
                 onChange={(e) =>
                   setForm({ ...form, company_name: e.target.value })
@@ -284,6 +286,7 @@ export default function LeadsPage() {
             <div>
               <label className={labelCls}>{t("fields.contactName")}</label>
               <input
+                placeholder={t("placeholders.contactName")}
                 value={form.contact_name}
                 onChange={(e) =>
                   setForm({ ...form, contact_name: e.target.value })
@@ -295,6 +298,7 @@ export default function LeadsPage() {
               <label className={labelCls}>{t("fields.email")}</label>
               <input
                 type="email"
+                placeholder={t("placeholders.email")}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={inputCls}
@@ -303,6 +307,7 @@ export default function LeadsPage() {
             <div>
               <label className={labelCls}>{t("fields.phone")}</label>
               <input
+                placeholder={t("placeholders.phone")}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className={inputCls}
@@ -331,6 +336,7 @@ export default function LeadsPage() {
               <input
                 type="number"
                 min="0"
+                placeholder={t("placeholders.estimatedValue")}
                 value={form.estimated_value}
                 onChange={(e) =>
                   setForm({ ...form, estimated_value: e.target.value })
@@ -356,6 +362,7 @@ export default function LeadsPage() {
                   {t("fields.unqualifiedReason")}
                 </label>
                 <input
+                  placeholder={t("placeholders.unqualifiedReason")}
                   value={form.unqualified_reason}
                   onChange={(e) =>
                     setForm({ ...form, unqualified_reason: e.target.value })

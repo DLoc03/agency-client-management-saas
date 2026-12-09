@@ -88,6 +88,7 @@ export default function PaymentDetailsPage() {
           <div>
             <label className={labelCls}>{t("paymentDetails.bankName")}</label>
             <input
+              placeholder={t("placeholders.bankName")}
               value={data.bank_name ?? ""}
               onChange={(e) =>
                 setData((d) => ({ ...d, bank_name: e.target.value }))
@@ -100,6 +101,7 @@ export default function PaymentDetailsPage() {
               {t("paymentDetails.bankAccountNumber")}
             </label>
             <input
+              placeholder={t("placeholders.bankAccountNumber")}
               value={data.bank_account_number ?? ""}
               onChange={(e) =>
                 setData((d) => ({
@@ -115,6 +117,7 @@ export default function PaymentDetailsPage() {
               {t("paymentDetails.bankAccountHolder")}
             </label>
             <input
+              placeholder={t("placeholders.bankAccountHolder")}
               value={data.bank_account_holder ?? ""}
               onChange={(e) =>
                 setData((d) => ({ ...d, bank_account_holder: e.target.value }))
@@ -125,6 +128,7 @@ export default function PaymentDetailsPage() {
           <div className="sm:col-span-2">
             <label className={labelCls}>{t("paymentDetails.vietqrPayload")}</label>
             <textarea
+              placeholder={t("placeholders.vietqrPayload")}
               value={data.vietqr_payload ?? ""}
               onChange={(e) =>
                 setData((d) => ({ ...d, vietqr_payload: e.target.value }))

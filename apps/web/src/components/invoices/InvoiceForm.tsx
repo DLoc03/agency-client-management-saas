@@ -213,6 +213,7 @@ export function InvoiceForm({ mode, invoice, onSuccess }: InvoiceFormProps) {
         <div className="sm:col-span-2">
           <label className={labelCls}>{t("fields.notes")}</label>
           <textarea
+            placeholder={t("placeholders.invoiceNotes")}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             className={inputCls}
@@ -245,6 +246,7 @@ export function InvoiceForm({ mode, invoice, onSuccess }: InvoiceFormProps) {
             min="0"
             max="100"
             step="0.01"
+            placeholder={t("placeholders.taxRate")}
             value={taxRate}
             onChange={(e) => setTaxRate(e.target.value)}
             className={inputCls}

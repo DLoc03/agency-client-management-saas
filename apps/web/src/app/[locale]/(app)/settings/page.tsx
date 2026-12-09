@@ -346,6 +346,7 @@ export default function SettingsPage() {
           <div className="flex flex-col gap-1.5 lg:col-span-2">
             <label className={labelCls}>{t("general.name")}</label>
             <input
+              placeholder={t("placeholders.agencyName")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={!canEdit}
@@ -515,6 +516,7 @@ export default function SettingsPage() {
             <div>
               <label className={labelCls}>{tf("paymentDetails.bankName")}</label>
               <input
+                placeholder={tf("placeholders.bankName")}
                 value={paymentDetails.bank_name ?? ""}
                 onChange={(e) => setPaymentDetails((d) => ({ ...d, bank_name: e.target.value }))}
                 disabled={!canEdit}
@@ -524,6 +526,7 @@ export default function SettingsPage() {
             <div>
               <label className={labelCls}>{tf("paymentDetails.bankAccountNumber")}</label>
               <input
+                placeholder={tf("placeholders.bankAccountNumber")}
                 value={paymentDetails.bank_account_number ?? ""}
                 onChange={(e) => setPaymentDetails((d) => ({ ...d, bank_account_number: e.target.value }))}
                 disabled={!canEdit}
@@ -533,6 +536,7 @@ export default function SettingsPage() {
             <div className="sm:col-span-2">
               <label className={labelCls}>{tf("paymentDetails.bankAccountHolder")}</label>
               <input
+                placeholder={tf("placeholders.bankAccountHolder")}
                 value={paymentDetails.bank_account_holder ?? ""}
                 onChange={(e) => setPaymentDetails((d) => ({ ...d, bank_account_holder: e.target.value }))}
                 disabled={!canEdit}
@@ -542,6 +546,7 @@ export default function SettingsPage() {
             <div className="sm:col-span-2">
               <label className={labelCls}>{tf("paymentDetails.vietqrPayload")}</label>
               <textarea
+                placeholder={tf("placeholders.vietqrPayload")}
                 value={paymentDetails.vietqr_payload ?? ""}
                 onChange={(e) => setPaymentDetails((d) => ({ ...d, vietqr_payload: e.target.value }))}
                 disabled={!canEdit}

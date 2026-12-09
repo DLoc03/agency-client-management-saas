@@ -282,6 +282,7 @@ export default function ClientsPage() {
           <div className="min-w-[200px] flex-1 sm:max-w-xs">
             <label className={labelCls}>{t("tags.name")}</label>
             <input
+              placeholder={t("placeholders.tagName")}
               value={newTagName}
               onChange={(e) => setNewTagName(e.target.value)}
               className={inputCls}
@@ -323,6 +324,7 @@ export default function ClientsPage() {
               <label className={labelCls}>{t("fields.name")} *</label>
               <input
                 required
+                placeholder={t("placeholders.name")}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className={inputCls}
@@ -365,6 +367,7 @@ export default function ClientsPage() {
               <label className={labelCls}>{t("fields.email")}</label>
               <input
                 type="email"
+                placeholder={t("placeholders.email")}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={inputCls}
@@ -373,6 +376,7 @@ export default function ClientsPage() {
             <div>
               <label className={labelCls}>{t("fields.phone")}</label>
               <input
+                placeholder={t("placeholders.phone")}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className={inputCls}
@@ -381,6 +385,7 @@ export default function ClientsPage() {
             <div>
               <label className={labelCls}>{t("fields.website")}</label>
               <input
+                placeholder={t("placeholders.website")}
                 value={form.website}
                 onChange={(e) => setForm({ ...form, website: e.target.value })}
                 className={inputCls}
@@ -389,6 +394,7 @@ export default function ClientsPage() {
             <div>
               <label className={labelCls}>{t("fields.taxCode")}</label>
               <input
+                placeholder={t("placeholders.taxCode")}
                 value={form.tax_code}
                 onChange={(e) => setForm({ ...form, tax_code: e.target.value })}
                 className={inputCls}
@@ -397,6 +403,7 @@ export default function ClientsPage() {
             <div className="sm:col-span-2">
               <label className={labelCls}>{t("fields.address")}</label>
               <input
+                placeholder={t("placeholders.address")}
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
                 className={inputCls}
@@ -413,6 +420,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.legalName")}</label>
                   <input
+                    placeholder={t("placeholders.legalName")}
                     value={form.org_legal_name}
                     onChange={(e) =>
                       setForm({ ...form, org_legal_name: e.target.value })
@@ -423,6 +431,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.industry")}</label>
                   <input
+                    placeholder={t("placeholders.industry")}
                     value={form.org_industry}
                     onChange={(e) =>
                       setForm({ ...form, org_industry: e.target.value })
@@ -433,6 +442,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.size")}</label>
                   <input
+                    placeholder={t("placeholders.size")}
                     value={form.org_size}
                     onChange={(e) =>
                       setForm({ ...form, org_size: e.target.value })
@@ -443,6 +453,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.taxCode")}</label>
                   <input
+                    placeholder={t("placeholders.taxCode")}
                     value={form.org_tax_code}
                     onChange={(e) =>
                       setForm({ ...form, org_tax_code: e.target.value })
@@ -453,6 +464,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.website")}</label>
                   <input
+                    placeholder={t("placeholders.website")}
                     value={form.org_website}
                     onChange={(e) =>
                       setForm({ ...form, org_website: e.target.value })
@@ -463,6 +475,7 @@ export default function ClientsPage() {
                 <div>
                   <label className={labelCls}>{t("fields.address")}</label>
                   <input
+                    placeholder={t("placeholders.address")}
                     value={form.org_address}
                     onChange={(e) =>
                       setForm({ ...form, org_address: e.target.value })

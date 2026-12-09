@@ -297,6 +297,9 @@
         "EMAIL_ALREADY_REGISTERED": "Email này đã có quyền truy cập Portal.",
         "STAFF_CLIENT_MEMBERSHIP_CONFLICT": "Tài khoản này không thể vừa là nhân viên vừa là khách hàng trong cùng một agency.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+      },
+      "placeholders": {
+        "name": "Nguyễn Văn An"
       }
     },
     "forgotPassword": {
@@ -537,6 +540,9 @@
         "CURRENT_PASSWORD_MISMATCH": "Mật khẩu hiện tại không đúng.",
         "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin và thử lại.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+      },
+      "placeholders": {
+        "name": "Nguyễn Văn An"
       }
     }
   },
@@ -602,6 +608,16 @@
       "manualProgress": "% tiến độ trên Portal",
       "manualProgressPlaceholder": "Tự động",
       "manualProgressHint": "Tuỳ chọn. Khi đặt, Cổng khách hàng hiện % này cho cột mốc thay vì tính từ công việc. Để trống để tính tự động."
+    },
+    "placeholders": {
+      "name": "VD: Thiết kế lại website",
+      "description": "Mô tả ngắn về dự án…",
+      "budget": "VD: 10000",
+      "clientId": "VD: 12",
+      "milestoneName": "VD: Duyệt thiết kế",
+      "milestoneDescription": "Mô tả mốc này…",
+      "taskTitle": "VD: Thiết kế trang chủ",
+      "taskDescription": "Mô tả công việc…"
     },
     "actions": {
       "create": "Tạo",
@@ -754,6 +770,15 @@
       "unqualifiedReason": "Lý do không đạt chuẩn",
       "lastContacted": "Liên hệ gần nhất"
     },
+    "placeholders": {
+      "name": "VD: Thiết kế lại website",
+      "company": "Công ty Acme",
+      "contactName": "Nguyễn Văn An",
+      "email": "nguyen.van.an@acme.com",
+      "phone": "0912 345 678",
+      "estimatedValue": "VD: 5000",
+      "unqualifiedReason": "VD: Ngân sách quá thấp"
+    },
     "actions": {
       "create": "Tạo",
       "save": "Lưu",
@@ -869,6 +894,18 @@
       "size": "Quy mô",
       "portalAccounts": "Tài khoản Portal"
     },
+    "placeholders": {
+      "name": "Công ty Acme",
+      "email": "lienhe@acme.com",
+      "phone": "0912 345 678",
+      "website": "https://acme.vn",
+      "taxCode": "0123456789",
+      "address": "123 đường Lê Lợi, Quận 1",
+      "legalName": "Công ty TNHH Acme",
+      "industry": "VD: Dịch vụ phần mềm",
+      "size": "VD: 11–50",
+      "tagName": "VD: VIP"
+    },
     "actions": {
       "create": "Tạo",
       "save": "Lưu",
@@ -977,6 +1014,14 @@
       "overdue": "Quá hạn",
       "dueNext7": "Đến hạn 7 ngày",
       "projects": "Dự án"
+    },
+    "placeholders": {
+      "email": "dongnghiep@agency.com",
+      "name": "Nguyễn Văn An",
+      "jobTitle": "VD: Quản lý dự án",
+      "phone": "0912 345 678",
+      "teamName": "VD: Nhóm Thiết kế",
+      "teamDescription": "Nhóm này phụ trách gì…"
     },
     "actions": {
       "create": "Tạo",
@@ -1126,6 +1171,16 @@
       "taxAmount": "Tiền thuế",
       "balanceDue": "Số dư còn lại",
       "notes": "Ghi chú"
+    },
+    "placeholders": {
+      "bankName": "VD: Vietcombank",
+      "bankAccountNumber": "VD: 0123456789",
+      "bankAccountHolder": "VD: Công ty TNHH Acme",
+      "vietqrPayload": "Dán chuỗi VietQR…",
+      "paymentAmount": "VD: 1000",
+      "paymentNote": "VD: Thanh toán đợt 1",
+      "invoiceNotes": "Thêm ghi chú cho hóa đơn…",
+      "taxRate": "VD: 10"
     },
     "actions": {
       "view": "Xem",
@@ -1446,6 +1501,12 @@
         "ownerEmail": "Email Owner",
         "ownerPassword": "Mật khẩu Owner"
       },
+      "placeholders": {
+        "name": "Công ty Acme",
+        "slug": "acme-agency",
+        "ownerName": "Nguyễn Văn An",
+        "ownerEmail": "owner@acme.com"
+      },
       "ownerTitle": "Owner đầu tiên",
       "actions": {
         "create": "Tạo agency",
@@ -1521,6 +1582,9 @@
       "saveFailed": "Lưu thất bại. Vui lòng thử lại.",
       "nameRequired": "Tên là bắt buộc.",
       "invalidValue": "Giá trị không hợp lệ."
+    },
+    "placeholders": {
+      "agencyName": "Công ty Acme"
     }
   },
   "Profile": {
@@ -1541,6 +1605,11 @@
       "phone": "Số điện thoại",
       "currentPassword": "Mật khẩu hiện tại",
       "newPassword": "Mật khẩu mới"
+    },
+    "placeholders": {
+      "name": "Nguyễn Văn An",
+      "jobTitle": "VD: Quản lý dự án",
+      "phone": "0912 345 678"
     },
     "hints": {
       "nameGlobal": "Tên của bạn áp dụng cho mọi workspace của tài khoản.",

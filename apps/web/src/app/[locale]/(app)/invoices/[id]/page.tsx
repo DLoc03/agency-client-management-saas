@@ -689,6 +689,7 @@ export default function InvoiceDetailPage() {
                   step="0.01"
                   min="0"
                   required
+                  placeholder={t("placeholders.paymentAmount")}
                   value={payAmount}
                   onChange={(e) => setPayAmount(e.target.value)}
                   className={inputCls}
@@ -723,6 +724,7 @@ export default function InvoiceDetailPage() {
             <div>
               <label className={labelCls}>{t("fields.note")}</label>
               <input
+                placeholder={t("placeholders.paymentNote")}
                 value={payNote}
                 onChange={(e) => setPayNote(e.target.value)}
                 className={inputCls}

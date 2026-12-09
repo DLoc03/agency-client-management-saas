@@ -213,6 +213,7 @@ export default function PortalAccountPage() {
               <input
                 id="account-name"
                 type="text"
+                placeholder={t("placeholders.name")}
                 value={name}
                 maxLength={255}
                 autoComplete="name"

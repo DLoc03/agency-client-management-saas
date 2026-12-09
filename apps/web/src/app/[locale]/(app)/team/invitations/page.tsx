@@ -239,6 +239,7 @@ export default function InvitationsPage() {
               <input
                 type="email"
                 required
+                placeholder={t("placeholders.email")}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
