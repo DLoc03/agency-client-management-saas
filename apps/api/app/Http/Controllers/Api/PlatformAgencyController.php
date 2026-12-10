@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SystemAdmin\StoreAgencyRequest;
-use App\Http\Resources\SuperAdminAgencyResource;
+use App\Http\Requests\Platform\StoreAgencyRequest;
+use App\Http\Resources\PlatformAgencyResource;
 use App\Models\Agency;
 use App\Models\Client;
 use App\Models\Invoice;
@@ -23,13 +23,14 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 /**
- * System Admin agency management (BE-016, docs/SYSTEM_ADMIN_CONTRACT.md
- * D3/D4/D6). Every action runs behind the `super_admin` guard and
- * inside Tenant::bypass(): a Super Admin operates across all tenants
- * by design, and each query below is either on the tenant root
- * (agencies) or carries an explicit agency_id filter.
+ * Platform Console agency management (BE-022, DEC-040;
+ * docs/PLATFORM_CONTRACT.md). Every action runs behind the `platform`
+ * guard, is gated by its `platform.agencies.*` permission in the
+ * routes, and runs inside Tenant::bypass(): a platform account operates
+ * across all tenants by design, and each query below is either on the
+ * tenant root (agencies) or carries an explicit agency_id filter.
  */
-class SuperAdminAgencyController extends Controller
+class PlatformAgencyController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -44,15 +45,15 @@ class SuperAdminAgencyController extends Controller
             $agency->counters = $counters[$agency->id];
         });
 
-        return SuperAdminAgencyResource::collection($agencies);
+        return PlatformAgencyResource::collection($agencies);
     }
 
-    public function show(int $agencyId): SuperAdminAgencyResource
+    public function show(int $agencyId): PlatformAgencyResource
     {
         $agency = $this->findAgency($agencyId);
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
-        return new SuperAdminAgencyResource($agency);
+        return new PlatformAgencyResource($agency);
     }
 
     public function store(StoreAgencyRequest $request): JsonResponse
@@ -96,19 +97,19 @@ class SuperAdminAgencyController extends Controller
             return $agency;
         }));
 
-        Log::info('Agency created by super admin.', [
+        Log::info('Agency created from the Platform Console.', [
             'agency_id' => $agency->id,
-            'super_admin_id' => $request->user()->id,
+            'platform_user_id' => $request->user()->id,
         ]);
 
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
-        return (new SuperAdminAgencyResource($agency))
+        return (new PlatformAgencyResource($agency))
             ->response()
             ->setStatusCode(201);
     }
 
-    public function lock(Request $request, int $agencyId): SuperAdminAgencyResource
+    public function lock(Request $request, int $agencyId): PlatformAgencyResource
     {
         $agency = $this->findAgency($agencyId);
 
@@ -125,17 +126,17 @@ class SuperAdminAgencyController extends Controller
         // filter; tokens are never tenant-scoped models.
         PersonalAccessToken::where('agency_id', $agency->id)->delete();
 
-        Log::info('Agency locked by super admin.', [
+        Log::info('Agency locked from the Platform Console.', [
             'agency_id' => $agency->id,
-            'super_admin_id' => $request->user()->id,
+            'platform_user_id' => $request->user()->id,
         ]);
 
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
-        return new SuperAdminAgencyResource($agency);
+        return new PlatformAgencyResource($agency);
     }
 
-    public function unlock(Request $request, int $agencyId): SuperAdminAgencyResource
+    public function unlock(Request $request, int $agencyId): PlatformAgencyResource
     {
         $agency = $this->findAgency($agencyId);
 
@@ -146,14 +147,14 @@ class SuperAdminAgencyController extends Controller
             'locked_at' => null,
         ])->save();
 
-        Log::info('Agency unlocked by super admin.', [
+        Log::info('Agency unlocked from the Platform Console.', [
             'agency_id' => $agency->id,
-            'super_admin_id' => $request->user()->id,
+            'platform_user_id' => $request->user()->id,
         ]);
 
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
-        return new SuperAdminAgencyResource($agency);
+        return new PlatformAgencyResource($agency);
     }
 
     private function findAgency(int $agencyId): Agency

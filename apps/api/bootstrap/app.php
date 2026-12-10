@@ -3,6 +3,7 @@
 use App\Exceptions\ApiException;
 use App\Exceptions\TenantContextMissing;
 use App\Http\Middleware\EnsurePermission;
+use App\Http\Middleware\EnsurePlatformAccountActive;
 use App\Http\Middleware\ResolveTenant;
 use App\Http\Middleware\SetApiLocale;
 use App\Support\ApiError;
@@ -33,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'ability' => CheckAbilities::class,
             'abilities' => CheckForAnyAbility::class,
             'permission' => EnsurePermission::class,
+            'platform.active' => EnsurePlatformAccountActive::class,
             'tenant' => ResolveTenant::class,
         ]);
         $middleware->api(append: [SetApiLocale::class]);

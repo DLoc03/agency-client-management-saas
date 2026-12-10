@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Http\Requests\SystemAdmin;
+namespace App\Http\Requests\Platform;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 /**
- * Create agency + first Owner (BE-016, docs/SYSTEM_ADMIN_CONTRACT.md
- * D6). Slug and the Owner's email are globally unique; violations go
+ * Create agency + first Owner (BE-022, DEC-040;
+ * docs/PLATFORM_CONTRACT.md). Slug and the Owner's email are globally
+ * unique; violations go
  * through the standard validation path (422 VALIDATION_FAILED) before
  * any row is written, so a rejected request can never leave a partial
  * agency behind.

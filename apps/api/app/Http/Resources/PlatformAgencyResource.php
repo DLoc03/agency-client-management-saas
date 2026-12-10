@@ -6,13 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Agency as seen by the System Admin console (BE-016,
- * docs/SYSTEM_ADMIN_CONTRACT.md D4). The four counters are computed
- * across tenants by SuperAdminAgencyController and carried on the
- * model's `counters` attribute; `owner` is only set on the creation
- * response (D6).
+ * Agency as seen by the Platform Console (BE-022, DEC-040;
+ * docs/PLATFORM_CONTRACT.md). The four counters are computed across
+ * tenants by PlatformAgencyController and carried on the model's
+ * `counters` attribute; `owner` is only set on the creation response.
  */
-class SuperAdminAgencyResource extends JsonResource
+class PlatformAgencyResource extends JsonResource
 {
     public function toArray(Request $request): array
     {

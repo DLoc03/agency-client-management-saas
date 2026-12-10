@@ -1,26 +1,27 @@
 <?php
 
-namespace Tests\Feature\SystemAdmin;
+namespace Tests\Feature\Platform;
 
 use App\Models\Agency;
 use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Project;
 use App\Models\Role;
-use App\Models\SuperAdmin;
+use App\Models\PlatformUser;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * System Admin agency management (BE-016, docs/SYSTEM_ADMIN_CONTRACT.md
- * D3/D4/D6): creation with first Owner, counters, lock/unlock.
+ * Platform Console agency management (BE-022, DEC-040;
+ * docs/PLATFORM_CONTRACT.md): creation with first Owner, counters,
+ * lock/unlock.
  */
-class SuperAdminAgencyTest extends TestCase
+class PlatformAgencyTest extends TestCase
 {
     use RefreshDatabase;
 
-    private SuperAdmin $admin;
+    private PlatformUser $admin;
 
     private string $token;
 
@@ -29,15 +30,15 @@ class SuperAdminAgencyTest extends TestCase
         parent::setUp();
         $this->seed(RoleSeeder::class);
 
-        $this->admin = SuperAdmin::create([
+        $this->admin = PlatformUser::create([
             'name' => 'Root Admin',
             'email' => 'root@system.test',
             'password' => 'password',
         ]);
-        $this->token = $this->admin->createToken('super-admin', ['super_admin'])->plainTextToken;
+        $this->token = $this->admin->createToken('platform', ['platform'])->plainTextToken;
     }
 
-    private function asSuperAdmin(): static
+    private function asPlatformUser(): static
     {
         return $this->withFreshToken($this->token);
     }
@@ -59,8 +60,8 @@ class SuperAdminAgencyTest extends TestCase
 
     public function test_create_agency_with_first_owner_and_owner_can_log_in_as_owner(): void
     {
-        $response = $this->asSuperAdmin()
-            ->postJson('/api/v1/super-admin/agencies', $this->agencyPayload())
+        $response = $this->asPlatformUser()
+            ->postJson('/api/v1/platform/agencies', $this->agencyPayload())
             ->assertCreated()
             ->assertJsonPath('data.name', 'Acme Agency')
             ->assertJsonPath('data.slug', 'acme-agency')
@@ -87,8 +88,8 @@ class SuperAdminAgencyTest extends TestCase
     {
         Agency::factory()->create(['slug' => 'acme-agency']);
 
-        $this->asSuperAdmin()
-            ->postJson('/api/v1/super-admin/agencies', $this->agencyPayload())
+        $this->asPlatformUser()
+            ->postJson('/api/v1/platform/agencies', $this->agencyPayload())
             ->assertUnprocessable()
             ->assertJsonPath('error.code', 'VALIDATION_FAILED')
             ->assertJsonStructure(['error' => ['details' => ['slug']]]);
@@ -102,8 +103,8 @@ class SuperAdminAgencyTest extends TestCase
         // An existing identity already owns this email globally.
         $this->makeMembershipUser([], null, ['email' => 'owner@acme.test']);
 
-        $this->asSuperAdmin()
-            ->postJson('/api/v1/super-admin/agencies', $this->agencyPayload())
+        $this->asPlatformUser()
+            ->postJson('/api/v1/platform/agencies', $this->agencyPayload())
             ->assertUnprocessable()
             ->assertJsonPath('error.code', 'VALIDATION_FAILED')
             ->assertJsonStructure(['error' => ['details' => ['owner.email']]]);
@@ -132,13 +133,13 @@ class SuperAdminAgencyTest extends TestCase
         $other = $this->makeMembershipUser([Role::OWNER]);
         Client::factory()->count(5)->create(['agency_id' => $other->agency_id]);
 
-        $this->asSuperAdmin()
-            ->getJson('/api/v1/super-admin/agencies?per_page=100')
+        $this->asPlatformUser()
+            ->getJson('/api/v1/platform/agencies?per_page=100')
             ->assertOk()
             ->assertJsonPath('meta.total', 2);
 
-        $this->asSuperAdmin()
-            ->getJson("/api/v1/super-admin/agencies/{$agencyId}")
+        $this->asPlatformUser()
+            ->getJson("/api/v1/platform/agencies/{$agencyId}")
             ->assertOk()
             ->assertJsonPath('data.counters.staff_members', 2)
             ->assertJsonPath('data.counters.clients', 2)
@@ -166,8 +167,8 @@ class SuperAdminAgencyTest extends TestCase
             'password' => 'password',
         ])->assertOk();
 
-        $this->asSuperAdmin()
-            ->postJson("/api/v1/super-admin/agencies/{$agencyId}/lock")
+        $this->asPlatformUser()
+            ->postJson("/api/v1/platform/agencies/{$agencyId}/lock")
             ->assertOk()
             ->assertJsonPath('data.is_locked', true)
             ->assertJsonPath('data.locked_by', $this->admin->id)
@@ -194,8 +195,8 @@ class SuperAdminAgencyTest extends TestCase
 
         // Unlock clears the lock metadata; login works again (the old
         // token stays dead — users sign in again, D3).
-        $this->asSuperAdmin()
-            ->postJson("/api/v1/super-admin/agencies/{$agencyId}/unlock")
+        $this->asPlatformUser()
+            ->postJson("/api/v1/platform/agencies/{$agencyId}/unlock")
             ->assertOk()
             ->assertJsonPath('data.is_locked', false)
             ->assertJsonPath('data.locked_by', null)
@@ -213,17 +214,17 @@ class SuperAdminAgencyTest extends TestCase
 
     public function test_unknown_agency_is_404_on_show_lock_and_unlock(): void
     {
-        $this->asSuperAdmin()
-            ->getJson('/api/v1/super-admin/agencies/999999')
+        $this->asPlatformUser()
+            ->getJson('/api/v1/platform/agencies/999999')
             ->assertNotFound()
             ->assertJsonPath('error.code', 'NOT_FOUND');
 
-        $this->asSuperAdmin()
-            ->postJson('/api/v1/super-admin/agencies/999999/lock')
+        $this->asPlatformUser()
+            ->postJson('/api/v1/platform/agencies/999999/lock')
             ->assertNotFound();
 
-        $this->asSuperAdmin()
-            ->postJson('/api/v1/super-admin/agencies/999999/unlock')
+        $this->asPlatformUser()
+            ->postJson('/api/v1/platform/agencies/999999/unlock')
             ->assertNotFound();
     }
 }

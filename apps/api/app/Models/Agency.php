@@ -13,7 +13,7 @@ class Agency extends Model
 
     protected $fillable = [
         'name', 'slug', 'base_currency', 'timezone', 'is_locked',
-        // Lock metadata (BE-016, DEC-033 D3): which Super Admin locked
+        // Lock metadata (BE-016, DEC-033 D3): which platform account locked
         // the agency and when; both NULL while the agency is unlocked.
         'locked_by', 'locked_at',
         // Static payment details shown on invoices/PDFs (BE-008).

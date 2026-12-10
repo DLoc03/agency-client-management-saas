@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\SuperAdmin;
+use App\Models\PlatformUser;
 use App\Models\User;
 
 return [
@@ -47,19 +47,20 @@ return [
         // Sanctum's service provider registers this guard with a null
         // provider; pinning it to `users` makes the provider check in
         // Sanctum's Guard reject tokens whose tokenable is not a User
-        // (e.g. a Super Admin token) with 401 on every business route
-        // (BE-016, DEC-033 D1). User tokens are unaffected.
+        // (e.g. a platform token) with 401 on every business route
+        // (BE-016, DEC-033 D1; renamed by BE-022, DEC-040). User tokens
+        // are unaffected.
         'sanctum' => [
             'driver' => 'sanctum',
             'provider' => 'users',
         ],
 
-        // System Admin surface (BE-016, DEC-033 D1): a dedicated
-        // Sanctum guard over the super_admins provider, so internal /
-        // Portal tokens (tokenable User) are rejected with 401 here.
-        'super_admin' => [
+        // Platform Console realm (BE-022, DEC-040): a dedicated Sanctum
+        // guard over the platform_users provider, so internal / Portal
+        // tokens (tokenable User) are rejected with 401 here.
+        'platform' => [
             'driver' => 'sanctum',
-            'provider' => 'super_admins',
+            'provider' => 'platform_users',
         ],
     ],
 
@@ -86,12 +87,13 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
-        // System accounts (BE-003 / BE-016): Super Admins live in
-        // their own table, separate from identities — they hold no
-        // membership and never enter a tenant context.
-        'super_admins' => [
+        // Platform accounts (BE-022, DEC-040): they live in their own
+        // table, separate from identities — they hold no membership and
+        // never enter a tenant context. RBAC inside the realm is by
+        // role (config/platform_rbac.php).
+        'platform_users' => [
             'driver' => 'eloquent',
-            'model' => SuperAdmin::class,
+            'model' => PlatformUser::class,
         ],
 
         // 'users' => [
