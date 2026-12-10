@@ -2,7 +2,7 @@
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
 ## FIX-067 — Favicon riêng theo bề mặt
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-067-surface-favicons · PR: —
 - Blocked by: —
 - Nguồn: Quy tắc FIX-067 đã chốt từ trước — mỗi bề mặt một màu favicon riêng. Bộ màu vốn là đề xuất của Muse chờ duyệt; PO chốt ngày 2026-12-09 theo đúng đề xuất: staff Workspace = violet `#7B61FF`, Portal = emerald `#0E7C66` (màu brand mặc định của Portal), Super Admin = đỏ sẫm. Task vốn thuộc nhóm việc giao cho phiên OpenCode FE; PO quyết định ngày 2026-12-09 chuyển sang Muse làm trực tiếp (cùng ngoại lệ như FE-036/FE-037/FIX-058/059/065) vì OpenCode ở máy công ty liên tục hết quota ("Free usage exceeded", ở nhà thì bình thường).
@@ -11,7 +11,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI giữ nguyên 1244 = 1244; kiểm chứng thật bằng bản build — curl HTML trang login staff / trang Portal / trang login Super Admin cho thấy thẻ `link rel="icon"` trỏ đúng file của từng bề mặt và cả ba file icon trả 200; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## FIX-065 — Placeholder song ngữ cho mọi ô nhập
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-065-bilingual-placeholders · PR: —
 - Blocked by: —
 - Nguồn: Quy tắc FIX-065 đã chốt từ trước — mọi ô input phải có placeholder song ngữ qua i18n (vi + en), dạng gợi ý/ví dụ ngắn theo đúng trường dữ liệu, ngoại trừ ô giá trị bảo mật. Task vốn thuộc nhóm việc giao cho phiên OpenCode FE; PO quyết định ngày 2026-12-09 chuyển sang Muse làm trực tiếp (cùng ngoại lệ như FE-036/FE-037) vì OpenCode ở máy công ty liên tục hết quota ("Free usage exceeded", ở nhà thì bình thường).
@@ -20,7 +20,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI bằng nhau tuyệt đối; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## FE-037 — Tiết chế màu nút bấm toàn Workspace
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fe/FE-037-button-color-restraint · PR: —
 - Blocked by: —
 - Nguồn: PO yêu cầu ngày 2026-12-08 sau khi nghiệm thu FE-036 đạt: "các button hạn chế để không màu" — giảm màu ở nút bấm, giữ tổng thể trung tính. Task vốn giao phiên OpenCode FE; PO quyết định ngày 2026-12-09 chuyển sang Muse làm trực tiếp (cùng ngoại lệ như FE-036) vì OpenCode ở máy công ty liên tục hết quota ("Free usage exceeded", ở nhà thì bình thường).
@@ -29,7 +29,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI giữ 1191 = 1191; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## FE-038 — Làm lại giao diện Client Portal (white-label theo agency, 4 phần)
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: fe/FE-038-portal-redesign · PR: —
 - Blocked by: —
 - Nguồn: Brief của PO ngày 2026-12-09 kèm hai mockup đã duyệt (trang Tổng quan + Chi tiết dự án). Portal là bề mặt cho KHÁCH của agency: white-label theo agency đang xem, chỉ để XEM và DUYỆT — không phải nơi làm việc như Workspace. Ngoài phạm vi tuyệt đối: nhắn tin/trao đổi (kể cả tab Discussion — ẩn trên Portal, không xoá logic backend), form gửi yêu cầu (ticket), đặt lịch họp.
@@ -42,7 +42,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Nghiệm thu: PO duyệt ĐẠT toàn bộ đợt FE-038 (Phần 1–4) ngày 2026-12-09 — chờ merge PR của branch. PO cũng ghi nhận mong muốn bổ sung icon cho các thẻ báo cáo/số liệu ở bản cập nhật sau (xem FE-039).
 
 ## BE-021 — Dữ liệu Portal cho FE-038 Phần 4 (thương hiệu agency, người phụ trách, hạn hoá đơn + currency, % milestone do PM đặt)
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: fe/FE-038-portal-redesign (chung nhánh với FE-038) · PR: —
 - Blocked by: —
 - Nguồn: Đề xuất dữ liệu Phần 4 của FE-038 được PO duyệt ngày 2026-12-09 (DEC-039): mục 1, 2, 4 duyệt triển khai; mục 5 chọn phương án % do PM đặt tay thay vì trọng số milestone; mục 3 duyệt về hướng nhưng làm sau; mục 6, 7 hoãn; mục 8 ngoài đợt.
@@ -53,7 +53,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 ## FE-039 — Bổ sung icon cho các thẻ báo cáo / số liệu
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fe/FE-039-portal-card-icons · PR: —
 - Blocked by: —
 - Nguồn: PO yêu cầu ngày 2026-12-09 khi nghiệm thu FE-038: "Ở các thẻ báo cáo hay số liệu nếu có thể thêm icon cho sinh động thì càng tốt, thêm vào cập nhật sau" — việc trang trí, làm ở bản cập nhật sau, không chặn merge FE-038.
@@ -64,7 +64,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 ## FE-036 — Trau chuốt giao diện Workspace theo ngôn ngữ thiết kế Mẫu B (DEC-038)
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: feat/FE-036-workspace-visual-refresh · PR: —
 - Blocked by: —
 - Nguồn: Nhận xét của đồng nghiệp cấp trên sau demo (UI giống "bài tập lớn", chưa đủ chuyên nghiệp cho hồ sơ/Live Demo); PO chốt trau chuốt ngay sau MVP và chốt Mẫu B "Sáng hiện đại" ngày 2026-12-07 (DEC-038). Audit: tài liệu audit giao diện Workspace trong thư mục goal. PO giao trực tiếp cho Muse làm tiên phong (ngoại lệ phân vai FE) vì các phiên FE trước hay làm lệch yêu cầu giao diện; OpenCode giữ vai QA review, PO nghiệm thu bằng mắt + merge.
@@ -79,7 +79,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 ---
 ## FIX-083 — Tem phiên bản build web + script nghiệm thu một lệnh (chống phục vụ bản cũ)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-083-build-stamp · PR: —
 - Blocked by: —
 - Nguồn: PO yêu cầu khắc phục triệt để (2026-12-08) sau hai ca nghiệm thu tốn thời gian vì không phân định được bản web đang chạy là bản nào: clone Windows thiếu file `.env` ở thư mục gốc nên web rơi về dev; và image web không được build lại sau pull nên container cứ phục vụ bản cũ qua nhiều lần "build lại".
@@ -444,7 +444,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 - Acceptance Criteria: tsc/build/Vitest PASS; parity en==vi; đổi mật khẩu xong phiên hiện tại còn nguyên, thiết bị khác bị đăng xuất; Nguyen nghiệm thu bằng mắt.
 - Handoff: Muse rà soát diff; Nguyen nghiệm thu + merge; KHÔNG tự review.
 ## FIX-058 — Thông báo "đã lưu" tại điểm thao tác cho mọi thao tác lưu (toàn hệ thống)
-- Assignee: Muse (PO chuyển từ phiên OpenCode sang Muse ngày 2026-12-09 vì quota OpenCode ở máy công ty — cùng ngoại lệ FE-036/FE-037) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO chuyển từ phiên OpenCode sang Muse ngày 2026-12-09 vì quota OpenCode ở máy công ty — cùng ngoại lệ FE-036/FE-037) · Level: L2 · Status: DONE
 - Branch: fix/FIX-058-saved-confirmation
 - Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — lưu cấu hình ở trang Settings xong không có bất kỳ phản hồi nào, người dùng không biết đã lưu được chưa, phải reload để kiểm chứng, rất phiền. PO từng nêu nhu cầu Toast cho thao tác Save Changes; khi chốt lại, PO để Muse chọn cách tích hợp và nhấn mạnh ÁP DỤNG TOÀN HỆ THỐNG.
 - Cách làm đã chốt (Muse chọn theo uỷ quyền của PO, 2026-11-30): KHÔNG xây hệ thống Toast toàn cục (hệ thống hiện chưa có Toast nào — grep apps/web/src = 0); thay vào đó hiện dòng xác nhận "đã lưu" NGAY DƯỚI nút Save tại điểm thao tác (kèm icon check, tự mờ sau vài giây) — đúng tinh thần DEC-025 phản hồi tại điểm tương tác, rẻ và không cần hạ tầng mới. Lỗi vẫn hiện tại điểm tương tác như hiện nay, không đổi.
@@ -456,7 +456,7 @@ QA đã thực hiện và PASS — trạng thái cập nhật tại đóng gói 
 ---
 
 ## FIX-059 — Hộp thoại xác nhận trước khi Đăng xuất
-- Assignee: Muse (PO chuyển việc từ phiên OpenCode sang Muse ngày 2026-12-09 vì quota OpenCode ở máy công ty — cùng ngoại lệ FE-036/FE-037) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse (PO chuyển việc từ phiên OpenCode sang Muse ngày 2026-12-09 vì quota OpenCode ở máy công ty — cùng ngoại lệ FE-036/FE-037) · Level: L1 · Status: DONE
 - Branch: fix/FIX-059-logout-confirm-dialog
 - Nguồn: feedback PO khi nghiệm thu cuối Lát 1 (2026-11-30) — mục Cài đặt workspace nằm ngay cạnh nút Đăng xuất trong menu người dùng ở Sidebar, rất dễ bấm nhầm mà không có rào chắn nào; hiện logout() được gọi thẳng, không xác nhận. Phạm vi mở rộng theo brief PO 2026-12-09: cả staff + Super Admin qua ConfirmDialog, kèm nâng cấp icon lớn cho ConfirmDialog.
 - Progress: Đã triển khai, chờ gate + PO nghiệm thu. (1) Staff: nút Đăng xuất ở menu người dùng (Sidebar) mở ConfirmDialog trước khi logout — đúng mẫu Portal đã có (PortalHeader: confirm với title/confirmLabel/intent "revoke", key riêng theo bề mặt: Shell.userMenu.signOutConfirmTitle/signOutConfirmMessage mới, en+vi). (2) Super Admin: rà soát cho thấy SA CHƯA có nút đăng xuất nào trong UI (logout chỉ chạy nội bộ khi phiên chết — FIX-069) nên đã thêm nút Đăng xuất ở header SA (component SuperAdminSignOutButton, chỉ hiện khi có phiên) đi qua cùng ConfirmDialog, key SuperAdmin.account.signOut/signOutConfirmTitle/signOutConfirmMessage mới. (3) ConfirmDialog nâng cấp: icon lớn (h-6 w-6) trong vòng tròn tint mềm (h-12 w-12) trên tiêu đề, khớp intent — delete → icon alert-triangle, vòng bg-red-100/text-red-600; revoke → icon shield-alert, vòng tint thương hiệu bg-primary/10/text-primary; caller truyền icon riêng được (cả 3 điểm đăng xuất truyền "log-out"). Icon.tsx thêm "alert-triangle" (path Lucide triangle-alert, cùng phong cách stroke). Không đổi logic đăng xuất/API, không đổi màu nút bấm. i18n +5 key mỗi ngôn ngữ (parity 1191 → 1196). Logout hệ quả sau chuyển quyền sở hữu (team/members/[id]) KHÔNG thêm xác nhận — bản thân thao tác chuyển quyền đã qua ConfirmDialog, logout là hệ quả bắt buộc do token bị thu hồi.
