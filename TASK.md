@@ -1,6 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-084 — Script nghiệm thu web trên Windows PowerShell 5.1 + lệnh chạy trong tài liệu local
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-084-web-prod-ps1-encoding · PR: —
+- Blocked by: —
+- Nguồn: PO báo ngày 2026-12-10 khi chạy `scripts/web-prod.ps1` trên Windows: PowerShell báo ParserError thiếu Catch/Finally và thiếu dấu đóng ngoặc, dù cấu trúc try/catch trong repo cân bằng. Kiểm chứng byte cho thấy file là UTF-8 không BOM và chứa ký tự tiếng Việt cùng dấu gạch dài; Windows PowerShell 5.1 đọc file `.ps1` không BOM theo ANSI/Windows-1252 nên nội dung đa byte bị phá và làm hỏng bước parse.
+- Phạm vi: chuyển toàn bộ comment và ký tự ngoài ASCII trong `scripts/web-prod.ps1` sang ASCII thuần, giữ nguyên logic lệnh; file sau sửa không BOM và dùng LF. Bổ sung vào `docs/LOCAL_RUN_GUIDE.md` chuỗi lệnh lấy code, khởi động stack, kiểm tra container, chạy script nghiệm thu và tạo tài khoản Platform Console theo hệ điều hành Windows (PowerShell) / Ubuntu-Linux (bash), gồm cổng mặc định, ghi chú override cổng và đối chiếu `/build-info.json`. Không đổi logic Docker, API, giao diện hay dữ liệu.
+- Acceptance Criteria: `scripts/web-prod.ps1` đạt 100% ASCII, không BOM, LF; PO pull branch và chạy script thành công trên Windows PowerShell 5.1; guide có đủ lệnh theo hai hệ điều hành và không nhắc địa điểm sử dụng máy; byte-check đạt chuẩn.
+
 ## BE-022 — SA-0 backend: nền Platform Console (đổi tên realm + role/quyền/`is_active`) theo DEC-040
 - Assignee: Muse · Level: L3 · Status: IN_PROGRESS
 - Branch: feat/BE-022-platform-console-foundation · PR: —
