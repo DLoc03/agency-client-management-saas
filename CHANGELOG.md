@@ -5,6 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 Only OpenCode may package an `[Unreleased]` section into a release and bump `VERSION.md` (see `docs/CONVENTIONS.md`).
 
 ## [Unreleased]
+- BE-023 (SA-1 backend, DEC-040 D5): new `GET /v1/platform/overview` behind the `platform` guard and the `platform.overview.view` permission (all three roles) returns the system dashboard snapshot — `metrics` (total agencies, locked agencies, total identities, active staff memberships, active client memberships, total projects, total invoices, agencies created in the last 30 days; no system-wide revenue) plus `recent_agencies` and `locked_agencies` short lists (5 each, most recent first) reusing `PlatformAgencyResource` with its four counters. Membership counting is unified across the console per DEC-040: the per-agency `staff_members` counter now counts active staff memberships only, matching the overview metrics. Soft-deleted rows are excluded everywhere; cross-surface token isolation (401) is unchanged. Contract recorded in `docs/PLATFORM_CONTRACT.md`. (branch feat/BE-023-platform-overview)
 - FE-040: Renamed the Super Admin surface to Platform Console at `/platform` (routes, BFF, cookie, i18n namespace) and added a Workspace-style role-aware sidebar shell with permission-gated navigation and actions (DEC-040).
 
 ### Changed
