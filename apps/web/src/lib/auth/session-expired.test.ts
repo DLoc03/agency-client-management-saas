@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+﻿import { describe, expect, it, vi } from "vitest";
 import {
   expireSessionIfUnauthorized,
   notifySessionExpired,
@@ -11,7 +11,7 @@ describe("shouldExpireSession (FIX-069)", () => {
     expect(shouldExpireSession("staff", 401, "/api/clients")).toBe(true);
     expect(shouldExpireSession("staff", 401, "/api/projects/3/tasks")).toBe(true);
     expect(shouldExpireSession("portal", 401, "/api/portal/invoices")).toBe(true);
-    expect(shouldExpireSession("super-admin", 401, "/api/super-admin/agencies")).toBe(true);
+    expect(shouldExpireSession("platform", 401, "/api/platform/agencies")).toBe(true);
   });
 
   it("never expires on non-401 statuses", () => {
@@ -19,21 +19,21 @@ describe("shouldExpireSession (FIX-069)", () => {
     expect(shouldExpireSession("staff", 422, "/api/clients")).toBe(false);
     expect(shouldExpireSession("staff", 500, "/api/clients")).toBe(false);
     expect(shouldExpireSession("portal", 403, "/api/portal/invoices")).toBe(false);
-    expect(shouldExpireSession("super-admin", 404, "/api/super-admin/agencies")).toBe(false);
+    expect(shouldExpireSession("platform", 404, "/api/platform/agencies")).toBe(false);
   });
 
   it("keeps the surfaces strictly isolated", () => {
     expect(shouldExpireSession("staff", 401, "/api/portal/invoices")).toBe(false);
-    expect(shouldExpireSession("staff", 401, "/api/super-admin/agencies")).toBe(false);
+    expect(shouldExpireSession("staff", 401, "/api/platform/agencies")).toBe(false);
     expect(shouldExpireSession("portal", 401, "/api/clients")).toBe(false);
-    expect(shouldExpireSession("super-admin", 401, "/api/clients")).toBe(false);
+    expect(shouldExpireSession("platform", 401, "/api/clients")).toBe(false);
   });
 
   it("excludes auth-flow paths whose 401 is not a dead session", () => {
     // Bad credentials on the login forms.
     expect(shouldExpireSession("staff", 401, "/api/auth/login")).toBe(false);
     expect(shouldExpireSession("portal", 401, "/api/portal/auth/login")).toBe(false);
-    expect(shouldExpireSession("super-admin", 401, "/api/super-admin/auth/login")).toBe(false);
+    expect(shouldExpireSession("platform", 401, "/api/platform/auth/login")).toBe(false);
     // Selection token expiry is not a session expiry.
     expect(shouldExpireSession("staff", 401, "/api/auth/select-agency")).toBe(false);
     // Invitation-token 401s (FIX-024) must not nuke a real session.
@@ -50,7 +50,7 @@ describe("shouldExpireSession (FIX-069)", () => {
     expect(shouldExpireSession("staff", 401, "/api/auth/profile")).toBe(true);
     expect(shouldExpireSession("staff", 401, "/api/auth/change-password")).toBe(true);
     expect(shouldExpireSession("portal", 401, "/api/portal/auth/profile")).toBe(true);
-    expect(shouldExpireSession("super-admin", 401, "/api/super-admin/auth/change-password")).toBe(true);
+    expect(shouldExpireSession("platform", 401, "/api/platform/auth/change-password")).toBe(true);
   });
 });
 
@@ -80,12 +80,12 @@ describe("session-expired bus (FIX-069)", () => {
 
   it("expireSessionIfUnauthorized fires only when the decision is positive", () => {
     const handler = vi.fn();
-    const off = subscribeSessionExpired("super-admin", handler);
+    const off = subscribeSessionExpired("platform", handler);
 
-    expireSessionIfUnauthorized("super-admin", 403, "/api/super-admin/agencies");
+    expireSessionIfUnauthorized("platform", 403, "/api/platform/agencies");
     expect(handler).not.toHaveBeenCalled();
 
-    expireSessionIfUnauthorized("super-admin", 401, "/api/super-admin/agencies");
+    expireSessionIfUnauthorized("platform", 401, "/api/platform/agencies");
     expect(handler).toHaveBeenCalledTimes(1);
 
     off();

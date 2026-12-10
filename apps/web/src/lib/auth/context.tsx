@@ -75,7 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // surface makes the two providers fight over the URL locale (every
     // locale change remounts the tree and re-runs both bootstraps,
     // flipping the language back and forth forever).
-    if (pathname.startsWith("/portal") || pathname.startsWith("/super-admin")) return;
+    if (pathname.startsWith("/portal") || pathname.startsWith("/platform")) return;
     // FIX-063: never fire the locale replace from an auth page. login()
     // and selectAgency() call this BEFORE the form navigates, so the
     // replace still targets /login (or /select-agency) itself and races
@@ -234,7 +234,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // exempt: the login form must stay put).
       if (
         !here.startsWith("/portal") &&
-        !here.startsWith("/super-admin") &&
+        !here.startsWith("/platform") &&
         !isStaffAuthPath(here)
       ) {
         router.replace("/login");

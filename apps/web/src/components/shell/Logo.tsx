@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Brewbase logo mark (FE-012): a geometric "B" (stem + two bowls) on a
  * rounded tile. Variants follow each surface's color scheme:
  * violet = main brand, emerald = Client Portal, dark/light = mono.
@@ -10,6 +10,7 @@ const B_PATH =
 const VARIANTS = {
   violet: { from: "#8B74FF", to: "#6D4FE0", stroke: "#FFFFFF", ring: undefined as string | undefined },
   emerald: { from: "#10B981", to: "#047857", stroke: "#FFFFFF", ring: undefined as string | undefined },
+  red: { from: "#B91C1C", to: "#7F1D1D", stroke: "#FFFFFF", ring: undefined as string | undefined },
   dark: { from: "#27272A", to: "#18181B", stroke: "#FFFFFF", ring: undefined as string | undefined },
   light: { from: "#FFFFFF", to: "#F4F4F5", stroke: "#18181B", ring: "#E4E4E7" as string | undefined },
 };
@@ -49,3 +50,4 @@ export function Logo({
     </svg>
   );
 }
+

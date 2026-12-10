@@ -1383,151 +1383,6 @@
       "title": "Chưa có dữ liệu"
     }
   },
-  "SuperAdmin": {
-    "login": {
-      "title": "Đăng nhập System Admin",
-      "heading": "Đăng nhập System Admin",
-      "subtitle": "Nhập thông tin đăng nhập Super Admin.",
-      "emailLabel": "Email",
-      "emailPlaceholder": "admin@system",
-      "passwordLabel": "Mật khẩu",
-      "passwordPlaceholder": "••••••••",
-      "submit": "Đăng nhập",
-      "submitting": "Đang đăng nhập…",
-      "errors": {
-        "emailRequired": "Email là bắt buộc.",
-        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
-        "passwordRequired": "Mật khẩu là bắt buộc.",
-        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
-        "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
-        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
-      }
-    },
-    "account": {
-      "title": "Tài khoản",
-      "subtitle": "Quản lý tài khoản super admin và mật khẩu của bạn.",
-      "signOut": "Đăng xuất",
-      "signOutConfirmTitle": "Đăng xuất?",
-      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi System Admin?",
-      "emailLabel": "Email",
-      "nameLabel": "Tên",
-      "changePasswordTitle": "Đổi mật khẩu",
-      "passwordNote": "Sau khi đổi mật khẩu, các phiên super admin khác sẽ bị đăng xuất. Phiên hiện tại vẫn giữ nguyên.",
-      "currentPasswordLabel": "Mật khẩu hiện tại",
-      "newPasswordLabel": "Mật khẩu mới",
-      "passwordPlaceholder": "Nhập mật khẩu",
-      "changePassword": "Đổi mật khẩu",
-      "changingPassword": "Đang đổi…",
-      "passwordChanged": "Mật khẩu đã được đổi.",
-      "currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại.",
-      "newPasswordRequired": "Vui lòng nhập mật khẩu mới.",
-      "newPasswordMinLength": "Mật khẩu mới phải có ít nhất 8 ký tự.",
-      "errors": {
-        "CURRENT_PASSWORD_MISMATCH": "Mật khẩu hiện tại không đúng.",
-        "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
-        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
-      }
-    },
-    "agencies": {
-      "title": "Agency",
-      "subtitle": "Quản lý tất cả agency trên hệ thống.",
-      "actions": {
-        "create": "Agency mới"
-      },
-      "fields": {
-        "name": "Tên",
-        "slug": "Slug",
-        "status": "Trạng thái",
-        "counters": "Số đếm",
-        "createdAt": "Ngày tạo"
-      },
-      "statuses": {
-        "active": "Hoạt động",
-        "locked": "Đã khoá"
-      },
-      "countersInline": "{staff} nhân sự · {clients} khách hàng · {projects} dự án · {invoices} hoá đơn",
-      "empty": {
-        "title": "Chưa có agency",
-        "description": "Tạo agency đầu tiên để bắt đầu."
-      },
-      "errors": {
-        "loadFailed": "Không tải được danh sách agency. Vui lòng thử lại."
-      }
-    },
-    "agency": {
-      "back": "Quay lại danh sách agency",
-      "loading": "Đang tải…",
-      "statuses": {
-        "active": "Hoạt động",
-        "locked": "Đã khoá"
-      },
-      "fields": {
-        "baseCurrency": "Tiền tệ cơ sở",
-        "timezone": "Múi giờ",
-        "createdAt": "Ngày tạo",
-        "lockedBy": "Khoá bởi",
-        "lockedAt": "Thời điểm khoá"
-      },
-      "countersTitle": "Số đếm",
-      "counters": {
-        "staff": "Nhân sự",
-        "clients": "Khách hàng",
-        "projects": "Dự án",
-        "invoices": "Hoá đơn"
-      },
-      "actions": {
-        "lock": "Khoá agency",
-        "unlock": "Mở khoá agency"
-      },
-      "acting": "Đang xử lý…",
-      "confirmLock": "Khoá agency này sẽ chặn ngay lập tức mọi người trong agency đăng nhập. Họ cần đăng nhập lại sau khi mở khoá.",
-      "confirmUnlock": "Mở khoá agency này để các thành viên có thể đăng nhập lại?",
-      "confirmLockTitle": "Khoá agency này?",
-      "confirmUnlockTitle": "Mở khoá agency này?",
-      "errors": {
-        "loadFailed": "Không tải được agency. Vui lòng thử lại.",
-        "actionFailed": "Thao tác thất bại. Vui lòng thử lại."
-      }
-    },
-    "agencyNew": {
-      "title": "Agency mới",
-      "subtitle": "Tạo agency và Owner đầu tiên.",
-      "fields": {
-        "name": "Tên",
-        "slug": "Slug",
-        "baseCurrency": "Tiền tệ cơ sở",
-        "timezone": "Múi giờ",
-        "ownerName": "Tên Owner",
-        "ownerEmail": "Email Owner",
-        "ownerPassword": "Mật khẩu Owner"
-      },
-      "placeholders": {
-        "name": "Công ty Acme",
-        "slug": "acme-agency",
-        "ownerName": "Nguyễn Văn An",
-        "ownerEmail": "owner@acme.com"
-      },
-      "ownerTitle": "Owner đầu tiên",
-      "actions": {
-        "create": "Tạo agency",
-        "creating": "Đang tạo…",
-        "cancel": "Huỷ"
-      },
-      "errors": {
-        "nameRequired": "Tên là bắt buộc.",
-        "slugRequired": "Slug là bắt buộc.",
-        "slugInvalid": "Slug phải ở dạng kebab-case.",
-        "currencyInvalid": "Tiền tệ phải là mã 3 chữ cái.",
-        "timezoneRequired": "Múi giờ là bắt buộc.",
-        "ownerNameRequired": "Tên Owner là bắt buộc.",
-        "emailRequired": "Email là bắt buộc.",
-        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
-        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
-        "validationFailed": "Vui lòng kiểm tra các trường được đánh dấu.",
-        "createFailed": "Không tạo được agency. Vui lòng thử lại."
-      }
-    }
-  },
   "Settings": {
     "title": "Cài đặt workspace",
     "subtitle": "Quản lý thông tin workspace.",
@@ -1635,6 +1490,173 @@
       "newPasswordMin": "Mật khẩu phải có ít nhất 8 ký tự.",
       "currentMismatch": "Mật khẩu hiện tại không đúng.",
       "passwordChangeFailed": "Không thể đổi mật khẩu. Vui lòng thử lại."
+    }
+  },
+  "Platform": {
+    "login": {
+      "title": "??ng nh?p Qu?n tr? n?n t?ng",
+      "heading": "??ng nh?p Qu?n tr? n?n t?ng",
+      "subtitle": "Nh?p th?ng tin t?i kho?n n?n t?ng c?a b?n.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "admin@system",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập…",
+      "errors": {
+        "emailRequired": "Email là bắt buộc.",
+        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+        "passwordRequired": "Mật khẩu là bắt buộc.",
+        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau.",
+        "ACCOUNT_DISABLED": "T?i kho?n n?y ?? b? v? hi?u h?a. Vui l?ng li?n h? Qu?n tr? c?p cao."
+      }
+    },
+    "account": {
+      "title": "Tài khoản",
+      "subtitle": "Qu?n l? t?i kho?n n?n t?ng v? m?t kh?u c?a b?n.",
+      "signOut": "Đăng xuất",
+      "signOutConfirmTitle": "Đăng xuất?",
+      "signOutConfirmMessage": "B?n c? ch?c mu?n ??ng xu?t kh?i Qu?n tr? n?n t?ng?",
+      "emailLabel": "Email",
+      "nameLabel": "Tên",
+      "changePasswordTitle": "Đổi mật khẩu",
+      "passwordNote": "Sau khi ??i m?t kh?u, c?c phi?n n?n t?ng kh?c s? b? ??ng xu?t. Phi?n hi?n t?i v?n gi? nguy?n.",
+      "currentPasswordLabel": "Mật khẩu hiện tại",
+      "newPasswordLabel": "Mật khẩu mới",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "changePassword": "Đổi mật khẩu",
+      "changingPassword": "Đang đổi…",
+      "passwordChanged": "Mật khẩu đã được đổi.",
+      "currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại.",
+      "newPasswordRequired": "Vui lòng nhập mật khẩu mới.",
+      "newPasswordMinLength": "Mật khẩu mới phải có ít nhất 8 ký tự.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Mật khẩu hiện tại không đúng.",
+        "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
+        "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
+      },
+      "profileTitle": "H? s?",
+      "roleLabel": "Vai tr?"
+    },
+    "agencies": {
+      "title": "Agency",
+      "subtitle": "Xem v? qu?n l? t?t c? agency tr?n h? th?ng.",
+      "actions": {
+        "create": "Agency mới"
+      },
+      "fields": {
+        "name": "Tên",
+        "slug": "Slug",
+        "status": "Trạng thái",
+        "counters": "Số đếm",
+        "createdAt": "Ngày tạo"
+      },
+      "statuses": {
+        "active": "Hoạt động",
+        "locked": "Đã khoá"
+      },
+      "countersInline": "{staff} nhân sự · {clients} khách hàng · {projects} dự án · {invoices} hoá đơn",
+      "empty": {
+        "title": "Chưa có agency",
+        "description": "Tạo agency đầu tiên để bắt đầu."
+      },
+      "errors": {
+        "loadFailed": "Không tải được danh sách agency. Vui lòng thử lại.",
+        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+      }
+    },
+    "agency": {
+      "back": "Quay lại danh sách agency",
+      "loading": "Đang tải…",
+      "statuses": {
+        "active": "Hoạt động",
+        "locked": "Đã khoá"
+      },
+      "fields": {
+        "baseCurrency": "Tiền tệ cơ sở",
+        "timezone": "Múi giờ",
+        "createdAt": "Ngày tạo",
+        "lockedBy": "Khoá bởi",
+        "lockedAt": "Thời điểm khoá"
+      },
+      "countersTitle": "Số đếm",
+      "counters": {
+        "staff": "Nhân sự",
+        "clients": "Khách hàng",
+        "projects": "Dự án",
+        "invoices": "Hoá đơn"
+      },
+      "actions": {
+        "lock": "Khoá agency",
+        "unlock": "Mở khoá agency"
+      },
+      "acting": "Đang xử lý…",
+      "confirmLock": "Kh?a agency n?y s? ch?n ngay l?p t?c m?i ng??i trong agency ??ng nh?p. H? c?n ??ng nh?p l?i sau khi m? kh?a.",
+      "confirmUnlock": "Mở khoá agency này để các thành viên có thể đăng nhập lại?",
+      "confirmLockTitle": "Khoá agency này?",
+      "confirmUnlockTitle": "Mở khoá agency này?",
+      "errors": {
+        "loadFailed": "Không tải được agency. Vui lòng thử lại.",
+        "actionFailed": "Thao tác thất bại. Vui lòng thử lại.",
+        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+      }
+    },
+    "agencyNew": {
+      "title": "Agency mới",
+      "subtitle": "Tạo agency và Owner đầu tiên.",
+      "fields": {
+        "name": "Tên",
+        "slug": "Slug",
+        "baseCurrency": "Tiền tệ cơ sở",
+        "timezone": "Múi giờ",
+        "ownerName": "Tên Owner",
+        "ownerEmail": "Email Owner",
+        "ownerPassword": "Mật khẩu Owner"
+      },
+      "placeholders": {
+        "name": "Công ty Acme",
+        "slug": "acme-agency",
+        "ownerName": "Nguyễn Văn An",
+        "ownerEmail": "owner@acme.com"
+      },
+      "ownerTitle": "Owner đầu tiên",
+      "actions": {
+        "create": "Tạo agency",
+        "creating": "Đang tạo…",
+        "cancel": "Huỷ"
+      },
+      "errors": {
+        "nameRequired": "Tên là bắt buộc.",
+        "slugRequired": "Slug là bắt buộc.",
+        "slugInvalid": "Slug phải ở dạng kebab-case.",
+        "currencyInvalid": "Tiền tệ phải là mã 3 chữ cái.",
+        "timezoneRequired": "Múi giờ là bắt buộc.",
+        "ownerNameRequired": "Tên Owner là bắt buộc.",
+        "emailRequired": "Email là bắt buộc.",
+        "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+        "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
+        "validationFailed": "Vui lòng kiểm tra các trường được đánh dấu.",
+        "createFailed": "Không tạo được agency. Vui lòng thử lại.",
+        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+      },
+      "back": "Quay l?i danh s?ch agency"
+    },
+    "brand": "Qu?n tr? n?n t?ng",
+    "brandSubtitle": "Brewbase",
+    "sidebarLabel": "Thanh ?i?u h??ng qu?n tr? n?n t?ng",
+    "navGroup": "Qu?n l?",
+    "openMenu": "M? menu",
+    "closeMenu": "??ng menu",
+    "nav": {
+      "agencies": "Agency",
+      "account": "T?i kho?n"
+    },
+    "roles": {
+      "super_admin": "Qu?n tr? c?p cao",
+      "platform_admin": "Qu?n tr? n?n t?ng",
+      "customer_service": "Ch?m s?c kh?ch h?ng"
     }
   }
 }
