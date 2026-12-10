@@ -111,7 +111,7 @@ Tài liệu ràng buộc cho mọi công việc Frontend của dự án, theo DE
   - **Padding trong card**: desktop **24px** (`p-6`), mobile **16px** (`p-4`).
   - **Cụm đầu trang chi tiết**: header → nút Back **16px** (`mb-4`); nút Back → khối tiêu đề **12px** (`mb-3`); trong khối tiêu đề (tiêu đề → mô tả → hàng meta) **4–8px** (`gap-1`–`gap-2` / `mt-1` / `mt-2`); nút Back giữ quy ước §15.
   - **Khoảng cách giữa các hàng/dòng trong một card**: **12px** (`gap-3`; dòng phẳng chia `divide-y` giữ `py` đều).
-- **Phạm vi đợt FIX-079:** áp dụng thang v2 trên các trang Portal đã chạm đợt UI 2 — Tổng quan (`portal/page.tsx`), chi tiết dự án Portal (`portal/projects/[projectId]/page.tsx`, gồm cụm header → Back → tiêu đề + hàng thẻ thống kê + skeleton), danh sách + chi tiết hoá đơn Portal (`portal/invoices/page.tsx`, `portal/invoices/[id]/page.tsx`, gồm cụm Back → tiêu đề + skeleton). **Không có nghĩa là đã áp dụng toàn hệ thống**: bề mặt nội bộ + Super Admin và các trang Portal khác vẫn theo đợt riêng; FIX-079 chỉ thang khoảng cách, không phủ hết. Đợt FIX-078 trước đó chỉ là v1, được thay thế bằng v2 này.
+- **Phạm vi đợt FIX-079:** áp dụng thang v2 trên các trang Portal đã chạm đợt UI 2 — Tổng quan (`portal/page.tsx`), chi tiết dự án Portal (`portal/projects/[projectId]/page.tsx`, gồm cụm header → Back → tiêu đề + hàng thẻ thống kê + skeleton), danh sách + chi tiết hoá đơn Portal (`portal/invoices/page.tsx`, `portal/invoices/[id]/page.tsx`, gồm cụm Back → tiêu đề + skeleton). **Không có nghĩa là đã áp dụng toàn hệ thống**: bề mặt nội bộ + Platform Console và các trang Portal khác vẫn theo đợt riêng; FIX-079 chỉ thang khoảng cách, không phủ hết. Đợt FIX-078 trước đó chỉ là v1, được thay thế bằng v2 này.
 - §16 chỉ quy định khoảng cách; **không đổi màu, viền, typography, nội dung**, không đụng `PortalHeader`, không phá các quy ước hiện có, nhất là:
   - §2: trên mobile, nút full-width phải căn giữa nhãn (`text-center`/`justify-center`); tự kiểm ít nhất 3 bề rộng.
   - §9: skeleton là bản sao hình học của nội dung thật (cùng khung/độ cao/vị trí avatar/chip), số skeleton cố định, chỉ hiện sau ~200ms, giữ tối thiểu ~300–400ms, `prefers-reduced-motion`, trang chi tiết cũng có skeleton đúng hình khối; skeleton khớp khoảng cách mới.
@@ -121,7 +121,7 @@ Tài liệu ràng buộc cho mọi công việc Frontend của dự án, theo DE
 
 ## 17. Ngôn ngữ thiết kế Workspace (DEC-038, PO chốt 2026-12-07)
 
-Chuẩn trình bày cho toàn bộ bề mặt Workspace (staff), thay phần trình bày của khung Classic Sidebar tại §1; các quy ước hành vi ở các mục khác (§2–§16) giữ nguyên. Portal và Super Admin không thuộc mục này.
+Chuẩn trình bày cho toàn bộ bề mặt Workspace (staff), thay phần trình bày của khung Classic Sidebar tại §1; các quy ước hành vi ở các mục khác (§2–§16) giữ nguyên. Portal và Platform Console không thuộc mục này.
 
 - **Tông nền sáng, thoáng:** nền app slate-50 `#F8FAFC`; card và panel nền trắng `#FFFFFF`; chữ chính slate-900 `#0F172A`, chữ phụ slate-500 `#64748B`. Màu thương hiệu giữ nguyên: primary `#7B61FF`; chữ/link cần độ tương phản dùng primary-text (hsl 250 84% 60%, xấp xỉ `#6346E8`).
 - **Nguyên tắc không đường viền:** card/section phân tách bằng **nền + bóng đổ mềm + khoảng cách**, không dùng border bao quanh card hay section (mở rộng §3/DEC-022: từ "một cấp viền mỗi khối dữ liệu" hướng tới **0 cấp viền cho card**). Đường kẻ chỉ còn ở nơi chức năng bắt buộc: ô input, và hairline rất nhạt (slate-100/200) chia hàng bên trong bảng/danh sách hoặc tại điểm giao khung khi thật cần. Cấm quay lại kiểu card trắng viền xám + section lồng thêm viền.
@@ -143,6 +143,6 @@ Mỗi bề mặt có favicon riêng, cùng một dấu hiệu logo (ô vuông bo
 
 - **Workspace (staff):** violet `#7B61FF` — `public/favicon-violet.svg`. Đây cũng là favicon mặc định ở layout gốc: các trang auth staff và trang không thuộc bề mặt nào (root redirect, not-found) dùng màu này.
 - **Portal:** emerald `#0E7C66` (màu brand mặc định của Portal) — `public/favicon-emerald.svg`.
-- **Super Admin:** đỏ sẫm `#991B1B` — `public/favicon-red.svg`.
+- **Platform Console (quản trị nền tảng):** đỏ sẫm `#991B1B` — `public/favicon-red.svg`.
 
 Cơ chế: metadata `icons` khai báo theo layout của từng bề mặt (layout con override layout gốc). Đổi màu favicon một bề mặt phải sửa đúng file SVG của bề mặt đó và cập nhật mục này; không dùng chung một file cho hai bề mặt.

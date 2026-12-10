@@ -14,7 +14,7 @@ use App\Models\Membership;
  * that legitimately works outside a tenant must say so:
  *
  *   Tenant::run($agencyId, fn () => ...)   // jobs, console, seeders
- *   Tenant::bypass(fn () => ...)           // Super Admin, login flows,
+ *   Tenant::bypass(fn () => ...)           // Platform Console, login flows,
  *                                          // ResolveTenant itself
  *
  * Every bypass() call site must carry a comment stating the reason

@@ -6,6 +6,9 @@ Only OpenCode may package an `[Unreleased]` section into a release and bump `VER
 
 ## [Unreleased]
 
+### Changed
+- BE-022 (SA-0 backend, DEC-040): the system-admin surface becomes the **Platform Console** realm — guard/provider/ability renamed `super_admin` → `platform`, API prefix `/v1/super-admin` → `/v1/platform` (old URLs answer 404, no redirect), the `super_admins` table is renamed `platform_users` and gains `role` + `is_active` columns (existing accounts become `super_admin`, passwords untouched, one re-login expected). Inside the realm, access is now RBAC by role (`config/platform_rbac.php`, DEC-018 pattern): `super_admin` holds every permission, `platform_admin` operates agencies/users without the destructive permissions, `customer_service` is read-only lookup (ticket module comes in a later round); every non-auth platform route declares its `platform.*` permission (default-deny, test-enforced), and the destructive `platform.agencies.delete` / `platform.accounts.manage` belong to Super Admin only. A deactivated platform account (`is_active = false`) is refused at login with 403 `ACCOUNT_DISABLED` and its live tokens are revoked immediately. Login/`me` payloads now carry `role` + `permissions[]` under `platform_user` so the console shell renders exactly the spaces the account may enter. `platform:create` (with `--role`) replaces `super-admin:create`, which stays as an alias for bootstrap/recovery. Cross-surface isolation is unchanged: platform tokens get 401 on staff/Portal APIs and vice versa. `docs/SYSTEM_ADMIN_CONTRACT.md` is superseded by `docs/PLATFORM_CONTRACT.md`. (branch feat/BE-022-platform-console-foundation)
+
 ## [1.2.0] - 2026-12-09
 
 ### Added

@@ -37,8 +37,8 @@ use App\Http\Controllers\Api\ProjectPortalCommentController;
 use App\Http\Controllers\Api\ProjectTeamController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
-use App\Http\Controllers\Api\SuperAdminAgencyController;
-use App\Http\Controllers\Api\SuperAdminAuthController;
+use App\Http\Controllers\Api\PlatformAgencyController;
+use App\Http\Controllers\Api\PlatformAuthController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
@@ -52,23 +52,30 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', HealthController::class);
 
-// System Admin console (BE-016, docs/SYSTEM_ADMIN_CONTRACT.md) — a
-// dedicated surface behind the `super_admin` guard: Super Admins are
-// system accounts with no membership, so no tenant middleware applies;
-// the guard's provider check rejects internal/Portal tokens with 401.
-Route::prefix('v1/super-admin')->group(function () {
-    Route::post('/auth/login', [SuperAdminAuthController::class, 'login'])->middleware('throttle:5,1');
+// Platform Console (BE-022, DEC-040, docs/PLATFORM_CONTRACT.md) — a
+// dedicated realm behind the `platform` guard: platform accounts hold
+// no membership, so no tenant middleware applies; the guard's provider
+// check rejects internal/Portal tokens with 401. Inside the realm every
+// non-auth route declares its `platform.*` permission (default-deny: a
+// route without a permission declaration does not belong here).
+Route::prefix('v1/platform')->group(function () {
+    Route::post('/auth/login', [PlatformAuthController::class, 'login'])->middleware('throttle:5,1');
 
-    Route::middleware(['auth:super_admin', 'ability:super_admin'])->group(function () {
-        Route::post('/auth/logout', [SuperAdminAuthController::class, 'logout']);
-        Route::get('/auth/me', [SuperAdminAuthController::class, 'me']);
-        Route::post('/auth/change-password', [SuperAdminAuthController::class, 'changePassword']);
+    Route::middleware(['auth:platform', 'ability:platform', 'platform.active'])->group(function () {
+        Route::post('/auth/logout', [PlatformAuthController::class, 'logout']);
+        Route::get('/auth/me', [PlatformAuthController::class, 'me']);
+        Route::post('/auth/change-password', [PlatformAuthController::class, 'changePassword']);
 
-        Route::get('/agencies', [SuperAdminAgencyController::class, 'index']);
-        Route::post('/agencies', [SuperAdminAgencyController::class, 'store']);
-        Route::get('/agencies/{agencyId}', [SuperAdminAgencyController::class, 'show']);
-        Route::post('/agencies/{agencyId}/lock', [SuperAdminAgencyController::class, 'lock']);
-        Route::post('/agencies/{agencyId}/unlock', [SuperAdminAgencyController::class, 'unlock']);
+        Route::get('/agencies', [PlatformAgencyController::class, 'index'])
+            ->middleware('permission:platform.agencies.view');
+        Route::post('/agencies', [PlatformAgencyController::class, 'store'])
+            ->middleware('permission:platform.agencies.create');
+        Route::get('/agencies/{agencyId}', [PlatformAgencyController::class, 'show'])
+            ->middleware('permission:platform.agencies.view');
+        Route::post('/agencies/{agencyId}/lock', [PlatformAgencyController::class, 'lock'])
+            ->middleware('permission:platform.agencies.lock');
+        Route::post('/agencies/{agencyId}/unlock', [PlatformAgencyController::class, 'unlock'])
+            ->middleware('permission:platform.agencies.lock');
     });
 });
 

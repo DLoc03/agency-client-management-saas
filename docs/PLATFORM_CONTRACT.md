@@ -1,0 +1,171 @@
+# PLATFORM CONTRACT — Platform Console (platform administration realm)
+
+Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022). This document is
+the official FE–BE contract for the Platform Console surface. It **supersedes**
+`docs/SYSTEM_ADMIN_CONTRACT.md` (DEC-033, Phase 2 minimal console): the surface is
+renamed from "Super Admin" to **Platform Console / Quản trị nền tảng** — the name of
+the workplace, not of one role — and gains RBAC inside its own realm. Companion
+documents: `DECISIONS.md` DEC-018 (tenancy), DEC-033 (original console, partly
+reversed by DEC-040), DEC-040 (this contract), `docs/UI_GUIDELINES.md` (display
+rules).
+
+## 1. Scope
+
+The Platform Console is the operations realm of the platform itself. "Workspace"
+inside platform administration means the permission-gated spaces a role may enter —
+not an agency Workspace and not a tenant-like entity (DEC-040).
+
+Current surface (SA-0 foundation, BE-022 + FE-040):
+
+1. **Platform authentication** — dedicated login/logout/me/change-password.
+2. **Agency management** — list, detail, creation (with the agency's first Owner
+   in the same operation), lock / unlock with immediate effect.
+3. **Four basic counters per agency** — staff members, clients, projects, invoices.
+4. **RBAC by role** inside the realm (see §3).
+
+Planned slices, in DEC-040 order (each gets its own task when its turn comes):
+SA-1 system overview dashboard → SA-2 deep agency detail + basic edit → SA-5 admin
+audit log → SA-3 workspace deletion (soft delete) → SA-4 cross-agency user
+management + platform account management UI; SA-6 operations view is optional.
+
+Out of scope: billing and plans, plan limits, impersonation ("log in as"),
+self-registration of platform accounts. The ticket module (Customer Service) is a
+separate later round; this round only creates the role and its lookup permissions.
+
+## 2. Foundation
+
+- Platform accounts live in `platform_users` (renamed from `super_admins` by
+  BE-022), separate from the identity table: a platform account is not an identity,
+  holds no membership, and never enters a tenant context.
+- The realm keeps its own guard/provider/ability (`platform`); cross-surface
+  tokens are rejected with 401 in both directions (platform token on staff/Portal
+  APIs, staff/Portal token on platform APIs).
+- Platform operations run inside `Tenant::bypass()` with an explicit reason
+  comment per call site (DEC-018); the tenant machinery is unchanged.
+- Renaming is one-shot: old `/v1/super-admin` URLs answer 404 (no redirect), the
+  FE cookie becomes `platform_token`, and existing sessions sign in once more.
+
+## 3. Roles and permissions (RBAC)
+
+Three roles in v1. Permission keys are machine codes in one consistent scheme,
+`platform.<object>.<action>`, declared in `config/platform_rbac.php` (the DEC-018
+pattern: API enforces, UI only hides/shows). `super_admin` implicitly holds every
+permission. Every non-auth platform route declares its permission — a route
+without a declaration does not belong in the realm (default-deny, test-enforced).
+Missing permission answers 403 `FORBIDDEN` in the standard error shape.
+
+| Permission | Super Admin | Platform Admin | Customer Service |
+|---|:---:|:---:|:---:|
+| `platform.overview.view` (SA-1) | ✓ | ✓ | ✓ |
+| `platform.agencies.view` | ✓ | ✓ | ✓ (read-only) |
+| `platform.agencies.create` | ✓ | ✓ | — |
+| `platform.agencies.update` (SA-2) | ✓ | ✓ | — |
+| `platform.agencies.lock` | ✓ | ✓ | — |
+| `platform.agencies.delete` (SA-3) | ✓ | — | — |
+| `platform.users.view` (SA-4) | ✓ | ✓ | ✓ (read-only) |
+| `platform.users.deactivate` (SA-4) | ✓ | ✓ | — |
+| `platform.audit.view` (SA-5) | ✓ | ✓ | — |
+| `platform.operations.view` (SA-6) | ✓ | ✓ | — |
+| `platform.accounts.manage` (SA-4) | ✓ | — | — |
+| `platform.tickets.view` / `.reply` (later round) | ✓ | ✓ | ✓ |
+
+The destructive permissions `platform.agencies.delete` and
+`platform.accounts.manage` belong to Super Admin only in v1. Customer Service is
+read-only lookup plus tickets; anything needing intervention is escalated.
+
+Account lifecycle: `is_active = false` refuses login with 403 `ACCOUNT_DISABLED`
+and revokes all live tokens immediately; a surviving token of a disabled account
+is killed on first use. Account management UI (create, assign role, deactivate —
+Super Admin only) lands in SA-4; until then accounts are created with Artisan
+(§4 D2).
+
+## 4. Decisions carried over from DEC-033
+
+### D1. Authentication — dedicated endpoints and guard
+
+- `POST /platform/auth/login` {email, password} authenticates against the
+  `platform_users` provider and issues a Sanctum token with the single ability
+  `platform`, no agency/membership binding. Response:
+  `{data: {token, platform_user: {id, name, email, role, permissions[]}}}`.
+  Bad credentials → 401 `INVALID_CREDENTIALS`; disabled account → 403
+  `ACCOUNT_DISABLED`.
+- `GET /platform/auth/me` returns the same `platform_user` payload (role +
+  effective permission codes) so the console shell renders exactly the spaces
+  the account may enter. The list drives navigation only; the API enforces
+  every permission per route.
+- `POST /platform/auth/logout` revokes the current token (204).
+  `POST /platform/auth/change-password` {current_password, new_password} keeps
+  the current session and revokes every other one.
+
+### D2. Account creation — Artisan bootstrap/recovery
+
+- `php artisan platform:create [--role=super_admin|platform_admin|customer_service]`
+  (interactive: name, email, password) is the bootstrap/recovery path. The old
+  `super-admin:create` name stays as an alias (creates `super_admin` by default)
+  so existing runbooks keep working. No registration endpoint, no default
+  password anywhere.
+
+### D3. Locking an agency — blocks login and revokes tokens immediately
+
+- `POST /platform/agencies/{id}/lock` / `unlock` (permission
+  `platform.agencies.lock`). On lock: staff and Portal login for that agency
+  answer 403 `AGENCY_LOCKED`, and all live tokens bound to the agency are
+  revoked. Unlocking does not restore old tokens. The agency records
+  `locked_by` (the platform account id, plain audit reference, no FK) and
+  `locked_at`; unlocking clears both.
+
+### D4. Basic counters — four numbers per agency
+
+- List and detail show staff member, client, project and invoice counts, plus
+  `created_at` and, when locked, `locked_at` / `locked_by`. No revenue figures
+  on this surface.
+
+### D5. Agency creation — one transaction with the first Owner
+
+- `POST /platform/agencies` (permission `platform.agencies.create`)
+  {name, slug, base_currency, timezone, owner: {name, email, password}} creates
+  the agency and its first Owner membership in a single transaction; any failure
+  rolls everything back. `slug` and the Owner's email are globally unique
+  (422 `VALIDATION_FAILED`). No invitation email; credentials are handed over
+  out of band.
+
+## 5. Endpoints (base `/api/v1`, guard `platform`, inside `Tenant::bypass()`)
+
+| Method | Path | Permission | Notes |
+|---|---|---|---|
+| POST | `/platform/auth/login` | public | bad credentials → 401; disabled → 403 |
+| POST | `/platform/auth/logout` | — | revokes the current token |
+| GET | `/platform/auth/me` | — | profile + role + permissions[] |
+| POST | `/platform/auth/change-password` | — | {current_password, new_password} |
+| GET | `/platform/agencies` | `platform.agencies.view` | paginated; 4 counters + lock state |
+| GET | `/platform/agencies/{id}` | `platform.agencies.view` | detail + counters + lock metadata |
+| POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |
+| POST | `/platform/agencies/{id}/lock` | `platform.agencies.lock` | lock + revoke agency tokens (D3) |
+| POST | `/platform/agencies/{id}/unlock` | `platform.agencies.lock` | unlock |
+
+Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
+Portal token is answered 401; a missing permission is 403 `FORBIDDEN`; an unknown
+agency id is 404 `NOT_FOUND`.
+
+## 6. Frontend (FE-040)
+
+- Route `/[locale]/platform/**`, BFF `app/api/platform/**`, cookie
+  `platform_token`, lib `lib/platform/`, i18n namespace `Platform` (keys moved
+  as-is, EN = VI parity kept). Header title "Platform Console" / "Quản trị nền
+  tảng"; dark-red favicon `#991B1B` unchanged (UI_GUIDELINES §18).
+- Sidebar shell in the Workspace design language (§17) with the realm's dark-red
+  identity; navigation items appear per the session's `permissions[]` — a space
+  the role may not enter is not shown. The account page shows the account's role.
+
+## 7. Acceptance criteria (SA-0)
+
+1. Existing platform account signs in at the renamed surface with role
+   `super_admin` after migration; password unchanged; one re-login.
+2. Cross-surface isolation holds both ways (401); old `/v1/super-admin` URLs 404.
+3. `customer_service` can list/view agencies but gets 403 on create/lock/unlock;
+   `platform_admin` can lock/unlock and holds neither destructive permission;
+   `me` returns role + permissions per role.
+4. A deactivated account cannot log in (403 `ACCOUNT_DISABLED`) and its live
+   token dies immediately.
+5. Tests: PHPUnit full suite green, including the default-deny route audit;
+   the rename migration is verified on MySQL 8 before merge.
