@@ -1383,151 +1383,6 @@
       "title": "No data"
     }
   },
-  "SuperAdmin": {
-    "login": {
-      "title": "System Admin sign in",
-      "heading": "Sign in to System Admin",
-      "subtitle": "Enter your super admin credentials.",
-      "emailLabel": "Email",
-      "emailPlaceholder": "admin@system",
-      "passwordLabel": "Password",
-      "passwordPlaceholder": "••••••••",
-      "submit": "Sign in",
-      "submitting": "Signing in…",
-      "errors": {
-        "emailRequired": "Email is required.",
-        "emailInvalid": "Enter a valid email address.",
-        "passwordRequired": "Password is required.",
-        "passwordMinLength": "Password must be at least 8 characters.",
-        "INVALID_CREDENTIALS": "Incorrect email or password. Please try again.",
-        "UNKNOWN": "An unexpected error occurred. Please try again later."
-      }
-    },
-    "account": {
-      "title": "Account",
-      "subtitle": "Manage your super admin account and password.",
-      "signOut": "Sign out",
-      "signOutConfirmTitle": "Sign out?",
-      "signOutConfirmMessage": "Are you sure you want to sign out of System Admin?",
-      "emailLabel": "Email",
-      "nameLabel": "Name",
-      "changePasswordTitle": "Change password",
-      "passwordNote": "After you change your password, your other super admin sessions will be signed out. Your current session stays active.",
-      "currentPasswordLabel": "Current password",
-      "newPasswordLabel": "New password",
-      "passwordPlaceholder": "Enter a password",
-      "changePassword": "Change password",
-      "changingPassword": "Changing…",
-      "passwordChanged": "Your password has been changed.",
-      "currentPasswordRequired": "Current password is required.",
-      "newPasswordRequired": "New password is required.",
-      "newPasswordMinLength": "New password must be at least 8 characters.",
-      "errors": {
-        "CURRENT_PASSWORD_MISMATCH": "Your current password is incorrect.",
-        "VALIDATION_FAILED": "Please check your input and try again.",
-        "UNKNOWN": "An unexpected error occurred. Please try again later."
-      }
-    },
-    "agencies": {
-      "title": "Agencies",
-      "subtitle": "Manage all agencies on the platform.",
-      "actions": {
-        "create": "New agency"
-      },
-      "fields": {
-        "name": "Name",
-        "slug": "Slug",
-        "status": "Status",
-        "counters": "Counts",
-        "createdAt": "Created at"
-      },
-      "statuses": {
-        "active": "Active",
-        "locked": "Locked"
-      },
-      "countersInline": "{staff} staff · {clients} clients · {projects} projects · {invoices} invoices",
-      "empty": {
-        "title": "No agencies",
-        "description": "Create your first agency to get started."
-      },
-      "errors": {
-        "loadFailed": "Failed to load agencies. Please try again."
-      }
-    },
-    "agency": {
-      "back": "Back to agencies",
-      "loading": "Loading…",
-      "statuses": {
-        "active": "Active",
-        "locked": "Locked"
-      },
-      "fields": {
-        "baseCurrency": "Base currency",
-        "timezone": "Timezone",
-        "createdAt": "Created at",
-        "lockedBy": "Locked by",
-        "lockedAt": "Locked at"
-      },
-      "countersTitle": "Counts",
-      "counters": {
-        "staff": "Staff",
-        "clients": "Clients",
-        "projects": "Projects",
-        "invoices": "Invoices"
-      },
-      "actions": {
-        "lock": "Lock agency",
-        "unlock": "Unlock agency"
-      },
-      "acting": "Processing…",
-      "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
-      "confirmUnlock": "Unlock this agency so its members can sign in again?",
-      "confirmLockTitle": "Lock this agency?",
-      "confirmUnlockTitle": "Unlock this agency?",
-      "errors": {
-        "loadFailed": "Failed to load agency. Please try again.",
-        "actionFailed": "Action failed. Please try again."
-      }
-    },
-    "agencyNew": {
-      "title": "New agency",
-      "subtitle": "Create an agency and its first owner.",
-      "fields": {
-        "name": "Name",
-        "slug": "Slug",
-        "baseCurrency": "Base currency",
-        "timezone": "Timezone",
-        "ownerName": "Owner name",
-        "ownerEmail": "Owner email",
-        "ownerPassword": "Owner password"
-      },
-      "placeholders": {
-        "name": "Acme Agency",
-        "slug": "acme-agency",
-        "ownerName": "Jane Smith",
-        "ownerEmail": "owner@acme.com"
-      },
-      "ownerTitle": "First owner",
-      "actions": {
-        "create": "Create agency",
-        "creating": "Creating…",
-        "cancel": "Cancel"
-      },
-      "errors": {
-        "nameRequired": "Name is required.",
-        "slugRequired": "Slug is required.",
-        "slugInvalid": "Slug must be in kebab-case.",
-        "currencyInvalid": "Currency must be a 3-letter code.",
-        "timezoneRequired": "Timezone is required.",
-        "ownerNameRequired": "Owner name is required.",
-        "emailRequired": "Email is required.",
-        "emailInvalid": "Enter a valid email address.",
-        "passwordMinLength": "Password must be at least 8 characters.",
-        "validationFailed": "Please check the highlighted fields.",
-        "createFailed": "Failed to create agency. Please try again."
-      }
-    }
-  },
   "Settings": {
     "title": "Workspace settings",
     "subtitle": "Manage your workspace details.",
@@ -1635,6 +1490,173 @@
       "newPasswordMin": "Password must be at least 8 characters.",
       "currentMismatch": "Current password is incorrect.",
       "passwordChangeFailed": "Could not change password. Please try again."
+    }
+  },
+  "Platform": {
+    "login": {
+      "title": "Platform Console sign in",
+      "heading": "Sign in to Platform Console",
+      "subtitle": "Enter your platform account credentials.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "admin@system",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "errors": {
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordRequired": "Password is required.",
+        "passwordMinLength": "Password must be at least 8 characters.",
+        "INVALID_CREDENTIALS": "Incorrect email or password. Please try again.",
+        "UNKNOWN": "An unexpected error occurred. Please try again later.",
+        "ACCOUNT_DISABLED": "This account has been disabled. Please contact a Super Admin."
+      }
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Manage your platform account and password.",
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmMessage": "Are you sure you want to sign out of Platform Console?",
+      "emailLabel": "Email",
+      "nameLabel": "Name",
+      "changePasswordTitle": "Change password",
+      "passwordNote": "After you change your password, your other platform sessions will be signed out. Your current session stays active.",
+      "currentPasswordLabel": "Current password",
+      "newPasswordLabel": "New password",
+      "passwordPlaceholder": "Enter a password",
+      "changePassword": "Change password",
+      "changingPassword": "Changing…",
+      "passwordChanged": "Your password has been changed.",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordRequired": "New password is required.",
+      "newPasswordMinLength": "New password must be at least 8 characters.",
+      "errors": {
+        "CURRENT_PASSWORD_MISMATCH": "Your current password is incorrect.",
+        "VALIDATION_FAILED": "Please check your input and try again.",
+        "UNKNOWN": "An unexpected error occurred. Please try again later."
+      },
+      "profileTitle": "Profile",
+      "roleLabel": "Role"
+    },
+    "agencies": {
+      "title": "Agencies",
+      "subtitle": "View and manage all agencies on the platform.",
+      "actions": {
+        "create": "New agency"
+      },
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "status": "Status",
+        "counters": "Counts",
+        "createdAt": "Created at"
+      },
+      "statuses": {
+        "active": "Active",
+        "locked": "Locked"
+      },
+      "countersInline": "{staff} staff · {clients} clients · {projects} projects · {invoices} invoices",
+      "empty": {
+        "title": "No agencies",
+        "description": "Create your first agency to get started."
+      },
+      "errors": {
+        "loadFailed": "Failed to load agencies. Please try again.",
+        "forbidden": "You don't have permission to perform this action."
+      }
+    },
+    "agency": {
+      "back": "Back to agencies",
+      "loading": "Loading…",
+      "statuses": {
+        "active": "Active",
+        "locked": "Locked"
+      },
+      "fields": {
+        "baseCurrency": "Base currency",
+        "timezone": "Timezone",
+        "createdAt": "Created at",
+        "lockedBy": "Locked by",
+        "lockedAt": "Locked at"
+      },
+      "countersTitle": "Counts",
+      "counters": {
+        "staff": "Staff",
+        "clients": "Clients",
+        "projects": "Projects",
+        "invoices": "Invoices"
+      },
+      "actions": {
+        "lock": "Lock agency",
+        "unlock": "Unlock agency"
+      },
+      "acting": "Processing…",
+      "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
+      "confirmUnlock": "Unlock this agency so its members can sign in again?",
+      "confirmLockTitle": "Lock this agency?",
+      "confirmUnlockTitle": "Unlock this agency?",
+      "errors": {
+        "loadFailed": "Failed to load agency. Please try again.",
+        "actionFailed": "Action failed. Please try again.",
+        "forbidden": "You don't have permission to perform this action."
+      }
+    },
+    "agencyNew": {
+      "title": "New agency",
+      "subtitle": "Create an agency and its first owner.",
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "baseCurrency": "Base currency",
+        "timezone": "Timezone",
+        "ownerName": "Owner name",
+        "ownerEmail": "Owner email",
+        "ownerPassword": "Owner password"
+      },
+      "placeholders": {
+        "name": "Acme Agency",
+        "slug": "acme-agency",
+        "ownerName": "Jane Smith",
+        "ownerEmail": "owner@acme.com"
+      },
+      "ownerTitle": "First owner",
+      "actions": {
+        "create": "Create agency",
+        "creating": "Creating…",
+        "cancel": "Cancel"
+      },
+      "errors": {
+        "nameRequired": "Name is required.",
+        "slugRequired": "Slug is required.",
+        "slugInvalid": "Slug must be in kebab-case.",
+        "currencyInvalid": "Currency must be a 3-letter code.",
+        "timezoneRequired": "Timezone is required.",
+        "ownerNameRequired": "Owner name is required.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordMinLength": "Password must be at least 8 characters.",
+        "validationFailed": "Please check the highlighted fields.",
+        "createFailed": "Failed to create agency. Please try again.",
+        "forbidden": "You don't have permission to perform this action."
+      },
+      "back": "Back to agencies"
+    },
+    "brand": "Platform Console",
+    "brandSubtitle": "Brewbase",
+    "sidebarLabel": "Platform console sidebar",
+    "navGroup": "Management",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "nav": {
+      "agencies": "Agencies",
+      "account": "Account"
+    },
+    "roles": {
+      "super_admin": "Super Admin",
+      "platform_admin": "Platform Admin",
+      "customer_service": "Customer Service"
     }
   }
 }

@@ -1,8 +1,8 @@
 /**
  * FIX-069: session-expiry signal bus.
  *
- * FIX-064 covered the reload path (bootstrap /me 401 → BFF clears the
- * dead cookie → provider sends the user to login). The remaining hole:
+ * FIX-064 covered the reload path (bootstrap /me 401 -> BFF clears the
+ * dead cookie -> provider sends the user to login). The remaining hole:
  * a token that dies WHILE the app is open (revoked because the user
  * changed their password in another browser) surfaces as a 401 on an
  * ordinary page data fetch. The provider still holds the cached
@@ -14,18 +14,18 @@
  * subscribes and performs the dead-session recovery (clear the cached
  * session, route to that surface's login page). The BFF proxies clear
  * the httpOnly cookie on the same 401 (staff proxy since FIX-069,
- * portal/SA proxies since FIX-064), so the middleware lets the login
- * page render instead of bouncing back.
+ * portal/platform proxies since FIX-064), so the middleware lets the
+ * login page render instead of bouncing back.
  */
 
-export type AuthSurface = "staff" | "portal" | "super-admin";
+export type AuthSurface = "staff" | "portal" | "platform";
 
 type Handler = () => void;
 
 const handlers: Record<AuthSurface, Set<Handler>> = {
   staff: new Set(),
   portal: new Set(),
-  "super-admin": new Set(),
+  platform: new Set(),
 };
 
 /** Subscribe to a surface's session-expired signal. Returns an unsubscribe fn. */
@@ -55,7 +55,7 @@ export function notifySessionExpired(surface: AuthSurface): void {
  * - the login endpoints themselves (bad credentials are a form error),
  * - staff agency selection (the selection token is not a session),
  * - the invitation preview/accept endpoints (their 401 concerns the
- *   invitation-scoped token, FIX-024 — a signed-in user previewing an
+ *   invitation-scoped token, FIX-024 - a signed-in user previewing an
  *   expired invitation must not lose their real session).
  */
 const EXCLUDED_PATHS: Record<AuthSurface, string[]> = {
@@ -72,7 +72,7 @@ const EXCLUDED_PATHS: Record<AuthSurface, string[]> = {
     "/api/portal/invitations/preview",
     "/api/portal/invitations/accept",
   ],
-  "super-admin": ["/api/super-admin/auth/login"],
+  platform: ["/api/platform/auth/login"],
 };
 
 /** The BFF path prefix that belongs to a surface (strict isolation). */
@@ -80,14 +80,14 @@ function surfaceOwnsPath(surface: AuthSurface, path: string): boolean {
   switch (surface) {
     case "portal":
       return path.startsWith("/api/portal/");
-    case "super-admin":
-      return path.startsWith("/api/super-admin/");
+    case "platform":
+      return path.startsWith("/api/platform/");
     case "staff":
       // Everything under /api/ that is not another surface's namespace.
       return (
         path.startsWith("/api/") &&
         !path.startsWith("/api/portal/") &&
-        !path.startsWith("/api/super-admin/")
+        !path.startsWith("/api/platform/")
       );
   }
 }
@@ -96,7 +96,7 @@ function surfaceOwnsPath(surface: AuthSurface, path: string): boolean {
  * Decide whether an HTTP response should expire the surface's session:
  * only a 401, only on the surface's own BFF namespace, and never for
  * the auth-flow paths listed above. 403/422/etc. never expire a
- * session — a forbidden or invalid request is not a dead token.
+ * session - a forbidden or invalid request is not a dead token.
  */
 export function shouldExpireSession(
   surface: AuthSurface,

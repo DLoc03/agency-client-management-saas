@@ -10,10 +10,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS, gồm test cách ly 401 chéo bề mặt giữ xanh sau đổi tên và test role mới (tài khoản `customer_service` gọi endpoint tạo/khoá agency → 403; tài khoản bị vô hiệu hoá → token chết ngay và đăng nhập lại bị chặn; tài khoản hiện có nhận `role = super_admin` sau migration); migration kiểm chứng trên MySQL trước khi merge; byte-check đạt chuẩn.
 - Ghi chú thứ tự: các lát SA-1 (dashboard), SA-2 (chi tiết/sửa agency), SA-5 (audit log), SA-3 (xoá workspace soft delete), SA-4 (người dùng + tài khoản nền tảng) sẽ được tạo task khi tới lượt theo thứ tự DEC-040 — không cấp ID trước.
 
-## FE-040 — SA-0 frontend: đổi tên bề mặt `/super-admin` thành `/platform` + khung sidebar theo role (DEC-040)
-- Assignee: — (chờ phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: BE-022 + PO duyệt mẫu Platform Console (⏸ chờ BE-022 + PO duyệt mẫu)
+## FE-040 - SA-0 frontend: đổi tên bề mặt `/super-admin` thành `/platform` + khung sidebar theo role (DEC-040)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-040-platform-console-shell · PR: -
+- Blocked by: BE-022 + PO duyệt mẫu Platform Console (đã gỡ bởi BE-022 merge; khung theo mẫu đã duyệt)
 - Nguồn: DEC-040 — PO chốt D1–D8 và E1–E7 ngày 2026-12-10. Phần frontend của lát nền SA-0; mẫu giao diện Platform Console (7 màn hình, chuyển vai trò xem quyền) đang chờ PO xem và duyệt trước khi triển khai khung.
 - Phạm vi: (1) Đổi tên bề mặt phía frontend một lần tới nơi: route `/[locale]/super-admin/**` thành `/[locale]/platform/**`, BFF `app/api/super-admin/**` thành `app/api/platform/**`, cookie `super_admin_token` thành `platform_token`, thư mục `lib/super-admin/` thành `lib/platform/`, namespace i18n `SuperAdmin` thành `Platform` (chuyển nguyên key, giữ parity EN = VI); tiêu đề header thành "Platform Console" / "Quản trị nền tảng" qua i18n; favicon đỏ sẫm `#991B1B` giữ nguyên (§18). Chấp nhận đăng nhập lại một lần, URL cũ 404, không dựng redirect. (2) Khung điều hướng mới: sidebar theo ngôn ngữ thiết kế Workspace (§17 — sáng, không đường viền, nhãn nhóm, thẻ người dùng ở chân sidebar) với nhận diện đỏ sẫm của bề mặt nền tảng; mục điều hướng hiện theo quyền của role đang đăng nhập — không gian nào role không được cấp quyền thì không hiện (đúng định nghĩa "workspace" trong DEC-040). (3) Trang tài khoản hiển thị role của tài khoản nền tảng đang đăng nhập. Không thêm tính năng quản trị mới trong lát này (dashboard, chi tiết agency sâu, audit, xoá workspace, quản lý người dùng thuộc các lát SA-1 đến SA-4).
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI giữ nguyên sau đổi namespace; byte-check đạt chuẩn; PO nghiệm thu bằng mắt theo mẫu Platform Console đã duyệt, gồm kiểm tra chuyển role thấy điều hướng rút gọn đúng quyền.

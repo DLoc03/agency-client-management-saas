@@ -1,12 +1,13 @@
 /**
- * Middleware — FE-002, FE-003
+ * Middleware - FE-002, FE-003
  *
  * Responsibilities:
  *  1. next-intl locale routing (prefix all paths with /[locale])
  *  2. Internal Route Guard: Protects /dashboard using app_token.
  *  3. Client Portal Route Guard: Protects /portal using portal_token.
- *     Strict token isolation (§1 & §3) — app_token cannot access portal
+ *     Strict token isolation (S1 & S3) - app_token cannot access portal
  *     and portal_token cannot access internal routes.
+ *  4. Platform Console Route Guard: protects /platform using platform_token.
  */
 
 import createIntlMiddleware from "next-intl/middleware";
@@ -14,7 +15,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { TOKEN_STORAGE_KEY } from "./lib/auth/types";
 import { PORTAL_TOKEN_STORAGE_KEY } from "./lib/portal-auth/types";
-import { SUPER_ADMIN_TOKEN_STORAGE_KEY } from "./lib/super-admin/types";
+import { PLATFORM_TOKEN_STORAGE_KEY } from "./lib/platform/types";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -39,14 +40,14 @@ const PORTAL_AUTH_ONLY_PATHS = [
 ];
 const PORTAL_PUBLIC_PATHS = ["/portal/accept-invitation"];
 
-/** Super Admin paths */
-const SUPER_ADMIN_AUTH_ONLY_PATHS = ["/super-admin/login"];
+/** Platform Console paths */
+const PLATFORM_AUTH_ONLY_PATHS = ["/platform/login"];
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Strip locale prefix to get the bare path for guard checks
-  // e.g. /vi/dashboard → /dashboard, /en/portal/login → /portal/login
+  // e.g. /vi/dashboard -> /dashboard, /en/portal/login -> /portal/login
   const locales = routing.locales as readonly string[];
   const pathnameWithoutLocale = locales.reduce(
     (p, loc) =>
@@ -118,25 +119,25 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(portalHomeUrl);
   }
 
-  // 3. Super Admin Route Guard
-  const superAdminToken = request.cookies.get(SUPER_ADMIN_TOKEN_STORAGE_KEY);
-  const isSuperAdminAuthenticated = !!superAdminToken?.value;
+  // 3. Platform Console Route Guard
+  const platformToken = request.cookies.get(PLATFORM_TOKEN_STORAGE_KEY);
+  const isPlatformAuthenticated = !!platformToken?.value;
 
-  const isSuperAdminAuthOnly = SUPER_ADMIN_AUTH_ONLY_PATHS.some(
+  const isPlatformAuthOnly = PLATFORM_AUTH_ONLY_PATHS.some(
     (p) => pathnameWithoutLocale === p
   );
-  const isSuperAdminPath =
-    pathnameWithoutLocale === "/super-admin" ||
-    pathnameWithoutLocale.startsWith("/super-admin/");
+  const isPlatformPath =
+    pathnameWithoutLocale === "/platform" ||
+    pathnameWithoutLocale.startsWith("/platform/");
 
-  if (isSuperAdminPath && !isSuperAdminAuthOnly && !isSuperAdminAuthenticated) {
+  if (isPlatformPath && !isPlatformAuthOnly && !isPlatformAuthenticated) {
     const url = new URL(request.url);
-    url.pathname = pathname.replace(pathnameWithoutLocale, "/super-admin/login");
+    url.pathname = pathname.replace(pathnameWithoutLocale, "/platform/login");
     return NextResponse.redirect(url);
   }
-  if (isSuperAdminAuthOnly && isSuperAdminAuthenticated) {
+  if ((isPlatformAuthOnly || pathnameWithoutLocale === "/platform") && isPlatformAuthenticated) {
     const url = new URL(request.url);
-    url.pathname = pathname.replace(pathnameWithoutLocale, "/super-admin/agencies");
+    url.pathname = pathname.replace(pathnameWithoutLocale, "/platform/agencies");
     return NextResponse.redirect(url);
   }
 
