@@ -135,9 +135,9 @@ export default function middleware(request: NextRequest) {
     url.pathname = pathname.replace(pathnameWithoutLocale, "/platform/login");
     return NextResponse.redirect(url);
   }
-  if ((isPlatformAuthOnly || pathnameWithoutLocale === "/platform") && isPlatformAuthenticated) {
+  if (isPlatformAuthOnly && isPlatformAuthenticated) {
     const url = new URL(request.url);
-    url.pathname = pathname.replace(pathnameWithoutLocale, "/platform/agencies");
+    url.pathname = pathname.replace(pathnameWithoutLocale, "/platform");
     return NextResponse.redirect(url);
   }
 

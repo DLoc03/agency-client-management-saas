@@ -62,7 +62,7 @@ export default function PlatformAgenciesPage() {
   const refetching = loading && hasLoaded;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8">
+    <div className="w-full px-6 py-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t("title")}</h1>
@@ -103,7 +103,7 @@ export default function PlatformAgenciesPage() {
           <div className="flex min-h-[240px] flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white/50 p-8 text-center">
             <Icon name="building-2" className="mb-3 h-8 w-8 text-slate-400" />
             <h3 className="text-base font-semibold text-slate-900">{t("empty.title")}</h3>
-            <p className="mt-1 max-w-md text-sm text-slate-500">{t("empty.description")}</p>
+            <p className="mt-1 text-sm text-slate-500">{t("empty.description")}</p>
           </div>
         ) : (
           <div aria-busy={refetching} className={refetching ? "pointer-events-none opacity-60 transition-opacity" : undefined}>

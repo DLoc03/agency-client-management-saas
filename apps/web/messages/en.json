@@ -1540,6 +1540,41 @@
       "profileTitle": "Profile",
       "roleLabel": "Role"
     },
+    "overview": {
+      "title": "Overview",
+      "subtitle": "Monitor platform-wide metrics and recent agency activity.",
+      "metrics": {
+        "agenciesTotal": "Total agencies",
+        "agenciesLocked": "Locked agencies",
+        "usersTotal": "Total identities",
+        "staffMembershipsActive": "Active staff memberships",
+        "clientMembershipsActive": "Active customer memberships",
+        "projectsTotal": "Total projects",
+        "invoicesTotal": "Total invoices",
+        "agenciesCreatedLast30Days": "Agencies created in last 30 days"
+      },
+      "recentAgencies": {
+        "title": "Recent agencies",
+        "emptyTitle": "No agencies yet",
+        "emptyDescription": "New agencies will appear here once created."
+      },
+      "lockedAgencies": {
+        "title": "Locked agencies",
+        "emptyTitle": "No locked agencies",
+        "emptyDescription": "No agency is currently locked."
+      },
+      "counters": {
+        "staff": "Staff",
+        "clients": "Customers",
+        "projects": "Projects",
+        "invoices": "Invoices"
+      },
+      "errors": {
+        "forbidden": "You don't have permission to perform this action.",
+        "loadFailed": "Failed to load overview. Please try again."
+      },
+      "retry": "Try again"
+    },
     "agencies": {
       "title": "Agencies",
       "subtitle": "View and manage all agencies on the platform.",
@@ -1650,6 +1685,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "nav": {
+      "overview": "Overview",
       "agencies": "Agencies",
       "account": "Account"
     },

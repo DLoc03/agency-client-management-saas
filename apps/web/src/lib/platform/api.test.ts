@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clientPlatformLogin,
   clientPlatformLogout,
+  getPlatformOverview,
   lockPlatformAgency,
   unlockPlatformAgency,
 } from "./api";
@@ -66,6 +67,47 @@ describe("Platform Console API helpers", () => {
     vi.mocked(fetch).mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) } as Response);
     await clientPlatformLogout();
     expect(fetch).toHaveBeenCalledWith("/api/platform/auth/logout", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("getPlatformOverview returns metrics and agency lists", async () => {
+    const agency = {
+      id: 12,
+      name: "Acme",
+      slug: "acme",
+      base_currency: "VND",
+      timezone: "Asia/Ho_Chi_Minh",
+      is_locked: false,
+      locked_at: null,
+      locked_by: null,
+      created_at: "2026-12-10T00:00:00.000000Z",
+      counters: { staff_members: 1, clients: 0, projects: 0, invoices: 0 },
+    };
+    const overview = {
+      metrics: {
+        agencies_total: 12,
+        agencies_locked: 1,
+        users_total: 40,
+        staff_memberships_active: 25,
+        client_memberships_active: 9,
+        projects_total: 30,
+        invoices_total: 55,
+        agencies_created_last_30_days: 3,
+      },
+      recent_agencies: [agency],
+      locked_agencies: [],
+    };
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: overview }),
+    } as Response);
+
+    const res = await getPlatformOverview();
+    expect(res).toEqual(overview);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/overview",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
   });
 
   it("lockPlatformAgency throws with code on failure", async () => {

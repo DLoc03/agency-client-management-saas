@@ -63,6 +63,23 @@ export interface PlatformAgency {
   owner?: PlatformAgencyOwnerSummary | null;
 }
 
+export interface PlatformOverviewMetrics {
+  agencies_total: number;
+  agencies_locked: number;
+  users_total: number;
+  staff_memberships_active: number;
+  client_memberships_active: number;
+  projects_total: number;
+  invoices_total: number;
+  agencies_created_last_30_days: number;
+}
+
+export interface PlatformOverview {
+  metrics: PlatformOverviewMetrics;
+  recent_agencies: PlatformAgency[];
+  locked_agencies: PlatformAgency[];
+}
+
 export interface PlatformPaginated<T> {
   data: T[];
   meta?: { current_page: number; last_page: number; per_page: number; total: number };

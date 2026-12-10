@@ -34,7 +34,7 @@ export default function PlatformConsoleLayout({ children }: { children: ReactNod
             aria-label={t("closeMenu")}
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative h-full w-64 max-w-[80vw] shadow-xl">
+          <div className="relative h-full w-[min(16rem,80vw)] shadow-soft-lg">
             <PlatformSidebar onNavigate={() => setMobileOpen(false)} />
           </div>
         </div>
@@ -42,7 +42,7 @@ export default function PlatformConsoleLayout({ children }: { children: ReactNod
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {/* Mobile top bar */}
-        <div className="flex h-14 items-center gap-3 border-b border-slate-200 bg-white px-4 md:hidden">
+        <div className="flex h-14 items-center gap-3 bg-white px-4 shadow-soft-sm md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}

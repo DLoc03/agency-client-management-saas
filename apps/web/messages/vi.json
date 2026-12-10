@@ -1540,6 +1540,41 @@
       "profileTitle": "Hồ sơ",
       "roleLabel": "Vai trò"
     },
+    "overview": {
+      "title": "Tổng quan",
+      "subtitle": "Theo dõi chỉ số toàn hệ thống và hoạt động gần đây của agency.",
+      "metrics": {
+        "agenciesTotal": "Tổng số agency",
+        "agenciesLocked": "Agency đang khoá",
+        "usersTotal": "Tổng số danh tính",
+        "staffMembershipsActive": "Membership nhân sự đang hoạt động",
+        "clientMembershipsActive": "Membership khách hàng đang hoạt động",
+        "projectsTotal": "Tổng số dự án",
+        "invoicesTotal": "Tổng số hoá đơn",
+        "agenciesCreatedLast30Days": "Agency mới trong 30 ngày"
+      },
+      "recentAgencies": {
+        "title": "Agency mới nhất",
+        "emptyTitle": "Chưa có agency nào",
+        "emptyDescription": "Agency mới tạo sẽ xuất hiện tại đây."
+      },
+      "lockedAgencies": {
+        "title": "Agency đang bị khoá",
+        "emptyTitle": "Không có agency nào bị khoá",
+        "emptyDescription": "Tất cả agency hiện đều không bị khoá."
+      },
+      "counters": {
+        "staff": "Nhân sự",
+        "clients": "Khách hàng",
+        "projects": "Dự án",
+        "invoices": "Hoá đơn"
+      },
+      "errors": {
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "loadFailed": "Không tải được tổng quan. Vui lòng thử lại."
+      },
+      "retry": "Thử lại"
+    },
     "agencies": {
       "title": "Agency",
       "subtitle": "Xem và quản lý tất cả agency trên hệ thống.",
@@ -1650,6 +1685,7 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "nav": {
+      "overview": "Tổng quan",
       "agencies": "Agency",
       "account": "Tài khoản"
     },
