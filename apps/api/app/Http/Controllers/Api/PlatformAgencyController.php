@@ -3,15 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Exceptions\ApiException;
+use App\Http\Controllers\Api\Concerns\ComputesPlatformAgencyCounters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Platform\StoreAgencyRequest;
 use App\Http\Resources\PlatformAgencyResource;
 use App\Models\Agency;
-use App\Models\Client;
-use App\Models\Invoice;
 use App\Models\Membership;
 use App\Models\PersonalAccessToken;
-use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Tenant;
@@ -32,6 +30,8 @@ use Illuminate\Support\Facades\Log;
  */
 class PlatformAgencyController extends Controller
 {
+    use ComputesPlatformAgencyCounters;
+
     public function index(Request $request): AnonymousResourceCollection
     {
         // Bypass reason: the console lists every agency on the
@@ -169,49 +169,5 @@ class PlatformAgencyController extends Controller
         }
 
         return $agency;
-    }
-
-    /**
-     * The four basic counters (D4) for a set of agencies, as one
-     * grouped query per entity — no per-agency N+1 on the list.
-     *
-     * @param  int[]  $agencyIds
-     * @return array<int, array{staff_members: int, clients: int, projects: int, invoices: int}>
-     */
-    private function countersFor(array $agencyIds): array
-    {
-        $counters = [];
-        foreach ($agencyIds as $id) {
-            $counters[$id] = ['staff_members' => 0, 'clients' => 0, 'projects' => 0, 'invoices' => 0];
-        }
-
-        if ($agencyIds === []) {
-            return $counters;
-        }
-
-        // Bypass reason: counters aggregate across tenants for the
-        // operator console; every query carries an explicit
-        // agency_id filter over exactly the agencies being shown.
-        Tenant::bypass(function () use ($agencyIds, &$counters) {
-            $sources = [
-                'staff_members' => Membership::query()->where('kind', Membership::KIND_STAFF),
-                'clients' => Client::query(),
-                'projects' => Project::query(),
-                'invoices' => Invoice::query(),
-            ];
-
-            foreach ($sources as $key => $query) {
-                $rows = $query->whereIn('agency_id', $agencyIds)
-                    ->selectRaw('agency_id, count(*) as aggregate')
-                    ->groupBy('agency_id')
-                    ->pluck('aggregate', 'agency_id');
-
-                foreach ($rows as $agencyId => $count) {
-                    $counters[$agencyId][$key] = (int) $count;
-                }
-            }
-        });
-
-        return $counters;
     }
 }

@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\PlatformAgencyController;
 use App\Http\Controllers\Api\PlatformAuthController;
+use App\Http\Controllers\Api\PlatformOverviewController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
@@ -66,6 +67,8 @@ Route::prefix('v1/platform')->group(function () {
         Route::get('/auth/me', [PlatformAuthController::class, 'me']);
         Route::post('/auth/change-password', [PlatformAuthController::class, 'changePassword']);
 
+        Route::get('/overview', [PlatformOverviewController::class, 'index'])
+            ->middleware('permission:platform.overview.view');
         Route::get('/agencies', [PlatformAgencyController::class, 'index'])
             ->middleware('permission:platform.agencies.view');
         Route::post('/agencies', [PlatformAgencyController::class, 'store'])

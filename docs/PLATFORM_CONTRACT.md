@@ -1,6 +1,6 @@
 # PLATFORM CONTRACT — Platform Console (platform administration realm)
 
-Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022). This document is
+Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022; SA-1 overview BE-023). This document is
 the official FE–BE contract for the Platform Console surface. It **supersedes**
 `docs/SYSTEM_ADMIN_CONTRACT.md` (DEC-033, Phase 2 minimal console): the surface is
 renamed from "Super Admin" to **Platform Console / Quản trị nền tảng** — the name of
@@ -15,16 +15,18 @@ The Platform Console is the operations realm of the platform itself. "Workspace"
 inside platform administration means the permission-gated spaces a role may enter —
 not an agency Workspace and not a tenant-like entity (DEC-040).
 
-Current surface (SA-0 foundation, BE-022 + FE-040):
+Current surface (SA-0 foundation BE-022 + FE-040, SA-1 overview BE-023):
 
 1. **Platform authentication** — dedicated login/logout/me/change-password.
 2. **Agency management** — list, detail, creation (with the agency's first Owner
    in the same operation), lock / unlock with immediate effect.
 3. **Four basic counters per agency** — staff members, clients, projects, invoices.
 4. **RBAC by role** inside the realm (see §3).
+5. **System overview dashboard** — the D5 metric set plus recent / locked
+   agency short lists (§5.1).
 
 Planned slices, in DEC-040 order (each gets its own task when its turn comes):
-SA-1 system overview dashboard → SA-2 deep agency detail + basic edit → SA-5 admin
+SA-2 deep agency detail + basic edit → SA-5 admin
 audit log → SA-3 workspace deletion (soft delete) → SA-4 cross-agency user
 management + platform account management UI; SA-6 operations view is optional.
 
@@ -119,6 +121,10 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 - List and detail show staff member, client, project and invoice counts, plus
   `created_at` and, when locked, `locked_at` / `locked_by`. No revenue figures
   on this surface.
+- Counting is unified across the console (DEC-040 D5): `staff_members` counts
+  **active** staff memberships only — a deactivated membership never inflates
+  the number — and every counter excludes soft-deleted rows. The overview
+  metrics (§5.1) follow the same rule.
 
 ### D5. Agency creation — one transaction with the first Owner
 
@@ -137,6 +143,7 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 | POST | `/platform/auth/logout` | — | revokes the current token |
 | GET | `/platform/auth/me` | — | profile + role + permissions[] |
 | POST | `/platform/auth/change-password` | — | {current_password, new_password} |
+| GET | `/platform/overview` | `platform.overview.view` | system metrics + recent/locked lists (§5.1) |
 | GET | `/platform/agencies` | `platform.agencies.view` | paginated; 4 counters + lock state |
 | GET | `/platform/agencies/{id}` | `platform.agencies.view` | detail + counters + lock metadata |
 | POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |
@@ -146,6 +153,52 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
 Portal token is answered 401; a missing permission is 403 `FORBIDDEN`; an unknown
 agency id is 404 `NOT_FOUND`.
+
+### 5.1 System overview (SA-1, BE-023, DEC-040 D5)
+
+`GET /platform/overview` (permission `platform.overview.view`, held by all three
+roles) returns one read-only snapshot:
+
+```json
+{
+  "data": {
+    "metrics": {
+      "agencies_total": 12,
+      "agencies_locked": 1,
+      "users_total": 40,
+      "staff_memberships_active": 25,
+      "client_memberships_active": 9,
+      "projects_total": 30,
+      "invoices_total": 55,
+      "agencies_created_last_30_days": 3
+    },
+    "recent_agencies": [ { "id": 12, "name": "...", "slug": "...",
+      "base_currency": "VND", "timezone": "Asia/Ho_Chi_Minh",
+      "is_locked": false, "locked_at": null, "locked_by": null,
+      "created_at": "2026-12-10T00:00:00.000000Z",
+      "counters": { "staff_members": 1, "clients": 0, "projects": 0, "invoices": 0 } } ],
+    "locked_agencies": [ ]
+  }
+}
+```
+
+Metric semantics:
+
+- `agencies_total` / `agencies_locked` — live agencies (soft-deleted excluded);
+  locked = `is_locked` currently true.
+- `users_total` — every identity row, with or without memberships.
+- `staff_memberships_active` / `client_memberships_active` — memberships of
+  that kind with `is_active = true` only; deactivated memberships are not
+  working seats and are never counted (DEC-040 D5).
+- `projects_total` / `invoices_total` — live rows across all agencies,
+  soft-deleted excluded. No system-wide revenue figure: agencies carry
+  different base currencies and revenue analytics belongs to Phase 3 BI.
+- `agencies_created_last_30_days` — agencies whose `created_at` falls within
+  the last 30 days at request time.
+- `recent_agencies` — newest agencies first, at most 5, each in the agency
+  resource shape above (four counters included, D4).
+- `locked_agencies` — currently locked agencies, most recently locked first
+  (`locked_at` descending), at most 5, same resource shape.
 
 ## 6. Frontend (FE-040)
 

@@ -1,6 +1,22 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-023 — SA-1 backend: dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-023-platform-overview · PR: —
+- Blocked by: — (SA-0 đã đóng: BE-022 + FE-040 merge)
+- Nguồn: DEC-040 chốt D5 + khảo sát mở rộng quản trị hệ thống mục SA-1; thứ tự lát SA-0 → SA-1 → SA-2 → SA-5 → SA-3 → SA-4.
+- Phạm vi: endpoint mới `GET /v1/platform/overview` sau guard `platform`, cổng quyền `platform.overview.view` (cả 3 role), chạy trong `Tenant::bypass()` có comment lý do, cách ly token chéo bề mặt 401 giữ nguyên. Chỉ số đúng bộ D5: tổng agency, agency đang khoá, tổng danh tính (`users`), membership nhân sự đang hoạt động, membership khách hàng đang hoạt động (chỉ đếm active), tổng dự án, tổng hoá đơn, agency tạo trong 30 ngày gần nhất; không cộng doanh thu toàn hệ thống. Hai danh sách rút gọn tối đa 5: agency mới nhất và agency đang bị khoá (khoá gần nhất trước), dùng lại `PlatformAgencyResource` kèm counters; counters dùng chung một cách đếm cho list/detail/overview, `staff_members` chỉ đếm membership nhân sự đang hoạt động theo DEC-040. Response `{data: {metrics, recent_agencies, locked_agencies}}` ghi vào `docs/PLATFORM_CONTRACT.md`. Không migration.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test overview mới (3 role gọi được; guest + token staff/Portal → 401; đếm đúng với membership deactivated không được đếm và cửa sổ 30 ngày; hai danh sách đúng thứ tự + giới hạn 5); byte-check đạt chuẩn.
+
+## FE-041 — SA-1 frontend: trang dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-023 merge
+- Nguồn: DEC-040 chốt D5 + khảo sát mục SA-1; ghi chú PO khi nghiệm thu FE-040 (2026-12-10): nội dung Platform Console kéo full width, căn chỉnh như Workspace.
+- Phạm vi: trang tổng quan trong khung sidebar hiện có, mục điều hướng Tổng quan hiện theo quyền `platform.overview.view`, thẻ chỉ số theo bộ D5 (có icon), hai danh sách agency mới nhất / đang bị khoá bấm sang chi tiết; khung nội dung toàn bề mặt nền tảng kéo full width căn chỉnh như Workspace (§17) theo ghi chú PO; parity i18n EN = VI từ đầu.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## BE-022 — SA-0 backend: nền Platform Console (đổi tên realm + role/quyền/`is_active`) theo DEC-040
 - Assignee: Muse · Level: L3 · Status: IN_PROGRESS
 - Branch: feat/BE-022-platform-console-foundation · PR: —
