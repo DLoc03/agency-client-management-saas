@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Platform Console API client — FE-040 (DEC-040)
  */
 

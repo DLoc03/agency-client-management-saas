@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Platform Console session storage — FE-040 (DEC-040)
  */
 

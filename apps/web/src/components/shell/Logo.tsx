@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Brewbase logo mark (FE-012): a geometric "B" (stem + two bowls) on a
  * rounded tile. Variants follow each surface's color scheme:
  * violet = main brand, emerald = Client Portal, dark/light = mono.

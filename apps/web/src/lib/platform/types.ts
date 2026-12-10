@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Platform Console auth + agency management types — FE-040 (DEC-040)
  */
 

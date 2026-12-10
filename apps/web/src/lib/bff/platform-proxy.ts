@@ -1,4 +1,4 @@
-﻿import { cookies } from "next/headers";
+import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { getBackendApiUrl } from "@/lib/auth/api";
 import { PLATFORM_TOKEN_STORAGE_KEY } from "@/lib/platform/types";

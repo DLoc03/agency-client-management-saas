@@ -1494,9 +1494,9 @@
   },
   "Platform": {
     "login": {
-      "title": "??ng nh?p Qu?n tr? n?n t?ng",
-      "heading": "??ng nh?p Qu?n tr? n?n t?ng",
-      "subtitle": "Nh?p th?ng tin t?i kho?n n?n t?ng c?a b?n.",
+      "title": "Đăng nhập Quản trị nền tảng",
+      "heading": "Đăng nhập Quản trị nền tảng",
+      "subtitle": "Nhập thông tin tài khoản nền tảng của bạn.",
       "emailLabel": "Email",
       "emailPlaceholder": "admin@system",
       "passwordLabel": "Mật khẩu",
@@ -1510,19 +1510,19 @@
         "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
         "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau.",
-        "ACCOUNT_DISABLED": "T?i kho?n n?y ?? b? v? hi?u h?a. Vui l?ng li?n h? Qu?n tr? c?p cao."
+        "ACCOUNT_DISABLED": "Tài khoản này đã bị vô hiệu hóa. Vui lòng liên hệ Quản trị cấp cao."
       }
     },
     "account": {
       "title": "Tài khoản",
-      "subtitle": "Qu?n l? t?i kho?n n?n t?ng v? m?t kh?u c?a b?n.",
+      "subtitle": "Quản lý tài khoản nền tảng và mật khẩu của bạn.",
       "signOut": "Đăng xuất",
       "signOutConfirmTitle": "Đăng xuất?",
-      "signOutConfirmMessage": "B?n c? ch?c mu?n ??ng xu?t kh?i Qu?n tr? n?n t?ng?",
+      "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Quản trị nền tảng?",
       "emailLabel": "Email",
       "nameLabel": "Tên",
       "changePasswordTitle": "Đổi mật khẩu",
-      "passwordNote": "Sau khi ??i m?t kh?u, c?c phi?n n?n t?ng kh?c s? b? ??ng xu?t. Phi?n hi?n t?i v?n gi? nguy?n.",
+      "passwordNote": "Sau khi đổi mật khẩu, các phiên nền tảng khác sẽ bị đăng xuất. Phiên hiện tại vẫn giữ nguyên.",
       "currentPasswordLabel": "Mật khẩu hiện tại",
       "newPasswordLabel": "Mật khẩu mới",
       "passwordPlaceholder": "Nhập mật khẩu",
@@ -1537,12 +1537,12 @@
         "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       },
-      "profileTitle": "H? s?",
-      "roleLabel": "Vai tr?"
+      "profileTitle": "Hồ sơ",
+      "roleLabel": "Vai trò"
     },
     "agencies": {
       "title": "Agency",
-      "subtitle": "Xem v? qu?n l? t?t c? agency tr?n h? th?ng.",
+      "subtitle": "Xem và quản lý tất cả agency trên hệ thống.",
       "actions": {
         "create": "Agency mới"
       },
@@ -1564,7 +1564,7 @@
       },
       "errors": {
         "loadFailed": "Không tải được danh sách agency. Vui lòng thử lại.",
-        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+        "forbidden": "Bạn không có quyền thực hiện thao tác này."
       }
     },
     "agency": {
@@ -1593,14 +1593,14 @@
         "unlock": "Mở khoá agency"
       },
       "acting": "Đang xử lý…",
-      "confirmLock": "Kh?a agency n?y s? ch?n ngay l?p t?c m?i ng??i trong agency ??ng nh?p. H? c?n ??ng nh?p l?i sau khi m? kh?a.",
+      "confirmLock": "Khóa agency này sẽ chặn ngay lập tức mọi người trong agency đăng nhập. Họ cần đăng nhập lại sau khi mở khóa.",
       "confirmUnlock": "Mở khoá agency này để các thành viên có thể đăng nhập lại?",
       "confirmLockTitle": "Khoá agency này?",
       "confirmUnlockTitle": "Mở khoá agency này?",
       "errors": {
         "loadFailed": "Không tải được agency. Vui lòng thử lại.",
         "actionFailed": "Thao tác thất bại. Vui lòng thử lại.",
-        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+        "forbidden": "Bạn không có quyền thực hiện thao tác này."
       }
     },
     "agencyNew": {
@@ -1639,24 +1639,24 @@
         "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự.",
         "validationFailed": "Vui lòng kiểm tra các trường được đánh dấu.",
         "createFailed": "Không tạo được agency. Vui lòng thử lại.",
-        "forbidden": "B?n kh?ng c? quy?n th?c hi?n thao t?c n?y."
+        "forbidden": "Bạn không có quyền thực hiện thao tác này."
       },
-      "back": "Quay l?i danh s?ch agency"
+      "back": "Quay lại danh sách agency"
     },
-    "brand": "Qu?n tr? n?n t?ng",
+    "brand": "Quản trị nền tảng",
     "brandSubtitle": "Brewbase",
-    "sidebarLabel": "Thanh ?i?u h??ng qu?n tr? n?n t?ng",
-    "navGroup": "Qu?n l?",
-    "openMenu": "M? menu",
-    "closeMenu": "??ng menu",
+    "sidebarLabel": "Thanh điều hướng quản trị nền tảng",
+    "navGroup": "Quản lý",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
     "nav": {
       "agencies": "Agency",
-      "account": "T?i kho?n"
+      "account": "Tài khoản"
     },
     "roles": {
-      "super_admin": "Qu?n tr? c?p cao",
-      "platform_admin": "Qu?n tr? n?n t?ng",
-      "customer_service": "Ch?m s?c kh?ch h?ng"
+      "super_admin": "Quản trị cấp cao",
+      "platform_admin": "Quản trị nền tảng",
+      "customer_service": "Chăm sóc khách hàng"
     }
   }
 }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * FIX-069: session-expiry signal bus.
  *
  * FIX-064 covered the reload path (bootstrap /me 401 -> BFF clears the

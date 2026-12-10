@@ -1,4 +1,4 @@
-﻿import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { platformProxyToBackend } from "@/lib/bff/platform-proxy";
 import { PLATFORM_TOKEN_STORAGE_KEY } from "@/lib/platform/types";
 import { cookies } from "next/headers";

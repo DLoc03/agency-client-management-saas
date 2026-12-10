@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PlatformAuthProvider } from "@/lib/platform";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";

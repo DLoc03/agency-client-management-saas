@@ -1,4 +1,4 @@
-﻿export { PlatformAuthProvider, usePlatformAuth } from "./context";
+export { PlatformAuthProvider, usePlatformAuth } from "./context";
 export {
   backendPlatformChangePassword,
   backendPlatformGetMe,

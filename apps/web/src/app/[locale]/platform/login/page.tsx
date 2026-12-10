@@ -1,4 +1,4 @@
-﻿import { getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { PlatformLoginForm } from "@/components/platform/PlatformLoginForm";
 import { Logo } from "@/components/shell/Logo";
 

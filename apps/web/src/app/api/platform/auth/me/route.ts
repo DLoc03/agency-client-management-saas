@@ -1,4 +1,4 @@
-﻿import { NextRequest } from "next/server";
+import { NextRequest } from "next/server";
 import { platformProxyToBackend } from "@/lib/bff/platform-proxy";
 
 export async function GET(request: NextRequest) {
