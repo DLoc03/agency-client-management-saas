@@ -12,6 +12,7 @@ import type {
   PlatformLoginRequest,
   PlatformLoginResponse,
   PlatformMeResponse,
+  PlatformOverview,
   PlatformPaginated,
   PlatformSession,
   PlatformUser,
@@ -284,6 +285,11 @@ function queryString(params: Record<string, string | number | undefined>) {
   });
   const q = qs.toString();
   return q ? `?${q}` : "";
+}
+
+export async function getPlatformOverview() {
+  const res = await request<{ data: PlatformOverview }>("/api/platform/overview");
+  return res.data;
 }
 
 export async function listPlatformAgenciesPage(params: Record<string, string | number | undefined> = {}) {

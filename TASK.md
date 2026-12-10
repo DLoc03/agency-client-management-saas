@@ -10,9 +10,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test overview mới (3 role gọi được; guest + token staff/Portal → 401; đếm đúng với membership deactivated không được đếm và cửa sổ 30 ngày; hai danh sách đúng thứ tự + giới hạn 5); byte-check đạt chuẩn.
 
 ## FE-041 — SA-1 frontend: trang dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-023 merge
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-041-platform-overview · PR: —
+- Blocked by: — (BE-023 merged)
 - Nguồn: DEC-040 chốt D5 + khảo sát mục SA-1; ghi chú PO khi nghiệm thu FE-040 (2026-12-10): nội dung Platform Console kéo full width, căn chỉnh như Workspace.
 - Phạm vi: trang tổng quan trong khung sidebar hiện có, mục điều hướng Tổng quan hiện theo quyền `platform.overview.view`, thẻ chỉ số theo bộ D5 (có icon), hai danh sách agency mới nhất / đang bị khoá bấm sang chi tiết; khung nội dung toàn bề mặt nền tảng kéo full width căn chỉnh như Workspace (§17) theo ghi chú PO; parity i18n EN = VI từ đầu.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.

@@ -70,11 +70,11 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
   };
 
   if (loading && !agency) {
-    return <div className="mx-auto max-w-4xl px-6 py-8 text-slate-500">{t("loading")}</div>;
+    return <div className="w-full px-6 py-8 text-slate-500">{t("loading")}</div>;
   }
   if (error) {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-8">
+      <div className="w-full px-6 py-8">
         <button type="button" onClick={() => router.push("/platform/agencies")} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
           <Icon name="chevron-left" className="h-4 w-4" /> {t("back")}
         </button>
@@ -85,7 +85,7 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
   if (!agency) return null;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-8">
+    <div className="w-full px-6 py-8">
       <button type="button" onClick={() => router.push("/platform/agencies")} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
         <Icon name="chevron-left" className="h-4 w-4" /> {t("back")}
       </button>

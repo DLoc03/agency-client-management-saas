@@ -42,7 +42,7 @@ export function PlatformLoginForm() {
     const trimmed = { email: values.email.trim(), password: values.password.trim() };
     const result = await login(trimmed);
     if (result.success) {
-      router.replace("/platform/agencies");
+      router.replace("/platform");
       return;
     }
     const code =
