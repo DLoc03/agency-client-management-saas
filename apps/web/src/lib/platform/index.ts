@@ -12,12 +12,13 @@ export {
   getPlatformAgency,
   getPlatformOverview,
   listPlatformAgenciesPage,
+  listPlatformAuditLogsPage,
   lockPlatformAgency,
   unlockPlatformAgency,
   updatePlatformAgency,
 } from "./api";
 export { clearSession, loadSession, saveSession } from "./storage";
-export { PLATFORM_TOKEN_STORAGE_KEY } from "./types";
+export { PLATFORM_AUDIT_ACTIONS, PLATFORM_TOKEN_STORAGE_KEY } from "./types";
 export type {
   ApiErrorPayload,
   ApiErrorResponse,
@@ -29,6 +30,11 @@ export type {
   PlatformAgencyDetailOwner,
   PlatformAgencyLockedBy,
   PlatformAgencyOwnerSummary,
+  PlatformAuditAction,
+  PlatformAuditActor,
+  PlatformAuditChange,
+  PlatformAuditLog,
+  PlatformAuditTarget,
   PlatformAgencyPaymentStatus,
   PlatformAgencyRecentInvoice,
   PlatformAgencyRecentProject,

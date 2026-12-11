@@ -1781,7 +1781,42 @@
     "nav": {
       "overview": "Tổng quan",
       "agencies": "Agency",
+      "auditLogs": "Nhật ký kiểm toán",
       "account": "Tài khoản"
+    },
+    "audit": {
+      "title": "Nhật ký kiểm toán",
+      "subtitle": "Mọi thao tác quản trị trên nền tảng, mới nhất trước.",
+      "filterLabel": "Hành động",
+      "filterAll": "Tất cả hành động",
+      "columns": {
+        "time": "Thời gian",
+        "actor": "Người thực hiện",
+        "action": "Hành động",
+        "target": "Đối tượng",
+        "details": "Chi tiết"
+      },
+      "actions": {
+        "agencyCreated": "Tạo agency",
+        "agencyUpdated": "Cập nhật agency",
+        "agencyLocked": "Khoá agency",
+        "agencyUnlocked": "Mở khoá agency"
+      },
+      "fields": {
+        "name": "Tên",
+        "baseCurrency": "Tiền tệ cơ sở",
+        "timezone": "Múi giờ"
+      },
+      "ipLabel": "IP",
+      "empty": {
+        "title": "Chưa có nhật ký",
+        "description": "Các thao tác quản trị sẽ xuất hiện tại đây."
+      },
+      "errors": {
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "loadFailed": "Không tải được nhật ký kiểm toán. Vui lòng thử lại."
+      },
+      "retry": "Thử lại"
     },
     "roles": {
       "super_admin": "Quản trị cấp cao",

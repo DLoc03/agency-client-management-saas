@@ -1781,7 +1781,42 @@
     "nav": {
       "overview": "Overview",
       "agencies": "Agencies",
+      "auditLogs": "Audit log",
       "account": "Account"
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every administrative action on the platform, newest first.",
+      "filterLabel": "Action",
+      "filterAll": "All actions",
+      "columns": {
+        "time": "Time",
+        "actor": "Performed by",
+        "action": "Action",
+        "target": "Target",
+        "details": "Details"
+      },
+      "actions": {
+        "agencyCreated": "Agency created",
+        "agencyUpdated": "Agency updated",
+        "agencyLocked": "Agency locked",
+        "agencyUnlocked": "Agency unlocked"
+      },
+      "fields": {
+        "name": "Name",
+        "baseCurrency": "Base currency",
+        "timezone": "Timezone"
+      },
+      "ipLabel": "IP",
+      "empty": {
+        "title": "No audit entries yet",
+        "description": "Administrative actions will appear here."
+      },
+      "errors": {
+        "forbidden": "You do not have permission to perform this action.",
+        "loadFailed": "Could not load the audit log. Please try again."
+      },
+      "retry": "Retry"
     },
     "roles": {
       "super_admin": "Super Admin",
