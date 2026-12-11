@@ -46,6 +46,10 @@ trait IssuesMembershipTokens
     {
         return Tenant::bypass(fn () => $user->memberships()
             ->with(['agency', 'client', 'roles'])
+            // BE-026 (SA-3): a soft-deleted agency is gone for login
+            // purposes — its memberships must not be offered or
+            // chosen (the agency relation would resolve to null).
+            ->whereHas('agency')
             ->where('is_active', true)
             ->when($kind, fn ($q) => $q->where('kind', $kind))
             ->orderBy('id')
@@ -98,7 +102,9 @@ trait IssuesMembershipTokens
         $membership = Tenant::bypass(fn () => Membership::with(['agency', 'client', 'roles'])
             ->find($membershipId));
 
-        return $membership && $membership->user_id === $request->user()->id
+        // BE-026 (SA-3): a token bound to a soft-deleted agency has
+        // no usable membership (the agency relation is null).
+        return $membership && $membership->user_id === $request->user()->id && $membership->agency
             ? $membership
             : null;
     }
@@ -151,6 +157,9 @@ trait IssuesMembershipTokens
         };
 
         return Invitation::withoutGlobalScopes()
+            // BE-026 (SA-3): an invitation into a soft-deleted agency
+            // must not open the invitation-only login path.
+            ->whereHas('agency')
             ->whereNull('accepted_at')
             ->whereNull('revoked_at')
             ->where('expires_at', '>', now())
@@ -253,7 +262,9 @@ trait IssuesMembershipTokens
         if (! $membership->is_active) {
             throw new ApiException('MEMBERSHIP_INACTIVE', 403);
         }
-        if ($membership->agency->is_locked) {
+        // BE-026 (SA-3): a soft-deleted agency resolves to null here;
+        // it was locked before deletion, so answer as locked.
+        if (! $membership->agency || $membership->agency->is_locked) {
             throw new ApiException('AGENCY_LOCKED', 403);
         }
 

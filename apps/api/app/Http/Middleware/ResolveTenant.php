@@ -48,7 +48,13 @@ class ResolveTenant
             throw new ApiException('MEMBERSHIP_INACTIVE', 403);
         }
 
-        if ($membership->agency->is_locked) {
+        // BE-026 (SA-3): a soft-deleted agency resolves to null; it
+        // was locked before deletion (tokens already revoked), so
+        // answer as locked and drop any token that somehow survived.
+        if (! $membership->agency || $membership->agency->is_locked) {
+            if (! $membership->agency) {
+                $token->delete();
+            }
             throw new ApiException('AGENCY_LOCKED', 403);
         }
 

@@ -33,6 +33,8 @@ class PlatformAudit
 
     public const AGENCY_UNLOCKED = 'agency.unlocked';
 
+    public const AGENCY_DELETED = 'agency.deleted';
+
     public const TARGET_AGENCY = 'agency';
 
     /**

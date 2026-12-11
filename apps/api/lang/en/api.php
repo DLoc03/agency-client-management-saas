@@ -44,4 +44,6 @@ return [
     'OVERPAYMENT_NOT_ALLOWED' => 'The payment exceeds the balance due on this invoice.',
     'APPROVAL_ALREADY_RESPONDED' => 'This approval request has already been responded to.',
     'AGENCY_SLUG_IMMUTABLE' => 'The workspace slug cannot be changed.',
+    'AGENCY_DELETE_REQUIRES_LOCK' => 'Lock this workspace before deleting it.',
+    'AGENCY_DELETE_SLUG_MISMATCH' => 'Type the workspace slug exactly to confirm deletion.',
 ];
