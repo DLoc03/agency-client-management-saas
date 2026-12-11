@@ -421,7 +421,7 @@ export default function SettingsPage() {
               type="submit"
               disabled={saving}
               onClick={handleSaveGeneral}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50 lg:col-span-2"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50 lg:col-span-2"
             >
               <Icon name="check-square" className="h-4 w-4" /> {saving ? t("saving") : t("actions.save")}
             </button>

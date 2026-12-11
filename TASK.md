@@ -1,6 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-085 — Căn giữa nút Lưu ở Cài đặt workspace + gọn hàng file Portal trong chi tiết dự án
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-085-settings-save-button-portal-file-row · PR: —
+- Blocked by: —
+- Nguồn: PO chụp màn hình báo lỗi UI ngày 2026-12-11 (nút "Lưu thay đổi" ở `/vi/settings` full width nhưng icon + nhãn dồn về trái; hàng file trong mục Cổng khách hàng ở chi tiết dự án thiếu logic thị giác). PO uỷ quyền Muse làm FE trực tiếp vì OpenCode ở máy công ty hết quota.
+- Phạm vi: (1) Nút Lưu form Thông tin chung ở Settings là grid item `lg:col-span-2` giãn full width nhưng thiếu `justify-center` — thêm căn giữa nội dung theo quy ước nút full-width nhãn căn giữa (§2); rà các nút Lưu full-width cùng mẫu trong Settings/form tương tự, không đổi màu/kích thước. (2) Hàng file tab File của khối Cổng khách hàng trong chi tiết dự án phía Workspace: ô icon loại file bên trái; khối giữa gồm tên file một dòng ellipsis + dòng meta gọn (avatar + người tải + ngày bản địa hoá) kèm chip trạng thái hiển thị Portal không viền (icon + nhãn khớp trạng thái, cùng mẫu chip của task trong cùng trang); bỏ nút icon mắt phía phải trùng ý nghĩa với chip và mục bật/tắt trong kebab; hành động bật/tắt hiển thị, tải xuống, xoá giữ trong kebab ActionMenu dùng chung; giữ nguyên hành vi và API, không thêm key i18n.
+- Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## BE-024 — SA-2 backend: chi tiết agency sâu + chỉnh sửa cơ bản Platform Console (DEC-040 D6)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-024-platform-agency-detail · PR: —
