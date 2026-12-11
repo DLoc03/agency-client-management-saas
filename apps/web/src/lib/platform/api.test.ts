@@ -2,8 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clientPlatformLogin,
   clientPlatformLogout,
+  getPlatformAgency,
+  getPlatformOverview,
   lockPlatformAgency,
   unlockPlatformAgency,
+  updatePlatformAgency,
 } from "./api";
 
 describe("Platform Console API helpers", () => {
@@ -68,6 +71,47 @@ describe("Platform Console API helpers", () => {
     expect(fetch).toHaveBeenCalledWith("/api/platform/auth/logout", expect.objectContaining({ method: "POST" }));
   });
 
+  it("getPlatformOverview returns metrics and agency lists", async () => {
+    const agency = {
+      id: 12,
+      name: "Acme",
+      slug: "acme",
+      base_currency: "VND",
+      timezone: "Asia/Ho_Chi_Minh",
+      is_locked: false,
+      locked_at: null,
+      locked_by: null,
+      created_at: "2026-12-10T00:00:00.000000Z",
+      counters: { staff_members: 1, clients: 0, projects: 0, invoices: 0 },
+    };
+    const overview = {
+      metrics: {
+        agencies_total: 12,
+        agencies_locked: 1,
+        users_total: 40,
+        staff_memberships_active: 25,
+        client_memberships_active: 9,
+        projects_total: 30,
+        invoices_total: 55,
+        agencies_created_last_30_days: 3,
+      },
+      recent_agencies: [agency],
+      locked_agencies: [],
+    };
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: overview }),
+    } as Response);
+
+    const res = await getPlatformOverview();
+    expect(res).toEqual(overview);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/overview",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
   it("lockPlatformAgency throws with code on failure", async () => {
     vi.mocked(fetch).mockResolvedValueOnce({
       ok: false,
@@ -85,5 +129,93 @@ describe("Platform Console API helpers", () => {
     } as Response);
     const res = await unlockPlatformAgency(1);
     expect(res.is_locked).toBe(false);
+  });
+
+  it("getPlatformAgency returns the deep detail shape", async () => {
+    const detail = {
+      id: 12,
+      name: "Acme",
+      slug: "acme",
+      base_currency: "VND",
+      timezone: "Asia/Ho_Chi_Minh",
+      is_locked: true,
+      locked_at: "2026-12-10T00:00:00.000000Z",
+      locked_by: { id: 3, name: "Lena Locker", email: "lena@platform.test" },
+      created_at: "2026-12-01T00:00:00.000000Z",
+      counters: { staff_members: 2, clients: 1, projects: 6, invoices: 6 },
+      owner: { user_id: 7, membership_id: 9, name: "Olive Owner", email: "owner@acme.test", is_active: true },
+      staff_members: [],
+      client_memberships: [],
+      recent_projects: [],
+      recent_invoices: [],
+      brand: { brand_color: "#0E7C66", has_logo: true },
+      payment: { details_configured: true, qr_configured: false },
+    };
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: detail }),
+    } as Response);
+    const res = await getPlatformAgency(12);
+    expect(res.locked_by?.name).toBe("Lena Locker");
+    expect(res.owner?.email).toBe("owner@acme.test");
+    expect(res.brand.has_logo).toBe(true);
+    expect(fetch).toHaveBeenCalledWith("/api/platform/agencies/12", expect.anything());
+  });
+
+  it("updatePlatformAgency PATCHes the basic fields and returns deep detail", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          id: 12,
+          name: "Acme Renamed",
+          slug: "acme",
+          base_currency: "USD",
+          timezone: "UTC",
+          is_locked: false,
+          locked_at: null,
+          locked_by: null,
+          created_at: null,
+          counters: { staff_members: 1, clients: 0, projects: 0, invoices: 0 },
+          owner: null,
+          staff_members: [],
+          client_memberships: [],
+          recent_projects: [],
+          recent_invoices: [],
+          brand: { brand_color: null, has_logo: false },
+          payment: { details_configured: false, qr_configured: false },
+        },
+      }),
+    } as Response);
+    const res = await updatePlatformAgency(12, { name: "Acme Renamed", base_currency: "USD", timezone: "UTC" });
+    expect(res.name).toBe("Acme Renamed");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/agencies/12",
+      expect.objectContaining({
+        method: "PATCH",
+        body: JSON.stringify({ name: "Acme Renamed", base_currency: "USD", timezone: "UTC" }),
+      })
+    );
+  });
+
+  it("updatePlatformAgency surfaces validation details on 422", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 422,
+      json: async () => ({
+        error: {
+          code: "VALIDATION_FAILED",
+          message: "The given data was invalid.",
+          details: { slug: ["The slug cannot be changed."] },
+        },
+      }),
+    } as Response);
+    await expect(updatePlatformAgency(12, { name: "X" })).rejects.toMatchObject({
+      code: "VALIDATION_FAILED",
+      status: 422,
+      details: { slug: ["The slug cannot be changed."] },
+    });
   });
 });

@@ -8,10 +8,13 @@ import type {
   ApiErrorResponse,
   ApiErrorPayload,
   PlatformAgency,
+  PlatformAgencyDetail,
+  PlatformAgencyUpdatePayload,
   PlatformChangePasswordRequest,
   PlatformLoginRequest,
   PlatformLoginResponse,
   PlatformMeResponse,
+  PlatformOverview,
   PlatformPaginated,
   PlatformSession,
   PlatformUser,
@@ -286,12 +289,25 @@ function queryString(params: Record<string, string | number | undefined>) {
   return q ? `?${q}` : "";
 }
 
+export async function getPlatformOverview() {
+  const res = await request<{ data: PlatformOverview }>("/api/platform/overview");
+  return res.data;
+}
+
 export async function listPlatformAgenciesPage(params: Record<string, string | number | undefined> = {}) {
   return request<PlatformPaginated<PlatformAgency>>(`/api/platform/agencies${queryString(params)}`);
 }
 
 export async function getPlatformAgency(id: number) {
-  const res = await request<{ data: PlatformAgency }>(`/api/platform/agencies/${id}`);
+  const res = await request<{ data: PlatformAgencyDetail }>(`/api/platform/agencies/${id}`);
+  return res.data;
+}
+
+export async function updatePlatformAgency(id: number, payload: PlatformAgencyUpdatePayload) {
+  const res = await request<{ data: PlatformAgencyDetail }>(`/api/platform/agencies/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
   return res.data;
 }
 

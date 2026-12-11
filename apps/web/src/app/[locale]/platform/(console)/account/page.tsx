@@ -75,7 +75,7 @@ export default function PlatformAccountPage() {
   }
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-3xl px-6 py-8">
+    <div className="w-full min-w-0 px-6 py-8">
       <div className="mb-6 min-w-0">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">{t("title")}</h1>
         <p className="mt-1 text-sm text-slate-500">{t("subtitle")}</p>
@@ -103,7 +103,7 @@ export default function PlatformAccountPage() {
         <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t("changePasswordTitle")}</h2>
           <p className="mt-1 text-sm text-slate-500">{t("passwordNote")}</p>
-          <form onSubmit={onChangePassword} noValidate className="mt-4 flex max-w-xl flex-col gap-3">
+          <form onSubmit={onChangePassword} noValidate className="mt-4 flex flex-col gap-3">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="current-password" className="text-sm font-medium text-slate-700">
                 {t("currentPasswordLabel")}

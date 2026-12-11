@@ -1540,6 +1540,41 @@
       "profileTitle": "Hồ sơ",
       "roleLabel": "Vai trò"
     },
+    "overview": {
+      "title": "Tổng quan",
+      "subtitle": "Theo dõi chỉ số toàn hệ thống và hoạt động gần đây của agency.",
+      "metrics": {
+        "agenciesTotal": "Tổng số agency",
+        "agenciesLocked": "Agency đang khoá",
+        "usersTotal": "Tổng số danh tính",
+        "staffMembershipsActive": "Membership nhân sự đang hoạt động",
+        "clientMembershipsActive": "Membership khách hàng đang hoạt động",
+        "projectsTotal": "Tổng số dự án",
+        "invoicesTotal": "Tổng số hoá đơn",
+        "agenciesCreatedLast30Days": "Agency mới trong 30 ngày"
+      },
+      "recentAgencies": {
+        "title": "Agency mới nhất",
+        "emptyTitle": "Chưa có agency nào",
+        "emptyDescription": "Agency mới tạo sẽ xuất hiện tại đây."
+      },
+      "lockedAgencies": {
+        "title": "Agency đang bị khoá",
+        "emptyTitle": "Không có agency nào bị khoá",
+        "emptyDescription": "Tất cả agency hiện đều không bị khoá."
+      },
+      "counters": {
+        "staff": "Nhân sự",
+        "clients": "Khách hàng",
+        "projects": "Dự án",
+        "invoices": "Hoá đơn"
+      },
+      "errors": {
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "loadFailed": "Không tải được tổng quan. Vui lòng thử lại."
+      },
+      "retry": "Thử lại"
+    },
     "agencies": {
       "title": "Agency",
       "subtitle": "Xem và quản lý tất cả agency trên hệ thống.",
@@ -1572,14 +1607,24 @@
       "loading": "Đang tải…",
       "statuses": {
         "active": "Hoạt động",
-        "locked": "Đã khoá"
+        "locked": "Đã khoá",
+        "inactive": "Đã vô hiệu hoá"
       },
       "fields": {
         "baseCurrency": "Tiền tệ cơ sở",
         "timezone": "Múi giờ",
         "createdAt": "Ngày tạo",
         "lockedBy": "Khoá bởi",
-        "lockedAt": "Thời điểm khoá"
+        "lockedAt": "Thời điểm khoá",
+        "name": "Tên",
+        "slug": "Slug",
+        "email": "Email",
+        "roles": "Vai trò",
+        "client": "Khách hàng",
+        "status": "Trạng thái",
+        "lastLoginAt": "Đăng nhập cuối",
+        "dueDate": "Hạn",
+        "total": "Tổng tiền"
       },
       "countersTitle": "Số đếm",
       "counters": {
@@ -1590,7 +1635,9 @@
       },
       "actions": {
         "lock": "Khoá agency",
-        "unlock": "Mở khoá agency"
+        "unlock": "Mở khoá agency",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…"
       },
       "acting": "Đang xử lý…",
       "confirmLock": "Khóa agency này sẽ chặn ngay lập tức mọi người trong agency đăng nhập. Họ cần đăng nhập lại sau khi mở khóa.",
@@ -1600,8 +1647,90 @@
       "errors": {
         "loadFailed": "Không tải được agency. Vui lòng thử lại.",
         "actionFailed": "Thao tác thất bại. Vui lòng thử lại.",
-        "forbidden": "Bạn không có quyền thực hiện thao tác này."
-      }
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "nameRequired": "Tên là bắt buộc.",
+        "saveFailed": "Không lưu được thay đổi. Vui lòng thử lại."
+      },
+      "retry": "Thử lại",
+      "notFound": {
+        "title": "Không tìm thấy agency",
+        "description": "Agency này không tồn tại hoặc đã bị xoá."
+      },
+      "sections": {
+        "owner": "Chủ sở hữu",
+        "staffMembers": "Thành viên nhân sự",
+        "clientMemberships": "Membership khách hàng",
+        "recentProjects": "Dự án gần đây",
+        "recentInvoices": "Hoá đơn gần đây",
+        "brandPayment": "Thương hiệu & thanh toán",
+        "edit": "Thông tin cơ bản"
+      },
+      "descriptions": {
+        "staffMembers": "Toàn bộ ghế nhân sự, kể cả các ghế đã vô hiệu hoá.",
+        "brandPayment": "Chỉ xem trạng thái. Cấu hình thương hiệu và thanh toán được quản lý trong workspace của agency.",
+        "edit": "Chỉ sửa được tên, tiền tệ cơ sở và múi giờ từ console."
+      },
+      "staffRoles": {
+        "agency_owner": "Chủ agency",
+        "admin": "Quản trị viên",
+        "sales_manager": "Quản lý bán hàng",
+        "project_manager": "Quản lý dự án",
+        "team_member": "Thành viên",
+        "accountant": "Kế toán"
+      },
+      "projectStatuses": {
+        "draft": "Nháp",
+        "in_progress": "Đang thực hiện",
+        "on_hold": "Tạm dừng",
+        "completed": "Hoàn thành",
+        "cancelled": "Đã huỷ"
+      },
+      "invoiceStatuses": {
+        "draft": "Nháp",
+        "sent": "Đã gửi",
+        "paid": "Đã thanh toán",
+        "overdue": "Quá hạn",
+        "cancelled": "Đã huỷ"
+      },
+      "ownerEmpty": {
+        "title": "Chưa có chủ sở hữu",
+        "description": "Agency này hiện chưa có chủ sở hữu."
+      },
+      "staffEmpty": {
+        "title": "Chưa có thành viên nhân sự",
+        "description": "Agency này chưa có membership nhân sự nào."
+      },
+      "clientEmpty": {
+        "title": "Chưa có membership khách hàng",
+        "description": "Chưa có khách hàng nào được cấp quyền Portal cho agency này."
+      },
+      "projectsEmpty": {
+        "title": "Chưa có dự án",
+        "description": "Dự án được tạo trong agency này sẽ hiện tại đây."
+      },
+      "invoicesEmpty": {
+        "title": "Chưa có hoá đơn",
+        "description": "Hoá đơn do agency này phát hành sẽ hiện tại đây."
+      },
+      "brand": {
+        "color": "Màu thương hiệu",
+        "colorNotSet": "Chưa đặt",
+        "logo": "Logo",
+        "logoConfigured": "Đã có logo",
+        "logoNotConfigured": "Chưa có logo"
+      },
+      "payment": {
+        "details": "Thông tin thanh toán",
+        "qr": "QR thanh toán",
+        "configured": "Đã cấu hình",
+        "notConfigured": "Chưa cấu hình"
+      },
+      "lockedByUnknown": "Tài khoản không còn tồn tại (#{id})",
+      "neverLoggedIn": "Chưa từng đăng nhập",
+      "placeholders": {
+        "name": "Acme Agency"
+      },
+      "slugHint": "Slug không thể thay đổi."
     },
     "agencyNew": {
       "title": "Agency mới",
@@ -1650,6 +1779,7 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "nav": {
+      "overview": "Tổng quan",
       "agencies": "Agency",
       "account": "Tài khoản"
     },

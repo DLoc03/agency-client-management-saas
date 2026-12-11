@@ -63,6 +63,115 @@ export interface PlatformAgency {
   owner?: PlatformAgencyOwnerSummary | null;
 }
 
+/* ---------- deep agency detail (SA-2, BE-024, contract §5.2) ---------- */
+
+export interface PlatformAgencyLockedBy {
+  id: number;
+  name: string | null;
+  email: string | null;
+}
+
+export interface PlatformAgencyDetailOwner {
+  user_id: number;
+  membership_id: number;
+  name: string;
+  email: string;
+  is_active: boolean;
+}
+
+export interface PlatformAgencyStaffMember {
+  membership_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  roles: string[];
+  is_active: boolean;
+  last_login_at: string | null;
+}
+
+export interface PlatformAgencyClientMembership {
+  membership_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  client: { id: number; name: string } | null;
+  is_active: boolean;
+  last_login_at: string | null;
+}
+
+export interface PlatformAgencyRecentProject {
+  id: number;
+  name: string;
+  status: string;
+  client: { id: number; name: string } | null;
+  start_date: string | null;
+  due_date: string | null;
+  created_at: string | null;
+}
+
+export interface PlatformAgencyRecentInvoice {
+  id: number;
+  number: string;
+  status: string;
+  total: string;
+  currency: string;
+  client: { id: number; name: string } | null;
+  issue_date: string | null;
+  due_date: string | null;
+  paid_at: string | null;
+  created_at: string | null;
+}
+
+export interface PlatformAgencyBrandStatus {
+  brand_color: string | null;
+  has_logo: boolean;
+}
+
+export interface PlatformAgencyPaymentStatus {
+  details_configured: boolean;
+  qr_configured: boolean;
+}
+
+/**
+ * Deep detail shape: the base agency resource with `locked_by` resolved to
+ * the platform account object, plus the operations summary. List/overview
+ * keep the raw `locked_by` id on {@link PlatformAgency}.
+ */
+export interface PlatformAgencyDetail extends Omit<PlatformAgency, "locked_by" | "owner"> {
+  locked_by: PlatformAgencyLockedBy | null;
+  owner: PlatformAgencyDetailOwner | null;
+  staff_members: PlatformAgencyStaffMember[];
+  client_memberships: PlatformAgencyClientMembership[];
+  recent_projects: PlatformAgencyRecentProject[];
+  recent_invoices: PlatformAgencyRecentInvoice[];
+  brand: PlatformAgencyBrandStatus;
+  payment: PlatformAgencyPaymentStatus;
+}
+
+/** Basic edit payload (DEC-040 D6): any subset; slug is immutable. */
+export interface PlatformAgencyUpdatePayload {
+  name?: string;
+  base_currency?: string;
+  timezone?: string;
+}
+
+export interface PlatformOverviewMetrics {
+  agencies_total: number;
+  agencies_locked: number;
+  users_total: number;
+  staff_memberships_active: number;
+  client_memberships_active: number;
+  projects_total: number;
+  invoices_total: number;
+  agencies_created_last_30_days: number;
+}
+
+export interface PlatformOverview {
+  metrics: PlatformOverviewMetrics;
+  recent_agencies: PlatformAgency[];
+  locked_agencies: PlatformAgency[];
+}
+
 export interface PlatformPaginated<T> {
   data: T[];
   meta?: { current_page: number; last_page: number; per_page: number; total: number };

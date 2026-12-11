@@ -38,7 +38,9 @@ use App\Http\Controllers\Api\ProjectTeamController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\PlatformAgencyController;
+use App\Http\Controllers\Api\PlatformAuditLogController;
 use App\Http\Controllers\Api\PlatformAuthController;
+use App\Http\Controllers\Api\PlatformOverviewController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
@@ -66,16 +68,22 @@ Route::prefix('v1/platform')->group(function () {
         Route::get('/auth/me', [PlatformAuthController::class, 'me']);
         Route::post('/auth/change-password', [PlatformAuthController::class, 'changePassword']);
 
+        Route::get('/overview', [PlatformOverviewController::class, 'index'])
+            ->middleware('permission:platform.overview.view');
         Route::get('/agencies', [PlatformAgencyController::class, 'index'])
             ->middleware('permission:platform.agencies.view');
         Route::post('/agencies', [PlatformAgencyController::class, 'store'])
             ->middleware('permission:platform.agencies.create');
         Route::get('/agencies/{agencyId}', [PlatformAgencyController::class, 'show'])
             ->middleware('permission:platform.agencies.view');
+        Route::patch('/agencies/{agencyId}', [PlatformAgencyController::class, 'update'])
+            ->middleware('permission:platform.agencies.update');
         Route::post('/agencies/{agencyId}/lock', [PlatformAgencyController::class, 'lock'])
             ->middleware('permission:platform.agencies.lock');
         Route::post('/agencies/{agencyId}/unlock', [PlatformAgencyController::class, 'unlock'])
             ->middleware('permission:platform.agencies.lock');
+        Route::get('/audit-logs', [PlatformAuditLogController::class, 'index'])
+            ->middleware('permission:platform.audit.view');
     });
 });
 

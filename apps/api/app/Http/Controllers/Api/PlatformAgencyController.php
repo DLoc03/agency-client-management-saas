@@ -3,17 +3,21 @@
 namespace App\Http\Controllers\Api;
 
 use App\Exceptions\ApiException;
+use App\Http\Controllers\Api\Concerns\ComputesPlatformAgencyCounters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Platform\StoreAgencyRequest;
+use App\Http\Requests\Platform\UpdateAgencyRequest;
+use App\Http\Resources\PlatformAgencyDetailResource;
 use App\Http\Resources\PlatformAgencyResource;
 use App\Models\Agency;
-use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Membership;
 use App\Models\PersonalAccessToken;
+use App\Models\PlatformUser;
 use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
+use App\Support\PlatformAudit;
 use App\Support\Tenant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -32,6 +36,8 @@ use Illuminate\Support\Facades\Log;
  */
 class PlatformAgencyController extends Controller
 {
+    use ComputesPlatformAgencyCounters;
+
     public function index(Request $request): AnonymousResourceCollection
     {
         // Bypass reason: the console lists every agency on the
@@ -48,12 +54,59 @@ class PlatformAgencyController extends Controller
         return PlatformAgencyResource::collection($agencies);
     }
 
-    public function show(int $agencyId): PlatformAgencyResource
+    public function show(int $agencyId): PlatformAgencyDetailResource
     {
         $agency = $this->findAgency($agencyId);
-        $agency->counters = $this->countersFor([$agency->id])[$agency->id];
+        $this->attachDetail($agency);
 
-        return new PlatformAgencyResource($agency);
+        return new PlatformAgencyDetailResource($agency);
+    }
+
+    /**
+     * Edit the agency's basic information (BE-024, SA-2, DEC-040
+     * D6): name, base_currency and timezone only, validated like
+     * Workspace Settings by UpdateAgencyRequest; the slug is
+     * immutable and brand/logo stay the agency's own assets.
+     */
+    public function update(UpdateAgencyRequest $request, int $agencyId): PlatformAgencyDetailResource
+    {
+        $agency = $this->findAgency($agencyId);
+
+        $validated = $request->validated();
+        $changes = [];
+        foreach ($validated as $field => $value) {
+            if ($agency->{$field} !== $value) {
+                $changes[$field] = ['from' => $agency->{$field}, 'to' => $value];
+            }
+        }
+
+        DB::transaction(function () use ($agency, $validated, $changes, $request) {
+            $agency->fill($validated)->save();
+
+            // Audit (BE-025, SA-5): the changed fields with their
+            // old/new values, in the same transaction as the edit.
+            // Only the three editable fields can appear here, so no
+            // secret can reach the log; PlatformAudit scrubs anyway.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_UPDATED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                ['changes' => $changes],
+                $request->ip(),
+            );
+        });
+
+        Log::info('Agency updated from the Platform Console.', [
+            'agency_id' => $agency->id,
+            'platform_user_id' => $request->user()->id,
+            'fields' => array_keys($request->validated()),
+        ]);
+
+        $this->attachDetail($agency);
+
+        return new PlatformAgencyDetailResource($agency);
     }
 
     public function store(StoreAgencyRequest $request): JsonResponse
@@ -63,7 +116,7 @@ class PlatformAgencyController extends Controller
         // Bypass reason: creating a brand-new tenant — no tenant
         // context can exist yet; the whole creation runs as one
         // transaction so a failure leaves no partial agency (D6).
-        $agency = Tenant::bypass(fn () => DB::transaction(function () use ($validated) {
+        $agency = Tenant::bypass(fn () => DB::transaction(function () use ($validated, $request) {
             $agency = Agency::create([
                 'name' => $validated['name'],
                 'slug' => $validated['slug'],
@@ -94,6 +147,24 @@ class PlatformAgencyController extends Controller
                 'email' => $owner->email,
             ];
 
+            // Audit (BE-025, SA-5): inside the creation transaction
+            // so the trace commits with the agency. The Owner's
+            // email is recorded for lookup; the password never is.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_CREATED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [
+                    'name' => $agency->name,
+                    'base_currency' => $agency->base_currency,
+                    'timezone' => $agency->timezone,
+                    'owner_email' => $owner->email,
+                ],
+                $request->ip(),
+            );
+
             return $agency;
         }));
 
@@ -113,18 +184,31 @@ class PlatformAgencyController extends Controller
     {
         $agency = $this->findAgency($agencyId);
 
-        $agency->forceFill([
-            'is_locked' => true,
-            'locked_by' => $request->user()->id,
-            'locked_at' => now(),
-        ])->save();
+        DB::transaction(function () use ($agency, $request) {
+            $agency->forceFill([
+                'is_locked' => true,
+                'locked_by' => $request->user()->id,
+                'locked_at' => now(),
+            ])->save();
 
-        // Immediate revocation (D3): every token bound to this agency
-        // — staff and Portal alike — is deleted, so live sessions die
-        // with the lock instead of expiring on their own schedule.
-        // The query is on the token table with an explicit agency_id
-        // filter; tokens are never tenant-scoped models.
-        PersonalAccessToken::where('agency_id', $agency->id)->delete();
+            // Immediate revocation (D3): every token bound to this agency
+            // — staff and Portal alike — is deleted, so live sessions die
+            // with the lock instead of expiring on their own schedule.
+            // The query is on the token table with an explicit agency_id
+            // filter; tokens are never tenant-scoped models.
+            PersonalAccessToken::where('agency_id', $agency->id)->delete();
+
+            // Audit (BE-025, SA-5) in the same transaction as the lock.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_LOCKED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [],
+                $request->ip(),
+            );
+        });
 
         Log::info('Agency locked from the Platform Console.', [
             'agency_id' => $agency->id,
@@ -141,11 +225,24 @@ class PlatformAgencyController extends Controller
         $agency = $this->findAgency($agencyId);
 
         // Old tokens are NOT restored (D3): users sign in again.
-        $agency->forceFill([
-            'is_locked' => false,
-            'locked_by' => null,
-            'locked_at' => null,
-        ])->save();
+        DB::transaction(function () use ($agency, $request) {
+            $agency->forceFill([
+                'is_locked' => false,
+                'locked_by' => null,
+                'locked_at' => null,
+            ])->save();
+
+            // Audit (BE-025, SA-5) in the same transaction as the unlock.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_UNLOCKED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [],
+                $request->ip(),
+            );
+        });
 
         Log::info('Agency unlocked from the Platform Console.', [
             'agency_id' => $agency->id,
@@ -155,6 +252,72 @@ class PlatformAgencyController extends Controller
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
         return new PlatformAgencyResource($agency);
+    }
+
+    /**
+     * Gather the deep-detail sections (BE-024, SA-2) onto the agency
+     * model for PlatformAgencyDetailResource: counters, the current
+     * Owner, staff and client memberships, the five most recent
+     * projects and invoices (safe display fields only), and the
+     * platform account that locked the agency, resolved to a name.
+     */
+    private function attachDetail(Agency $agency): void
+    {
+        $agency->counters = $this->countersFor([$agency->id])[$agency->id];
+
+        // Bypass reason: the console inspects one agency across the
+        // tenant boundary by design; every query below carries an
+        // explicit agency_id filter for exactly this agency, and
+        // only summary fields leave through the detail resource.
+        Tenant::bypass(function () use ($agency) {
+            $memberships = Membership::query()
+                ->where('agency_id', $agency->id)
+                ->with(['user:id,name,email,last_login_at', 'roles:id,key', 'client:id,name'])
+                ->get();
+
+            $staff = $memberships->where('kind', Membership::KIND_STAFF)
+                ->sortBy([
+                    // Owner first, then active seats, then by name.
+                    fn (Membership $m) => $m->isOwner() ? 0 : 1,
+                    fn (Membership $m) => $m->is_active ? 0 : 1,
+                    fn (Membership $m) => $m->user?->name ?? '',
+                ])
+                ->values();
+
+            $owner = $staff->first(fn (Membership $m) => $m->isOwner());
+
+            $agency->detailOwner = $owner === null ? null : [
+                'user_id' => $owner->user_id,
+                'membership_id' => $owner->id,
+                'name' => $owner->user?->name,
+                'email' => $owner->user?->email,
+                'is_active' => (bool) $owner->is_active,
+            ];
+            $agency->detailStaffMembers = $staff;
+            $agency->detailClientMemberships = $memberships
+                ->where('kind', Membership::KIND_CLIENT)
+                ->sortBy([
+                    fn (Membership $m) => $m->is_active ? 0 : 1,
+                    fn (Membership $m) => $m->user?->name ?? '',
+                ])
+                ->values();
+            $agency->detailRecentProjects = Project::query()
+                ->where('agency_id', $agency->id)
+                ->with('client:id,name')
+                ->latest()
+                ->limit(5)
+                ->get();
+            $agency->detailRecentInvoices = Invoice::query()
+                ->where('agency_id', $agency->id)
+                ->with('client:id,name')
+                ->latest()
+                ->limit(5)
+                ->get();
+        });
+
+        $agency->detailLockedByUser = $agency->locked_by === null
+            ? null
+            : PlatformUser::find($agency->locked_by);
     }
 
     private function findAgency(int $agencyId): Agency
@@ -169,49 +332,5 @@ class PlatformAgencyController extends Controller
         }
 
         return $agency;
-    }
-
-    /**
-     * The four basic counters (D4) for a set of agencies, as one
-     * grouped query per entity — no per-agency N+1 on the list.
-     *
-     * @param  int[]  $agencyIds
-     * @return array<int, array{staff_members: int, clients: int, projects: int, invoices: int}>
-     */
-    private function countersFor(array $agencyIds): array
-    {
-        $counters = [];
-        foreach ($agencyIds as $id) {
-            $counters[$id] = ['staff_members' => 0, 'clients' => 0, 'projects' => 0, 'invoices' => 0];
-        }
-
-        if ($agencyIds === []) {
-            return $counters;
-        }
-
-        // Bypass reason: counters aggregate across tenants for the
-        // operator console; every query carries an explicit
-        // agency_id filter over exactly the agencies being shown.
-        Tenant::bypass(function () use ($agencyIds, &$counters) {
-            $sources = [
-                'staff_members' => Membership::query()->where('kind', Membership::KIND_STAFF),
-                'clients' => Client::query(),
-                'projects' => Project::query(),
-                'invoices' => Invoice::query(),
-            ];
-
-            foreach ($sources as $key => $query) {
-                $rows = $query->whereIn('agency_id', $agencyIds)
-                    ->selectRaw('agency_id, count(*) as aggregate')
-                    ->groupBy('agency_id')
-                    ->pluck('aggregate', 'agency_id');
-
-                foreach ($rows as $agencyId => $count) {
-                    $counters[$agencyId][$key] = (int) $count;
-                }
-            }
-        });
-
-        return $counters;
     }
 }

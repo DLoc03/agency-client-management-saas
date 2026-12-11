@@ -1,6 +1,7 @@
 # PLATFORM CONTRACT — Platform Console (platform administration realm)
 
-Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022). This document is
+Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022; SA-1 overview
+BE-023; SA-2 deep agency detail + basic edit BE-024; SA-5 audit log BE-025). This document is
 the official FE–BE contract for the Platform Console surface. It **supersedes**
 `docs/SYSTEM_ADMIN_CONTRACT.md` (DEC-033, Phase 2 minimal console): the surface is
 renamed from "Super Admin" to **Platform Console / Quản trị nền tảng** — the name of
@@ -15,18 +16,24 @@ The Platform Console is the operations realm of the platform itself. "Workspace"
 inside platform administration means the permission-gated spaces a role may enter —
 not an agency Workspace and not a tenant-like entity (DEC-040).
 
-Current surface (SA-0 foundation, BE-022 + FE-040):
+Current surface (SA-0 foundation BE-022 + FE-040, SA-1 overview BE-023,
+SA-2 deep agency detail + basic edit BE-024, SA-5 audit log BE-025):
 
 1. **Platform authentication** — dedicated login/logout/me/change-password.
-2. **Agency management** — list, detail, creation (with the agency's first Owner
+2. **Agency management** — list, deep detail (§5.2), basic edit of
+   name/base_currency/timezone (§5.2), creation (with the agency's first Owner
    in the same operation), lock / unlock with immediate effect.
 3. **Four basic counters per agency** — staff members, clients, projects, invoices.
 4. **RBAC by role** inside the realm (see §3).
+5. **System overview dashboard** — the D5 metric set plus recent / locked
+   agency short lists (§5.1).
+6. **Audit log** — every state-changing platform action leaves one
+   append-only row with an actor snapshot (§5.3).
 
 Planned slices, in DEC-040 order (each gets its own task when its turn comes):
-SA-1 system overview dashboard → SA-2 deep agency detail + basic edit → SA-5 admin
-audit log → SA-3 workspace deletion (soft delete) → SA-4 cross-agency user
-management + platform account management UI; SA-6 operations view is optional.
+SA-3 workspace deletion (soft delete) → SA-4 cross-agency
+user management + platform account management UI; SA-6 operations view is
+optional.
 
 Out of scope: billing and plans, plan limits, impersonation ("log in as"),
 self-registration of platform accounts. The ticket module (Customer Service) is a
@@ -112,13 +119,19 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
   answer 403 `AGENCY_LOCKED`, and all live tokens bound to the agency are
   revoked. Unlocking does not restore old tokens. The agency records
   `locked_by` (the platform account id, plain audit reference, no FK) and
-  `locked_at`; unlocking clears both.
+  `locked_at`; unlocking clears both. The deep detail (§5.2) resolves
+  `locked_by` to the account's `{id, name, email}`; list/overview keep the
+  raw account id.
 
 ### D4. Basic counters — four numbers per agency
 
 - List and detail show staff member, client, project and invoice counts, plus
   `created_at` and, when locked, `locked_at` / `locked_by`. No revenue figures
   on this surface.
+- Counting is unified across the console (DEC-040 D5): `staff_members` counts
+  **active** staff memberships only — a deactivated membership never inflates
+  the number — and every counter excludes soft-deleted rows. The overview
+  metrics (§5.1) follow the same rule.
 
 ### D5. Agency creation — one transaction with the first Owner
 
@@ -137,15 +150,204 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 | POST | `/platform/auth/logout` | — | revokes the current token |
 | GET | `/platform/auth/me` | — | profile + role + permissions[] |
 | POST | `/platform/auth/change-password` | — | {current_password, new_password} |
+| GET | `/platform/overview` | `platform.overview.view` | system metrics + recent/locked lists (§5.1) |
 | GET | `/platform/agencies` | `platform.agencies.view` | paginated; 4 counters + lock state |
-| GET | `/platform/agencies/{id}` | `platform.agencies.view` | detail + counters + lock metadata |
+| GET | `/platform/agencies/{id}` | `platform.agencies.view` | deep detail (§5.2) |
+| PATCH | `/platform/agencies/{id}` | `platform.agencies.update` | edit name/base_currency/timezone (§5.2) |
 | POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |
 | POST | `/platform/agencies/{id}/lock` | `platform.agencies.lock` | lock + revoke agency tokens (D3) |
 | POST | `/platform/agencies/{id}/unlock` | `platform.agencies.lock` | unlock |
+| GET | `/platform/audit-logs` | `platform.audit.view` | paginated, newest first (§5.3) |
 
 Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
 Portal token is answered 401; a missing permission is 403 `FORBIDDEN`; an unknown
 agency id is 404 `NOT_FOUND`.
+
+### 5.1 System overview (SA-1, BE-023, DEC-040 D5)
+
+`GET /platform/overview` (permission `platform.overview.view`, held by all three
+roles) returns one read-only snapshot:
+
+```json
+{
+  "data": {
+    "metrics": {
+      "agencies_total": 12,
+      "agencies_locked": 1,
+      "users_total": 40,
+      "staff_memberships_active": 25,
+      "client_memberships_active": 9,
+      "projects_total": 30,
+      "invoices_total": 55,
+      "agencies_created_last_30_days": 3
+    },
+    "recent_agencies": [ { "id": 12, "name": "...", "slug": "...",
+      "base_currency": "VND", "timezone": "Asia/Ho_Chi_Minh",
+      "is_locked": false, "locked_at": null, "locked_by": null,
+      "created_at": "2026-12-10T00:00:00.000000Z",
+      "counters": { "staff_members": 1, "clients": 0, "projects": 0, "invoices": 0 } } ],
+    "locked_agencies": [ ]
+  }
+}
+```
+
+Metric semantics:
+
+- `agencies_total` / `agencies_locked` — live agencies (soft-deleted excluded);
+  locked = `is_locked` currently true.
+- `users_total` — every identity row, with or without memberships.
+- `staff_memberships_active` / `client_memberships_active` — memberships of
+  that kind with `is_active = true` only; deactivated memberships are not
+  working seats and are never counted (DEC-040 D5).
+- `projects_total` / `invoices_total` — live rows across all agencies,
+  soft-deleted excluded. No system-wide revenue figure: agencies carry
+  different base currencies and revenue analytics belongs to Phase 3 BI.
+- `agencies_created_last_30_days` — agencies whose `created_at` falls within
+  the last 30 days at request time.
+- `recent_agencies` — newest agencies first, at most 5, each in the agency
+  resource shape above (four counters included, D4).
+- `locked_agencies` — currently locked agencies, most recently locked first
+  (`locked_at` descending), at most 5, same resource shape.
+
+### 5.2 Deep agency detail + basic edit (SA-2, BE-024, DEC-040 D6)
+
+`GET /platform/agencies/{id}` (permission `platform.agencies.view`, held by
+all three roles) returns the base agency resource (identity, lock state, four
+counters — D4) extended with the operations summary:
+
+```json
+{
+  "data": {
+    "id": 12, "name": "...", "slug": "...", "base_currency": "VND",
+    "timezone": "Asia/Ho_Chi_Minh", "is_locked": true,
+    "locked_at": "2026-12-10T00:00:00.000000Z",
+    "locked_by": { "id": 3, "name": "Lena Locker", "email": "lena@platform.test" },
+    "created_at": "2026-12-01T00:00:00.000000Z",
+    "counters": { "staff_members": 2, "clients": 1, "projects": 6, "invoices": 6 },
+    "owner": { "user_id": 7, "membership_id": 9, "name": "...",
+      "email": "owner@acme.test", "is_active": true },
+    "staff_members": [
+      { "membership_id": 9, "user_id": 7, "name": "...", "email": "owner@acme.test",
+        "roles": ["agency_owner"], "is_active": true,
+        "last_login_at": "2026-12-10T01:00:00.000000Z" }
+    ],
+    "client_memberships": [
+      { "membership_id": 11, "user_id": 8, "name": "...", "email": "clara@client.test",
+        "client": { "id": 4, "name": "Demo Client Co" }, "is_active": true,
+        "last_login_at": null }
+    ],
+    "recent_projects": [
+      { "id": 21, "name": "...", "status": "in_progress",
+        "client": { "id": 4, "name": "Demo Client Co" },
+        "start_date": "2026-12-01", "due_date": null,
+        "created_at": "2026-12-09T00:00:00.000000Z" }
+    ],
+    "recent_invoices": [
+      { "id": 31, "number": "INV-2026-0006", "status": "sent", "total": "600.00",
+        "currency": "VND", "client": { "id": 4, "name": "Demo Client Co" },
+        "issue_date": "2026-12-09", "due_date": "2026-12-23", "paid_at": null,
+        "created_at": "2026-12-09T00:00:00.000000Z" }
+    ],
+    "brand": { "brand_color": "#0E7C66", "has_logo": true },
+    "payment": { "details_configured": true, "qr_configured": true }
+  }
+}
+```
+
+Detail semantics:
+
+- `locked_by` is the resolved platform account `{id, name, email}`, or `null`
+  while unlocked; when the account no longer exists (no FK) name/email are
+  `null` and the id is still shown. List/overview keep the raw account id.
+- `owner` is the current Owner (staff membership holding `agency_owner`), or
+  `null` when none exists. `staff_members` lists every staff membership —
+  deactivated seats included with `is_active: false` — Owner first, then
+  active seats, then by name; `roles` are machine keys. `client_memberships`
+  lists Portal memberships with the client each belongs to. Soft-deleted
+  memberships never appear.
+- `recent_projects` / `recent_invoices` are the five newest live rows
+  (`created_at` descending) with safe display fields only (name/status/dates,
+  invoice number/total) — the console administers the platform, it does not
+  read tenant business content. Invoice `currency` is the agency
+  `base_currency`.
+- `brand` is view-only status (DEC-040 D6): the configured `brand_color`
+  (or `null`) and whether a logo is configured; `logo_path` is never
+  serialized. `payment` is configured-or-not status only — the bank account
+  number and `payment_qr_path` never cross this surface.
+- Unknown or soft-deleted agency id → 404 `NOT_FOUND`.
+
+`PATCH /platform/agencies/{id}` (permission `platform.agencies.update` —
+Super Admin + Platform Admin; Customer Service gets 403 `FORBIDDEN`) edits the
+basic information. Any subset of the three fields may be sent:
+
+- `name` — string, max 255.
+- `base_currency` — 3-letter uppercase ISO code, validated exactly like
+  Workspace Settings.
+- `timezone` — an IANA timezone identifier, validated exactly like
+  Workspace Settings.
+
+The slug is immutable: sending a `slug` different from the current one is
+refused with 422 `VALIDATION_FAILED` (field `slug`, localized message) and
+nothing is applied; resubmitting the current slug is accepted. Brand colour
+and logo are not editable from the console in this slice (unknown fields are
+ignored). Success answers 200 with the deep detail shape above. Unknown or
+soft-deleted agency id → 404 `NOT_FOUND`; validation failures use the
+standard error shape with localized field messages.
+
+### 5.3 Audit log (SA-5, BE-025, DEC-040)
+
+Every state-changing action inside the platform realm writes exactly one
+append-only row to `platform_audit_logs`, through the single write point
+`App\Support\PlatformAudit` (the Notifier pattern), inside the same DB
+transaction as the action itself. This partly reverses DEC-033, which had
+excluded a dedicated audit table from the minimal console; the existing
+`Log::info` lines stay in place alongside the table. Platform sign-in is
+**not** audited in this slice — the survey scoped SA-5 to administrative
+actions, and a login event can be added later under its own action key.
+
+Recorded actions in this slice (SA-3/SA-4 add theirs to the same class):
+
+| Action key | When | Metadata |
+|---|---|---|
+| `agency.created` | agency + first Owner created (D5) | `name`, `base_currency`, `timezone`, `owner_email` |
+| `agency.updated` | basic edit PATCH succeeds (§5.2) | `changes`: per changed field `{from, to}`; resubmitted identical values are not changes |
+| `agency.locked` | agency locked (D3) | — |
+| `agency.unlocked` | agency unlocked (D3) | — |
+
+Actor and target are **snapshots without foreign keys** (DEC-040 E7): the row
+stores the platform account's id, name, email and role at action time, plus
+the target type (`agency`), id and a human-readable label (the agency slug),
+so the trace survives the account or the target being deleted. Metadata is
+scrubbed recursively at the write point — any key naming a password, token
+or secret is dropped — so credentials can never reach the log. The request
+IP is stored when available. Rows are never updated or deleted through the
+API; a failed action (validation, rolled-back creation) writes no row.
+
+`GET /platform/audit-logs` (permission `platform.audit.view` — Super Admin +
+Platform Admin; Customer Service gets 403 `FORBIDDEN`) lists rows newest
+first with the standard pagination envelope (`per_page` default 15, max 100).
+Optional filters: `action` (exact key), `target_type`, `target_id`.
+
+```json
+{
+  "data": [
+    {
+      "id": 42,
+      "actor": { "id": 3, "name": "Paula Platform",
+        "email": "paula@platform.test", "role": "platform_admin" },
+      "action": "agency.updated",
+      "target": { "type": "agency", "id": 12, "label": "audited-co" },
+      "metadata": { "changes": { "name": { "from": "Old Name", "to": "New Name" } } },
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-12-11T02:00:00.000000Z"
+    }
+  ],
+  "meta": { "total": 1, "per_page": 15, "current_page": 1, "last_page": 1 }
+}
+```
+
+`action` and `actor.role` are machine keys; the FE translates them (DEC-040
+keeps EN = VI parity from the start).
 
 ## 6. Frontend (FE-040)
 
