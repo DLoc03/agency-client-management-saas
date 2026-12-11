@@ -4,6 +4,7 @@ import {
   clientPlatformLogout,
   getPlatformAgency,
   getPlatformOverview,
+  listPlatformAuditLogsPage,
   lockPlatformAgency,
   unlockPlatformAgency,
   updatePlatformAgency,
@@ -108,6 +109,48 @@ describe("Platform Console API helpers", () => {
     expect(res).toEqual(overview);
     expect(fetch).toHaveBeenCalledWith(
       "/api/platform/overview",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("listPlatformAuditLogsPage returns paginated rows with filters", async () => {
+    const payload = {
+      data: [
+        {
+          id: 42,
+          actor: { id: 3, name: "Paula Platform", email: "paula@platform.test", role: "platform_admin" },
+          action: "agency.updated",
+          target: { type: "agency", id: 12, label: "audited-co" },
+          metadata: { changes: { name: { from: "Old Name", to: "New Name" } } },
+          ip_address: "127.0.0.1",
+          created_at: "2026-12-11T02:00:00.000000Z",
+        },
+      ],
+      meta: { total: 1, per_page: 15, current_page: 1, last_page: 1 },
+    };
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => payload,
+    } as Response);
+
+    const res = await listPlatformAuditLogsPage({ page: 1, per_page: 15, action: "agency.updated" });
+    expect(res).toEqual(payload);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/audit-logs?page=1&per_page=15&action=agency.updated",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("listPlatformAuditLogsPage throws FORBIDDEN for customer service", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 403,
+      json: async () => ({ error: { code: "FORBIDDEN", message: "forbidden" } }),
+    } as Response);
+    await expect(listPlatformAuditLogsPage()).rejects.toMatchObject({ code: "FORBIDDEN", status: 403 });
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/audit-logs",
       expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
     );
   });

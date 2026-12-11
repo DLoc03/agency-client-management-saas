@@ -17,9 +17,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test audit mới (tạo/khoá/mở khoá/sửa agency mỗi hành động đúng một dòng kèm ảnh chụp actor + vai trò; PATCH ghi cũ/mới và không chứa secret; hành động thất bại không ghi dòng; xoá tài khoản nền tảng không mất dòng audit; phân trang + lọc; 403/401); byte-check đạt chuẩn; máy nghiệm thu chạy `docker compose exec api php artisan migrate`.
 
 ## FE-043 — SA-5 frontend: trang Nhật ký kiểm toán Platform Console (DEC-040)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-025 merge
+- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-043-platform-audit-log-v2 · PR: —
+- Blocked by: — (BE-025 đã merge)
 - Nguồn: DEC-040 + khảo sát mục SA-5; contract `docs/PLATFORM_CONTRACT.md` §5.3.
 - Phạm vi: trang Nhật ký kiểm toán trong Platform Console theo mẫu đã duyệt: bảng thời gian — người thực hiện (tên + vai trò bản địa hoá), hành động (nhãn i18n theo action key), đối tượng (nhãn + id), chi tiết thay đổi khi có, thời gian; bộ lọc theo loại hành động và đối tượng; mục điều hướng hiện theo quyền `platform.audit.view`; phân trang chuẩn; parity i18n EN = VI từ đầu.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
