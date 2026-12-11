@@ -80,6 +80,46 @@ export interface PlatformOverview {
   locked_agencies: PlatformAgency[];
 }
 
+export const PLATFORM_AUDIT_ACTIONS = [
+  "agency.created",
+  "agency.updated",
+  "agency.locked",
+  "agency.unlocked",
+] as const;
+
+export type PlatformAuditAction = (typeof PLATFORM_AUDIT_ACTIONS)[number];
+
+export interface PlatformAuditActor {
+  id: number | null;
+  name: string | null;
+  email: string | null;
+  role: string | null;
+}
+
+export interface PlatformAuditTarget {
+  type: string;
+  id: number | null;
+  label: string | null;
+}
+
+export interface PlatformAuditChange {
+  from: unknown;
+  to: unknown;
+}
+
+export interface PlatformAuditLog {
+  id: number;
+  actor: PlatformAuditActor;
+  action: string;
+  target: PlatformAuditTarget;
+  metadata: {
+    changes?: Record<string, PlatformAuditChange>;
+    [key: string]: unknown;
+  } | null;
+  ip_address: string | null;
+  created_at: string | null;
+}
+
 export interface PlatformPaginated<T> {
   data: T[];
   meta?: { current_page: number; last_page: number; per_page: number; total: number };

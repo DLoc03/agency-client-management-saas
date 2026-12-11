@@ -8,6 +8,7 @@ import type {
   ApiErrorResponse,
   ApiErrorPayload,
   PlatformAgency,
+  PlatformAuditLog,
   PlatformChangePasswordRequest,
   PlatformLoginRequest,
   PlatformLoginResponse,
@@ -290,6 +291,10 @@ function queryString(params: Record<string, string | number | undefined>) {
 export async function getPlatformOverview() {
   const res = await request<{ data: PlatformOverview }>("/api/platform/overview");
   return res.data;
+}
+
+export async function listPlatformAuditLogsPage(params: Record<string, string | number | undefined> = {}) {
+  return request<PlatformPaginated<PlatformAuditLog>>(`/api/platform/audit-logs${queryString(params)}`);
 }
 
 export async function listPlatformAgenciesPage(params: Record<string, string | number | undefined> = {}) {
