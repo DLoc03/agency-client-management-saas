@@ -42,9 +42,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test chi tiết sâu mới (đủ mục sâu + `locked_by` là tên; PATCH sửa 3 trường; customer_service PATCH 403 nhưng xem được; validate currency/timezone sai 422; slug bất biến; agency không tồn tại/soft-deleted 404; token staff/Portal 401); byte-check đạt chuẩn.
 
 ## FE-042 — SA-2 frontend: trang chi tiết agency sâu + form sửa thông tin cơ bản Platform Console (DEC-040 D6)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-024 merge
+- Assignee: Muse (PO uỷ quyền ngoại lệ ngày 2026-12-11 do OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-042-platform-agency-detail · PR: —
+- Blocked by: — (BE-024 đã merge PR #200)
 - Nguồn: DEC-040 chốt D6 + khảo sát mục SA-2; contract `docs/PLATFORM_CONTRACT.md` §5.2.
 - Phạm vi: trang chi tiết agency thêm các khối Owner, Thành viên nhân sự, Membership khách hàng, Dự án gần đây, Hoá đơn gần đây, trạng thái brand/thanh toán chỉ xem; `locked_by` hiện tên người khoá; form sửa `name`/`base_currency`/`timezone` hiện theo quyền `platform.agencies.update` (customer_service chỉ xem), slug hiển thị chỉ đọc; parity i18n EN = VI từ đầu.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
