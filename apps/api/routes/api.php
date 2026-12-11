@@ -75,6 +75,8 @@ Route::prefix('v1/platform')->group(function () {
             ->middleware('permission:platform.agencies.create');
         Route::get('/agencies/{agencyId}', [PlatformAgencyController::class, 'show'])
             ->middleware('permission:platform.agencies.view');
+        Route::patch('/agencies/{agencyId}', [PlatformAgencyController::class, 'update'])
+            ->middleware('permission:platform.agencies.update');
         Route::post('/agencies/{agencyId}/lock', [PlatformAgencyController::class, 'lock'])
             ->middleware('permission:platform.agencies.lock');
         Route::post('/agencies/{agencyId}/unlock', [PlatformAgencyController::class, 'unlock'])

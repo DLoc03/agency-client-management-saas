@@ -1,6 +1,22 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-024 — SA-2 backend: chi tiết agency sâu + chỉnh sửa cơ bản Platform Console (DEC-040 D6)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-024-platform-agency-detail · PR: —
+- Blocked by: — (SA-1 đã đóng: BE-023 + FE-041 merge)
+- Nguồn: DEC-040 chốt D6 + khảo sát mở rộng quản trị hệ thống mục SA-2; thứ tự lát SA-0 → SA-1 → SA-2 → SA-5 → SA-3 → SA-4.
+- Phạm vi: mở rộng `GET /v1/platform/agencies/{id}` (quyền `platform.agencies.view`) thành chi tiết sâu: thông tin agency đầy đủ + counters thống nhất cách đếm active-only như BE-023, `locked_by` phân giải thành `{id, name, email}` của tài khoản nền tảng (list/overview giữ id thô), Owner hiện tại, danh sách membership nhân sự (vai trò, trạng thái, lần đăng nhập gần nhất) và membership khách hàng kèm client, 5 dự án + 5 hoá đơn gần nhất chỉ trường hiển thị an toàn, trạng thái brand (`brand_color`, có logo hay chưa — chỉ xem theo D6, không trả `logo_path` thô) và trạng thái cấu hình thanh toán (chỉ có/chưa, không lộ số tài khoản). Endpoint mới `PATCH /v1/platform/agencies/{id}` cổng quyền `platform.agencies.update` (super_admin + platform_admin; customer_service 403): chỉ sửa `name`, `base_currency`, `timezone`, validate như Workspace Settings; slug bất biến — gửi slug khác bị từ chối 422, gửi lại slug hiện tại thì chấp nhận; không sửa brand/logo. Đọc/ghi xuyên agency trong `Tenant::bypass()` có comment lý do; cách ly token chéo bề mặt 401 giữ nguyên. Response ghi vào `docs/PLATFORM_CONTRACT.md` §5.2. Không migration.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test chi tiết sâu mới (đủ mục sâu + `locked_by` là tên; PATCH sửa 3 trường; customer_service PATCH 403 nhưng xem được; validate currency/timezone sai 422; slug bất biến; agency không tồn tại/soft-deleted 404; token staff/Portal 401); byte-check đạt chuẩn.
+
+## FE-042 — SA-2 frontend: trang chi tiết agency sâu + form sửa thông tin cơ bản Platform Console (DEC-040 D6)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-024 merge
+- Nguồn: DEC-040 chốt D6 + khảo sát mục SA-2; contract `docs/PLATFORM_CONTRACT.md` §5.2.
+- Phạm vi: trang chi tiết agency thêm các khối Owner, Thành viên nhân sự, Membership khách hàng, Dự án gần đây, Hoá đơn gần đây, trạng thái brand/thanh toán chỉ xem; `locked_by` hiện tên người khoá; form sửa `name`/`base_currency`/`timezone` hiện theo quyền `platform.agencies.update` (customer_service chỉ xem), slug hiển thị chỉ đọc; parity i18n EN = VI từ đầu.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## BE-023 — SA-1 backend: dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-023-platform-overview · PR: —

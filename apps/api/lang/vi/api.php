@@ -43,4 +43,5 @@ return [
     'PROJECT_CLIENT_MISMATCH' => 'Dự án đã chọn thuộc về khách hàng khác với hoá đơn này.',
     'OVERPAYMENT_NOT_ALLOWED' => 'Số tiền thanh toán vượt quá số dư còn phải thu của hoá đơn này.',
     'APPROVAL_ALREADY_RESPONDED' => 'Yêu cầu phê duyệt này đã được phản hồi rồi.',
+    'AGENCY_SLUG_IMMUTABLE' => 'Slug của workspace không thể thay đổi.',
 ];
