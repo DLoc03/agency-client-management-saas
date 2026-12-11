@@ -11,7 +11,7 @@ Chọn đúng phần theo hệ điều hành đang dùng. Mọi lệnh đều ch
 | API | `http://localhost:8001` | `http://localhost:8000` |
 | Tài khoản demo | `owner@demo.test` / `password` (nội bộ), `client@demo.test` / `password` (Portal) | như bên Linux (nhưng dữ liệu mỗi máy một DB riêng) |
 
-Bảng trên là cấu hình hiện tại theo từng hệ điều hành (Ubuntu/Linux và Windows); thư mục và cổng do cấu hình local của từng máy quyết định, còn cách chạy thì theo hệ điều hành.
+Bảng trên là cấu hình hiện tại theo từng hệ điều hành (Ubuntu/Linux và Windows); thư mục và cổng do cấu hình local của từng máy quyết định, còn cách chạy thì theo hệ điều hành. Cổng host mặc định trong `docker-compose.yml` là web `3000` và API `8000`; file local `docker-compose.override.yml` (không commit) có thể đổi các cổng host này, khi đó dùng địa chỉ theo cổng override tương ứng.
 
 Nguyên tắc chung cho cả hai hệ điều hành:
 - Luôn chạy web ở **chế độ prod** khi nghiệm thu/sử dụng (ứng dụng được build sẵn trong image, duyệt trang tức thì). Dev mode biên dịch lại từng trang mỗi lần mở — chỉ dùng khi đang code FE và cần hot-reload.
@@ -24,20 +24,25 @@ Nguyên tắc chung cho cả hai hệ điều hành:
 
 ### A1. Chạy nghiệm thu chuẩn (sau khi pull code mới)
 
-> **Cách một lệnh (khuyên dùng, FIX-083):** `bash scripts/web-prod.sh` — tự ghim prod, pull, build kèm tem commit, khởi động, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
+> **Cách một lệnh (khuyên dùng, FIX-083):** sau khi lấy code và khởi động stack ở các lệnh đầu bên dưới, chạy `bash scripts/web-prod.sh` — tự ghim prod, pull, build kèm tem commit, khởi động web, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
 
 ```bash
-git checkout main && git pull
+git fetch origin
+git checkout main
+git pull
 git log --oneline -1
+docker compose up -d
+docker compose ps
 docker compose exec api php artisan migrate
 docker compose restart api
-WEB_MODE=prod docker compose up -d --build web
-docker compose logs -f web
+bash scripts/web-prod.sh
 ```
+
+Nếu nghiệm thu một branch thay vì `main`, thay `main` ở lệnh `git checkout` bằng tên branch đó rồi vẫn chạy `git pull`. Khi không dùng script, thay lệnh script bằng `WEB_MODE=prod docker compose up -d --build web` rồi `docker compose logs -f web`.
 
 - `git log` phải hiện đúng commit merge mới nhất (đối chiếu với mã PR Loc Jr. báo).
 - `migrate` hiện DONE cho các migration mới, hoặc "Nothing to migrate" nếu đã chạy — cả hai đều bình thường.
-- Chờ log web hiện **Ready** rồi nhấn Ctrl+C thoát xem log, mở `http://localhost:3100`, hard-refresh.
+- Script báo sẵn sàng khi tem build khớp commit HEAD; mở `http://localhost:3100`, hard-refresh. Nếu chạy tay thay cho script, chờ log web hiện **Ready** rồi nhấn Ctrl+C thoát xem log.
 - `--build` là bắt buộc sau khi pull có thay đổi web: nó build lại image và nhúng bản `.next` mới vào trong image. Lần build đầu tiên sau khi Dockerfile đổi sang đa tầng sẽ lâu hơn (vài phút) vì phải build `.next` trong image; các lần sau Docker dùng cache theo layer nên nhanh hơn nhiều. **Không cần xoá `.next` nữa** — bản build prod không nằm trong thư mục dự án.
 
 ### A2. Khởi động lại bình thường (không có code mới)
@@ -65,19 +70,23 @@ docker compose down
 
 ### B1. Chạy nghiệm thu chuẩn (sau khi pull code mới)
 
-> **Cách một lệnh (khuyên dùng, FIX-083):** `powershell -ExecutionPolicy Bypass -File scripts\web-prod.ps1` — tự ghim prod, pull, build kèm tem commit, khởi động, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
+> **Cách một lệnh (khuyên dùng, FIX-083):** sau khi lấy code và khởi động stack ở các lệnh đầu bên dưới, chạy `powershell -ExecutionPolicy Bypass -File scripts\web-prod.ps1` (hoặc `.\scripts\web-prod.ps1` khi chính sách thực thi đã cho phép) — tự ghim prod, pull, build kèm tem commit, khởi động web, rồi đối chiếu tem tại `/build-info.json` khớp commit HEAD mới báo sẵn sàng. Các lệnh tay bên dưới là bản chi tiết của cùng quy trình (phần api vẫn chạy tay như cũ).
 
 ```powershell
+git fetch origin
 git checkout main
 git pull
 git log --oneline -1
+docker compose up -d
+docker compose ps
 docker compose exec api php artisan migrate
 docker compose restart api
-docker compose up -d --build web
-docker compose logs -f web
+powershell -ExecutionPolicy Bypass -File scripts\web-prod.ps1
 ```
 
-- Chờ log hiện **Ready**, mở `http://localhost:3000`, hard-refresh (Ctrl+Shift+R).
+Nếu nghiệm thu một branch thay vì `main`, thay `main` ở lệnh `git checkout` bằng tên branch đó rồi vẫn chạy `git pull`. Khi không dùng script, thay lệnh script bằng `docker compose up -d --build web` rồi `docker compose logs -f web`.
+
+- Script báo sẵn sàng khi tem build khớp commit HEAD; mở `http://localhost:3000`, hard-refresh (Ctrl+Shift+R). Nếu chạy tay thay cho script, chờ log hiện **Ready** trước khi mở trang.
 - `--build` là bắt buộc sau khi pull có thay đổi web: nó build lại image và nhúng bản `.next` mới vào trong image (chế độ prod đã ghim trong `.env` nên không cần đặt `WEB_MODE=` mỗi lần). Lần build đầu tiên sau khi Dockerfile đổi sang đa tầng sẽ lâu hơn (vài phút); các lần sau Docker dùng cache theo layer nên nhanh hơn nhiều. **Không cần xoá `.next` nữa**.
 
 ### B2. Khởi động lại bình thường (không có code mới)
@@ -178,3 +187,10 @@ docker compose logs -f web
 1. Pull code mới → migrate → restart api → build lại image web ở prod (`up -d --build web`) → chờ Ready → hard-refresh. Thiếu một bước là triệu chứng giống "lỗi khó hiểu" ở các mục C3/C7. Script một lệnh `scripts/web-prod.*` (FIX-083) tự làm phần web kèm đối chiếu tem build — nên dùng thay cho gõ tay.
 2. Không commit các file local: `docker-compose.override.yml`, `.env`, `.next/` — chúng chỉ thuộc về từng máy.
 3. Gặp lỗi lạ ngoài danh sách này: chụp màn hình/log + ghi lại lệnh vừa chạy, gửi Loc Jr. — đừng tự xoá thư mục hay sửa file cấu hình ngoài các bước đã ghi ở đây.
+4. Tạo tài khoản Platform Console bằng lệnh tương tác trong container API (cùng lệnh trên Ubuntu/Linux và Windows; stack cần đang chạy):
+   ```bash
+   docker compose exec api php artisan platform:create --role=super_admin
+   docker compose exec api php artisan platform:create --role=platform_admin
+   docker compose exec api php artisan platform:create --role=customer_service
+   ```
+   Chỉ chạy lệnh ứng với vai trò cần tạo. Không truyền `--role` thì mặc định là `super_admin`; alias cũ `super-admin:create` vẫn còn cho bootstrap/khôi phục và tạo vai trò `super_admin`.
