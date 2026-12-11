@@ -1,6 +1,22 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-026 — SA-3 backend: xoá workspace (agency) dạng xoá mềm Platform Console (DEC-040 D3)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-026-platform-agency-delete · PR: —
+- Blocked by: — (SA-5 audit BE-025/FE-043 đã merge; thứ tự lát SA-3 sau SA-5 theo DEC-040)
+- Nguồn: DEC-040 chốt D3 (xoá mềm "tạm thời", điều kiện tiên quyết agency đã khoá, xác nhận gõ lại slug, không khôi phục qua UI đợt này, quyền `platform.agencies.delete` chỉ Super Admin) + khảo sát mở rộng mục SA-3; contract `docs/PLATFORM_CONTRACT.md` §5.4.
+- Phạm vi: `DELETE /v1/platform/agencies/{id}` cổng quyền `platform.agencies.delete` (platform_admin/customer_service 403, token staff/Portal 401); chưa khoá → 422 `AGENCY_DELETE_REQUIRES_LOCK`; slug xác nhận sai/thiếu → 422 `AGENCY_DELETE_SLUG_MISMATCH`; không tồn tại/đã xoá mềm → 404. Xoá mềm bằng `SoftDeletes` sẵn có của `Agency` (không migration), thu hồi token agency lần nữa trong cùng transaction, ghi audit `agency.deleted` qua PlatformAudit. Sau xoá agency biến khỏi list/detail/overview; membership của agency đã xoá không còn được chào ở luồng đăng nhập, select/switch và token còn sót bị từ chối như agency khoá, lời mời chờ vào agency đã xoá không mở đường đăng nhập invitation-only. Slug vẫn bị chiếm (unique index + validate tạo agency đều tính cả bản ghi xoá mềm) — tạo lại cùng slug bị 422, ghi rõ trong contract. Không xoá cứng dữ liệu con, không khôi phục qua UI.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test xoá agency mới (xoá đúng + audit một dòng + biến khỏi list/detail/overview; chưa khoá/sai slug 422 không xoá; 403/401; xoá lần hai 404; thành viên không đăng nhập được vào workspace đã xoá; slug vẫn bị chiếm); byte-check đạt chuẩn.
+
+## FE-045 — SA-3 frontend: nút xoá workspace + dialog gõ slug xác nhận Platform Console (DEC-040 D3)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-026 merge
+- Nguồn: DEC-040 chốt D3 + khảo sát mục SA-3; contract `docs/PLATFORM_CONTRACT.md` §5.4.
+- Phạm vi dự kiến: ở trang chi tiết agency, nút Xoá workspace theo quy tắc danger chỉ hiện khi có quyền `platform.agencies.delete` và agency đang khoá; dialog xác nhận yêu cầu gõ lại đúng slug mới cho bấm Xoá (mẫu xác nhận mạnh, ConfirmDialog hiện tại chưa hỗ trợ ô nhập — mở rộng nhẹ hoặc dựng dialog riêng); xoá thành công quay về danh sách agency; lỗi 422/403 hiện bản địa hoá, không mã thô; parity i18n EN = VI, thêm nhãn hành động `agency.deleted` cho trang Nhật ký kiểm toán.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## FIX-084 — Script nghiệm thu web trên Windows PowerShell 5.1 + lệnh chạy trong tài liệu local
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-084-web-prod-ps1-encoding · PR: —

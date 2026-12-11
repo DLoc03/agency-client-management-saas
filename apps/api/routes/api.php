@@ -82,6 +82,8 @@ Route::prefix('v1/platform')->group(function () {
             ->middleware('permission:platform.agencies.lock');
         Route::post('/agencies/{agencyId}/unlock', [PlatformAgencyController::class, 'unlock'])
             ->middleware('permission:platform.agencies.lock');
+        Route::delete('/agencies/{agencyId}', [PlatformAgencyController::class, 'destroy'])
+            ->middleware('permission:platform.agencies.delete');
         Route::get('/audit-logs', [PlatformAuditLogController::class, 'index'])
             ->middleware('permission:platform.audit.view');
     });

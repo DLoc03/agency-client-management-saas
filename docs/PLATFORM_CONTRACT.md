@@ -157,6 +157,7 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 | POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |
 | POST | `/platform/agencies/{id}/lock` | `platform.agencies.lock` | lock + revoke agency tokens (D3) |
 | POST | `/platform/agencies/{id}/unlock` | `platform.agencies.lock` | unlock |
+| DELETE | `/platform/agencies/{id}` | `platform.agencies.delete` | soft-delete, locked + slug confirmation (§5.4) |
 | GET | `/platform/audit-logs` | `platform.audit.view` | paginated, newest first (§5.3) |
 
 Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
@@ -313,6 +314,7 @@ Recorded actions in this slice (SA-3/SA-4 add theirs to the same class):
 | `agency.updated` | basic edit PATCH succeeds (§5.2) | `changes`: per changed field `{from, to}`; resubmitted identical values are not changes |
 | `agency.locked` | agency locked (D3) | — |
 | `agency.unlocked` | agency unlocked (D3) | — |
+| `agency.deleted` | agency soft-deleted (§5.4) | `name` |
 
 Actor and target are **snapshots without foreign keys** (DEC-040 E7): the row
 stores the platform account's id, name, email and role at action time, plus
@@ -348,6 +350,42 @@ Optional filters: `action` (exact key), `target_type`, `target_id`.
 
 `action` and `actor.role` are machine keys; the FE translates them (DEC-040
 keeps EN = VI parity from the start).
+
+### 5.4 Soft-delete agency (SA-3, BE-026, DEC-040 D3)
+
+`DELETE /platform/agencies/{id}` behind `platform.agencies.delete` — Super
+Admin only; Platform Admin and Customer Service get 403 `FORBIDDEN`, staff /
+Portal tokens 401. Deletion is **soft** (`deleted_at`; the `Agency` model
+already carried `SoftDeletes`, so this slice adds no migration): child data
+stays in the database, hard delete is out of scope, and there is no restore
+through the UI in this slice (recovery, if ever needed, is a database
+operation under its own decision).
+
+Two preconditions guard the action, both answered 422 in the standard error
+shape with nothing deleted:
+
+1. The agency must already be **locked** — otherwise
+   `AGENCY_DELETE_REQUIRES_LOCK`. The lock has already revoked every agency
+   token, so nobody is inside the workspace when it disappears; the delete
+   also re-deletes agency tokens defensively inside the same transaction.
+2. The request body must repeat the agency **slug exactly**
+   (`{ "slug": "doomed-co" }`) — the console asks the operator to type it.
+   A wrong or missing slug answers `AGENCY_DELETE_SLUG_MISMATCH` with
+   `details.field = "slug"`.
+
+Success answers `200 { "data": { "deleted": true, "id": … } }` and writes one
+`agency.deleted` audit row (§5.3) in the same transaction. An unknown or
+already soft-deleted agency answers 404 `NOT_FOUND`, so deleting twice is
+safe to retry. Afterwards the agency is absent from the list, detail (404)
+and overview; its members' memberships are no longer offered at login (an
+identity whose only membership was in the deleted workspace gets
+403 `NO_ACTIVE_MEMBERSHIP`), select/switch into it and any surviving bound
+token are refused as `AGENCY_LOCKED`, and pending invitations into it no
+longer open the invitation-only login path.
+
+The **slug stays taken**: the unique index and the creation validation both
+count soft-deleted rows, so recreating an agency with the same slug is
+refused with 422. Freeing a deleted slug would need its own decision.
 
 ## 6. Frontend (FE-040)
 

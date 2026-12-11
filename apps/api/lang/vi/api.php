@@ -44,4 +44,6 @@ return [
     'OVERPAYMENT_NOT_ALLOWED' => 'Số tiền thanh toán vượt quá số dư còn phải thu của hoá đơn này.',
     'APPROVAL_ALREADY_RESPONDED' => 'Yêu cầu phê duyệt này đã được phản hồi rồi.',
     'AGENCY_SLUG_IMMUTABLE' => 'Slug của workspace không thể thay đổi.',
+    'AGENCY_DELETE_REQUIRES_LOCK' => 'Hãy khoá workspace này trước khi xoá.',
+    'AGENCY_DELETE_SLUG_MISMATCH' => 'Gõ đúng slug của workspace để xác nhận xoá.',
 ];

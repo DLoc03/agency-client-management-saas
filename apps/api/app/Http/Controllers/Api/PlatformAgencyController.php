@@ -255,6 +255,60 @@ class PlatformAgencyController extends Controller
     }
 
     /**
+     * Soft-delete an agency (BE-026, SA-3, DEC-040 D3): destructive,
+     * so the route permission `platform.agencies.delete` belongs to
+     * Super Admin only. Two preconditions guard the action — the
+     * agency must already be locked (the lock has revoked every
+     * agency token, so nobody is inside when it disappears) and the
+     * request body must repeat the agency slug exactly (the console
+     * asks the operator to type it). The delete is soft: child data
+     * stays in the database, there is no restore through the UI in
+     * this slice, and the slug stays taken (the unique index and the
+     * creation validation both count soft-deleted rows).
+     */
+    public function destroy(Request $request, int $agencyId): JsonResponse
+    {
+        $agency = $this->findAgency($agencyId);
+
+        if (! $agency->is_locked) {
+            throw new ApiException('AGENCY_DELETE_REQUIRES_LOCK', 422);
+        }
+
+        if ($request->input('slug') !== $agency->slug) {
+            throw new ApiException('AGENCY_DELETE_SLUG_MISMATCH', 422, ['field' => 'slug']);
+        }
+
+        DB::transaction(function () use ($agency, $request) {
+            // Belt and braces: the lock already revoked every agency
+            // token, but delete again so no token can outlive the
+            // agency even if one was minted between lock and delete.
+            // Explicit agency_id filter on the token table, as in lock().
+            PersonalAccessToken::where('agency_id', $agency->id)->delete();
+
+            $agency->delete();
+
+            // Audit (BE-025, SA-5) in the same transaction: name/slug
+            // snapshot only, no secret can appear here.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_DELETED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                ['name' => $agency->name],
+                $request->ip(),
+            );
+        });
+
+        Log::info('Agency soft-deleted from the Platform Console.', [
+            'agency_id' => $agency->id,
+            'platform_user_id' => $request->user()->id,
+        ]);
+
+        return response()->json(['data' => ['deleted' => true, 'id' => $agency->id]]);
+    }
+
+    /**
      * Gather the deep-detail sections (BE-024, SA-2) onto the agency
      * model for PlatformAgencyDetailResource: counters, the current
      * Owner, staff and client memberships, the five most recent
