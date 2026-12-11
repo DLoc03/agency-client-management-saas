@@ -28,6 +28,16 @@ export default function PlatformAgenciesPage() {
 
   const canCreate = hasPermission("platform.agencies.create");
 
+  const [deletedSlug, setDeletedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("deleted");
+    if (slug) {
+      setDeletedSlug(slug);
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
   const load = async () => {
     setLoading(true);
     setError(null);
@@ -78,6 +88,23 @@ export default function PlatformAgenciesPage() {
           </button>
         )}
       </div>
+
+      {deletedSlug && (
+        <div role="status" className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <span className="flex min-w-0 items-center gap-2">
+            <Icon name="check" className="h-4 w-4 shrink-0" />
+            <span className="truncate">{t("deletedNotice", { slug: deletedSlug })}</span>
+          </span>
+          <button
+            type="button"
+            aria-label={t("deletedNotice", { slug: deletedSlug })}
+            onClick={() => setDeletedSlug(null)}
+            className="shrink-0 cursor-pointer rounded-md p-1 transition-colors hover:bg-emerald-100"
+          >
+            <Icon name="x" className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {error && (
         <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

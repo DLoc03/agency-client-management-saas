@@ -10,9 +10,8 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test xoá agency mới (xoá đúng + audit một dòng + biến khỏi list/detail/overview; chưa khoá/sai slug 422 không xoá; 403/401; xoá lần hai 404; thành viên không đăng nhập được vào workspace đã xoá; slug vẫn bị chiếm); byte-check đạt chuẩn.
 
 ## FE-045 — SA-3 frontend: nút xoá workspace + dialog gõ slug xác nhận Platform Console (DEC-040 D3)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-026 merge
+- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-045-platform-agency-delete · PR: —
 - Nguồn: DEC-040 chốt D3 + khảo sát mục SA-3; contract `docs/PLATFORM_CONTRACT.md` §5.4.
 - Phạm vi dự kiến: ở trang chi tiết agency, nút Xoá workspace theo quy tắc danger chỉ hiện khi có quyền `platform.agencies.delete` và agency đang khoá; dialog xác nhận yêu cầu gõ lại đúng slug mới cho bấm Xoá (mẫu xác nhận mạnh, ConfirmDialog hiện tại chưa hỗ trợ ô nhập — mở rộng nhẹ hoặc dựng dialog riêng); xoá thành công quay về danh sách agency; lỗi 422/403 hiện bản địa hoá, không mã thô; parity i18n EN = VI, thêm nhãn hành động `agency.deleted` cho trang Nhật ký kiểm toán.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.

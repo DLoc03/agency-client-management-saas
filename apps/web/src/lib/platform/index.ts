@@ -9,6 +9,7 @@ export {
   clientPlatformLogin,
   clientPlatformLogout,
   createPlatformAgency,
+  deletePlatformAgency,
   getPlatformAgency,
   getPlatformOverview,
   listPlatformAgenciesPage,

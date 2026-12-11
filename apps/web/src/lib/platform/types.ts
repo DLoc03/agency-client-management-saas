@@ -177,6 +177,7 @@ export const PLATFORM_AUDIT_ACTIONS = [
   "agency.updated",
   "agency.locked",
   "agency.unlocked",
+  "agency.deleted",
 ] as const;
 
 export type PlatformAuditAction = (typeof PLATFORM_AUDIT_ACTIONS)[number];

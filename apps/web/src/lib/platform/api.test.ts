@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clientPlatformLogin,
   clientPlatformLogout,
+  deletePlatformAgency,
   getPlatformAgency,
   getPlatformOverview,
   listPlatformAuditLogsPage,
@@ -259,6 +260,34 @@ describe("Platform Console API helpers", () => {
       code: "VALIDATION_FAILED",
       status: 422,
       details: { slug: ["The slug cannot be changed."] },
+    });
+  });
+
+  it("deletePlatformAgency DELETEs with the slug confirmation body", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: { deleted: true, id: 12 } }),
+    } as Response);
+    const res = await deletePlatformAgency(12, "acme");
+    expect(res).toEqual({ deleted: true, id: 12 });
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/agencies/12",
+      expect.objectContaining({ method: "DELETE", body: JSON.stringify({ slug: "acme" }) })
+    );
+  });
+
+  it("deletePlatformAgency surfaces the lock precondition code on 422", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 422,
+      json: async () => ({
+        error: { code: "AGENCY_DELETE_REQUIRES_LOCK", message: "Lock first." },
+      }),
+    } as Response);
+    await expect(deletePlatformAgency(12, "acme")).rejects.toMatchObject({
+      code: "AGENCY_DELETE_REQUIRES_LOCK",
+      status: 422,
     });
   });
 });

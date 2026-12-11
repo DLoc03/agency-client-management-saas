@@ -337,3 +337,11 @@ export async function unlockPlatformAgency(id: number) {
   });
   return res.data;
 }
+
+export async function deletePlatformAgency(id: number, slug: string) {
+  const res = await request<{ data: { deleted: boolean; id: number } }>(`/api/platform/agencies/${id}`, {
+    method: "DELETE",
+    body: JSON.stringify({ slug }),
+  });
+  return res.data;
+}

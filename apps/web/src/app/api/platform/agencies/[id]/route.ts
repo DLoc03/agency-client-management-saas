@@ -12,3 +12,8 @@ export async function PATCH(request: NextRequest, { params }: Ctx) {
   const { id } = await params;
   return platformProxyToBackend(request, `platform/agencies/${id}`);
 }
+
+export async function DELETE(request: NextRequest, { params }: Ctx) {
+  const { id } = await params;
+  return platformProxyToBackend(request, `platform/agencies/${id}`);
+}
