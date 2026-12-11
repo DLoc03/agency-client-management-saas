@@ -1,7 +1,7 @@
 # PLATFORM CONTRACT — Platform Console (platform administration realm)
 
 Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022; SA-1 overview
-BE-023; SA-2 deep agency detail + basic edit BE-024). This document is
+BE-023; SA-2 deep agency detail + basic edit BE-024; SA-5 audit log BE-025). This document is
 the official FE–BE contract for the Platform Console surface. It **supersedes**
 `docs/SYSTEM_ADMIN_CONTRACT.md` (DEC-033, Phase 2 minimal console): the surface is
 renamed from "Super Admin" to **Platform Console / Quản trị nền tảng** — the name of
@@ -17,7 +17,7 @@ inside platform administration means the permission-gated spaces a role may ente
 not an agency Workspace and not a tenant-like entity (DEC-040).
 
 Current surface (SA-0 foundation BE-022 + FE-040, SA-1 overview BE-023,
-SA-2 deep agency detail + basic edit BE-024):
+SA-2 deep agency detail + basic edit BE-024, SA-5 audit log BE-025):
 
 1. **Platform authentication** — dedicated login/logout/me/change-password.
 2. **Agency management** — list, deep detail (§5.2), basic edit of
@@ -27,9 +27,11 @@ SA-2 deep agency detail + basic edit BE-024):
 4. **RBAC by role** inside the realm (see §3).
 5. **System overview dashboard** — the D5 metric set plus recent / locked
    agency short lists (§5.1).
+6. **Audit log** — every state-changing platform action leaves one
+   append-only row with an actor snapshot (§5.3).
 
 Planned slices, in DEC-040 order (each gets its own task when its turn comes):
-SA-5 admin audit log → SA-3 workspace deletion (soft delete) → SA-4 cross-agency
+SA-3 workspace deletion (soft delete) → SA-4 cross-agency
 user management + platform account management UI; SA-6 operations view is
 optional.
 
@@ -155,6 +157,7 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 | POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |
 | POST | `/platform/agencies/{id}/lock` | `platform.agencies.lock` | lock + revoke agency tokens (D3) |
 | POST | `/platform/agencies/{id}/unlock` | `platform.agencies.lock` | unlock |
+| GET | `/platform/audit-logs` | `platform.audit.view` | paginated, newest first (§5.3) |
 
 Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
 Portal token is answered 401; a missing permission is 403 `FORBIDDEN`; an unknown
@@ -290,6 +293,61 @@ and logo are not editable from the console in this slice (unknown fields are
 ignored). Success answers 200 with the deep detail shape above. Unknown or
 soft-deleted agency id → 404 `NOT_FOUND`; validation failures use the
 standard error shape with localized field messages.
+
+### 5.3 Audit log (SA-5, BE-025, DEC-040)
+
+Every state-changing action inside the platform realm writes exactly one
+append-only row to `platform_audit_logs`, through the single write point
+`App\Support\PlatformAudit` (the Notifier pattern), inside the same DB
+transaction as the action itself. This partly reverses DEC-033, which had
+excluded a dedicated audit table from the minimal console; the existing
+`Log::info` lines stay in place alongside the table. Platform sign-in is
+**not** audited in this slice — the survey scoped SA-5 to administrative
+actions, and a login event can be added later under its own action key.
+
+Recorded actions in this slice (SA-3/SA-4 add theirs to the same class):
+
+| Action key | When | Metadata |
+|---|---|---|
+| `agency.created` | agency + first Owner created (D5) | `name`, `base_currency`, `timezone`, `owner_email` |
+| `agency.updated` | basic edit PATCH succeeds (§5.2) | `changes`: per changed field `{from, to}`; resubmitted identical values are not changes |
+| `agency.locked` | agency locked (D3) | — |
+| `agency.unlocked` | agency unlocked (D3) | — |
+
+Actor and target are **snapshots without foreign keys** (DEC-040 E7): the row
+stores the platform account's id, name, email and role at action time, plus
+the target type (`agency`), id and a human-readable label (the agency slug),
+so the trace survives the account or the target being deleted. Metadata is
+scrubbed recursively at the write point — any key naming a password, token
+or secret is dropped — so credentials can never reach the log. The request
+IP is stored when available. Rows are never updated or deleted through the
+API; a failed action (validation, rolled-back creation) writes no row.
+
+`GET /platform/audit-logs` (permission `platform.audit.view` — Super Admin +
+Platform Admin; Customer Service gets 403 `FORBIDDEN`) lists rows newest
+first with the standard pagination envelope (`per_page` default 15, max 100).
+Optional filters: `action` (exact key), `target_type`, `target_id`.
+
+```json
+{
+  "data": [
+    {
+      "id": 42,
+      "actor": { "id": 3, "name": "Paula Platform",
+        "email": "paula@platform.test", "role": "platform_admin" },
+      "action": "agency.updated",
+      "target": { "type": "agency", "id": 12, "label": "audited-co" },
+      "metadata": { "changes": { "name": { "from": "Old Name", "to": "New Name" } } },
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-12-11T02:00:00.000000Z"
+    }
+  ],
+  "meta": { "total": 1, "per_page": 15, "current_page": 1, "last_page": 1 }
+}
+```
+
+`action` and `actor.role` are machine keys; the FE translates them (DEC-040
+keeps EN = VI parity from the start).
 
 ## 6. Frontend (FE-040)
 

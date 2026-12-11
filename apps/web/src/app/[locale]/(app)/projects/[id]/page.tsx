@@ -1271,30 +1271,32 @@ export default function ProjectDetailPage() {
             ) : (
               <ul className="divide-y divide-slate-100">
                 {portalFiles.map((f: any) => (
-                  <li key={f.id} className="flex items-start gap-3 py-3 text-sm">
-                    <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+                  <li key={f.id} className="flex items-center gap-3 py-3 text-sm">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                      <Icon name={fileIcon(f.original_name, f.mime_type)} className="h-5 w-5" />
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{f.original_name}</p>
-                      {f.uploaded_by && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
-                          <span className="truncate"><span className="font-semibold text-foreground">{f.uploaded_by.name}</span> · {String(f.created_at).slice(0, 10)}</span>
-                        </p>
-                      )}
-                      <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                        <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-3 w-3 shrink-0" />
-                        {f.client_visible ? t("portal.clientVisible") : t("portal.clientHidden")}
-                      </p>
+                      <p className="truncate font-medium" title={f.original_name}>{f.original_name}</p>
+                      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                        {f.uploaded_by && (
+                          <span className="flex min-w-0 items-center gap-1.5">
+                            <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                            <span className="truncate">
+                              <span className="font-semibold text-foreground">{f.uploaded_by.name}</span>
+                              {" · "}
+                              {Number.isNaN(Date.parse(String(f.created_at)))
+                                ? String(f.created_at).slice(0, 10)
+                                : new Date(String(f.created_at)).toLocaleDateString(locale)}
+                            </span>
+                          </span>
+                        )}
+                        <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${f.client_visible ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
+                          <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-3 w-3" />
+                          {f.client_visible ? t("portal.clientVisible") : t("portal.clientHidden")}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                    {canManagePortalFiles && (
-                      <button type="button" aria-label={t("portal.clientVisible")} onClick={async () => {
-                        await fetch(`/api/projects/${id}/files/${f.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ client_visible: !f.client_visible }) });
-                        setPortalFiles((prev) => prev.map((x) => x.id === f.id ? { ...x, client_visible: !f.client_visible } : x));
-                      }} className="hidden shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:inline-flex">
-                        <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-4 w-4" />
-                      </button>
-                    )}
+                    <div className="flex shrink-0 items-center">
                     <ActionMenu
                       items={[
                         ...(canManagePortalFiles
