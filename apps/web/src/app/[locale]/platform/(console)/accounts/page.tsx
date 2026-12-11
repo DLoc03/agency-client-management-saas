@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Avatar } from "@/components/ui/Avatar";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Pagination } from "@/components/ui/Pagination";
@@ -30,7 +31,7 @@ import type { PlatformAccount, PlatformRole } from "@/lib/platform";
 
 const PAGE = "w-full px-4 py-4 sm:px-6 sm:py-6 lg:px-8 2xl:px-12";
 const CARD = "rounded-2xl bg-white shadow-soft";
-const TABLE_COLUMNS = ["w-[32%]", "w-[20%]", "w-[16%]", "w-[16%]", "w-[16%]"];
+const TABLE_COLUMNS = ["w-[36%]", "w-[22%]", "w-[16%]", "w-[18%]", "w-[8%]"];
 const INPUT =
   "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-800 focus:ring-2 focus:ring-red-100";
 const LABEL = "mb-1.5 block text-sm font-medium text-slate-700";
@@ -312,6 +313,38 @@ export default function PlatformAccountsPage() {
     </div>
   );
 
+  // Desktop table row actions live behind the kebab menu (UI_GUIDELINES
+  // §7, PO feedback 2026-12-11); mobile cards keep the inline buttons.
+  const actionMenu = (account: PlatformAccount) => (
+    <div className="flex justify-end">
+      <ActionMenu
+        items={[
+          {
+            label: t("actions.edit"),
+            icon: "pencil",
+            onClick: () => openEdit(account),
+          },
+          ...(!account.is_current
+            ? [
+                account.is_active
+                  ? {
+                      label: t("actions.deactivate"),
+                      icon: "shield-alert",
+                      danger: true,
+                      onClick: () => void handleToggleActive(account),
+                    }
+                  : {
+                      label: t("actions.reactivate"),
+                      icon: "check",
+                      onClick: () => void handleToggleActive(account),
+                    },
+              ]
+            : []),
+        ]}
+      />
+    </div>
+  );
+
   return (
     <div className={PAGE} aria-busy={loading || authLoading}>
       <div className="mb-4 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -448,9 +481,9 @@ export default function PlatformAccountsPage() {
                 },
                 {
                   key: "actions",
-                  header: t("columns.actions"),
+                  header: <span className="sr-only">{t("columns.actions")}</span>,
                   width: TABLE_COLUMNS[4],
-                  render: actionButtons,
+                  render: actionMenu,
                 },
               ]}
               rows={accounts}
@@ -507,7 +540,7 @@ export default function PlatformAccountsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="account-dialog-title"
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-soft-lg"
+            className="scrollbar-thin relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-soft-lg"
           >
             <h2 id="account-dialog-title" className="text-lg font-semibold text-slate-900">
               {dialog.kind === "create" ? t("form.createTitle") : t("form.editTitle")}

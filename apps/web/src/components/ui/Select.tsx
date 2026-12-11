@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { filterOptions, SEARCHABLE_THRESHOLD } from "@/lib/select";
 
@@ -20,10 +21,19 @@ type SelectProps = {
   ariaLabel?: string;
 };
 
+type MenuPos = { left: number; width: number; top?: number; bottom?: number; listMaxHeight: number };
+
 /**
  * Dropdown in the shadcn/ui style (button + listbox popover), built on the
  * app design tokens. Replaces native <select> elements, whose rendering the
  * Product Owner found too plain and inconsistent across platforms.
+ *
+ * The popover renders through a portal with fixed positioning (FE-046 PO
+ * feedback, same pattern as ActionMenu FIX-020): an absolutely positioned
+ * list inside a height-capped, scrolling dialog was clipped by the
+ * dialog's scroll region and forced its scrollbar to show. The portal
+ * escapes every clipping ancestor, follows the button on scroll/resize,
+ * and flips upward when the viewport bottom is too close.
  */
 export function Select({
   value,
@@ -41,7 +51,9 @@ export function Select({
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const [pos, setPos] = useState<MenuPos | null>(null);
 
   const hasMatchingOption = options.some((o) => o.value === value);
 
@@ -60,21 +72,60 @@ export function Select({
   const selected = allOptions.find((o) => o.value === value);
   const selectedLabel = selected ? selected.label : value ? value : "";
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false);
+    setPos(null);
     setQuery("");
-  };
+  }, []);
+
+  const place = useCallback(() => {
+    const btn = buttonRef.current;
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const menuH = menuRef.current?.offsetHeight ?? 0;
+    const below = window.innerHeight - r.bottom - 8;
+    const above = r.top - 8;
+    const flip = menuH > 0 && below < menuH && above > below;
+    const available = Math.max(120, flip ? above : below);
+    setPos({
+      left: Math.max(8, Math.min(r.left, window.innerWidth - r.width - 8)),
+      width: r.width,
+      ...(flip
+        ? { bottom: window.innerHeight - r.top + 4 }
+        : { top: r.bottom + 4 }),
+      // Cap the option list so the whole popover fits the chosen side;
+      // the search row (when present) sits outside the scrolling list.
+      listMaxHeight: Math.min(240, Math.max(96, available - (searchable ? 49 : 8))),
+    });
+  }, [searchable]);
+
+  // Measure and position as soon as the (initially hidden) popover mounts,
+  // and again when filtering changes its height.
+  useLayoutEffect(() => {
+    if (open) place();
+  }, [open, place]);
 
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        rootRef.current && !rootRef.current.contains(target) &&
+        menuRef.current && !menuRef.current.contains(target)
+      ) {
         close();
       }
     };
+    const onMove = () => place();
     document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [open]);
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("scroll", onMove, true);
+      window.removeEventListener("resize", onMove);
+    };
+  }, [open, close, place]);
 
   useEffect(() => {
     if (!open) return;
@@ -86,7 +137,8 @@ export function Select({
 
   useEffect(() => {
     setHighlighted(0);
-  }, [query]);
+    if (open) place();
+  }, [query, open, place]);
 
   const choose = (option: SelectOption) => {
     onValueChange(option.value);
@@ -189,8 +241,17 @@ export function Select({
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-full min-w-[8rem] overflow-hidden rounded-xl bg-card text-card-foreground shadow-soft-lg">
+      {open &&
+        createPortal(
+        <div
+          ref={menuRef}
+          style={
+            pos
+              ? { left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom }
+              : { left: 0, top: 0, visibility: "hidden" }
+          }
+          className="fixed z-[80] min-w-[8rem] overflow-hidden rounded-xl bg-card text-card-foreground shadow-soft-lg"
+        >
           {searchable && (
             <div className="border-b border-slate-100 p-1">
               <input
@@ -206,7 +267,7 @@ export function Select({
               />
             </div>
           )}
-          <div role="listbox" className="max-h-60 overflow-auto p-1">
+          <div role="listbox" style={{ maxHeight: pos?.listMaxHeight ?? 240 }} className="scrollbar-thin overflow-auto p-1">
             {filtered.length === 0 ? (
               <div role="status" className="px-2 py-1.5 text-sm text-muted-foreground">
                 {t("select.noResults")}
@@ -215,8 +276,9 @@ export function Select({
               filtered.map(renderOption)
             )}
           </div>
-        </div>
-      )}
+        </div>,
+        document.body,
+        )}
     </div>
   );
 }
