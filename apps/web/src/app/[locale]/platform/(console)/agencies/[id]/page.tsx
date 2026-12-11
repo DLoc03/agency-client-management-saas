@@ -20,6 +20,7 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { statusBadgeClass } from "@/lib/status-colors";
 import { CURRENCIES, getTimezones } from "@/lib/settings/currency-timezone";
 import {
+  deletePlatformAgency,
   getPlatformAgency,
   lockPlatformAgency,
   unlockPlatformAgency,
@@ -95,6 +96,8 @@ function PersonCell({ name, email, seed }: { name: string; email: string; seed: 
 export default function PlatformAgencyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { session, isLoading: authLoading, hasPermission } = usePlatformAuth();
   const t = useTranslations("Platform.agency");
+  const tCommon = useTranslations("Common");
+  const router = useRouter();
   const locale = useLocale();
   const confirmAction = useConfirm();
   const savedConfirmation = useSavedConfirmation();
@@ -115,6 +118,12 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
 
   const canLock = hasPermission("platform.agencies.lock");
   const canUpdate = hasPermission("platform.agencies.update");
+  const canDelete = hasPermission("platform.agencies.delete");
+
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteSlug, setDeleteSlug] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const numberFormat = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const dateTimeFormat = useMemo(
@@ -239,6 +248,37 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
       setSaving(false);
     }
   };
+
+  const handleDelete = async () => {
+    if (!agency || deleting || deleteSlug !== agency.slug) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await deletePlatformAgency(agency.id, deleteSlug);
+      router.push(`/platform/agencies?deleted=${encodeURIComponent(agency.slug)}`);
+    } catch (e) {
+      const err = e as Error & { code?: string };
+      setDeleteError(
+        err.code === "FORBIDDEN"
+          ? t("errors.forbidden")
+          : err.code === "AGENCY_DELETE_REQUIRES_LOCK"
+            ? t("deleteDialog.errors.requiresLock")
+            : err.code === "AGENCY_DELETE_SLUG_MISMATCH"
+              ? t("deleteDialog.errors.slugMismatch")
+              : t("deleteDialog.errors.failed")
+      );
+      setDeleting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!deleteOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !deleting) setDeleteOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [deleteOpen, deleting]);
 
   const showSkeleton = useDelayedSkeleton(!agency && !error && (authLoading || loading));
 
@@ -756,7 +796,110 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
             </form>
           </section>
         ) : null}
+
+        {/* Danger zone — SA-3 soft delete (DEC-040 D3) */}
+        {canDelete ? (
+          <section className={CARD}>
+            <SectionTitle title={t("sections.dangerZone")} description={t("descriptions.dangerZone")} />
+            {!agency.is_locked ? (
+              <p className="mt-3 flex items-start gap-2 text-sm text-slate-500">
+                <Icon name="shield-alert" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                {t("danger.lockFirst")}
+              </p>
+            ) : null}
+            <div className="mt-4">
+              <button
+                type="button"
+                disabled={!agency.is_locked}
+                onClick={() => {
+                  setDeleteSlug("");
+                  setDeleteError(null);
+                  setDeleteOpen(true);
+                }}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                <Icon name="trash-2" className="h-4 w-4" />
+                {t("actions.delete")}
+              </button>
+            </div>
+          </section>
+        ) : null}
       </div>
+
+      {deleteOpen ? (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-black/50"
+            onClick={() => {
+              if (!deleting) setDeleteOpen(false);
+            }}
+          />
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-agency-title"
+            aria-describedby="delete-agency-description"
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-soft-lg"
+          >
+            <div
+              aria-hidden="true"
+              className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-700"
+            >
+              <Icon name="alert-triangle" className="h-6 w-6" />
+            </div>
+            <h2 id="delete-agency-title" className="text-lg font-semibold text-slate-900">
+              {t("deleteDialog.title")}
+            </h2>
+            <p id="delete-agency-description" className="mt-2 text-sm text-slate-500">
+              {t("deleteDialog.description")}
+            </p>
+            {deleteError ? (
+              <div role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                {deleteError}
+              </div>
+            ) : null}
+            <form
+              className="mt-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void handleDelete();
+              }}
+            >
+              <label htmlFor="delete-agency-slug" className={LABEL}>
+                {t("deleteDialog.slugLabel", { slug: agency.slug })}
+              </label>
+              <input
+                id="delete-agency-slug"
+                className={INPUT}
+                value={deleteSlug}
+                onChange={(e) => setDeleteSlug(e.target.value)}
+                placeholder={t("deleteDialog.slugPlaceholder")}
+                autoComplete="off"
+                autoFocus
+              />
+              <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => setDeleteOpen(false)}
+                  className="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-soft-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                >
+                  {tCommon("actions.cancel")}
+                </button>
+                <button
+                  type="submit"
+                  disabled={deleting || deleteSlug !== agency.slug}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                >
+                  <Icon name="trash-2" className="h-4 w-4" />
+                  {deleting ? t("actions.deleting") : t("actions.delete")}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

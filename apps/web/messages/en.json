@@ -1600,7 +1600,8 @@
       "errors": {
         "loadFailed": "Failed to load agencies. Please try again.",
         "forbidden": "You don't have permission to perform this action."
-      }
+      },
+      "deletedNotice": "Agency {slug} has been deleted."
     },
     "agency": {
       "back": "Back to agencies",
@@ -1637,7 +1638,9 @@
         "lock": "Lock agency",
         "unlock": "Unlock agency",
         "save": "Save changes",
-        "saving": "Saving…"
+        "saving": "Saving…",
+        "delete": "Delete agency",
+        "deleting": "Deleting…"
       },
       "acting": "Processing…",
       "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
@@ -1663,12 +1666,14 @@
         "recentProjects": "Recent projects",
         "recentInvoices": "Recent invoices",
         "brandPayment": "Brand & payment",
-        "edit": "Basic information"
+        "edit": "Basic information",
+        "dangerZone": "Danger zone"
       },
       "descriptions": {
         "staffMembers": "Every staff seat, including deactivated ones.",
         "brandPayment": "View-only status. Brand and payment settings are managed inside the agency workspace.",
-        "edit": "Only the name, base currency and timezone can be edited from the console."
+        "edit": "Only the name, base currency and timezone can be edited from the console.",
+        "dangerZone": "Soft-delete this workspace. Only a locked agency can be deleted."
       },
       "staffRoles": {
         "agency_owner": "Agency Owner",
@@ -1730,7 +1735,21 @@
       "placeholders": {
         "name": "Acme Agency"
       },
-      "slugHint": "The slug cannot be changed."
+      "slugHint": "The slug cannot be changed.",
+      "danger": {
+        "lockFirst": "Lock this agency before deleting it — deletion is only allowed while the workspace is locked."
+      },
+      "deleteDialog": {
+        "title": "Delete this agency?",
+        "description": "This soft-deletes the workspace: its data is kept in the database, but nobody can access the workspace anymore and it cannot be restored from this console. The slug stays taken.",
+        "slugLabel": "Type the agency slug {slug} to confirm",
+        "slugPlaceholder": "Type the slug to confirm",
+        "errors": {
+          "requiresLock": "This agency must be locked before it can be deleted.",
+          "slugMismatch": "The slug you typed does not match this agency.",
+          "failed": "Failed to delete the agency. Please try again."
+        }
+      }
     },
     "agencyNew": {
       "title": "New agency",
@@ -1800,7 +1819,8 @@
         "agencyCreated": "Agency created",
         "agencyUpdated": "Agency updated",
         "agencyLocked": "Agency locked",
-        "agencyUnlocked": "Agency unlocked"
+        "agencyUnlocked": "Agency unlocked",
+        "agencyDeleted": "Agency deleted"
       },
       "fields": {
         "name": "Name",

@@ -1600,7 +1600,8 @@
       "errors": {
         "loadFailed": "Không tải được danh sách agency. Vui lòng thử lại.",
         "forbidden": "Bạn không có quyền thực hiện thao tác này."
-      }
+      },
+      "deletedNotice": "Agency {slug} đã được xoá."
     },
     "agency": {
       "back": "Quay lại danh sách agency",
@@ -1637,7 +1638,9 @@
         "lock": "Khoá agency",
         "unlock": "Mở khoá agency",
         "save": "Lưu thay đổi",
-        "saving": "Đang lưu…"
+        "saving": "Đang lưu…",
+        "delete": "Xoá agency",
+        "deleting": "Đang xoá…"
       },
       "acting": "Đang xử lý…",
       "confirmLock": "Khóa agency này sẽ chặn ngay lập tức mọi người trong agency đăng nhập. Họ cần đăng nhập lại sau khi mở khóa.",
@@ -1663,12 +1666,14 @@
         "recentProjects": "Dự án gần đây",
         "recentInvoices": "Hoá đơn gần đây",
         "brandPayment": "Thương hiệu & thanh toán",
-        "edit": "Thông tin cơ bản"
+        "edit": "Thông tin cơ bản",
+        "dangerZone": "Vùng nguy hiểm"
       },
       "descriptions": {
         "staffMembers": "Toàn bộ ghế nhân sự, kể cả các ghế đã vô hiệu hoá.",
         "brandPayment": "Chỉ xem trạng thái. Cấu hình thương hiệu và thanh toán được quản lý trong workspace của agency.",
-        "edit": "Chỉ sửa được tên, tiền tệ cơ sở và múi giờ từ console."
+        "edit": "Chỉ sửa được tên, tiền tệ cơ sở và múi giờ từ console.",
+        "dangerZone": "Xoá mềm workspace này. Chỉ agency đã khoá mới xoá được."
       },
       "staffRoles": {
         "agency_owner": "Chủ agency",
@@ -1730,7 +1735,21 @@
       "placeholders": {
         "name": "Acme Agency"
       },
-      "slugHint": "Slug không thể thay đổi."
+      "slugHint": "Slug không thể thay đổi.",
+      "danger": {
+        "lockFirst": "Hãy khoá agency này trước khi xoá — chỉ xoá được khi workspace đang bị khoá."
+      },
+      "deleteDialog": {
+        "title": "Xoá agency này?",
+        "description": "Thao tác này xoá mềm workspace: dữ liệu vẫn được giữ trong cơ sở dữ liệu, nhưng không ai truy cập được workspace nữa và không khôi phục được qua giao diện quản trị. Slug vẫn bị chiếm.",
+        "slugLabel": "Gõ đúng slug {slug} để xác nhận",
+        "slugPlaceholder": "Gõ slug để xác nhận",
+        "errors": {
+          "requiresLock": "Agency này phải được khoá trước khi xoá.",
+          "slugMismatch": "Slug bạn gõ không khớp với agency này.",
+          "failed": "Không xoá được agency. Vui lòng thử lại."
+        }
+      }
     },
     "agencyNew": {
       "title": "Agency mới",
@@ -1800,7 +1819,8 @@
         "agencyCreated": "Tạo agency",
         "agencyUpdated": "Cập nhật agency",
         "agencyLocked": "Khoá agency",
-        "agencyUnlocked": "Mở khoá agency"
+        "agencyUnlocked": "Mở khoá agency",
+        "agencyDeleted": "Xoá agency"
       },
       "fields": {
         "name": "Tên",

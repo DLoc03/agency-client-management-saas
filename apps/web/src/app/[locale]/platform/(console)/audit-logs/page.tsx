@@ -21,6 +21,7 @@ const ACTION_LABEL_KEYS: Record<string, string> = {
   "agency.updated": "actions.agencyUpdated",
   "agency.locked": "actions.agencyLocked",
   "agency.unlocked": "actions.agencyUnlocked",
+  "agency.deleted": "actions.agencyDeleted",
 };
 
 const ACTION_TONES: Record<string, string> = {
@@ -28,6 +29,7 @@ const ACTION_TONES: Record<string, string> = {
   "agency.updated": "bg-sky-50 text-sky-700",
   "agency.locked": "bg-red-50 text-red-700",
   "agency.unlocked": "bg-teal-50 text-teal-700",
+  "agency.deleted": "bg-red-100 text-red-800",
 };
 
 const FIELD_LABEL_KEYS: Record<string, string> = {
