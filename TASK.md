@@ -1,6 +1,30 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-025 — SA-5 backend: nhật ký kiểm toán Platform Console (audit log, DEC-040)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-025-platform-audit-log · PR: —
+- Blocked by: — (SA-2 backend BE-024 đã merge; thứ tự lát SA-5 trước SA-3/SA-4 theo DEC-040)
+- Nguồn: DEC-040 (audit log ở SA-5, actor là tài khoản nền tảng kèm ảnh chụp vai trò, không khoá ngoại cứng — chốt E7; đảo ngược một phần DEC-033) + khảo sát mở rộng quản trị hệ thống mục SA-5; contract `docs/PLATFORM_CONTRACT.md` §5.3.
+- Phạm vi: migration tạo bảng `platform_audit_logs` (actor id/tên/email/vai trò ảnh chụp không FK, action key ổn định, đối tượng loại + id + nhãn ảnh chụp, metadata JSON an toàn, IP, `created_at`; chỉ ghi, không sửa/xoá qua API). Điểm ghi duy nhất `App\Support\PlatformAudit` (mẫu Notifier), ghi trong cùng transaction với hành động chính: `agency.created` (kèm email Owner, không mật khẩu), `agency.updated` (trường đã đổi kèm giá trị cũ/mới), `agency.locked`, `agency.unlocked`; metadata được lọc bỏ mọi key mang tên mật khẩu/token/secret. Đăng nhập platform không ghi audit ở lát này (khảo sát SA-5 chỉ gồm thao tác quản trị). Endpoint đọc `GET /v1/platform/audit-logs` cổng quyền `platform.audit.view` (super_admin + platform_admin; customer_service 403), phân trang chuẩn, lọc theo `action`/`target_type`/`target_id`, mới nhất trước; token staff/Portal 401. SA-3/SA-4 ghi tiếp cùng cơ chế khi tới lượt.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test audit mới (tạo/khoá/mở khoá/sửa agency mỗi hành động đúng một dòng kèm ảnh chụp actor + vai trò; PATCH ghi cũ/mới và không chứa secret; hành động thất bại không ghi dòng; xoá tài khoản nền tảng không mất dòng audit; phân trang + lọc; 403/401); byte-check đạt chuẩn; máy nghiệm thu chạy `docker compose exec api php artisan migrate`.
+
+## FE-043 — SA-5 frontend: trang Nhật ký kiểm toán Platform Console (DEC-040)
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-025 merge
+- Nguồn: DEC-040 + khảo sát mục SA-5; contract `docs/PLATFORM_CONTRACT.md` §5.3.
+- Phạm vi: trang Nhật ký kiểm toán trong Platform Console theo mẫu đã duyệt: bảng thời gian — người thực hiện (tên + vai trò bản địa hoá), hành động (nhãn i18n theo action key), đối tượng (nhãn + id), chi tiết thay đổi khi có, thời gian; bộ lọc theo loại hành động và đối tượng; mục điều hướng hiện theo quyền `platform.audit.view`; phân trang chuẩn; parity i18n EN = VI từ đầu.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
+## FE-044 — (Backlog, giai đoạn sau) Chốt chặn tương phản màu brand trắng/gần trắng phía Portal
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: giai đoạn sau, chưa tới lượt (PO bổ sung 2026-12-11, ghi nhận để không thất lạc)
+- Nguồn: PO bổ sung ngày 2026-12-11 khi soi Portal: agency đặt `brand_color` trắng hoặc gần trắng thì các phần tử Portal dùng biến `--brand` tàng hình trên nền trắng.
+- Phạm vi dự kiến: chốt chặn tương phản cho màu thương hiệu — cảnh báo/chặn ở Workspace Settings khi màu quá sáng và/hoặc suy ra biến thể đọc được phía Portal (đổi màu chữ/nền suy ra từ `--brand`); chi tiết chốt khi tới lượt làm, kèm mẫu/demo màu khớp mã production theo quy ước PO.
+- Acceptance Criteria: chốt khi phân công.
+
 ## FIX-085 — Căn giữa nút Lưu ở Cài đặt workspace + gọn hàng file Portal trong chi tiết dự án
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: fix/FIX-085-settings-save-button-portal-file-row · PR: —
