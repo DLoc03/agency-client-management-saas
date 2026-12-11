@@ -14,6 +14,7 @@ export {
   listPlatformAgenciesPage,
   lockPlatformAgency,
   unlockPlatformAgency,
+  updatePlatformAgency,
 } from "./api";
 export { clearSession, loadSession, saveSession } from "./storage";
 export { PLATFORM_TOKEN_STORAGE_KEY } from "./types";
@@ -21,8 +22,18 @@ export type {
   ApiErrorPayload,
   ApiErrorResponse,
   PlatformAgency,
+  PlatformAgencyBrandStatus,
+  PlatformAgencyClientMembership,
   PlatformAgencyCounters,
+  PlatformAgencyDetail,
+  PlatformAgencyDetailOwner,
+  PlatformAgencyLockedBy,
   PlatformAgencyOwnerSummary,
+  PlatformAgencyPaymentStatus,
+  PlatformAgencyRecentInvoice,
+  PlatformAgencyRecentProject,
+  PlatformAgencyStaffMember,
+  PlatformAgencyUpdatePayload,
   PlatformChangePasswordRequest,
   PlatformLoginRequest,
   PlatformLoginResponse,

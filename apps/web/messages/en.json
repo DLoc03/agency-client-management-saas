@@ -1607,14 +1607,24 @@
       "loading": "Loading…",
       "statuses": {
         "active": "Active",
-        "locked": "Locked"
+        "locked": "Locked",
+        "inactive": "Deactivated"
       },
       "fields": {
         "baseCurrency": "Base currency",
         "timezone": "Timezone",
         "createdAt": "Created at",
         "lockedBy": "Locked by",
-        "lockedAt": "Locked at"
+        "lockedAt": "Locked at",
+        "name": "Name",
+        "slug": "Slug",
+        "email": "Email",
+        "roles": "Roles",
+        "client": "Client",
+        "status": "Status",
+        "lastLoginAt": "Last login",
+        "dueDate": "Due date",
+        "total": "Total"
       },
       "countersTitle": "Counts",
       "counters": {
@@ -1625,7 +1635,9 @@
       },
       "actions": {
         "lock": "Lock agency",
-        "unlock": "Unlock agency"
+        "unlock": "Unlock agency",
+        "save": "Save changes",
+        "saving": "Saving…"
       },
       "acting": "Processing…",
       "confirmLock": "Locking this agency will immediately block everyone in it from signing in. They will need to sign in again after it is unlocked.",
@@ -1635,8 +1647,90 @@
       "errors": {
         "loadFailed": "Failed to load agency. Please try again.",
         "actionFailed": "Action failed. Please try again.",
-        "forbidden": "You don't have permission to perform this action."
-      }
+        "forbidden": "You don't have permission to perform this action.",
+        "nameRequired": "Name is required.",
+        "saveFailed": "Failed to save changes. Please try again."
+      },
+      "retry": "Try again",
+      "notFound": {
+        "title": "Agency not found",
+        "description": "This agency does not exist or has been deleted."
+      },
+      "sections": {
+        "owner": "Owner",
+        "staffMembers": "Staff members",
+        "clientMemberships": "Client memberships",
+        "recentProjects": "Recent projects",
+        "recentInvoices": "Recent invoices",
+        "brandPayment": "Brand & payment",
+        "edit": "Basic information"
+      },
+      "descriptions": {
+        "staffMembers": "Every staff seat, including deactivated ones.",
+        "brandPayment": "View-only status. Brand and payment settings are managed inside the agency workspace.",
+        "edit": "Only the name, base currency and timezone can be edited from the console."
+      },
+      "staffRoles": {
+        "agency_owner": "Agency Owner",
+        "admin": "Admin",
+        "sales_manager": "Sales Manager",
+        "project_manager": "Project Manager",
+        "team_member": "Team Member",
+        "accountant": "Accountant"
+      },
+      "projectStatuses": {
+        "draft": "Draft",
+        "in_progress": "In progress",
+        "on_hold": "On hold",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "invoiceStatuses": {
+        "draft": "Draft",
+        "sent": "Sent",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "cancelled": "Cancelled"
+      },
+      "ownerEmpty": {
+        "title": "No owner",
+        "description": "This agency currently has no owner."
+      },
+      "staffEmpty": {
+        "title": "No staff members",
+        "description": "No staff membership exists in this agency yet."
+      },
+      "clientEmpty": {
+        "title": "No client memberships",
+        "description": "No client has Portal access to this agency yet."
+      },
+      "projectsEmpty": {
+        "title": "No projects yet",
+        "description": "Projects created in this agency will appear here."
+      },
+      "invoicesEmpty": {
+        "title": "No invoices yet",
+        "description": "Invoices issued by this agency will appear here."
+      },
+      "brand": {
+        "color": "Brand colour",
+        "colorNotSet": "Not set",
+        "logo": "Logo",
+        "logoConfigured": "Logo configured",
+        "logoNotConfigured": "No logo yet"
+      },
+      "payment": {
+        "details": "Payment details",
+        "qr": "Payment QR",
+        "configured": "Configured",
+        "notConfigured": "Not configured"
+      },
+      "lockedByUnknown": "Unknown account (#{id})",
+      "neverLoggedIn": "Never",
+      "placeholders": {
+        "name": "Acme Agency"
+      },
+      "slugHint": "The slug cannot be changed."
     },
     "agencyNew": {
       "title": "New agency",

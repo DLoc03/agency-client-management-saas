@@ -8,6 +8,8 @@ import type {
   ApiErrorResponse,
   ApiErrorPayload,
   PlatformAgency,
+  PlatformAgencyDetail,
+  PlatformAgencyUpdatePayload,
   PlatformChangePasswordRequest,
   PlatformLoginRequest,
   PlatformLoginResponse,
@@ -297,7 +299,15 @@ export async function listPlatformAgenciesPage(params: Record<string, string | n
 }
 
 export async function getPlatformAgency(id: number) {
-  const res = await request<{ data: PlatformAgency }>(`/api/platform/agencies/${id}`);
+  const res = await request<{ data: PlatformAgencyDetail }>(`/api/platform/agencies/${id}`);
+  return res.data;
+}
+
+export async function updatePlatformAgency(id: number, payload: PlatformAgencyUpdatePayload) {
+  const res = await request<{ data: PlatformAgencyDetail }>(`/api/platform/agencies/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
   return res.data;
 }
 
