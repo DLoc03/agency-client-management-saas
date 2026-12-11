@@ -6,10 +6,15 @@ use App\Exceptions\ApiException;
 use App\Http\Controllers\Api\Concerns\ComputesPlatformAgencyCounters;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Platform\StoreAgencyRequest;
+use App\Http\Requests\Platform\UpdateAgencyRequest;
+use App\Http\Resources\PlatformAgencyDetailResource;
 use App\Http\Resources\PlatformAgencyResource;
 use App\Models\Agency;
+use App\Models\Invoice;
 use App\Models\Membership;
 use App\Models\PersonalAccessToken;
+use App\Models\PlatformUser;
+use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Tenant;
@@ -48,12 +53,35 @@ class PlatformAgencyController extends Controller
         return PlatformAgencyResource::collection($agencies);
     }
 
-    public function show(int $agencyId): PlatformAgencyResource
+    public function show(int $agencyId): PlatformAgencyDetailResource
     {
         $agency = $this->findAgency($agencyId);
-        $agency->counters = $this->countersFor([$agency->id])[$agency->id];
+        $this->attachDetail($agency);
 
-        return new PlatformAgencyResource($agency);
+        return new PlatformAgencyDetailResource($agency);
+    }
+
+    /**
+     * Edit the agency's basic information (BE-024, SA-2, DEC-040
+     * D6): name, base_currency and timezone only, validated like
+     * Workspace Settings by UpdateAgencyRequest; the slug is
+     * immutable and brand/logo stay the agency's own assets.
+     */
+    public function update(UpdateAgencyRequest $request, int $agencyId): PlatformAgencyDetailResource
+    {
+        $agency = $this->findAgency($agencyId);
+
+        $agency->fill($request->validated())->save();
+
+        Log::info('Agency updated from the Platform Console.', [
+            'agency_id' => $agency->id,
+            'platform_user_id' => $request->user()->id,
+            'fields' => array_keys($request->validated()),
+        ]);
+
+        $this->attachDetail($agency);
+
+        return new PlatformAgencyDetailResource($agency);
     }
 
     public function store(StoreAgencyRequest $request): JsonResponse
@@ -155,6 +183,72 @@ class PlatformAgencyController extends Controller
         $agency->counters = $this->countersFor([$agency->id])[$agency->id];
 
         return new PlatformAgencyResource($agency);
+    }
+
+    /**
+     * Gather the deep-detail sections (BE-024, SA-2) onto the agency
+     * model for PlatformAgencyDetailResource: counters, the current
+     * Owner, staff and client memberships, the five most recent
+     * projects and invoices (safe display fields only), and the
+     * platform account that locked the agency, resolved to a name.
+     */
+    private function attachDetail(Agency $agency): void
+    {
+        $agency->counters = $this->countersFor([$agency->id])[$agency->id];
+
+        // Bypass reason: the console inspects one agency across the
+        // tenant boundary by design; every query below carries an
+        // explicit agency_id filter for exactly this agency, and
+        // only summary fields leave through the detail resource.
+        Tenant::bypass(function () use ($agency) {
+            $memberships = Membership::query()
+                ->where('agency_id', $agency->id)
+                ->with(['user:id,name,email,last_login_at', 'roles:id,key', 'client:id,name'])
+                ->get();
+
+            $staff = $memberships->where('kind', Membership::KIND_STAFF)
+                ->sortBy([
+                    // Owner first, then active seats, then by name.
+                    fn (Membership $m) => $m->isOwner() ? 0 : 1,
+                    fn (Membership $m) => $m->is_active ? 0 : 1,
+                    fn (Membership $m) => $m->user?->name ?? '',
+                ])
+                ->values();
+
+            $owner = $staff->first(fn (Membership $m) => $m->isOwner());
+
+            $agency->detailOwner = $owner === null ? null : [
+                'user_id' => $owner->user_id,
+                'membership_id' => $owner->id,
+                'name' => $owner->user?->name,
+                'email' => $owner->user?->email,
+                'is_active' => (bool) $owner->is_active,
+            ];
+            $agency->detailStaffMembers = $staff;
+            $agency->detailClientMemberships = $memberships
+                ->where('kind', Membership::KIND_CLIENT)
+                ->sortBy([
+                    fn (Membership $m) => $m->is_active ? 0 : 1,
+                    fn (Membership $m) => $m->user?->name ?? '',
+                ])
+                ->values();
+            $agency->detailRecentProjects = Project::query()
+                ->where('agency_id', $agency->id)
+                ->with('client:id,name')
+                ->latest()
+                ->limit(5)
+                ->get();
+            $agency->detailRecentInvoices = Invoice::query()
+                ->where('agency_id', $agency->id)
+                ->with('client:id,name')
+                ->latest()
+                ->limit(5)
+                ->get();
+        });
+
+        $agency->detailLockedByUser = $agency->locked_by === null
+            ? null
+            : PlatformUser::find($agency->locked_by);
     }
 
     private function findAgency(int $agencyId): Agency
