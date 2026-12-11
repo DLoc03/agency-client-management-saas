@@ -46,4 +46,5 @@ return [
     'AGENCY_SLUG_IMMUTABLE' => 'Slug của workspace không thể thay đổi.',
     'AGENCY_DELETE_REQUIRES_LOCK' => 'Hãy khoá workspace này trước khi xoá.',
     'AGENCY_DELETE_SLUG_MISMATCH' => 'Gõ đúng slug của workspace để xác nhận xoá.',
+    'PLATFORM_LAST_SUPER_ADMIN' => 'Không thể vô hiệu hoá hoặc hạ vai trò Super Admin cuối cùng còn hoạt động.',
 ];

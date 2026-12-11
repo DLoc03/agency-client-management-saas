@@ -46,4 +46,5 @@ return [
     'AGENCY_SLUG_IMMUTABLE' => 'The workspace slug cannot be changed.',
     'AGENCY_DELETE_REQUIRES_LOCK' => 'Lock this workspace before deleting it.',
     'AGENCY_DELETE_SLUG_MISMATCH' => 'Type the workspace slug exactly to confirm deletion.',
+    'PLATFORM_LAST_SUPER_ADMIN' => 'The last active Super Admin cannot be deactivated or demoted.',
 ];
