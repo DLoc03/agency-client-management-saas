@@ -259,6 +259,12 @@ trait IssuesMembershipTokens
             || ($kind && $membership->kind !== $kind)) {
             throw new ApiException('NOT_FOUND', 404);
         }
+        // BE-027 (SA-4): a selection/switch token that survives
+        // identity deactivation must not mint a fresh session.
+        if (! $user->is_active) {
+            $user->currentAccessToken()->delete();
+            throw new ApiException('ACCOUNT_DISABLED', 403);
+        }
         if (! $membership->is_active) {
             throw new ApiException('MEMBERSHIP_INACTIVE', 403);
         }

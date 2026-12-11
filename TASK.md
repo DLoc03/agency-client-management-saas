@@ -1,6 +1,22 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-027 — SA-4 backend: quản lý người dùng xuyên agency + quản lý tài khoản nền tảng Platform Console (DEC-040 D4 + D7)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-027-platform-users-accounts · PR: —
+- Blocked by: — (SA-3 BE-026/FE-045 đã merge; lát cuối trục SA-0 đến SA-4 theo DEC-040)
+- Nguồn: DEC-040 chốt D4 mức (b) — xem membership xuyên agency + vô hiệu hoá/kích hoạt danh tính kèm thu hồi token ngay, không đặt mật khẩu hộ — và D7 lật lại: quản lý tài khoản nền tảng qua giao diện chỉ Super Admin (quyền `platform.accounts.manage`), Artisan chỉ còn bootstrap/khôi phục; khảo sát mở rộng mục SA-4; contract `docs/PLATFORM_CONTRACT.md` §5.5.
+- Phạm vi: `GET /v1/platform/users` (tìm theo tên/email + phân trang) và `GET /v1/platform/users/{id}` (chi tiết danh tính + toàn bộ membership xuyên agency kèm agency/kind/vai trò/client/trạng thái khoá) cổng quyền `platform.users.view` cả 3 role; `POST .../users/{id}/deactivate` + `/reactivate` cổng `platform.users.deactivate` (Customer Service 403) — vô hiệu hoá đặt `users.is_active=false` và xoá toàn bộ token trong cùng transaction, token còn sót bị `ResolveTenant` và luồng select/switch từ chối `ACCOUNT_DISABLED`, kích hoạt lại không khôi phục token cũ; ghi audit `user.deactivated`/`user.reactivated`. Tài khoản nền tảng cổng `platform.accounts.manage` chỉ Super Admin: `GET/POST /v1/platform/accounts` (validate như `platform:create`, email trùng 422), `PATCH .../accounts/{id}` sửa tên/vai trò, `POST .../deactivate` + `/reactivate` dùng cơ chế `is_active` + thu hồi token của BE-022; chốt chặn: không tự vô hiệu hoá chính mình (`CANNOT_DEACTIVATE_SELF`), không vô hiệu hoá/hạ vai trò Super Admin cuối cùng còn hoạt động (`PLATFORM_LAST_SUPER_ADMIN`); ghi audit `account.created`/`account.updated`/`account.deactivated`/`account.reactivated`, metadata không chứa mật khẩu. Không migration (`users.is_active` và `platform_users.is_active` đã có), không đặt lại mật khẩu hộ.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test mới (tìm kiếm + chi tiết membership xuyên agency; vô hiệu hoá giết token + chặn đăng nhập + token còn sót bị từ chối, kích hoạt lại đăng nhập được; Customer Service xem được nhưng deactivate 403; tài khoản nền tảng CRUD + chốt chặn tự khoá mình/Super Admin cuối; Platform Admin vào accounts 403; staff/Portal/guest 401; audit đúng một dòng mỗi hành động, không chứa mật khẩu); byte-check đạt chuẩn.
+
+## FE-046 — SA-4 frontend: trang Người dùng + trang Tài khoản nền tảng Platform Console (DEC-040)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-027 merge
+- Nguồn: DEC-040 chốt D4 mức (b) + D7 lật lại; contract `docs/PLATFORM_CONTRACT.md` §5.5.
+- Phạm vi dự kiến: trang Người dùng (ô tìm kiếm tên/email + bảng kết quả, chi tiết danh tính + bảng membership xuyên agency, nút Vô hiệu hoá/Kích hoạt qua ConfirmDialog intent danger — dialog nói rõ vô hiệu hoá ảnh hưởng mọi agency của người đó; chỉ hiện khi có quyền `platform.users.deactivate`); trang Tài khoản nền tảng chỉ hiện với quyền `platform.accounts.manage` (danh sách, tạo tài khoản, sửa tên/vai trò, vô hiệu hoá/kích hoạt, ẩn thao tác tự khoá mình); thêm nhãn hành động `user.deactivated`/`user.reactivated`/`account.*` cho trang Nhật ký kiểm toán; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11 (desktop vừa nội dung, mobile full width).
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
+
 ## BE-026 — SA-3 backend: xoá workspace (agency) dạng xoá mềm Platform Console (DEC-040 D3)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-026-platform-agency-delete · PR: —

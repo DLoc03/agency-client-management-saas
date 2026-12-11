@@ -37,10 +37,12 @@ use App\Http\Controllers\Api\ProjectPortalCommentController;
 use App\Http\Controllers\Api\ProjectTeamController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\PlatformAccountController;
 use App\Http\Controllers\Api\PlatformAgencyController;
 use App\Http\Controllers\Api\PlatformAuditLogController;
 use App\Http\Controllers\Api\PlatformAuthController;
 use App\Http\Controllers\Api\PlatformOverviewController;
+use App\Http\Controllers\Api\PlatformUserController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
@@ -86,6 +88,24 @@ Route::prefix('v1/platform')->group(function () {
             ->middleware('permission:platform.agencies.delete');
         Route::get('/audit-logs', [PlatformAuditLogController::class, 'index'])
             ->middleware('permission:platform.audit.view');
+        Route::get('/users', [PlatformUserController::class, 'index'])
+            ->middleware('permission:platform.users.view');
+        Route::get('/users/{userId}', [PlatformUserController::class, 'show'])
+            ->middleware('permission:platform.users.view');
+        Route::post('/users/{userId}/deactivate', [PlatformUserController::class, 'deactivate'])
+            ->middleware('permission:platform.users.deactivate');
+        Route::post('/users/{userId}/reactivate', [PlatformUserController::class, 'reactivate'])
+            ->middleware('permission:platform.users.deactivate');
+        Route::get('/accounts', [PlatformAccountController::class, 'index'])
+            ->middleware('permission:platform.accounts.manage');
+        Route::post('/accounts', [PlatformAccountController::class, 'store'])
+            ->middleware('permission:platform.accounts.manage');
+        Route::patch('/accounts/{accountId}', [PlatformAccountController::class, 'update'])
+            ->middleware('permission:platform.accounts.manage');
+        Route::post('/accounts/{accountId}/deactivate', [PlatformAccountController::class, 'deactivate'])
+            ->middleware('permission:platform.accounts.manage');
+        Route::post('/accounts/{accountId}/reactivate', [PlatformAccountController::class, 'reactivate'])
+            ->middleware('permission:platform.accounts.manage');
     });
 });
 

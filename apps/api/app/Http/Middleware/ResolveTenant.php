@@ -43,6 +43,16 @@ class ResolveTenant
             throw new ApiException('TENANT_CONTEXT_REQUIRED', 403);
         }
 
+        // BE-027 (SA-4): deactivating an identity deletes its
+        // tokens, but a token that somehow survives (minted in a
+        // race, restored from a backup) must not keep working —
+        // refuse it here and drop it, mirroring the platform
+        // realm's EnsurePlatformAccountActive.
+        if (! $user->is_active) {
+            $token->delete();
+            throw new ApiException('ACCOUNT_DISABLED', 403);
+        }
+
         if (! $membership->is_active) {
             $token->delete();
             throw new ApiException('MEMBERSHIP_INACTIVE', 403);

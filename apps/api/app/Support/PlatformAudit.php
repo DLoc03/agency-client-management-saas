@@ -35,7 +35,23 @@ class PlatformAudit
 
     public const AGENCY_DELETED = 'agency.deleted';
 
+    public const USER_DEACTIVATED = 'user.deactivated';
+
+    public const USER_REACTIVATED = 'user.reactivated';
+
+    public const ACCOUNT_CREATED = 'account.created';
+
+    public const ACCOUNT_UPDATED = 'account.updated';
+
+    public const ACCOUNT_DEACTIVATED = 'account.deactivated';
+
+    public const ACCOUNT_REACTIVATED = 'account.reactivated';
+
     public const TARGET_AGENCY = 'agency';
+
+    public const TARGET_USER = 'user';
+
+    public const TARGET_ACCOUNT = 'account';
 
     /**
      * @param  array<string, mixed>  $metadata

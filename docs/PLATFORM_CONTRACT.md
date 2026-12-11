@@ -1,7 +1,9 @@
 # PLATFORM CONTRACT — Platform Console (platform administration realm)
 
 Status: APPROVED (DEC-040, 2026-12-10; backend foundation BE-022; SA-1 overview
-BE-023; SA-2 deep agency detail + basic edit BE-024; SA-5 audit log BE-025). This document is
+BE-023; SA-2 deep agency detail + basic edit BE-024; SA-5 audit log BE-025;
+SA-3 soft-delete agency BE-026; SA-4 cross-agency users + platform accounts
+BE-027). This document is
 the official FE–BE contract for the Platform Console surface. It **supersedes**
 `docs/SYSTEM_ADMIN_CONTRACT.md` (DEC-033, Phase 2 minimal console): the surface is
 renamed from "Super Admin" to **Platform Console / Quản trị nền tảng** — the name of
@@ -17,7 +19,8 @@ inside platform administration means the permission-gated spaces a role may ente
 not an agency Workspace and not a tenant-like entity (DEC-040).
 
 Current surface (SA-0 foundation BE-022 + FE-040, SA-1 overview BE-023,
-SA-2 deep agency detail + basic edit BE-024, SA-5 audit log BE-025):
+SA-2 deep agency detail + basic edit BE-024, SA-5 audit log BE-025,
+SA-3 soft-delete agency BE-026, SA-4 users + accounts BE-027):
 
 1. **Platform authentication** — dedicated login/logout/me/change-password.
 2. **Agency management** — list, deep detail (§5.2), basic edit of
@@ -29,11 +32,15 @@ SA-2 deep agency detail + basic edit BE-024, SA-5 audit log BE-025):
    agency short lists (§5.1).
 6. **Audit log** — every state-changing platform action leaves one
    append-only row with an actor snapshot (§5.3).
+7. **Workspace deletion** — soft delete behind lock + typed-slug
+   confirmation, Super Admin only (§5.4).
+8. **Cross-agency user management** — identity lookup across agencies,
+   deactivate/reactivate with immediate token revocation (§5.5).
+9. **Platform account management** — create, assign role, deactivate,
+   Super Admin only (§5.5).
 
-Planned slices, in DEC-040 order (each gets its own task when its turn comes):
-SA-3 workspace deletion (soft delete) → SA-4 cross-agency
-user management + platform account management UI; SA-6 operations view is
-optional.
+The DEC-040 slice arc SA-0 → SA-4 is complete on the backend; SA-6
+operations view remains optional.
 
 Out of scope: billing and plans, plan limits, impersonation ("log in as"),
 self-registration of platform accounts. The ticket module (Customer Service) is a
@@ -82,9 +89,9 @@ read-only lookup plus tickets; anything needing intervention is escalated.
 
 Account lifecycle: `is_active = false` refuses login with 403 `ACCOUNT_DISABLED`
 and revokes all live tokens immediately; a surviving token of a disabled account
-is killed on first use. Account management UI (create, assign role, deactivate —
-Super Admin only) lands in SA-4; until then accounts are created with Artisan
-(§4 D2).
+is killed on first use. Account management (create, assign role, deactivate —
+Super Admin only) landed in SA-4 (§5.5); Artisan remains the bootstrap/recovery
+path (§4 D2).
 
 ## 4. Decisions carried over from DEC-033
 
@@ -159,6 +166,15 @@ Super Admin only) lands in SA-4; until then accounts are created with Artisan
 | POST | `/platform/agencies/{id}/unlock` | `platform.agencies.lock` | unlock |
 | DELETE | `/platform/agencies/{id}` | `platform.agencies.delete` | soft-delete, locked + slug confirmation (§5.4) |
 | GET | `/platform/audit-logs` | `platform.audit.view` | paginated, newest first (§5.3) |
+| GET | `/platform/users` | `platform.users.view` | search identities across agencies (§5.5) |
+| GET | `/platform/users/{id}` | `platform.users.view` | identity + memberships (§5.5) |
+| POST | `/platform/users/{id}/deactivate` | `platform.users.deactivate` | disable identity, revoke tokens (§5.5) |
+| POST | `/platform/users/{id}/reactivate` | `platform.users.deactivate` | re-enable identity (§5.5) |
+| GET | `/platform/accounts` | `platform.accounts.manage` | platform accounts (§5.5) |
+| POST | `/platform/accounts` | `platform.accounts.manage` | create account (§5.5) |
+| PATCH | `/platform/accounts/{id}` | `platform.accounts.manage` | edit name/role (§5.5) |
+| POST | `/platform/accounts/{id}/deactivate` | `platform.accounts.manage` | disable account, revoke tokens (§5.5) |
+| POST | `/platform/accounts/{id}/reactivate` | `platform.accounts.manage` | re-enable account (§5.5) |
 
 Safety rules: every platform endpoint sits behind the dedicated guard; a staff or
 Portal token is answered 401; a missing permission is 403 `FORBIDDEN`; an unknown
@@ -315,10 +331,17 @@ Recorded actions in this slice (SA-3/SA-4 add theirs to the same class):
 | `agency.locked` | agency locked (D3) | — |
 | `agency.unlocked` | agency unlocked (D3) | — |
 | `agency.deleted` | agency soft-deleted (§5.4) | `name` |
+| `user.deactivated` | identity deactivated (§5.5) | `name` |
+| `user.reactivated` | identity reactivated (§5.5) | `name` |
+| `account.created` | platform account created (§5.5) | `name`, `role` |
+| `account.updated` | platform account edited (§5.5) | `changes`: per changed field `{from, to}` |
+| `account.deactivated` | platform account deactivated (§5.5) | `name`, `role` |
+| `account.reactivated` | platform account reactivated (§5.5) | `name`, `role` |
 
 Actor and target are **snapshots without foreign keys** (DEC-040 E7): the row
 stores the platform account's id, name, email and role at action time, plus
-the target type (`agency`), id and a human-readable label (the agency slug),
+the target type (`agency`, `user` or `account`), id and a human-readable
+label (the agency slug, or the person's/account's email),
 so the trace survives the account or the target being deleted. Metadata is
 scrubbed recursively at the write point — any key naming a password, token
 or secret is dropped — so credentials can never reach the log. The request
@@ -386,6 +409,81 @@ longer open the invitation-only login path.
 The **slug stays taken**: the unique index and the creation validation both
 count soft-deleted rows, so recreating an agency with the same slug is
 refused with 422. Freeing a deleted slug would need its own decision.
+
+### 5.5 Cross-agency users + platform accounts (SA-4, BE-027, DEC-040 D4 + D7)
+
+**Users** (DEC-040 D4 level b — lookup plus identity-level
+deactivate/reactivate, never a password reset for somebody else):
+
+`GET /platform/users` (permission `platform.users.view`, all three roles —
+Customer Service lookup is read-only) searches identities across every
+agency: `?search=` matches name or email by fragment, `?email=` matches the
+exact email; standard pagination (`per_page` default 15, max 100), ordered
+by name. Each row carries `id`, `name`, `email`, `locale`, `is_active`,
+`last_login_at`, `created_at`, `memberships_count` and
+`active_memberships_count`. No password, hash or token ever crosses this
+surface.
+
+`GET /platform/users/{id}` (same permission) adds `memberships`: every
+membership of the identity across agencies — `membership_id`, `kind`
+(`staff`/`client`), the `agency` (`id`, `name`, `slug`, `is_locked`,
+`is_deleted` — a soft-deleted agency still shows, flagged), the attached
+`client` for Portal memberships, staff `roles` as machine keys,
+`is_active`, and the membership's own `deactivated_at`/`deactivated_by`.
+Unknown id → 404 `NOT_FOUND`.
+
+`POST /platform/users/{id}/deactivate` and `/reactivate` (permission
+`platform.users.deactivate` — Super Admin + Platform Admin; Customer
+Service gets 403 `FORBIDDEN`) operate on the **identity**, so they affect
+every agency the person belongs to; deactivating one membership stays the
+agency Owner/Admin's job inside Workspace. Deactivation sets
+`users.is_active = false` and deletes **every** token of the identity
+(staff, Portal, selection, invitation) in the same transaction: live
+sessions die immediately, login answers 403 `ACCOUNT_DISABLED`, and a
+token that somehow survives is refused and dropped by `ResolveTenant` and
+by the select/switch flow. Memberships are untouched, so reactivation
+restores access as it was — but old tokens are never restored, the person
+signs in again. Repeating deactivation (or reactivation) on an identity
+already in that state is a no-op: 200 with the current detail, no second
+audit row. Each real transition writes one `user.deactivated` /
+`user.reactivated` audit row (§5.3) in the same transaction and answers
+200 with the detail shape above. No migration: `users.is_active` already
+existed — this slice wires the endpoint and the live-session kill that
+were missing.
+
+**Accounts** (DEC-040 D7 flipped — the console manages its own accounts;
+Artisan `platform:create` remains bootstrap/recovery, §4 D2). Every
+endpoint sits behind `platform.accounts.manage`, Super Admin only;
+Platform Admin and Customer Service get 403 `FORBIDDEN`, staff/Portal
+tokens 401.
+
+- `GET /platform/accounts` — paginated list (`?search=` name/email
+  fragment), each row `id`, `name`, `email`, `role`, `is_active`,
+  `is_current` (the caller's own account), timestamps.
+- `POST /platform/accounts` {name, email, password, role} — validated
+  exactly like `platform:create`: unique email (duplicate → 422
+  `VALIDATION_FAILED`), password at least 8 characters, role one of the
+  three realm roles. Answers 201 with the account shape.
+- `PATCH /platform/accounts/{id}` — any subset of `name` and `role`.
+  The email is the account's identity and does not change here; the
+  password is never set for somebody else in this slice (holders change
+  their own; Artisan is the recovery path). Resubmitting identical values
+  is a no-op with no audit row.
+- `POST /platform/accounts/{id}/deactivate` + `/reactivate` — the BE-022
+  mechanism: `is_active = false` refuses login (`ACCOUNT_DISABLED`) and
+  revokes every live token immediately; reactivation restores login, not
+  old tokens. Repeat calls are no-ops as above.
+
+Two safety rails, both 422 in the standard error shape with nothing
+applied: an account cannot deactivate **itself**
+(`CANNOT_DEACTIVATE_SELF`), and the **last active Super Admin** can
+neither be deactivated nor demoted (`PLATFORM_LAST_SUPER_ADMIN`) — the
+console must never lock itself out of its own administration. Demoting an
+already-inactive Super Admin is allowed (it holds no active seat). Every
+real transition writes one audit row (`account.created` /
+`account.updated` with per-field `{from, to}` changes /
+`account.deactivated` / `account.reactivated`) in the same transaction;
+the password never reaches the log. Unknown account id → 404 `NOT_FOUND`.
 
 ## 6. Frontend (FE-040)
 
