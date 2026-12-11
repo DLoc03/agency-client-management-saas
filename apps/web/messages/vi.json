@@ -1800,8 +1800,148 @@
     "nav": {
       "overview": "Tổng quan",
       "agencies": "Agency",
+      "users": "Người dùng",
+      "accounts": "Tài khoản nền tảng",
       "auditLogs": "Nhật ký kiểm toán",
       "account": "Tài khoản"
+    },
+    "users": {
+      "title": "Người dùng",
+      "subtitle": "Tìm và xem danh tính người dùng trên mọi agency.",
+      "searchLabel": "Tìm kiếm",
+      "searchPlaceholder": "Tìm theo tên hoặc email…",
+      "columns": {
+        "user": "Người dùng",
+        "status": "Trạng thái",
+        "memberships": "Membership",
+        "lastLogin": "Đăng nhập cuối"
+      },
+      "statuses": {
+        "active": "Đang hoạt động",
+        "inactive": "Đã vô hiệu hoá"
+      },
+      "membershipsSummary": "{active} đang hoạt động · {total} tổng",
+      "empty": {
+        "title": "Không tìm thấy người dùng",
+        "description": "Thử từ khoá khác hoặc xoá bộ lọc tìm kiếm."
+      },
+      "errors": {
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "loadFailed": "Không tải được danh sách người dùng. Vui lòng thử lại."
+      },
+      "retry": "Thử lại",
+      "detail": {
+        "back": "Quay lại danh sách người dùng",
+        "identityTitle": "Danh tính",
+        "fields": {
+          "email": "Email",
+          "locale": "Ngôn ngữ",
+          "status": "Trạng thái",
+          "lastLogin": "Đăng nhập cuối",
+          "createdAt": "Ngày tạo"
+        },
+        "membershipsTitle": "Membership xuyên agency",
+        "membershipsDescription": "Mọi ghế nhân sự và khách hàng của danh tính này trên hệ thống.",
+        "columns": {
+          "agency": "Agency",
+          "kind": "Loại",
+          "roles": "Vai trò",
+          "client": "Khách hàng",
+          "status": "Trạng thái"
+        },
+        "kinds": {
+          "staff": "Nhân sự",
+          "client": "Khách hàng"
+        },
+        "agencyLocked": "Agency đã khoá",
+        "agencyDeleted": "Agency đã xoá",
+        "emptyMemberships": "Danh tính này chưa thuộc agency nào.",
+        "actions": {
+          "deactivate": "Vô hiệu hoá",
+          "reactivate": "Kích hoạt lại"
+        },
+        "confirmDeactivateTitle": "Vô hiệu hoá người dùng này?",
+        "confirmDeactivateMessage": "Vô hiệu hoá {name} sẽ thu hồi ngay mọi phiên đăng nhập và chặn đăng nhập ở mọi agency người này thuộc về. Membership được giữ nguyên, kích hoạt lại sẽ khôi phục quyền truy cập.",
+        "confirmReactivateTitle": "Kích hoạt lại người dùng này?",
+        "confirmReactivateMessage": "Kích hoạt lại {name} để người này đăng nhập được trở lại. Các phiên cũ không được khôi phục.",
+        "acting": "Đang xử lý…",
+        "actionFailed": "Thao tác thất bại. Vui lòng thử lại.",
+        "deactivatedNotice": "Đã vô hiệu hoá {name}. Mọi phiên đăng nhập đã bị thu hồi.",
+        "reactivatedNotice": "Đã kích hoạt lại {name}.",
+        "notFound": {
+          "title": "Không tìm thấy người dùng",
+          "description": "Danh tính này không tồn tại."
+        },
+        "loadFailed": "Không tải được người dùng. Vui lòng thử lại.",
+        "dismiss": "Đóng"
+      }
+    },
+    "accounts": {
+      "title": "Tài khoản nền tảng",
+      "subtitle": "Quản lý tài khoản vận hành Platform Console. Chỉ Quản trị cấp cao truy cập được.",
+      "searchLabel": "Tìm kiếm",
+      "searchPlaceholder": "Tìm theo tên hoặc email…",
+      "actions": {
+        "create": "Tài khoản mới",
+        "edit": "Sửa",
+        "deactivate": "Vô hiệu hoá",
+        "reactivate": "Kích hoạt lại",
+        "save": "Lưu thay đổi",
+        "saving": "Đang lưu…",
+        "cancel": "Huỷ",
+        "creating": "Đang tạo…"
+      },
+      "columns": {
+        "account": "Tài khoản",
+        "role": "Vai trò",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "statuses": {
+        "active": "Đang hoạt động",
+        "inactive": "Đã vô hiệu hoá"
+      },
+      "currentBadge": "Bạn",
+      "empty": {
+        "title": "Không tìm thấy tài khoản",
+        "description": "Thử từ khoá khác hoặc tạo tài khoản mới."
+      },
+      "errors": {
+        "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+        "loadFailed": "Không tải được danh sách tài khoản. Vui lòng thử lại.",
+        "actionFailed": "Thao tác thất bại. Vui lòng thử lại.",
+        "cannotDeactivateSelf": "Bạn không thể tự vô hiệu hoá tài khoản của chính mình.",
+        "lastSuperAdmin": "Đây là Quản trị cấp cao cuối cùng còn hoạt động nên không thể vô hiệu hoá hoặc hạ vai trò.",
+        "nameRequired": "Tên là bắt buộc.",
+        "emailRequired": "Email là bắt buộc.",
+        "emailInvalid": "Email không hợp lệ.",
+        "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự."
+      },
+      "retry": "Thử lại",
+      "form": {
+        "createTitle": "Tạo tài khoản nền tảng",
+        "editTitle": "Sửa tài khoản nền tảng",
+        "name": "Tên",
+        "namePlaceholder": "Ví dụ: Nguyễn Văn A",
+        "email": "Email",
+        "emailPlaceholder": "Ví dụ: admin@congty.com",
+        "password": "Mật khẩu",
+        "passwordPlaceholder": "Ít nhất 8 ký tự",
+        "passwordHint": "Chủ tài khoản tự đổi mật khẩu sau khi đăng nhập. Không đặt lại mật khẩu hộ từ console.",
+        "role": "Vai trò",
+        "emailReadOnlyHint": "Email là danh tính của tài khoản và không đổi tại đây."
+      },
+      "confirmDeactivateTitle": "Vô hiệu hoá tài khoản này?",
+      "confirmDeactivateMessage": "Vô hiệu hoá {name} sẽ thu hồi ngay mọi phiên Platform Console và chặn đăng nhập. Kích hoạt lại sẽ khôi phục quyền đăng nhập.",
+      "confirmReactivateTitle": "Kích hoạt lại tài khoản này?",
+      "confirmReactivateMessage": "Kích hoạt lại {name} để tài khoản này đăng nhập Platform Console trở lại.",
+      "acting": "Đang xử lý…",
+      "createdNotice": "Đã tạo tài khoản {email}.",
+      "updatedNotice": "Đã cập nhật tài khoản {email}.",
+      "deactivatedNotice": "Đã vô hiệu hoá tài khoản {email}.",
+      "reactivatedNotice": "Đã kích hoạt lại tài khoản {email}.",
+      "dismiss": "Đóng"
     },
     "audit": {
       "title": "Nhật ký kiểm toán",
@@ -1820,12 +1960,19 @@
         "agencyUpdated": "Cập nhật agency",
         "agencyLocked": "Khoá agency",
         "agencyUnlocked": "Mở khoá agency",
-        "agencyDeleted": "Xoá agency"
+        "agencyDeleted": "Xoá agency",
+        "userDeactivated": "Vô hiệu hoá người dùng",
+        "userReactivated": "Kích hoạt lại người dùng",
+        "accountCreated": "Tạo tài khoản nền tảng",
+        "accountUpdated": "Cập nhật tài khoản nền tảng",
+        "accountDeactivated": "Vô hiệu hoá tài khoản nền tảng",
+        "accountReactivated": "Kích hoạt lại tài khoản nền tảng"
       },
       "fields": {
         "name": "Tên",
         "baseCurrency": "Tiền tệ cơ sở",
-        "timezone": "Múi giờ"
+        "timezone": "Múi giờ",
+        "role": "Vai trò"
       },
       "ipLabel": "IP",
       "empty": {

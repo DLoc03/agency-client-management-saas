@@ -1800,8 +1800,148 @@
     "nav": {
       "overview": "Overview",
       "agencies": "Agencies",
+      "users": "Users",
+      "accounts": "Platform accounts",
       "auditLogs": "Audit log",
       "account": "Account"
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Find and inspect user identities across every agency.",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search by name or email…",
+      "columns": {
+        "user": "User",
+        "status": "Status",
+        "memberships": "Memberships",
+        "lastLogin": "Last login"
+      },
+      "statuses": {
+        "active": "Active",
+        "inactive": "Deactivated"
+      },
+      "membershipsSummary": "{active} active · {total} total",
+      "empty": {
+        "title": "No users found",
+        "description": "Try a different keyword or clear the search."
+      },
+      "errors": {
+        "forbidden": "You do not have permission to do this.",
+        "loadFailed": "Could not load users. Please try again."
+      },
+      "retry": "Try again",
+      "detail": {
+        "back": "Back to users",
+        "identityTitle": "Identity",
+        "fields": {
+          "email": "Email",
+          "locale": "Locale",
+          "status": "Status",
+          "lastLogin": "Last login",
+          "createdAt": "Created"
+        },
+        "membershipsTitle": "Memberships across agencies",
+        "membershipsDescription": "Every staff and client seat this identity holds on the platform.",
+        "columns": {
+          "agency": "Agency",
+          "kind": "Kind",
+          "roles": "Roles",
+          "client": "Client",
+          "status": "Status"
+        },
+        "kinds": {
+          "staff": "Staff",
+          "client": "Client"
+        },
+        "agencyLocked": "Agency locked",
+        "agencyDeleted": "Agency deleted",
+        "emptyMemberships": "This identity does not belong to any agency yet.",
+        "actions": {
+          "deactivate": "Deactivate",
+          "reactivate": "Reactivate"
+        },
+        "confirmDeactivateTitle": "Deactivate this user?",
+        "confirmDeactivateMessage": "Deactivating {name} immediately revokes every session and blocks sign-in across all agencies they belong to. Memberships are kept, and reactivation restores access.",
+        "confirmReactivateTitle": "Reactivate this user?",
+        "confirmReactivateMessage": "Reactivate {name} so they can sign in again. Old sessions are not restored.",
+        "acting": "Working…",
+        "actionFailed": "The action failed. Please try again.",
+        "deactivatedNotice": "Deactivated {name}. Every session has been revoked.",
+        "reactivatedNotice": "Reactivated {name}.",
+        "notFound": {
+          "title": "User not found",
+          "description": "This identity does not exist."
+        },
+        "loadFailed": "Could not load the user. Please try again.",
+        "dismiss": "Dismiss"
+      }
+    },
+    "accounts": {
+      "title": "Platform accounts",
+      "subtitle": "Manage the accounts that operate the Platform Console. Super Admin only.",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search by name or email…",
+      "actions": {
+        "create": "New account",
+        "edit": "Edit",
+        "deactivate": "Deactivate",
+        "reactivate": "Reactivate",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "creating": "Creating…"
+      },
+      "columns": {
+        "account": "Account",
+        "role": "Role",
+        "status": "Status",
+        "createdAt": "Created",
+        "actions": "Actions"
+      },
+      "statuses": {
+        "active": "Active",
+        "inactive": "Deactivated"
+      },
+      "currentBadge": "You",
+      "empty": {
+        "title": "No accounts found",
+        "description": "Try a different keyword or create a new account."
+      },
+      "errors": {
+        "forbidden": "You do not have permission to do this.",
+        "loadFailed": "Could not load platform accounts. Please try again.",
+        "actionFailed": "The action failed. Please try again.",
+        "cannotDeactivateSelf": "You cannot deactivate your own account.",
+        "lastSuperAdmin": "This is the last active Super Admin, so it cannot be deactivated or demoted.",
+        "nameRequired": "Name is required.",
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "passwordTooShort": "Password must be at least 8 characters."
+      },
+      "retry": "Try again",
+      "form": {
+        "createTitle": "Create platform account",
+        "editTitle": "Edit platform account",
+        "name": "Name",
+        "namePlaceholder": "e.g. Jane Nguyen",
+        "email": "Email",
+        "emailPlaceholder": "e.g. admin@company.com",
+        "password": "Password",
+        "passwordPlaceholder": "At least 8 characters",
+        "passwordHint": "The account holder changes their own password after signing in. Passwords are never reset for somebody else here.",
+        "role": "Role",
+        "emailReadOnlyHint": "Email is the account identity and does not change here."
+      },
+      "confirmDeactivateTitle": "Deactivate this account?",
+      "confirmDeactivateMessage": "Deactivating {name} immediately revokes every Platform Console session and blocks sign-in. Reactivation restores sign-in.",
+      "confirmReactivateTitle": "Reactivate this account?",
+      "confirmReactivateMessage": "Reactivate {name} so this account can sign in to the Platform Console again.",
+      "acting": "Working…",
+      "createdNotice": "Created account {email}.",
+      "updatedNotice": "Updated account {email}.",
+      "deactivatedNotice": "Deactivated account {email}.",
+      "reactivatedNotice": "Reactivated account {email}.",
+      "dismiss": "Dismiss"
     },
     "audit": {
       "title": "Audit log",
@@ -1820,12 +1960,19 @@
         "agencyUpdated": "Agency updated",
         "agencyLocked": "Agency locked",
         "agencyUnlocked": "Agency unlocked",
-        "agencyDeleted": "Agency deleted"
+        "agencyDeleted": "Agency deleted",
+        "userDeactivated": "Deactivate user",
+        "userReactivated": "Reactivate user",
+        "accountCreated": "Create platform account",
+        "accountUpdated": "Update platform account",
+        "accountDeactivated": "Deactivate platform account",
+        "accountReactivated": "Reactivate platform account"
       },
       "fields": {
         "name": "Name",
         "baseCurrency": "Base currency",
-        "timezone": "Timezone"
+        "timezone": "Timezone",
+        "role": "Role"
       },
       "ipLabel": "IP",
       "empty": {
