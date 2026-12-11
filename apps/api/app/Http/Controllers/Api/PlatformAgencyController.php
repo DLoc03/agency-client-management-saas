@@ -17,6 +17,7 @@ use App\Models\PlatformUser;
 use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
+use App\Support\PlatformAudit;
 use App\Support\Tenant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -71,7 +72,31 @@ class PlatformAgencyController extends Controller
     {
         $agency = $this->findAgency($agencyId);
 
-        $agency->fill($request->validated())->save();
+        $validated = $request->validated();
+        $changes = [];
+        foreach ($validated as $field => $value) {
+            if ($agency->{$field} !== $value) {
+                $changes[$field] = ['from' => $agency->{$field}, 'to' => $value];
+            }
+        }
+
+        DB::transaction(function () use ($agency, $validated, $changes, $request) {
+            $agency->fill($validated)->save();
+
+            // Audit (BE-025, SA-5): the changed fields with their
+            // old/new values, in the same transaction as the edit.
+            // Only the three editable fields can appear here, so no
+            // secret can reach the log; PlatformAudit scrubs anyway.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_UPDATED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                ['changes' => $changes],
+                $request->ip(),
+            );
+        });
 
         Log::info('Agency updated from the Platform Console.', [
             'agency_id' => $agency->id,
@@ -91,7 +116,7 @@ class PlatformAgencyController extends Controller
         // Bypass reason: creating a brand-new tenant — no tenant
         // context can exist yet; the whole creation runs as one
         // transaction so a failure leaves no partial agency (D6).
-        $agency = Tenant::bypass(fn () => DB::transaction(function () use ($validated) {
+        $agency = Tenant::bypass(fn () => DB::transaction(function () use ($validated, $request) {
             $agency = Agency::create([
                 'name' => $validated['name'],
                 'slug' => $validated['slug'],
@@ -122,6 +147,24 @@ class PlatformAgencyController extends Controller
                 'email' => $owner->email,
             ];
 
+            // Audit (BE-025, SA-5): inside the creation transaction
+            // so the trace commits with the agency. The Owner's
+            // email is recorded for lookup; the password never is.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_CREATED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [
+                    'name' => $agency->name,
+                    'base_currency' => $agency->base_currency,
+                    'timezone' => $agency->timezone,
+                    'owner_email' => $owner->email,
+                ],
+                $request->ip(),
+            );
+
             return $agency;
         }));
 
@@ -141,18 +184,31 @@ class PlatformAgencyController extends Controller
     {
         $agency = $this->findAgency($agencyId);
 
-        $agency->forceFill([
-            'is_locked' => true,
-            'locked_by' => $request->user()->id,
-            'locked_at' => now(),
-        ])->save();
+        DB::transaction(function () use ($agency, $request) {
+            $agency->forceFill([
+                'is_locked' => true,
+                'locked_by' => $request->user()->id,
+                'locked_at' => now(),
+            ])->save();
 
-        // Immediate revocation (D3): every token bound to this agency
-        // — staff and Portal alike — is deleted, so live sessions die
-        // with the lock instead of expiring on their own schedule.
-        // The query is on the token table with an explicit agency_id
-        // filter; tokens are never tenant-scoped models.
-        PersonalAccessToken::where('agency_id', $agency->id)->delete();
+            // Immediate revocation (D3): every token bound to this agency
+            // — staff and Portal alike — is deleted, so live sessions die
+            // with the lock instead of expiring on their own schedule.
+            // The query is on the token table with an explicit agency_id
+            // filter; tokens are never tenant-scoped models.
+            PersonalAccessToken::where('agency_id', $agency->id)->delete();
+
+            // Audit (BE-025, SA-5) in the same transaction as the lock.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_LOCKED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [],
+                $request->ip(),
+            );
+        });
 
         Log::info('Agency locked from the Platform Console.', [
             'agency_id' => $agency->id,
@@ -169,11 +225,24 @@ class PlatformAgencyController extends Controller
         $agency = $this->findAgency($agencyId);
 
         // Old tokens are NOT restored (D3): users sign in again.
-        $agency->forceFill([
-            'is_locked' => false,
-            'locked_by' => null,
-            'locked_at' => null,
-        ])->save();
+        DB::transaction(function () use ($agency, $request) {
+            $agency->forceFill([
+                'is_locked' => false,
+                'locked_by' => null,
+                'locked_at' => null,
+            ])->save();
+
+            // Audit (BE-025, SA-5) in the same transaction as the unlock.
+            PlatformAudit::record(
+                $request->user(),
+                PlatformAudit::AGENCY_UNLOCKED,
+                PlatformAudit::TARGET_AGENCY,
+                $agency->id,
+                $agency->slug,
+                [],
+                $request->ip(),
+            );
+        });
 
         Log::info('Agency unlocked from the Platform Console.', [
             'agency_id' => $agency->id,

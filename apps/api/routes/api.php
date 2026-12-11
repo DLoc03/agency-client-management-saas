@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\ProjectTeamController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\PlatformAgencyController;
+use App\Http\Controllers\Api\PlatformAuditLogController;
 use App\Http\Controllers\Api\PlatformAuthController;
 use App\Http\Controllers\Api\PlatformOverviewController;
 use App\Http\Controllers\Api\TagController;
@@ -81,6 +82,8 @@ Route::prefix('v1/platform')->group(function () {
             ->middleware('permission:platform.agencies.lock');
         Route::post('/agencies/{agencyId}/unlock', [PlatformAgencyController::class, 'unlock'])
             ->middleware('permission:platform.agencies.lock');
+        Route::get('/audit-logs', [PlatformAuditLogController::class, 'index'])
+            ->middleware('permission:platform.audit.view');
     });
 });
 
