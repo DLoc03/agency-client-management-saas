@@ -10,9 +10,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (tìm kiếm + chi tiết membership xuyên agency; vô hiệu hoá giết token + chặn đăng nhập + token còn sót bị từ chối, kích hoạt lại đăng nhập được; Customer Service xem được nhưng deactivate 403; tài khoản nền tảng CRUD + chốt chặn tự khoá mình/Super Admin cuối; Platform Admin vào accounts 403; staff/Portal/guest 401; audit đúng một dòng mỗi hành động, không chứa mật khẩu); byte-check đạt chuẩn.
 
 ## FE-046 — SA-4 frontend: trang Người dùng + trang Tài khoản nền tảng Platform Console (DEC-040)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-027 merge
+- Assignee: Muse (PO uỷ quyền ngoại lệ do OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-046-platform-users-accounts · PR: —
+- Blocked by: — (BE-027 đã merge PR #208)
 - Nguồn: DEC-040 chốt D4 mức (b) + D7 lật lại; contract `docs/PLATFORM_CONTRACT.md` §5.5.
 - Phạm vi dự kiến: trang Người dùng (ô tìm kiếm tên/email + bảng kết quả, chi tiết danh tính + bảng membership xuyên agency, nút Vô hiệu hoá/Kích hoạt qua ConfirmDialog intent danger — dialog nói rõ vô hiệu hoá ảnh hưởng mọi agency của người đó; chỉ hiện khi có quyền `platform.users.deactivate`); trang Tài khoản nền tảng chỉ hiện với quyền `platform.accounts.manage` (danh sách, tạo tài khoản, sửa tên/vai trò, vô hiệu hoá/kích hoạt, ẩn thao tác tự khoá mình); thêm nhãn hành động `user.deactivated`/`user.reactivated`/`account.*` cho trang Nhật ký kiểm toán; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11 (desktop vừa nội dung, mobile full width).
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.

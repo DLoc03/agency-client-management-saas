@@ -9,8 +9,13 @@ import type {
   ApiErrorPayload,
   PlatformAgency,
   PlatformAuditLog,
+  PlatformAccount,
+  PlatformAccountCreatePayload,
+  PlatformAccountUpdatePayload,
   PlatformAgencyDetail,
   PlatformAgencyUpdatePayload,
+  PlatformDirectoryUser,
+  PlatformDirectoryUserDetail,
   PlatformChangePasswordRequest,
   PlatformLoginRequest,
   PlatformLoginResponse,
@@ -342,6 +347,67 @@ export async function deletePlatformAgency(id: number, slug: string) {
   const res = await request<{ data: { deleted: boolean; id: number } }>(`/api/platform/agencies/${id}`, {
     method: "DELETE",
     body: JSON.stringify({ slug }),
+  });
+  return res.data;
+}
+
+/* ---------- cross-agency users (SA-4, contract §5.5) ---------- */
+
+export async function listPlatformUsersPage(params: Record<string, string | number | undefined> = {}) {
+  return request<PlatformPaginated<PlatformDirectoryUser>>(`/api/platform/users${queryString(params)}`);
+}
+
+export async function getPlatformUser(id: number) {
+  const res = await request<{ data: PlatformDirectoryUserDetail }>(`/api/platform/users/${id}`);
+  return res.data;
+}
+
+export async function deactivatePlatformUser(id: number) {
+  const res = await request<{ data: PlatformDirectoryUserDetail }>(`/api/platform/users/${id}/deactivate`, {
+    method: "POST",
+  });
+  return res.data;
+}
+
+export async function reactivatePlatformUser(id: number) {
+  const res = await request<{ data: PlatformDirectoryUserDetail }>(`/api/platform/users/${id}/reactivate`, {
+    method: "POST",
+  });
+  return res.data;
+}
+
+/* ---------- platform accounts (SA-4, contract §5.5) ---------- */
+
+export async function listPlatformAccountsPage(params: Record<string, string | number | undefined> = {}) {
+  return request<PlatformPaginated<PlatformAccount>>(`/api/platform/accounts${queryString(params)}`);
+}
+
+export async function createPlatformAccount(payload: PlatformAccountCreatePayload) {
+  const res = await request<{ data: PlatformAccount }>(`/api/platform/accounts`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return res.data;
+}
+
+export async function updatePlatformAccount(id: number, payload: PlatformAccountUpdatePayload) {
+  const res = await request<{ data: PlatformAccount }>(`/api/platform/accounts/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+  return res.data;
+}
+
+export async function deactivatePlatformAccount(id: number) {
+  const res = await request<{ data: PlatformAccount }>(`/api/platform/accounts/${id}/deactivate`, {
+    method: "POST",
+  });
+  return res.data;
+}
+
+export async function reactivatePlatformAccount(id: number) {
+  const res = await request<{ data: PlatformAccount }>(`/api/platform/accounts/${id}/reactivate`, {
+    method: "POST",
   });
   return res.data;
 }

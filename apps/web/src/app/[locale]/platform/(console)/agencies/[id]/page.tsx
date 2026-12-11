@@ -840,7 +840,7 @@ export default function PlatformAgencyDetailPage({ params }: { params: Promise<{
             aria-modal="true"
             aria-labelledby="delete-agency-title"
             aria-describedby="delete-agency-description"
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-soft-lg"
+            className="scrollbar-thin relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-soft-lg"
           >
             <div
               aria-hidden="true"

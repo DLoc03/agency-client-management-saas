@@ -172,12 +172,76 @@ export interface PlatformOverview {
   locked_agencies: PlatformAgency[];
 }
 
+/* ---------- cross-agency users + platform accounts (SA-4, BE-027, §5.5) ---------- */
+
+export interface PlatformDirectoryUser {
+  id: number;
+  name: string;
+  email: string;
+  locale: string | null;
+  is_active: boolean;
+  last_login_at: string | null;
+  created_at: string | null;
+  memberships_count: number;
+  active_memberships_count: number;
+}
+
+export interface PlatformUserMembership {
+  membership_id: number;
+  kind: "staff" | "client" | string;
+  agency: {
+    id: number;
+    name: string;
+    slug: string;
+    is_locked: boolean;
+    is_deleted: boolean;
+  } | null;
+  client: { id: number; name: string } | null;
+  roles: string[];
+  is_active: boolean;
+  deactivated_at: string | null;
+  deactivated_by: number | null;
+}
+
+export interface PlatformDirectoryUserDetail extends PlatformDirectoryUser {
+  memberships: PlatformUserMembership[];
+}
+
+export interface PlatformAccount {
+  id: number;
+  name: string;
+  email: string;
+  role: PlatformRole;
+  is_active: boolean;
+  is_current: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface PlatformAccountCreatePayload {
+  name: string;
+  email: string;
+  password: string;
+  role: PlatformRole;
+}
+
+export interface PlatformAccountUpdatePayload {
+  name?: string;
+  role?: PlatformRole;
+}
+
 export const PLATFORM_AUDIT_ACTIONS = [
   "agency.created",
   "agency.updated",
   "agency.locked",
   "agency.unlocked",
   "agency.deleted",
+  "user.deactivated",
+  "user.reactivated",
+  "account.created",
+  "account.updated",
+  "account.deactivated",
+  "account.reactivated",
 ] as const;
 
 export type PlatformAuditAction = (typeof PLATFORM_AUDIT_ACTIONS)[number];

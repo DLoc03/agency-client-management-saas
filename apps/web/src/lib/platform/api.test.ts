@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clientPlatformLogin,
+  createPlatformAccount,
+  deactivatePlatformAccount,
+  deactivatePlatformUser,
+  listPlatformAccountsPage,
+  listPlatformUsersPage,
   clientPlatformLogout,
   deletePlatformAgency,
   getPlatformAgency,
@@ -288,6 +293,119 @@ describe("Platform Console API helpers", () => {
     await expect(deletePlatformAgency(12, "acme")).rejects.toMatchObject({
       code: "AGENCY_DELETE_REQUIRES_LOCK",
       status: 422,
+    });
+  });
+
+  it("listPlatformUsersPage passes search and pagination to the BFF", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: [
+          {
+            id: 7,
+            name: "Demo Owner",
+            email: "owner@demo.test",
+            locale: "vi",
+            is_active: true,
+            last_login_at: null,
+            created_at: null,
+            memberships_count: 3,
+            active_memberships_count: 2,
+          },
+        ],
+        meta: { current_page: 1, last_page: 1, per_page: 15, total: 1 },
+      }),
+    } as Response);
+    const res = await listPlatformUsersPage({ page: 1, per_page: 15, search: "demo" });
+    expect(res.data[0].email).toBe("owner@demo.test");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/users?page=1&per_page=15&search=demo",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("deactivatePlatformUser POSTs to the deactivate endpoint", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          id: 7,
+          name: "Demo Owner",
+          email: "owner@demo.test",
+          locale: "vi",
+          is_active: false,
+          last_login_at: null,
+          created_at: null,
+          memberships_count: 1,
+          active_memberships_count: 1,
+          memberships: [],
+        },
+      }),
+    } as Response);
+    const res = await deactivatePlatformUser(7);
+    expect(res.is_active).toBe(false);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/users/7/deactivate",
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("createPlatformAccount POSTs the account payload", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 201,
+      json: async () => ({
+        data: {
+          id: 3,
+          name: "CS One",
+          email: "cs@system.com",
+          role: "customer_service",
+          is_active: true,
+          is_current: false,
+          created_at: null,
+          updated_at: null,
+        },
+      }),
+    } as Response);
+    const payload = {
+      name: "CS One",
+      email: "cs@system.com",
+      password: "secret-pass",
+      role: "customer_service" as const,
+    };
+    const res = await createPlatformAccount(payload);
+    expect(res.role).toBe("customer_service");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/platform/accounts",
+      expect.objectContaining({ method: "POST", body: JSON.stringify(payload) })
+    );
+  });
+
+  it("deactivatePlatformAccount surfaces the last-super-admin code on 422", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 422,
+      json: async () => ({
+        error: { code: "PLATFORM_LAST_SUPER_ADMIN", message: "Last super admin." },
+      }),
+    } as Response);
+    await expect(deactivatePlatformAccount(1)).rejects.toMatchObject({
+      code: "PLATFORM_LAST_SUPER_ADMIN",
+      status: 422,
+    });
+  });
+
+  it("listPlatformAccountsPage surfaces FORBIDDEN for non-super-admin roles", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 403,
+      json: async () => ({ error: { code: "FORBIDDEN", message: "Forbidden." } }),
+    } as Response);
+    await expect(listPlatformAccountsPage()).rejects.toMatchObject({
+      code: "FORBIDDEN",
+      status: 403,
     });
   });
 });

@@ -22,6 +22,12 @@ const ACTION_LABEL_KEYS: Record<string, string> = {
   "agency.locked": "actions.agencyLocked",
   "agency.unlocked": "actions.agencyUnlocked",
   "agency.deleted": "actions.agencyDeleted",
+  "user.deactivated": "actions.userDeactivated",
+  "user.reactivated": "actions.userReactivated",
+  "account.created": "actions.accountCreated",
+  "account.updated": "actions.accountUpdated",
+  "account.deactivated": "actions.accountDeactivated",
+  "account.reactivated": "actions.accountReactivated",
 };
 
 const ACTION_TONES: Record<string, string> = {
@@ -30,12 +36,19 @@ const ACTION_TONES: Record<string, string> = {
   "agency.locked": "bg-red-50 text-red-700",
   "agency.unlocked": "bg-teal-50 text-teal-700",
   "agency.deleted": "bg-red-100 text-red-800",
+  "user.deactivated": "bg-red-50 text-red-700",
+  "user.reactivated": "bg-teal-50 text-teal-700",
+  "account.created": "bg-emerald-50 text-emerald-700",
+  "account.updated": "bg-sky-50 text-sky-700",
+  "account.deactivated": "bg-red-50 text-red-700",
+  "account.reactivated": "bg-teal-50 text-teal-700",
 };
 
 const FIELD_LABEL_KEYS: Record<string, string> = {
   name: "fields.name",
   base_currency: "fields.baseCurrency",
   timezone: "fields.timezone",
+  role: "fields.role",
 };
 
 const KNOWN_ROLES = ["super_admin", "platform_admin", "customer_service"];

@@ -97,7 +97,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                 aria-modal="true"
                 aria-labelledby="confirm-dialog-title"
                 aria-describedby="confirm-dialog-message"
-                className="relative w-full max-w-md rounded-card bg-card p-6 text-card-foreground shadow-soft-lg"
+                className="scrollbar-thin relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-card bg-card p-6 text-card-foreground shadow-soft-lg"
               >
                 <div
                   aria-hidden="true"

@@ -22,6 +22,8 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { key: "overview", href: "/platform", icon: "layout-dashboard", permission: "platform.overview.view" },
   { key: "agencies", href: "/platform/agencies", icon: "building-2", permission: "platform.agencies.view" },
+  { key: "users", href: "/platform/users", icon: "users", permission: "platform.users.view" },
+  { key: "accounts", href: "/platform/accounts", icon: "shield-alert", permission: "platform.accounts.manage" },
   { key: "auditLogs", href: "/platform/audit-logs", icon: "file-text", permission: "platform.audit.view" },
   { key: "account", href: "/platform/account", icon: "user" },
 ];
