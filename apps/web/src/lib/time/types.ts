@@ -84,3 +84,103 @@ export interface CapacityResponse {
   data: CapacityRow[];
   week: { start: string; end: string; timezone: string };
 }
+
+/** RC-3 (BE-030): project expenses + profitability. */
+export type ExpenseKind = "pass_through" | "internal";
+export type ExpenseCategory =
+  | "domain"
+  | "hosting"
+  | "stock"
+  | "printing"
+  | "outsourcing"
+  | "other";
+
+export interface ProjectExpense {
+  id: number;
+  project_id: number;
+  membership_id: number;
+  recorded_by: { id: number; name: string; email: string } | null;
+  kind: ExpenseKind;
+  category: ExpenseCategory;
+  description: string;
+  /** Decimal strings from the API, e.g. "120.00". */
+  amount: string;
+  currency: string;
+  converted_amount: string;
+  markup_percent: string;
+  spent_on: string;
+  has_receipt: boolean;
+  receipt_name: string | null;
+  billed: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface ProjectExpenseTotals {
+  pass_through_total: string;
+  internal_total: string;
+}
+
+export interface ProjectExpensePage {
+  data: ProjectExpense[];
+  totals?: ProjectExpenseTotals;
+  meta?: { current_page: number; last_page: number; per_page: number; total: number };
+}
+
+export interface ProjectExpensePayload {
+  kind: ExpenseKind;
+  category: ExpenseCategory;
+  description: string;
+  amount: number;
+  currency: string;
+  converted_amount?: number | null;
+  markup_percent?: number | null;
+  spent_on: string;
+}
+
+export interface ProfitabilityHours {
+  total_minutes: number;
+  billable_minutes: number;
+  non_billable_minutes: number;
+  estimated_minutes: number;
+  by_member: {
+    membership_id: number;
+    name: string | null;
+    minutes: number;
+    billable_minutes: number;
+  }[];
+  by_task: {
+    task_id: number;
+    title: string;
+    estimated_minutes: number | null;
+    logged_minutes: number;
+  }[];
+}
+
+export interface ProfitabilityMoney {
+  budget: string | null;
+  invoiced_total: string;
+  collected_total: string;
+  time_cost: string;
+  time_cost_missing_rate_minutes: number;
+  time_cost_missing_rate_entries: number;
+  internal_expenses_total: string;
+  total_cost: string;
+  profit_vs_invoiced: string;
+  profit_vs_collected: string;
+  margin_percent_vs_invoiced: number | null;
+  cost_vs_budget_percent: number | null;
+  pass_through: {
+    spent_total: string;
+    billed_total: string;
+    unbilled_total: string;
+  };
+}
+
+export interface ProjectProfitability {
+  project: { id: number; name: string };
+  currency: string;
+  hours: ProfitabilityHours;
+  /** Present only for the Owner (projects.profitability.view). */
+  money?: ProfitabilityMoney;
+}

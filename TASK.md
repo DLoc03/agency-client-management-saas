@@ -49,9 +49,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (chi phí hai loại + chứng từ riêng tư, lợi nhuận khớp tính tay, PM không thấy chi phí tiền, tenant isolation); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-049 — RC-3 frontend: chi phí dự án + màn hình lợi nhuận dự án (DEC-041)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-030
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-049-project-expenses-profitability · PR: —
+- Blocked by: BE-030 đã merge (PR #218)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6.
 - Phạm vi dự kiến: ghi/sửa/xoá chi phí dự án hai loại kèm đính kèm chứng từ, màn hình lợi nhuận dự án cho Owner (ngân sách/đã xuất/đã thu, chi phí giờ + chi nội bộ, lãi/lỗ, chi hộ tách riêng, cảnh báo tỷ lệ chi phí trên ngân sách), PM thấy bản chỉ giờ/estimate; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi chi hộ/chi nội bộ, lợi nhuận khớp tính tay).

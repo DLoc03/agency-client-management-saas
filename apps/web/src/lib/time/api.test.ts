@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  createProjectExpense,
   createTimeEntry,
+  deleteProjectExpense,
+  getProjectProfitability,
+  listProjectExpensesPage,
+  updateProjectExpense,
   deleteTimeEntry,
   effectiveCapacityStatus,
   formatMinutes,
@@ -205,5 +210,117 @@ describe("Member rates + weekly capacity API (FE-048)", () => {
     expect(shiftWeek("2026-12-07", 1)).toBe("2026-12-14");
     expect(shiftWeek("2026-12-07", -1)).toBe("2026-11-30");
     expect(shiftWeek("2026-12-28", 1)).toBe("2027-01-04");
+  });
+
+  it("lists project expenses with filters and totals through the BFF", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: [{ id: 3, kind: "pass_through" }],
+        totals: { pass_through_total: "120.00", internal_total: "0.00" },
+        meta: { current_page: 1, last_page: 1, per_page: 15, total: 1 },
+      }),
+    } as Response);
+
+    const page = await listProjectExpensesPage(7, {
+      kind: "pass_through",
+      category: undefined,
+      page: 1,
+    });
+    expect(page.totals?.pass_through_total).toBe("120.00");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/projects/7/expenses?kind=pass_through&page=1",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("creates an expense as multipart with receipt and markup", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 201,
+      json: async () => ({ data: { id: 4, kind: "pass_through" } }),
+    } as Response);
+
+    const receipt = new File(["x"], "receipt.pdf", { type: "application/pdf" });
+    const expense = await createProjectExpense(
+      7,
+      {
+        kind: "pass_through",
+        category: "domain",
+        description: "Domain renewal",
+        amount: 20,
+        currency: "USD",
+        converted_amount: 500000,
+        markup_percent: 10,
+        spent_on: "2026-12-12",
+      },
+      receipt
+    );
+    expect(expense.id).toBe(4);
+    const [url, init] = vi.mocked(fetch).mock.calls[0];
+    expect(url).toBe("/api/projects/7/expenses");
+    expect(init?.method).toBe("POST");
+    const fd = init?.body as FormData;
+    expect(fd.get("kind")).toBe("pass_through");
+    expect(fd.get("converted_amount")).toBe("500000");
+    expect(fd.get("markup_percent")).toBe("10");
+    expect((fd.get("receipt") as File).name).toBe("receipt.pdf");
+  });
+
+  it("updates an expense via POST with _method=PATCH and deletes it", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ data: { id: 4, kind: "internal" } }),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 204,
+        json: async () => null,
+      } as Response);
+
+    await updateProjectExpense(7, 4, {
+      kind: "internal",
+      category: "other",
+      description: "Taxi",
+      amount: 100000,
+      currency: "VND",
+      spent_on: "2026-12-12",
+    });
+    const [url, init] = vi.mocked(fetch).mock.calls[0];
+    expect(url).toBe("/api/projects/7/expenses/4");
+    expect((init?.body as FormData).get("_method")).toBe("PATCH");
+    expect((init?.body as FormData).get("converted_amount")).toBeNull();
+
+    await deleteProjectExpense(7, 4);
+    expect(fetch).toHaveBeenNthCalledWith(
+      2,
+      "/api/projects/7/expenses/4",
+      expect.objectContaining({ method: "DELETE" })
+    );
+  });
+
+  it("loads profitability and keeps the hours-only PM payload intact", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          project: { id: 7, name: "Site" },
+          currency: "VND",
+          hours: { total_minutes: 600, by_member: [], by_task: [] },
+        },
+      }),
+    } as Response);
+
+    const result = await getProjectProfitability(7);
+    expect(result.hours.total_minutes).toBe(600);
+    expect(result.money).toBeUndefined();
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/projects/7/profitability",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
   });
 });
