@@ -30,6 +30,7 @@ class TaskController extends Controller
 
         $tasks = $project->tasks()
             ->with(['assignee', 'milestone'])
+            ->withSum('timeEntries as logged_minutes', 'duration_minutes')
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->when($request->filled('priority'), fn ($q) => $q->where('priority', $request->string('priority')))
             ->when($request->filled('assignee_id'), fn ($q) => $q->where('assignee_id', $request->integer('assignee_id')))
@@ -72,6 +73,8 @@ class TaskController extends Controller
     public function show(Request $request, Task $task): TaskResource
     {
         abort_unless($task->project->isVisibleTo($request->user()), 404);
+
+        $task->loadSum('timeEntries as logged_minutes', 'duration_minutes');
 
         return TaskResource::make($task->load([
             'assignee',

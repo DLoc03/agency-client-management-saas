@@ -47,6 +47,7 @@ use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
 use App\Http\Controllers\Api\TaskController;
+use App\Http\Controllers\Api\TimeEntryController;
 use App\Http\Controllers\Api\TeamController;
 use App\Http\Controllers\Api\TeamMemberController;
 use App\Http\Controllers\Api\UserController;
@@ -300,6 +301,15 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::delete('/projects/{project}/teams/{team}', [ProjectTeamController::class, 'destroy'])->middleware('permission:projects.update');
 
     Route::get('/workload', [WorkloadController::class, 'index'])->middleware('permission:workload.view');
+
+    // Resource & Time module (docs/TIME_CONTRACT.md, DEC-041 RC-1):
+    // manual time entries; scope (own vs whole team) is decided in
+    // the controller by role, like workload.
+    Route::get('/time-entries', [TimeEntryController::class, 'index'])->middleware('permission:time.view');
+    Route::post('/time-entries', [TimeEntryController::class, 'store'])->middleware('permission:time.view');
+    Route::get('/time-entries/{timeEntry}', [TimeEntryController::class, 'show'])->middleware('permission:time.view');
+    Route::patch('/time-entries/{timeEntry}', [TimeEntryController::class, 'update'])->middleware('permission:time.view');
+    Route::delete('/time-entries/{timeEntry}', [TimeEntryController::class, 'destroy'])->middleware('permission:time.view');
 });
 
 // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019) — same

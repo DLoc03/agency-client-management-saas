@@ -46,6 +46,8 @@ abstract class TaskRequest extends FormRequest
             // Group 7 (DEC-028 Q1): per-task Portal visibility flag,
             // set through this same endpoint — no parallel endpoint.
             'client_visible' => ['sometimes', 'boolean'],
+            // DEC-041 RC-1: optional estimate, shown against logged time.
+            'estimated_minutes' => ['nullable', 'integer', 'min:0', 'max:100000'],
         ];
     }
 
