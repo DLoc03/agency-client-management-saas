@@ -40,6 +40,12 @@ class Membership extends Model
         'phone',
         'deactivated_at',
         'deactivated_by',
+        // RC-2 (BE-029): hourly rates in agency base currency.
+        // Cost rate is Owner-only — never serialize these outside
+        // the time.rates.* endpoints.
+        'cost_rate',
+        'billable_rate',
+        'weekly_capacity_minutes',
     ];
 
     protected static function booted(): void
@@ -59,6 +65,9 @@ class Membership extends Model
         return [
             'is_active' => 'boolean',
             'deactivated_at' => 'datetime',
+            'cost_rate' => 'decimal:2',
+            'billable_rate' => 'decimal:2',
+            'weekly_capacity_minutes' => 'integer',
         ];
     }
 
