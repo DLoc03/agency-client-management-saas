@@ -160,7 +160,34 @@ export default function TimePage() {
   const fmtWhen = (iso: string) =>
     new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
 
-  const badges = (r: TimeEntry) => (
+  const fmtDay = (iso: string) =>
+    new Date(iso).toLocaleDateString(locale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+
+  const fmtTime = (iso: string) =>
+    new Date(iso).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+
+  const editedChip = (r: TimeEntry) =>
+    r.edited_at ? (
+      <span
+        title={
+          r.original_duration_minutes !== null
+            ? t("dialog.editedTrace", {
+                duration: formatMinutes(r.original_duration_minutes),
+                when: fmtWhen(r.edited_at),
+              })
+            : undefined
+        }
+        className="whitespace-nowrap rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700"
+      >
+        {t("badges.edited")}
+      </span>
+    ) : null;
+
+  const badges = (r: TimeEntry, includeEdited = true) => (
     <span className="flex flex-wrap gap-1">
       <span
         className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${
@@ -175,11 +202,7 @@ export default function TimePage() {
           {t("badges.billed")}
         </span>
       )}
-      {r.edited_at && (
-        <span className="whitespace-nowrap rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700">
-          {t("badges.edited")}
-        </span>
-      )}
+      {includeEdited && editedChip(r)}
     </span>
   );
 
@@ -414,16 +437,11 @@ export default function TimePage() {
                     header: t("fields.date"),
                     width: "w-[20%]",
                     render: (r) => (
-                      <span className="text-sm text-muted-foreground">
-                        {fmtWhen(r.started_at)} → {fmtWhen(r.ended_at)}
-                        {r.edited_at && r.original_duration_minutes !== null && (
-                          <span className="block text-xs">
-                            {t("dialog.editedTrace", {
-                              duration: formatMinutes(r.original_duration_minutes),
-                              when: fmtWhen(r.edited_at),
-                            })}
-                          </span>
-                        )}
+                      <span className="flex items-center gap-2 whitespace-nowrap text-sm text-muted-foreground">
+                        <span className="tabular-nums">
+                          {fmtDay(r.started_at)} · {fmtTime(r.started_at)}–{fmtTime(r.ended_at)}
+                        </span>
+                        {editedChip(r)}
                       </span>
                     ),
                   },
@@ -438,7 +456,7 @@ export default function TimePage() {
                     key: "status",
                     header: t("fields.status"),
                     width: "w-[18%]",
-                    render: (r) => badges(r),
+                    render: (r) => badges(r, false),
                   },
                   {
                     key: "actions",
