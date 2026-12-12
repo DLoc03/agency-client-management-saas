@@ -94,6 +94,12 @@ class Project extends Model
         return $this->hasMany(PortalComment::class);
     }
 
+    /** Project expenses, pass-through + internal (DEC-041 RC-3). */
+    public function expenses(): HasMany
+    {
+        return $this->hasMany(ProjectExpense::class);
+    }
+
     /** Client approval requests on this project (Group 7). */
     public function approvalRequests(): HasMany
     {
