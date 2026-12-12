@@ -9,7 +9,12 @@ import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/i18n/routing";
-import { formatMinutes, getWeeklyCapacity, shiftWeek } from "@/lib/time/api";
+import {
+  effectiveCapacityStatus,
+  formatMinutes,
+  getWeeklyCapacity,
+  shiftWeek,
+} from "@/lib/time/api";
 import type { CapacityResponse, CapacityRow, CapacityStatus } from "@/lib/time/types";
 
 /**
@@ -149,10 +154,11 @@ export default function CapacityPage() {
   const utilization = (r: CapacityRow) => {
     const pct = r.utilization_percent;
     const barPct = pct === null ? (r.committed_minutes > 0 ? 100 : 0) : Math.min(pct, 100);
+    const status = effectiveCapacityStatus(r);
     const barCls =
-      r.status === "overloaded"
+      status === "overloaded"
         ? "bg-red-500"
-        : r.status === "busy"
+        : status === "busy"
           ? "bg-amber-500"
           : "bg-emerald-500";
     return (
@@ -194,7 +200,7 @@ export default function CapacityPage() {
   );
 
   const rows = data?.data ?? [];
-  const overloadedCount = rows.filter((r) => r.status === "overloaded").length;
+  const overloadedCount = rows.filter((r) => effectiveCapacityStatus(r) === "overloaded").length;
 
   return (
     <div className="space-y-6">
@@ -326,7 +332,7 @@ export default function CapacityPage() {
                     key: "status",
                     header: t("fields.status"),
                     width: "w-[14%]",
-                    render: (r) => statusChip(r.status),
+                    render: (r) => statusChip(effectiveCapacityStatus(r)),
                   },
                 ]}
                 rows={rows}
@@ -341,7 +347,7 @@ export default function CapacityPage() {
                 >
                   <div className="flex min-w-0 items-start justify-between gap-3">
                     {memberCell(r)}
-                    <span className="shrink-0">{statusChip(r.status)}</span>
+                    <span className="shrink-0">{statusChip(effectiveCapacityStatus(r))}</span>
                   </div>
                   <div className="mt-3">{utilization(r)}</div>
                   <dl className="mt-3 grid grid-cols-3 gap-2 text-center">

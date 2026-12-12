@@ -1,5 +1,7 @@
 import type {
   CapacityResponse,
+  CapacityRow,
+  CapacityStatus,
   MemberRate,
   MemberRatePayload,
   MemberRatesResponse,
@@ -97,6 +99,20 @@ export async function updateMemberRate(
 export async function getWeeklyCapacity(week?: string): Promise<CapacityResponse> {
   const q = week ? `?week=${encodeURIComponent(week)}` : "";
   return request<CapacityResponse>(`/api/time/capacity${q}`);
+}
+
+/**
+ * Status shown for a capacity row. Committed minutes beyond the
+ * weekly capacity are always "overloaded" (RC-2 acceptance fix:
+ * the chip must never read "busy" while the row itself shows
+ * committed over capacity, e.g. 41h against a 40h week); at or
+ * under capacity the API status stands (busy from 80%).
+ */
+export function effectiveCapacityStatus(
+  row: Pick<CapacityRow, "committed_minutes" | "weekly_capacity_minutes" | "status">
+): CapacityStatus {
+  if (row.committed_minutes > row.weekly_capacity_minutes) return "overloaded";
+  return row.status;
 }
 
 /** Shift a YYYY-MM-DD anchor by whole weeks, staying on the same weekday. */

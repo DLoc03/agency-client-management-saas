@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createTimeEntry,
   deleteTimeEntry,
+  effectiveCapacityStatus,
   formatMinutes,
   getWeeklyCapacity,
   listMemberRates,
@@ -180,6 +181,24 @@ describe("Member rates + weekly capacity API (FE-048)", () => {
 
     await getWeeklyCapacity("2026-12-16");
     expect(fetch).toHaveBeenNthCalledWith(2, "/api/time/capacity?week=2026-12-16", expect.anything());
+  });
+
+  it("shows overloaded whenever committed exceeds capacity (41h vs 40h week)", () => {
+    const row = (committed: number, capacity: number, status: "available" | "busy" | "overloaded") =>
+      effectiveCapacityStatus({
+        committed_minutes: committed,
+        weekly_capacity_minutes: capacity,
+        status,
+      });
+    // RC-2 acceptance: 41h committed on a 40h week must not read busy.
+    expect(row(2460, 2400, "busy")).toBe("overloaded");
+    expect(row(2401, 2400, "busy")).toBe("overloaded");
+    expect(row(60, 0, "busy")).toBe("overloaded");
+    // At or under capacity the API status stands (busy from 80%).
+    expect(row(2400, 2400, "busy")).toBe("busy");
+    expect(row(1920, 2400, "busy")).toBe("busy");
+    expect(row(1919, 2400, "available")).toBe("available");
+    expect(row(0, 2400, "available")).toBe("available");
   });
 
   it("shifts week anchors by whole weeks across month ends", () => {
