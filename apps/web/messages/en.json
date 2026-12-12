@@ -1567,6 +1567,80 @@
       "intervalInvalid": "The end must be after the start, within 24 hours.",
       "billedLocked": "This entry is already billed and cannot be changed.",
       "crossTenant": "The selected project or task is not available in this workspace."
+    },
+    "tabs": {
+      "entries": "Entries",
+      "capacity": "Weekly capacity",
+      "rates": "Member rates"
+    },
+    "capacity": {
+      "title": "Weekly capacity",
+      "subtitle": "Capacity, logged hours and remaining estimate per member for the week.",
+      "weekRange": "Week {start} – {end}",
+      "prevWeek": "Previous week",
+      "thisWeek": "This week",
+      "nextWeek": "Next week",
+      "fields": {
+        "capacity": "Capacity",
+        "logged": "Logged",
+        "remaining": "Estimate left",
+        "utilization": "Utilization"
+      },
+      "status": {
+        "available": "Available",
+        "busy": "Busy",
+        "overloaded": "Overloaded"
+      },
+      "committedOf": "{committed} of {capacity}",
+      "stats": {
+        "members": "Members",
+        "logged": "Logged this week",
+        "overloaded": "Overloaded"
+      },
+      "empty": {
+        "title": "No members yet",
+        "description": "Active staff members will appear here with their weekly capacity."
+      },
+      "errors": {
+        "loadFailed": "Could not load weekly capacity."
+      }
+    },
+    "rates": {
+      "title": "Member rates",
+      "subtitle": "Hourly cost and billable rates in {currency}, plus weekly capacity. Only the Owner can see this screen.",
+      "subtitleNoCurrency": "Hourly cost and billable rates, plus weekly capacity. Only the Owner can see this screen.",
+      "notSet": "Not set",
+      "perHour": "{amount}/h",
+      "capacityPerWeek": "{duration}/week",
+      "saved": "Member rates saved.",
+      "fields": {
+        "costRate": "Cost rate per hour ({currency})",
+        "billableRate": "Billable rate per hour ({currency})",
+        "costRateShort": "Cost rate",
+        "billableRateShort": "Billable rate",
+        "capacity": "Capacity",
+        "capacityHours": "Weekly capacity (hours)"
+      },
+      "placeholders": {
+        "costRate": "e.g. 250000 — leave empty if not set",
+        "billableRate": "e.g. 500000 — leave empty if not set",
+        "capacityHours": "e.g. 40"
+      },
+      "dialog": {
+        "title": "Rates for {name}",
+        "description": "Rates are hourly in {currency}. Changing a rate never rewrites hours already logged."
+      },
+      "empty": {
+        "title": "No staff members yet",
+        "description": "Active staff members will appear here to set their rates."
+      },
+      "errors": {
+        "loadFailed": "Could not load member rates.",
+        "saveFailed": "Could not save member rates.",
+        "forbidden": "Only the Owner can manage member rates.",
+        "rateInvalid": "Enter a number of 0 or more, or leave empty.",
+        "capacityInvalid": "Enter weekly capacity between 0 and 168 hours."
+      }
     }
   },
   "Platform": {

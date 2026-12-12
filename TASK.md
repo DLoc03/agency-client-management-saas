@@ -33,9 +33,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (quyền xem/sửa đơn giá chỉ Owner, snapshot đứng yên khi đổi rate, capacity tính đúng theo tuần múi giờ agency); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-048 — RC-2 frontend: quản lý đơn giá + màn hình capacity tuần (DEC-041)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-029
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-048-member-rates-capacity · PR: —
+- Blocked by: BE-029 đã merge (PR #216)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4.
 - Phạm vi dự kiến: màn hình đơn giá + sức chứa tuần theo membership chỉ hiện với Owner, màn hình capacity tuần theo người (sức chứa/giờ đã ghi/estimate còn lại/trạng thái quá tải); parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (đặt rate, đổi rate không đổi số cũ, capacity thấy ai quá tải).

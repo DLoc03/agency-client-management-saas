@@ -40,3 +40,47 @@ export interface TimeEntryPayload {
   billable: boolean;
   note: string | null;
 }
+
+/** RC-2 (BE-029): member hourly rates — Owner-only payload. */
+export interface MemberRate {
+  membership_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  roles: string[];
+  cost_rate: number | null;
+  billable_rate: number | null;
+  weekly_capacity_minutes: number;
+}
+
+export interface MemberRatesResponse {
+  data: MemberRate[];
+  currency: string;
+}
+
+export interface MemberRatePayload {
+  cost_rate?: number | null;
+  billable_rate?: number | null;
+  weekly_capacity_minutes?: number;
+}
+
+export type CapacityStatus = "available" | "busy" | "overloaded";
+
+export interface CapacityRow {
+  membership_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  roles: string[];
+  weekly_capacity_minutes: number;
+  logged_minutes: number;
+  remaining_estimate_minutes: number;
+  committed_minutes: number;
+  utilization_percent: number | null;
+  status: CapacityStatus;
+}
+
+export interface CapacityResponse {
+  data: CapacityRow[];
+  week: { start: string; end: string; timezone: string };
+}
