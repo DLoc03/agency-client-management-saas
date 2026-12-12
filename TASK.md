@@ -2,8 +2,8 @@
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
 ## BE-028 — RC-1 backend: nền giờ công nhập tay + estimate trên task (DEC-041)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-028-time-entries-foundation · PR: —
 - Blocked by: — (DEC-041 đã chốt; lát đầu Hướng 1)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2/5. PO chốt ghi giờ nhập tay trước, timer ngoài phạm vi đợt này.
 - Phạm vi: migration `tasks.estimated_minutes` (nullable) + bảng `time_entries` tenant scope DEC-018 (membership, project, task nullable, bắt đầu/kết thúc, thời lượng phút, billable, ghi chú, nguồn `manual`, dấu vết sửa tay người sửa/thời điểm/giá trị gốc, `invoice_item_id` nullable cho dấu đã billed ở RC-4; cột snapshot đơn giá để RC-2 dùng). API ghi/sửa/xoá giờ của chính mình, sửa giờ người khác thuộc Owner/Admin/Project Manager và vẫn để dấu vết; xem giờ scope mình/toàn đội theo role như workload (`time.view`); bản ghi đã billed khoá sửa/xoá. Giờ non-billable gắn dự án thật kèm cờ `billable=false`. Không timer, không đơn giá, không capacity ở lát này.

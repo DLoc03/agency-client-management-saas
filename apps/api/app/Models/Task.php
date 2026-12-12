@@ -51,7 +51,7 @@ class Task extends Model
     protected $fillable = [
         'agency_id', 'project_id', 'milestone_id', 'title', 'description',
         'status', 'priority', 'assignee_id', 'created_by', 'due_date', 'completed_at', 'position',
-        'client_visible',
+        'client_visible', 'estimated_minutes',
     ];
 
     protected function casts(): array
@@ -61,6 +61,7 @@ class Task extends Model
             'completed_at' => 'datetime',
             'position' => 'integer',
             'client_visible' => 'boolean',
+            'estimated_minutes' => 'integer',
         ];
     }
 
@@ -123,6 +124,11 @@ class Task extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function timeEntries(): HasMany
+    {
+        return $this->hasMany(TimeEntry::class);
     }
 
     public function comments(): HasMany
