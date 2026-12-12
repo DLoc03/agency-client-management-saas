@@ -49,6 +49,8 @@ use App\Http\Controllers\Api\TaskCommentController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\CapacityController;
 use App\Http\Controllers\Api\MemberRateController;
+use App\Http\Controllers\Api\ProjectExpenseController;
+use App\Http\Controllers\Api\ProjectProfitabilityController;
 use App\Http\Controllers\Api\TimeEntryController;
 use App\Http\Controllers\Api\TeamController;
 use App\Http\Controllers\Api\TeamMemberController;
@@ -319,6 +321,18 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/time/rates', [MemberRateController::class, 'index'])->middleware('permission:time.rates.view');
     Route::patch('/time/rates/{membership}', [MemberRateController::class, 'update'])->middleware('permission:time.rates.manage');
     Route::get('/time/capacity', [CapacityController::class, 'index'])->middleware('permission:workload.view');
+
+    // RC-3 (BE-030): project expenses (pass-through + internal) and
+    // profitability. The profitability route carries projects.view;
+    // the controller gates the money block behind
+    // projects.profitability.view (Owner-only) and gives PMs the
+    // hours/estimate part only.
+    Route::get('/projects/{project}/expenses', [ProjectExpenseController::class, 'index'])->middleware('permission:expenses.view');
+    Route::post('/projects/{project}/expenses', [ProjectExpenseController::class, 'store'])->middleware('permission:expenses.manage');
+    Route::patch('/projects/{project}/expenses/{expenseId}', [ProjectExpenseController::class, 'update'])->middleware('permission:expenses.manage');
+    Route::delete('/projects/{project}/expenses/{expenseId}', [ProjectExpenseController::class, 'destroy'])->middleware('permission:expenses.manage');
+    Route::get('/projects/{project}/expenses/{expenseId}/receipt', [ProjectExpenseController::class, 'downloadReceipt'])->middleware('permission:expenses.view');
+    Route::get('/projects/{project}/profitability', [ProjectProfitabilityController::class, 'show'])->middleware('permission:projects.view');
 });
 
 // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019) — same

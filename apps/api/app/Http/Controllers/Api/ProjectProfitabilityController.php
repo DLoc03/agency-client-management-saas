@@ -1,0 +1,141 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Exceptions\ApiException;
+use App\Http\Controllers\Controller;
+use App\Models\Project;
+use App\Models\ProjectExpense;
+use App\Models\Role;
+use App\Models\TimeEntry;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Project profitability (BE-030, DEC-041 RC-3; docs/TIME_CONTRACT.md
+ * section 8). The money block is gated by
+ * `projects.profitability.view`, held by no non-Owner role this
+ * round because it contains cost-rate-derived figures. A Project
+ * Manager receives the hours/estimate part only — no money keys at
+ * all. Everyone else is refused.
+ *
+ * Time cost = sum(duration_minutes / 60 * cost_rate_snapshot) over
+ * entries that carry a snapshot. Entries recorded before rates
+ * existed keep null snapshots: their minutes are reported as
+ * missing-rate instead of being silently counted as zero cost.
+ * Pass-through expenses are recoverable money, shown separately
+ * and kept out of the service profit figures.
+ */
+class ProjectProfitabilityController extends Controller
+{
+    public function show(Request $request, Project $project): JsonResponse
+    {
+        abort_unless($project->isVisibleTo($request->user()), 404);
+
+        $user = $request->user();
+        $seesMoney = $user->hasPermission('projects.profitability.view');
+        if (! $seesMoney && ! $user->hasRole(Role::PROJECT_MANAGER)) {
+            throw new ApiException('FORBIDDEN', 403);
+        }
+
+        $entries = TimeEntry::query()
+            ->where('project_id', $project->id)
+            ->with(['membership.user', 'task'])
+            ->get();
+
+        $payload = [
+            'project' => ['id' => $project->id, 'name' => $project->name],
+            'currency' => $project->agency->base_currency,
+            'hours' => $this->hours($project, $entries),
+        ];
+
+        if ($seesMoney) {
+            $payload['money'] = $this->money($project, $entries);
+        }
+
+        return response()->json(['data' => $payload]);
+    }
+
+    private function hours(Project $project, $entries): array
+    {
+        $byMember = $entries->groupBy('membership_id')->map(fn ($rows) => [
+            'membership_id' => $rows->first()->membership_id,
+            'name' => $rows->first()->membership?->user?->name,
+            'minutes' => (int) $rows->sum('duration_minutes'),
+            'billable_minutes' => (int) $rows->where('billable', true)->sum('duration_minutes'),
+        ])->values()->all();
+
+        $loggedByTask = $entries->whereNotNull('task_id')
+            ->groupBy('task_id')
+            ->map(fn ($rows) => (int) $rows->sum('duration_minutes'));
+
+        $tasks = $project->tasks()->get();
+        $byTask = $tasks->map(fn ($task) => [
+            'task_id' => $task->id,
+            'title' => $task->title,
+            'estimated_minutes' => $task->estimated_minutes,
+            'logged_minutes' => $loggedByTask[$task->id] ?? 0,
+        ])->all();
+
+        return [
+            'total_minutes' => (int) $entries->sum('duration_minutes'),
+            'billable_minutes' => (int) $entries->where('billable', true)->sum('duration_minutes'),
+            'non_billable_minutes' => (int) $entries->where('billable', false)->sum('duration_minutes'),
+            'estimated_minutes' => (int) $tasks->sum('estimated_minutes'),
+            'by_member' => $byMember,
+            'by_task' => $byTask,
+        ];
+    }
+
+    private function money(Project $project, $entries): array
+    {
+        $rated = $entries->whereNotNull('cost_rate_snapshot');
+        $unrated = $entries->whereNull('cost_rate_snapshot');
+
+        $timeCost = round($rated->sum(
+            fn (TimeEntry $e) => $e->duration_minutes / 60 * (float) $e->cost_rate_snapshot
+        ), 2);
+
+        $expenses = $project->expenses()->get();
+        $internalTotal = round((float) $expenses
+            ->where('kind', ProjectExpense::KIND_INTERNAL)->sum('converted_amount'), 2);
+        $passThrough = $expenses->where('kind', ProjectExpense::KIND_PASS_THROUGH);
+        $passBilled = round((float) $passThrough->whereNotNull('invoice_item_id')
+            ->sum('converted_amount'), 2);
+        $passSpent = round((float) $passThrough->sum('converted_amount'), 2);
+
+        $budget = $project->budget !== null ? round((float) $project->budget, 2) : null;
+        $invoiced = $project->invoicedTotal();
+        $collected = $project->collectedTotal();
+        $totalCost = round($timeCost + $internalTotal, 2);
+
+        return [
+            'budget' => $budget !== null ? $this->fmt($budget) : null,
+            'invoiced_total' => $this->fmt($invoiced),
+            'collected_total' => $this->fmt($collected),
+            'time_cost' => $this->fmt($timeCost),
+            'time_cost_missing_rate_minutes' => (int) $unrated->sum('duration_minutes'),
+            'time_cost_missing_rate_entries' => $unrated->count(),
+            'internal_expenses_total' => $this->fmt($internalTotal),
+            'total_cost' => $this->fmt($totalCost),
+            'profit_vs_invoiced' => $this->fmt(round($invoiced - $totalCost, 2)),
+            'profit_vs_collected' => $this->fmt(round($collected - $totalCost, 2)),
+            'margin_percent_vs_invoiced' => $invoiced > 0
+                ? round(($invoiced - $totalCost) / $invoiced * 100, 2)
+                : null,
+            'cost_vs_budget_percent' => $budget !== null && $budget > 0
+                ? round($totalCost / $budget * 100, 2)
+                : null,
+            'pass_through' => [
+                'spent_total' => $this->fmt($passSpent),
+                'billed_total' => $this->fmt($passBilled),
+                'unbilled_total' => $this->fmt(round($passSpent - $passBilled, 2)),
+            ],
+        ];
+    }
+
+    private function fmt(float $value): string
+    {
+        return number_format($value, 2, '.', '');
+    }
+}
