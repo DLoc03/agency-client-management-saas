@@ -47,5 +47,6 @@ return [
     'AGENCY_DELETE_REQUIRES_LOCK' => 'Lock this workspace before deleting it.',
     'AGENCY_DELETE_SLUG_MISMATCH' => 'Type the workspace slug exactly to confirm deletion.',
     'PLATFORM_LAST_SUPER_ADMIN' => 'The last active Super Admin cannot be deactivated or demoted.',
+    'EXPENSE_BILLED_LOCKED' => 'This expense has been billed and can no longer be changed.',
     'TIME_ENTRY_BILLED_LOCKED' => 'This time entry has been billed and can no longer be changed.',
 ];

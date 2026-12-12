@@ -155,3 +155,53 @@ surface missing snapshots instead of counting them as zero.
   (any committed minutes with zero capacity is overloaded).
 - Capacity is observational only: no auto-assignment, no leave
   calendar.
+
+## 8. RC-3 scope (BE-030)
+
+### Project expenses
+- `project_expenses` (tenant scope, soft deletes): `project_id`,
+  recording `membership_id`, `kind` (`pass_through` paid on the
+  client's behalf / `internal` project cost only), fixed
+  `category` (`domain`, `hosting`, `stock`, `printing`,
+  `outsourcing`, `other`), `description`, original `amount` +
+  `currency`, hand-entered `converted_amount` in the agency base
+  currency (defaults to `amount` when omitted), optional
+  `markup_percent` (default 0, applied when RC-4 bills),
+  `spent_on`, private receipt metadata (stored path never
+  serialized), nullable `invoice_item_id` billed marker
+  (nullOnDelete).
+- Permissions `expenses.view` / `expenses.manage`: Owner, Admin,
+  Project Manager, Accountant. Team Member and Sales Manager hold
+  neither.
+- `GET /projects/{project}/expenses` — paginated, newest spent
+  first, `kind`/`category` filters, `totals` per kind in base
+  currency over the filtered set. `POST` creates (multipart with
+  optional `receipt`, Portal file limits). `PATCH`/`DELETE
+  .../expenses/{id}`; a receipt replacement rides a multipart POST
+  with `_method=PATCH`. `GET .../expenses/{id}/receipt` streams
+  the private receipt. A billed expense refuses update/delete
+  with 422 `EXPENSE_BILLED_LOCKED`. Another agency's project, or
+  one the caller cannot view, answers 404.
+
+### Profitability
+- `GET /projects/{project}/profitability` (`projects.view` route;
+  controller gates the payload). Owner (via
+  `projects.profitability.view`, held by no non-Owner role this
+  round) receives `hours` + `money`; a Project Manager receives
+  `hours` only, with no money keys present; every other role is
+  refused 403.
+- `hours`: total/billable/non-billable minutes, summed task
+  estimate, per-member and per-task (estimate vs logged) rows.
+- `money` (base currency): `budget`, `invoiced_total` (live
+  invoices, cancelled excluded — same basis as the project
+  payload), `collected_total`, `time_cost` =
+  sum(duration_minutes / 60 * cost_rate_snapshot) over entries
+  carrying a snapshot, `time_cost_missing_rate_minutes` /
+  `_entries` for entries without one (never silently zero),
+  `internal_expenses_total`, `total_cost` (time + internal),
+  `profit_vs_invoiced`, `profit_vs_collected`,
+  `margin_percent_vs_invoiced` (null when nothing invoiced),
+  `cost_vs_budget_percent` (null without a positive budget), and
+  `pass_through {spent_total, billed_total, unbilled_total}` —
+  recoverable money, kept out of the service profit figures.
+  Markup is not part of spent totals; RC-4 applies it at billing.

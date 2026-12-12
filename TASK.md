@@ -41,9 +41,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (đặt rate, đổi rate không đổi số cũ, capacity thấy ai quá tải).
 
 ## BE-030 — RC-3 backend: chi phí dự án hai loại + lợi nhuận dự án (DEC-041)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ RC-2 (BE-029/FE-048)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-030-project-expenses-profitability · PR: —
+- Blocked by: — (RC-2 BE-029 đã merge; FE-048 PR #217 PO chốt đóng RC-2, chip Quá tải nghiệm thu đợt sau)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6/5.
 - Phạm vi: migration bảng `project_expenses` tenant scope (dự án, loại `pass_through`/`internal`, hạng mục cố định, mô tả, số tiền + tiền tệ gốc + số quy đổi nhập tay theo tiền tệ cơ sở, `markup_percent` tuỳ chọn từng khoản mặc định 0, ngày chi, người ghi, chứng từ riêng tư không serialize đường dẫn thô, `invoice_item_id` nullable cho dấu đã billed ở RC-4, soft delete); quyền `expenses.view`/`expenses.manage` (Owner/Admin/Project Manager/Accountant); API lợi nhuận dự án cổng `projects.profitability.view` chỉ Owner (chứa chi phí tiền) — ngân sách/đã xuất hoá đơn/đã thu, chi phí giờ từ snapshot, chi nội bộ, lãi/lỗ tạm tính hai góc, chi hộ đã chi/đã billed/chưa billed tách riêng, giờ theo người/task, estimate vs actual; Project Manager chỉ nhận phần giờ/estimate, không chi phí tiền.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (chi phí hai loại + chứng từ riêng tư, lợi nhuận khớp tính tay, PM không thấy chi phí tiền, tenant isolation); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.

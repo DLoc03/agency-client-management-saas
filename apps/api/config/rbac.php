@@ -63,6 +63,13 @@ return [
         // Owner holds every permission implicitly.
         'time.rates.view',
         'time.rates.manage',
+        // RC-3 project expenses + profitability (DEC-041). The
+        // profitability money block is Owner-only this round (it
+        // contains cost-rate figures), so no non-Owner role holds
+        // projects.profitability.view; PMs get hours only.
+        'expenses.view',
+        'expenses.manage',
+        'projects.profitability.view',
         // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019).
         'invoices.view',
         'invoices.create',
@@ -125,6 +132,8 @@ return [
             'invitations.manage',
             'workload.view',
             'time.view',
+            'expenses.view',
+            'expenses.manage',
             // DEC-019: Admin runs Finance end to end except deleting
             // invoices (Owner-only, like clients/projects) and holds
             // the agency payment-details permission with the Owner.
@@ -189,6 +198,8 @@ return [
             'users.view',
             'workload.view',
             'time.view',
+            'expenses.view',
+            'expenses.manage',
             // DEC-019: PM is view-only on Finance, PDF export included.
             'invoices.view',
             'invoices.pdf',
@@ -218,6 +229,8 @@ return [
         // invoices (Owner-only) nor edit agency payment details.
         Role::ACCOUNTANT => [
             'workspace.view', 'clients.view', 'leads.view', 'projects.view', 'teams.view', 'users.view', 'time.view',
+            'expenses.view',
+            'expenses.manage',
             'invoices.view',
             'invoices.create',
             'invoices.update',
