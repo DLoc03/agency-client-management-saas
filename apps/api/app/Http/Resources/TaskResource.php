@@ -38,6 +38,9 @@ class TaskResource extends JsonResource
             // Group 7 (DEC-028): Portal visibility flag for the
             // internal Client Portal section toggle.
             'client_visible' => (bool) $this->client_visible,
+            // DEC-041 RC-1: estimate vs actually logged minutes.
+            'estimated_minutes' => $this->estimated_minutes,
+            'logged_minutes' => (int) ($this->logged_minutes ?? $this->timeEntries()->sum('duration_minutes')),
             'due_date' => $this->due_date?->toISOString(),
             'completed_at' => $this->completed_at?->toISOString(),
             'position' => $this->position,

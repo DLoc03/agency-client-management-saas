@@ -56,6 +56,8 @@ return [
         'users.activation',
         'invitations.manage',
         'workload.view',
+        // Resource & Time module (docs/TIME_CONTRACT.md, DEC-041).
+        'time.view',
         // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019).
         'invoices.view',
         'invoices.create',
@@ -117,6 +119,7 @@ return [
             'users.activation',
             'invitations.manage',
             'workload.view',
+            'time.view',
             // DEC-019: Admin runs Finance end to end except deleting
             // invoices (Owner-only, like clients/projects) and holds
             // the agency payment-details permission with the Owner.
@@ -154,6 +157,7 @@ return [
             // DEC-017: directory lookups only.
             'teams.view',
             'users.view',
+            'time.view',
             // DEC-019: Sales is view-only on Finance (no creating,
             // no payments) but may export the PDF for handovers.
             'invoices.view',
@@ -179,6 +183,7 @@ return [
             'teams.members.manage',
             'users.view',
             'workload.view',
+            'time.view',
             // DEC-019: PM is view-only on Finance, PDF export included.
             'invoices.view',
             'invoices.pdf',
@@ -201,12 +206,13 @@ return [
             'teams.view',
             'users.view',
             'workload.view',
+            'time.view',
         ],
         // DEC-019: the Accountant runs Finance (create/update/send/
         // cancel invoices, record payments) but may not delete
         // invoices (Owner-only) nor edit agency payment details.
         Role::ACCOUNTANT => [
-            'workspace.view', 'clients.view', 'leads.view', 'projects.view', 'teams.view', 'users.view',
+            'workspace.view', 'clients.view', 'leads.view', 'projects.view', 'teams.view', 'users.view', 'time.view',
             'invoices.view',
             'invoices.create',
             'invoices.update',
