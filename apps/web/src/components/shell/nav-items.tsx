@@ -27,6 +27,7 @@ export function useNavItems(): NavItem[] {
     { key: "projects", href: "/projects", icon: "folder-kanban", group: "management" },
     { key: "team", href: "/team/teams", icon: "users", group: "management" },
     { key: "tasks", href: "/tasks", icon: "check-square", group: "management", disabled: true },
+    { key: "time", href: "/time", icon: "clock", group: "management" },
     { key: "invoices", href: "/invoices", icon: "receipt", group: "finance" },
     { key: "reports", href: "/reports", icon: "chart-bar", group: "finance" },
   ];

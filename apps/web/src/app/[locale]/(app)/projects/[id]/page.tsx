@@ -13,6 +13,7 @@ import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { priorityBadgeClass, statusBadgeClass } from "@/lib/status-colors";
 import { formatMoney } from "@/lib/currency";
+import { formatMinutes } from "@/lib/time/api";
 import { Avatar } from "@/components/ui/Avatar";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import {
@@ -156,6 +157,7 @@ export default function ProjectDetailPage() {
     assignee_id: "",
     due_date: "",
     milestone_id: "",
+    estimated_hours: "",
   });
 
   useEffect(() => {
@@ -339,6 +341,7 @@ export default function ProjectDetailPage() {
         assignee_id: taskForm.assignee_id ? Number(taskForm.assignee_id) : null,
         due_date: taskForm.due_date || null,
         milestone_id: taskForm.milestone_id ? Number(taskForm.milestone_id) : null,
+        estimated_minutes: taskForm.estimated_hours ? Math.round(Number(taskForm.estimated_hours) * 60) : null,
       });
       setShowTask(false);
       setTaskForm({
@@ -349,6 +352,7 @@ export default function ProjectDetailPage() {
         assignee_id: "",
         due_date: "",
         milestone_id: "",
+        estimated_hours: "",
       });
       await loadTasks();
       const p = await getProject(id);
@@ -937,7 +941,7 @@ export default function ProjectDetailPage() {
                   {
                     key: "title",
                     header: t("fields.title"),
-                    width: "w-[34%]",
+                    width: "w-[28%]",
                     render: (task) => (
                       <span className="block max-w-full truncate font-medium text-foreground">{task.title}</span>
                     ),
@@ -975,6 +979,16 @@ export default function ProjectDetailPage() {
                       ) : (
                         "—"
                       ),
+                  },
+                  {
+                    key: "time",
+                    header: `${t("fields.logged")} / ${t("fields.estimatedHours")}`,
+                    width: "w-[14%]",
+                    cellClassName: "tabular-nums whitespace-nowrap",
+                    render: (task) =>
+                      task.estimated_minutes != null || (task.logged_minutes ?? 0) > 0
+                        ? `${formatMinutes(task.logged_minutes ?? 0)} / ${task.estimated_minutes != null ? formatMinutes(task.estimated_minutes) : "—"}`
+                        : "—",
                   },
                   {
                     key: "dueDate",
@@ -1553,12 +1567,24 @@ export default function ProjectDetailPage() {
                   className="w-full"
                 />
               </div>
-              <div className="space-y-2 sm:col-span-2">
+              <div className="space-y-2">
                 <label className="text-sm font-medium">{t("fields.dueDate")}</label>
                 <input
                   type="date"
                   value={taskForm.due_date}
                   onChange={(e) => setTaskForm({ ...taskForm, due_date: e.target.value })}
+                  className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("fields.estimatedHours")}</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.25"
+                  placeholder={t("placeholders.estimatedHours")}
+                  value={taskForm.estimated_hours}
+                  onChange={(e) => setTaskForm({ ...taskForm, estimated_hours: e.target.value })}
                   className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
               </div>

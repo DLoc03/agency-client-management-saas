@@ -10,9 +10,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (ghi/sửa/xoá giờ + dấu vết sửa, scope xem mình/toàn đội, estimate trên task, tenant isolation, bản ghi đã billed bị khoá); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-047 — RC-1 frontend: ghi giờ nhập tay + estimate vs actual (DEC-041)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-028
+- Assignee: Muse (PO uỷ quyền, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-047-manual-time-entries · PR: —
+- Blocked by: BE-028 đã merge (PR #214)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2.
 - Phạm vi dự kiến: form ghi giờ nhập tay (task/dự án, khoảng thời gian, billable, ghi chú), danh sách giờ của mình và toàn đội theo quyền, sửa/xoá kèm hiển thị dấu vết, ô estimate giờ khi tạo/sửa task và hiển thị estimate vs giờ thực tế ở chi tiết/danh sách task; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11. Không giao diện timer ở đợt này.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi giờ một ngày làm việc thật, sửa tay thấy dấu vết).
