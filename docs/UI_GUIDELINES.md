@@ -80,6 +80,10 @@ Tài liệu ràng buộc cho mọi công việc Frontend của dự án, theo DE
 - Miễn trừ: tab, nút phân trang, mục trong menu, và các dòng/card bấm toàn bộ để mở chi tiết — các control điều hướng này không cần icon. Nút phụ Huỷ/Đóng trong form và modal được để chữ trơn.
 - Icon đi kèm nhãn chữ, không thay thế nhãn (trừ các nút icon-only đã có quy ước riêng như kebab, chuông thông báo, nút trước/sau của phân trang), và không làm nút thay đổi kích thước giữa các trạng thái.
 
+- **Chiều rộng nút trong card/form (PO chốt 2026-12-11, FIX-086):** trên **desktop** nút trong card/form rộng **vừa nội dung** (padding quanh nhãn), căn trái, **không** kéo full width theo chiều ngang card; **mobile** nút full width, nhãn căn giữa. Mẫu class chuẩn: `w-full justify-center sm:w-auto` (breakpoint theo lưới của form, ví dụ `lg:w-auto` khi form chỉ tách cột ở `lg`).
+- **Cảnh báo kéo giãn ngầm:** `sm:w-auto` một mình **chưa đủ** khi nút là con trực tiếp của `flex flex-col` (mặc định `align-items: stretch` vẫn kéo nút full width trên desktop) — phải thêm `sm:self-start`; khi cha là `grid` phải thêm `sm:justify-self-start` (hoặc `lg:justify-self-start` theo breakpoint của lưới). Đây là nguyên nhân ba nút Lưu ở Cài đặt workspace và Đổi mật khẩu ở Platform/Portal từng full width trên desktop dù code trông như đã sửa (FIX-086). Cách khác tương đương: `sm:w-fit` — chiều rộng cố định theo nội dung tự thắng stretch ở cả hai loại cha.
+- **Ngoại lệ giữ full width:** nút chính trong card auth hẹp (đăng nhập, quên/đặt lại mật khẩu, chấp nhận lời mời — card khoảng 400px), hàng menu/dòng danh sách lựa chọn, tab, trigger Select và dropzone tải file — full width ở các control này là đúng bản chất, không thuộc luật trên.
+
 ## 12. Nội dung do người dùng tạo (PO chốt 2026-11-27)
 
 - Mọi nội dung do người dùng tạo — bình luận, file tải lên, yêu cầu và phản hồi phê duyệt, dòng lịch sử — luôn hiển thị kèm **tên và avatar** của người thực hiện (avatar ký tự đầu + màu theo người dùng như quy ước avatar hiện có). API đã trả các field này (`author`, `uploaded_by`, `responded_by`, `actor`/`author` của history); thiếu tên/avatar trên màn hình là lỗi hiển thị của FE.

@@ -1,6 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-086 — Nút trong card vừa nội dung trên desktop (luật nút PO 2026-12-11)
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
+- Branch: fix/FIX-086-card-buttons-desktop · PR: —
+- Blocked by: — (Platform Console SA-0 đến SA-4 đã đóng; PO chốt sửa trước khi đóng gói bản phát hành 1.3.0)
+- Nguồn: PO chụp màn hình ngày 2026-12-12 xác nhận nút Đổi mật khẩu ở `/vi/platform/account` và nút Lưu thay đổi ở `/vi/settings` vẫn full width trên desktop sau khi pull main và build lại; rà soát nút trong card ngày 2026-12-11 kết luận đúng 3 vi phạm, nguyên nhân là kéo giãn ngầm của flex-col/grid cha vô hiệu hoá `sm:w-auto`.
+- Phạm vi: sửa cả ba nút — Lưu form Thông tin chung ở Cài đặt workspace (thêm `w-full lg:w-auto lg:justify-self-start`, giữ `lg:col-span-2`), Đổi mật khẩu ở Platform Console và Portal (thêm `sm:self-start`, giữ `w-full sm:w-auto`); mobile giữ full width nhãn căn giữa; nút auth/chấp nhận lời mời trong card hẹp giữ full width theo chốt PO. Ghi luật chiều rộng nút trong card/form kèm mẫu class chuẩn, cảnh báo kéo giãn ngầm và ngoại lệ vào `docs/UI_GUIDELINES.md` §11. Không chạm FE-044 (màu brand trắng) trong đợt này, không đổi hành vi/API/i18n.
+- Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt ba màn hình ở desktop (nút vừa nội dung, căn trái) và mobile (full width).
+
 ## BE-027 — SA-4 backend: quản lý người dùng xuyên agency + quản lý tài khoản nền tảng Platform Console (DEC-040 D4 + D7)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-027-platform-users-accounts · PR: —
