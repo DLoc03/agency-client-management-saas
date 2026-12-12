@@ -316,7 +316,7 @@ export default function PortalAccountPage() {
               className={[
                 "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
-                "w-full sm:w-auto",
+                "w-full sm:w-auto sm:self-start",
                 changingPassword ? "cursor-not-allowed bg-emerald-400" : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
               ].join(" ")}
             >
