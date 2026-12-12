@@ -1567,6 +1567,80 @@
       "intervalInvalid": "Giờ kết thúc phải sau giờ bắt đầu, trong vòng 24 giờ.",
       "billedLocked": "Bản ghi này đã billed, không sửa được.",
       "crossTenant": "Dự án hoặc tác vụ đã chọn không thuộc workspace này."
+    },
+    "tabs": {
+      "entries": "Bản ghi giờ",
+      "capacity": "Sức chứa tuần",
+      "rates": "Đơn giá thành viên"
+    },
+    "capacity": {
+      "title": "Sức chứa tuần",
+      "subtitle": "Sức chứa, giờ đã ghi và estimate còn lại theo thành viên trong tuần.",
+      "weekRange": "Tuần {start} – {end}",
+      "prevWeek": "Tuần trước",
+      "thisWeek": "Tuần này",
+      "nextWeek": "Tuần sau",
+      "fields": {
+        "capacity": "Sức chứa",
+        "logged": "Đã ghi",
+        "remaining": "Estimate còn lại",
+        "utilization": "Mức sử dụng"
+      },
+      "status": {
+        "available": "Rảnh",
+        "busy": "Bận",
+        "overloaded": "Quá tải"
+      },
+      "committedOf": "{committed} / {capacity}",
+      "stats": {
+        "members": "Thành viên",
+        "logged": "Đã ghi trong tuần",
+        "overloaded": "Quá tải"
+      },
+      "empty": {
+        "title": "Chưa có thành viên",
+        "description": "Thành viên nhân sự đang hoạt động sẽ hiện ở đây kèm sức chứa tuần."
+      },
+      "errors": {
+        "loadFailed": "Không tải được sức chứa tuần."
+      }
+    },
+    "rates": {
+      "title": "Đơn giá thành viên",
+      "subtitle": "Đơn giá chi phí và đơn giá tính phí theo giờ bằng {currency}, kèm sức chứa tuần. Chỉ Chủ agency xem được màn hình này.",
+      "subtitleNoCurrency": "Đơn giá chi phí và đơn giá tính phí theo giờ, kèm sức chứa tuần. Chỉ Chủ agency xem được màn hình này.",
+      "notSet": "Chưa đặt",
+      "perHour": "{amount}/giờ",
+      "capacityPerWeek": "{duration}/tuần",
+      "saved": "Đã lưu đơn giá thành viên.",
+      "fields": {
+        "costRate": "Đơn giá chi phí mỗi giờ ({currency})",
+        "billableRate": "Đơn giá tính phí mỗi giờ ({currency})",
+        "costRateShort": "Đơn giá chi phí",
+        "billableRateShort": "Đơn giá tính phí",
+        "capacity": "Sức chứa",
+        "capacityHours": "Sức chứa tuần (giờ)"
+      },
+      "placeholders": {
+        "costRate": "Ví dụ 250000 — để trống nếu chưa đặt",
+        "billableRate": "Ví dụ 500000 — để trống nếu chưa đặt",
+        "capacityHours": "Ví dụ 40"
+      },
+      "dialog": {
+        "title": "Đơn giá của {name}",
+        "description": "Đơn giá theo giờ bằng {currency}. Đổi đơn giá không làm thay đổi giờ đã ghi trước đó."
+      },
+      "empty": {
+        "title": "Chưa có thành viên nhân sự",
+        "description": "Thành viên nhân sự đang hoạt động sẽ hiện ở đây để đặt đơn giá."
+      },
+      "errors": {
+        "loadFailed": "Không tải được đơn giá thành viên.",
+        "saveFailed": "Không lưu được đơn giá thành viên.",
+        "forbidden": "Chỉ Chủ agency mới quản lý được đơn giá thành viên.",
+        "rateInvalid": "Nhập số từ 0 trở lên, hoặc để trống.",
+        "capacityInvalid": "Nhập sức chứa tuần từ 0 đến 168 giờ."
+      }
     }
   },
   "Platform": {
