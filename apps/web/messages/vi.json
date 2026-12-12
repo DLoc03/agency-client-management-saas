@@ -157,7 +157,8 @@
       "team": "Nhóm",
       "tasks": "Tác vụ",
       "invoices": "Hoá đơn",
-      "reports": "Báo cáo"
+      "reports": "Báo cáo",
+      "time": "Giờ công"
     },
     "navGroups": {
       "overview": "Tổng quan",
@@ -607,7 +608,9 @@
       "milestone": "Cột mốc",
       "manualProgress": "% tiến độ trên Portal",
       "manualProgressPlaceholder": "Tự động",
-      "manualProgressHint": "Tuỳ chọn. Khi đặt, Cổng khách hàng hiện % này cho cột mốc thay vì tính từ công việc. Để trống để tính tự động."
+      "manualProgressHint": "Tuỳ chọn. Khi đặt, Cổng khách hàng hiện % này cho cột mốc thay vì tính từ công việc. Để trống để tính tự động.",
+      "estimatedHours": "Estimate (giờ)",
+      "logged": "Đã ghi"
     },
     "placeholders": {
       "name": "VD: Thiết kế lại website",
@@ -617,7 +620,8 @@
       "milestoneName": "VD: Duyệt thiết kế",
       "milestoneDescription": "Mô tả mốc này…",
       "taskTitle": "VD: Thiết kế trang chủ",
-      "taskDescription": "Mô tả công việc…"
+      "taskDescription": "Mô tả công việc…",
+      "estimatedHours": "VD: 8"
     },
     "actions": {
       "create": "Tạo",
@@ -1490,6 +1494,79 @@
       "newPasswordMin": "Mật khẩu phải có ít nhất 8 ký tự.",
       "currentMismatch": "Mật khẩu hiện tại không đúng.",
       "passwordChangeFailed": "Không thể đổi mật khẩu. Vui lòng thử lại."
+    }
+  },
+  "Time": {
+    "title": "Giờ công",
+    "subtitle": "Ghi giờ nhập tay theo dự án và tác vụ. Estimate so với giờ thực tế nuôi màn hình lợi nhuận sau này.",
+    "actions": {
+      "logTime": "Ghi giờ",
+      "edit": "Sửa",
+      "delete": "Xoá",
+      "cancel": "Huỷ",
+      "save": "Lưu",
+      "retry": "Thử lại",
+      "clearFilters": "Xoá bộ lọc"
+    },
+    "fields": {
+      "project": "Dự án",
+      "task": "Tác vụ",
+      "member": "Thành viên",
+      "startedAt": "Bắt đầu",
+      "endedAt": "Kết thúc",
+      "duration": "Thời lượng",
+      "billable": "Tính phí",
+      "note": "Ghi chú",
+      "date": "Ngày",
+      "status": "Trạng thái"
+    },
+    "placeholders": {
+      "project": "Chọn dự án",
+      "task": "Không gắn tác vụ",
+      "note": "Bạn đã làm gì?"
+    },
+    "filters": {
+      "allProjects": "Mọi dự án",
+      "allTasks": "Mọi tác vụ",
+      "allMembers": "Mọi thành viên",
+      "allBillable": "Tính phí + không tính phí",
+      "billableOnly": "Chỉ tính phí",
+      "nonBillableOnly": "Chỉ không tính phí",
+      "from": "Từ ngày",
+      "to": "Đến ngày"
+    },
+    "totals": {
+      "total": "Tổng",
+      "billable": "Tính phí",
+      "nonBillable": "Không tính phí"
+    },
+    "badges": {
+      "billable": "Tính phí",
+      "nonBillable": "Không tính phí",
+      "billed": "Đã billed · khoá",
+      "edited": "Đã sửa"
+    },
+    "dialog": {
+      "createTitle": "Ghi giờ",
+      "editTitle": "Sửa bản ghi giờ",
+      "editedTrace": "Gốc {duration} · đã sửa {when}",
+      "billedLocked": "Bản ghi này đã billed và bị khoá."
+    },
+    "empty": {
+      "title": "Chưa có bản ghi giờ nào",
+      "description": "Ghi giờ đầu tiên để xem estimate so với giờ thực tế theo dự án và tác vụ."
+    },
+    "confirmDelete": "Xoá bản ghi giờ này? Không khôi phục được.",
+    "saved": "Đã lưu bản ghi giờ.",
+    "deleted": "Đã xoá bản ghi giờ.",
+    "errors": {
+      "loadFailed": "Không tải được danh sách giờ công.",
+      "saveFailed": "Không lưu được bản ghi giờ.",
+      "deleteFailed": "Không xoá được bản ghi giờ.",
+      "projectRequired": "Hãy chọn dự án.",
+      "intervalInvalid": "Giờ kết thúc phải sau giờ bắt đầu, trong vòng 24 giờ.",
+      "billedLocked": "Bản ghi này đã billed, không sửa được.",
+      "crossTenant": "Dự án hoặc tác vụ đã chọn không thuộc workspace này."
     }
   },
   "Platform": {

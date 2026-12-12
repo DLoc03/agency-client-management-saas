@@ -73,6 +73,9 @@ export interface Task {
   assignee: { id: number; name: string; email: string } | null;
   project: { id: number; name: string } | null;
   due_date: string | null;
+  /** BE-028: optional estimate + logged actual, exact minutes. */
+  estimated_minutes?: number | null;
+  logged_minutes?: number | null;
   completed_at: string | null;
   position: number | null;
   checklist?: ChecklistItem[];

@@ -157,7 +157,8 @@
       "team": "Team",
       "tasks": "Tasks",
       "invoices": "Invoices",
-      "reports": "Reports"
+      "reports": "Reports",
+      "time": "Time"
     },
     "navGroups": {
       "overview": "Overview",
@@ -607,7 +608,9 @@
       "milestone": "Milestone",
       "manualProgress": "Portal progress (%)",
       "manualProgressPlaceholder": "Auto",
-      "manualProgressHint": "Optional. When set, the Client Portal shows this percent for the milestone instead of computing it from tasks. Leave empty to compute automatically."
+      "manualProgressHint": "Optional. When set, the Client Portal shows this percent for the milestone instead of computing it from tasks. Leave empty to compute automatically.",
+      "estimatedHours": "Estimate (hours)",
+      "logged": "Logged"
     },
     "placeholders": {
       "name": "e.g. Website redesign",
@@ -617,7 +620,8 @@
       "milestoneName": "e.g. Design sign-off",
       "milestoneDescription": "Describe this milestone…",
       "taskTitle": "e.g. Design the homepage",
-      "taskDescription": "Describe the task…"
+      "taskDescription": "Describe the task…",
+      "estimatedHours": "e.g. 8"
     },
     "actions": {
       "create": "Create",
@@ -1490,6 +1494,79 @@
       "newPasswordMin": "Password must be at least 8 characters.",
       "currentMismatch": "Current password is incorrect.",
       "passwordChangeFailed": "Could not change password. Please try again."
+    }
+  },
+  "Time": {
+    "title": "Time tracking",
+    "subtitle": "Manual time entries per project and task. Estimate vs actual feeds project profitability later.",
+    "actions": {
+      "logTime": "Log time",
+      "edit": "Edit",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "retry": "Retry",
+      "clearFilters": "Clear filters"
+    },
+    "fields": {
+      "project": "Project",
+      "task": "Task",
+      "member": "Member",
+      "startedAt": "Started",
+      "endedAt": "Ended",
+      "duration": "Duration",
+      "billable": "Billable",
+      "note": "Note",
+      "date": "Date",
+      "status": "Status"
+    },
+    "placeholders": {
+      "project": "Choose a project",
+      "task": "No task",
+      "note": "What did you work on?"
+    },
+    "filters": {
+      "allProjects": "All projects",
+      "allTasks": "All tasks",
+      "allMembers": "All members",
+      "allBillable": "Billable + non-billable",
+      "billableOnly": "Billable only",
+      "nonBillableOnly": "Non-billable only",
+      "from": "From",
+      "to": "To"
+    },
+    "totals": {
+      "total": "Total",
+      "billable": "Billable",
+      "nonBillable": "Non-billable"
+    },
+    "badges": {
+      "billable": "Billable",
+      "nonBillable": "Non-billable",
+      "billed": "Billed · locked",
+      "edited": "Edited"
+    },
+    "dialog": {
+      "createTitle": "Log time",
+      "editTitle": "Edit time entry",
+      "editedTrace": "Originally {duration} · edited {when}",
+      "billedLocked": "This entry is already billed and locked."
+    },
+    "empty": {
+      "title": "No time entries yet",
+      "description": "Log your first hours to see estimate vs actual per project and task."
+    },
+    "confirmDelete": "Delete this time entry? This cannot be undone.",
+    "saved": "Time entry saved.",
+    "deleted": "Time entry deleted.",
+    "errors": {
+      "loadFailed": "Could not load time entries.",
+      "saveFailed": "Could not save the time entry.",
+      "deleteFailed": "Could not delete the time entry.",
+      "projectRequired": "Choose a project.",
+      "intervalInvalid": "The end must be after the start, within 24 hours.",
+      "billedLocked": "This entry is already billed and cannot be changed.",
+      "crossTenant": "The selected project or task is not available in this workspace."
     }
   },
   "Platform": {

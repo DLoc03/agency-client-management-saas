@@ -12,6 +12,8 @@ import { Avatar } from "@/components/ui/Avatar";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { priorityBadgeClass } from "@/lib/status-colors";
+import { TimeEntryDialog } from "@/components/time/TimeEntryDialog";
+import { formatMinutes } from "@/lib/time/api";
 import {
   getTask,
   updateTask,
@@ -37,6 +39,7 @@ export default function TaskDetailPage() {
   const { session, isLoading } = useAuth();
   const router = useI18nRouter();
   const t = useTranslations("Projects");
+  const tt = useTranslations("Time");
   const c = useTranslations("Common");
 
   const [task, setTask] = useState<Task | null>(null);
@@ -49,6 +52,8 @@ export default function TaskDetailPage() {
   const [forbidden, setForbidden] = useState(false);
 
   const [newChecklist, setNewChecklist] = useState("");
+  const [estimateHours, setEstimateHours] = useState("");
+  const [logTimeOpen, setLogTimeOpen] = useState(false);
   const [newComment, setNewComment] = useState("");
 
   useEffect(() => {
@@ -61,6 +66,7 @@ export default function TaskDetailPage() {
     try {
       const tk = await getTask(taskId);
       setTask(tk);
+      setEstimateHours(tk.estimated_minutes != null ? String(tk.estimated_minutes / 60) : "");
       setForbidden(false);
     } catch (e) {
       if (isForbiddenError(e)) setForbidden(true);
@@ -101,6 +107,17 @@ export default function TaskDetailPage() {
   const handleStatusChange = async (status: TaskStatus) => {
     try {
       const updated = await updateTask(taskId, { status });
+      setTask(updated);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("errors.updateFailed"));
+    }
+  };
+
+  const handleSaveEstimate = async () => {
+    try {
+      const updated = await updateTask(taskId, {
+        estimated_minutes: estimateHours ? Math.round(Number(estimateHours) * 60) : null,
+      });
       setTask(updated);
     } catch (e) {
       setError(e instanceof Error ? e.message : t("errors.updateFailed"));
@@ -235,6 +252,14 @@ export default function TaskDetailPage() {
                 {task.client_visible !== false ? t("portal.clientHidden") : t("portal.clientVisible")}
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setLogTimeOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm"
+            >
+              <Icon name="clock" className="h-4 w-4" />
+              {tt("actions.logTime")}
+            </button>
             {canDelete && (
               <button
                 type="button"
@@ -293,6 +318,43 @@ export default function TaskDetailPage() {
           <div>
             <p className="text-xs text-muted-foreground">{t("fields.milestone")}</p>
             <p className="font-medium">{task.milestone?.name ?? "—"}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">{t("fields.estimatedHours")}</p>
+            {canAct && canUpdate ? (
+              <span className="mt-1 flex items-center gap-2">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.25"
+                  placeholder={t("placeholders.estimatedHours")}
+                  value={estimateHours}
+                  onChange={(e) => setEstimateHours(e.target.value)}
+                  className="w-24 rounded-md border border-border bg-white px-3 py-1.5 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveEstimate}
+                  className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
+                >
+                  <Icon name="check" className="h-4 w-4" />
+                  {tt("actions.save")}
+                </button>
+              </span>
+            ) : (
+              <p className="font-medium">
+                {task.estimated_minutes != null ? formatMinutes(task.estimated_minutes) : "—"}
+              </p>
+            )}
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">{t("fields.logged")}</p>
+            <p className="font-medium tabular-nums">
+              {formatMinutes(task.logged_minutes ?? 0)}
+              {task.estimated_minutes != null
+                ? ` / ${formatMinutes(task.estimated_minutes)}`
+                : ""}
+            </p>
           </div>
         </div>
         {task.description && (
@@ -437,6 +499,17 @@ export default function TaskDetailPage() {
           </ul>
         )}
       </section>
+
+      {logTimeOpen && (
+        <TimeEntryDialog
+          entry={null}
+          presetProjectId={projectId}
+          presetTaskId={taskId}
+          projects={[{ id: projectId, name: task.project?.name ?? `#${projectId}` }]}
+          onClose={() => setLogTimeOpen(false)}
+          onSaved={() => load()}
+        />
+      )}
     </div>
   );
 }
