@@ -1641,6 +1641,127 @@
         "rateInvalid": "Nhập số từ 0 trở lên, hoặc để trống.",
         "capacityInvalid": "Nhập sức chứa tuần từ 0 đến 168 giờ."
       }
+    },
+    "expenses": {
+      "title": "Chi phí dự án",
+      "description": "Chi hộ khách hàng và chi nội bộ theo dự án, kèm chứng từ.",
+      "add": "Thêm chi phí",
+      "filters": {
+        "allKinds": "Mọi loại",
+        "allCategories": "Mọi danh mục"
+      },
+      "kind": {
+        "pass_through": "Chi hộ",
+        "internal": "Chi nội bộ"
+      },
+      "category": {
+        "domain": "Tên miền",
+        "hosting": "Hosting",
+        "stock": "Tài nguyên stock",
+        "printing": "In ấn",
+        "outsourcing": "Thuê ngoài",
+        "other": "Khác"
+      },
+      "fields": {
+        "description": "Mô tả",
+        "kind": "Loại",
+        "category": "Danh mục",
+        "amount": "Số tiền",
+        "currency": "Tiền tệ",
+        "convertedAmount": "Số quy đổi ({currency})",
+        "convertedHint": "Để trống nếu khoản chi đã theo {currency}.",
+        "markup": "Phí quản lý (%)",
+        "markupHint": "Áp dụng khi xuất hoá đơn khoản chi hộ này. Mặc định 0.",
+        "spentOn": "Ngày chi",
+        "receipt": "Chứng từ",
+        "receiptHint": "Tuỳ chọn. Riêng tư — chỉ đội ngũ tải xuống được.",
+        "recordedBy": "Người ghi",
+        "date": "Ngày",
+        "status": "Trạng thái"
+      },
+      "placeholders": {
+        "description": "Ví dụ: Gia hạn tên miền website khách hàng",
+        "amount": "Ví dụ: 120",
+        "currency": "Ví dụ: USD",
+        "convertedAmount": "Quy đổi sang {currency}",
+        "markup": "Ví dụ: 10"
+      },
+      "totals": {
+        "passThrough": "Tổng chi hộ",
+        "internal": "Tổng chi nội bộ"
+      },
+      "badges": {
+        "billed": "Đã billed · khoá"
+      },
+      "dialog": {
+        "createTitle": "Thêm chi phí dự án",
+        "editTitle": "Sửa chi phí dự án",
+        "currentReceipt": "Chứng từ hiện tại: {name}",
+        "replaceReceipt": "Chọn tệp để thay chứng từ."
+      },
+      "empty": {
+        "title": "Chưa có chi phí",
+        "description": "Chi hộ và chi nội bộ của dự án sẽ hiện ở đây khi được ghi."
+      },
+      "confirmDelete": "Xoá khoản chi phí này? Không thể hoàn tác.",
+      "saved": "Đã lưu chi phí.",
+      "deleted": "Đã xoá chi phí.",
+      "downloadReceipt": "Tải chứng từ",
+      "errors": {
+        "loadFailed": "Không tải được chi phí dự án.",
+        "saveFailed": "Không lưu được chi phí.",
+        "deleteFailed": "Không xoá được chi phí.",
+        "forbidden": "Bạn không có quyền quản lý chi phí dự án.",
+        "billedLocked": "Khoản chi này đã billed và không sửa được nữa.",
+        "descriptionRequired": "Nhập mô tả.",
+        "amountInvalid": "Nhập số tiền từ 0 trở lên.",
+        "currencyInvalid": "Nhập mã tiền tệ 3 chữ cái.",
+        "convertedInvalid": "Nhập số quy đổi từ 0 trở lên.",
+        "markupInvalid": "Nhập phí quản lý từ 0 đến 1000%.",
+        "spentOnRequired": "Chọn ngày chi."
+      }
+    },
+    "profitability": {
+      "title": "Lợi nhuận dự án",
+      "description": "Chi phí giờ và chi nội bộ so với ngân sách, đã xuất hoá đơn và đã thu.",
+      "descriptionHours": "Giờ đã ghi so với estimate của các task trong dự án.",
+      "stats": {
+        "totalCost": "Tổng chi phí",
+        "profitVsInvoiced": "Lãi/lỗ vs đã xuất",
+        "profitVsCollected": "Lãi/lỗ vs đã thu",
+        "margin": "Biên vs đã xuất"
+      },
+      "fields": {
+        "budget": "Ngân sách",
+        "invoiced": "Đã xuất hoá đơn",
+        "collected": "Đã thu",
+        "timeCost": "Chi phí giờ",
+        "internalExpenses": "Chi nội bộ",
+        "totalCost": "Tổng chi phí",
+        "costVsBudget": "Chi phí / ngân sách",
+        "passThrough": "Chi hộ (thu hồi được)",
+        "passThroughSpent": "Đã chi",
+        "passThroughBilled": "Đã billed",
+        "passThroughUnbilled": "Chưa billed",
+        "hoursTotal": "Tổng giờ đã ghi",
+        "hoursBillable": "Tính phí",
+        "hoursNonBillable": "Không tính phí",
+        "estimated": "Estimate",
+        "member": "Thành viên",
+        "task": "Task",
+        "logged": "Đã ghi"
+      },
+      "missingRate": "{duration} trong {entries} bản ghi chưa có snapshot đơn giá chi phí nên chi phí giờ đang thấp hơn thực tế. Đặt đơn giá thành viên rồi ghi lại, hoặc chấp nhận khoảng thiếu này.",
+      "overBudget": "Tổng chi phí đã vượt ngân sách dự án.",
+      "byMember": "Giờ theo thành viên",
+      "byTask": "Estimate vs đã ghi theo task",
+      "empty": {
+        "title": "Chưa ghi giờ nào",
+        "description": "Lợi nhuận sẽ đầy dần khi đội ngũ ghi giờ và chi phí cho dự án này."
+      },
+      "errors": {
+        "loadFailed": "Không tải được lợi nhuận dự án."
+      }
     }
   },
   "Platform": {

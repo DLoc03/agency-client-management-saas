@@ -1641,6 +1641,127 @@
         "rateInvalid": "Enter a number of 0 or more, or leave empty.",
         "capacityInvalid": "Enter weekly capacity between 0 and 168 hours."
       }
+    },
+    "expenses": {
+      "title": "Project expenses",
+      "description": "Costs paid on the client's behalf and internal project costs, with receipts.",
+      "add": "Add expense",
+      "filters": {
+        "allKinds": "All kinds",
+        "allCategories": "All categories"
+      },
+      "kind": {
+        "pass_through": "Pass-through",
+        "internal": "Internal"
+      },
+      "category": {
+        "domain": "Domain",
+        "hosting": "Hosting",
+        "stock": "Stock assets",
+        "printing": "Printing",
+        "outsourcing": "Outsourcing",
+        "other": "Other"
+      },
+      "fields": {
+        "description": "Description",
+        "kind": "Kind",
+        "category": "Category",
+        "amount": "Amount",
+        "currency": "Currency",
+        "convertedAmount": "Converted amount ({currency})",
+        "convertedHint": "Leave empty when the expense is already in {currency}.",
+        "markup": "Management fee (%)",
+        "markupHint": "Applied when this pass-through cost is billed. Default 0.",
+        "spentOn": "Spent on",
+        "receipt": "Receipt",
+        "receiptHint": "Optional. Private — only the team can download it.",
+        "recordedBy": "Recorded by",
+        "date": "Date",
+        "status": "Status"
+      },
+      "placeholders": {
+        "description": "e.g. Domain renewal for the client site",
+        "amount": "e.g. 120",
+        "currency": "e.g. USD",
+        "convertedAmount": "Converted to {currency}",
+        "markup": "e.g. 10"
+      },
+      "totals": {
+        "passThrough": "Pass-through total",
+        "internal": "Internal total"
+      },
+      "badges": {
+        "billed": "Billed · locked"
+      },
+      "dialog": {
+        "createTitle": "Add project expense",
+        "editTitle": "Edit project expense",
+        "currentReceipt": "Current receipt: {name}",
+        "replaceReceipt": "Choose a file to replace the receipt."
+      },
+      "empty": {
+        "title": "No expenses yet",
+        "description": "Pass-through and internal project costs will appear here once recorded."
+      },
+      "confirmDelete": "Delete this expense? This cannot be undone.",
+      "saved": "Expense saved.",
+      "deleted": "Expense deleted.",
+      "downloadReceipt": "Download receipt",
+      "errors": {
+        "loadFailed": "Could not load project expenses.",
+        "saveFailed": "Could not save the expense.",
+        "deleteFailed": "Could not delete the expense.",
+        "forbidden": "You do not have permission to manage project expenses.",
+        "billedLocked": "This expense is already billed and cannot be changed.",
+        "descriptionRequired": "Enter a description.",
+        "amountInvalid": "Enter an amount of 0 or more.",
+        "currencyInvalid": "Enter a 3-letter currency code.",
+        "convertedInvalid": "Enter a converted amount of 0 or more.",
+        "markupInvalid": "Enter a fee between 0 and 1000%.",
+        "spentOnRequired": "Choose the spent date."
+      }
+    },
+    "profitability": {
+      "title": "Project profitability",
+      "description": "Time cost and internal expenses against budget, invoiced and collected.",
+      "descriptionHours": "Logged hours against task estimates for this project.",
+      "stats": {
+        "totalCost": "Total cost",
+        "profitVsInvoiced": "Profit vs invoiced",
+        "profitVsCollected": "Profit vs collected",
+        "margin": "Margin vs invoiced"
+      },
+      "fields": {
+        "budget": "Budget",
+        "invoiced": "Invoiced",
+        "collected": "Collected",
+        "timeCost": "Time cost",
+        "internalExpenses": "Internal expenses",
+        "totalCost": "Total cost",
+        "costVsBudget": "Cost vs budget",
+        "passThrough": "Pass-through (recoverable)",
+        "passThroughSpent": "Spent",
+        "passThroughBilled": "Billed",
+        "passThroughUnbilled": "Not billed yet",
+        "hoursTotal": "Total logged",
+        "hoursBillable": "Billable",
+        "hoursNonBillable": "Non-billable",
+        "estimated": "Estimated",
+        "member": "Member",
+        "task": "Task",
+        "logged": "Logged"
+      },
+      "missingRate": "{duration} across {entries} entries has no cost-rate snapshot, so time cost understates the real figure. Set member rates, then re-record or accept the gap.",
+      "overBudget": "Total cost has passed the project budget.",
+      "byMember": "Hours by member",
+      "byTask": "Estimate vs logged by task",
+      "empty": {
+        "title": "No hours logged yet",
+        "description": "Profitability fills in once the team logs time and expenses on this project."
+      },
+      "errors": {
+        "loadFailed": "Could not load project profitability."
+      }
     }
   },
   "Platform": {
