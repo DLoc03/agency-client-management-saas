@@ -1,6 +1,13 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-087 — Thanh cuộn dọc thừa ở thanh tab chi tiết dự án Portal
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-087-portal-tab-scrollbar · PR: —
+- Blocked by: —
+- Nguồn: PO chụp màn hình ngày 2026-12-12 thấy thanh cuộn dọc thừa ở đầu phải thanh tab (Tổng quan/Sản phẩm bàn giao/Phê duyệt/File/Lịch sử) tại `/vi/portal/projects/[id]`. Nguyên nhân: thanh tab chỉ khai `overflow-x-auto`, theo CSS trục còn lại `visible` bị tính thành `auto` nên thanh cuộn dọc hiện khi nội dung cao hơn khung một chút.
+- Phạm vi: thêm `overflow-y-hidden` cho thanh tab Portal (đúng mẫu thanh tab Team đã có sẵn), giữ cuộn ngang trên mobile khi tab dài. Rà soát toàn bộ `overflow-x` trong `apps/web/src`: thanh tab Team vốn đúng, hai vùng bảng Platform Console không phải thanh tab nên không đổi. Không đổi hành vi/i18n/thiết kế FE-038.
+- Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt thanh tab không còn thanh cuộn dọc, mobile vẫn cuộn ngang được.
 ## BE-028 — RC-1 backend: nền giờ công nhập tay + estimate trên task (DEC-041)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-028-time-entries-foundation · PR: —

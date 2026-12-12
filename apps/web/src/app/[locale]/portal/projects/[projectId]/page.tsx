@@ -541,7 +541,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
           {/* Tabs directly under the header card. NO Discussion tab
               exists on the Portal (PO brief) — see the file header. */}
           <div className="mt-6 border-b border-slate-200">
-            <div className="flex gap-1 overflow-x-auto">
+            <div className="flex gap-1 overflow-x-auto overflow-y-hidden">
               {tabs.map((tb) => (
                 <button
                   key={tb.id}
