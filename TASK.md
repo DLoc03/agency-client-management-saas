@@ -1,6 +1,70 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## BE-028 — RC-1 backend: nền giờ công nhập tay + estimate trên task (DEC-041)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: — (DEC-041 đã chốt; lát đầu Hướng 1)
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2/5. PO chốt ghi giờ nhập tay trước, timer ngoài phạm vi đợt này.
+- Phạm vi: migration `tasks.estimated_minutes` (nullable) + bảng `time_entries` tenant scope DEC-018 (membership, project, task nullable, bắt đầu/kết thúc, thời lượng phút, billable, ghi chú, nguồn `manual`, dấu vết sửa tay người sửa/thời điểm/giá trị gốc, `invoice_item_id` nullable cho dấu đã billed ở RC-4; cột snapshot đơn giá để RC-2 dùng). API ghi/sửa/xoá giờ của chính mình, sửa giờ người khác thuộc Owner/Admin/Project Manager và vẫn để dấu vết; xem giờ scope mình/toàn đội theo role như workload (`time.view`); bản ghi đã billed khoá sửa/xoá. Giờ non-billable gắn dự án thật kèm cờ `billable=false`. Không timer, không đơn giá, không capacity ở lát này.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test mới (ghi/sửa/xoá giờ + dấu vết sửa, scope xem mình/toàn đội, estimate trên task, tenant isolation, bản ghi đã billed bị khoá); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
+
+## FE-047 — RC-1 frontend: ghi giờ nhập tay + estimate vs actual (DEC-041)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-028
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2.
+- Phạm vi dự kiến: form ghi giờ nhập tay (task/dự án, khoảng thời gian, billable, ghi chú), danh sách giờ của mình và toàn đội theo quyền, sửa/xoá kèm hiển thị dấu vết, ô estimate giờ khi tạo/sửa task và hiển thị estimate vs giờ thực tế ở chi tiết/danh sách task; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11. Không giao diện timer ở đợt này.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi giờ một ngày làm việc thật, sửa tay thấy dấu vết).
+
+## BE-029 — RC-2 backend: đơn giá membership + snapshot vào bản ghi giờ + capacity tuần (DEC-041)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ RC-1 (BE-028/FE-047)
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4/5. PO chốt cost rate tạm giữ riêng Owner.
+- Phạm vi: migration `memberships` thêm `cost_rate`, `billable_rate`, `weekly_capacity_minutes` (mặc định 2400); quyền `time.rates.view`/`time.rates.manage` chỉ Owner ở đợt này (Admin/Accountant chưa thấy, không serialize đơn giá cho role khác); snapshot cost/billable rate vào `time_entries` tại thời điểm ghi giờ, đổi rate không đổi số cũ, giờ ghi trước khi đặt rate thiếu snapshot phải lộ rõ thay vì tính 0 âm thầm; API capacity tuần theo người (sức chứa, giờ đã ghi trong tuần, estimate còn lại của task mở, trạng thái rảnh/vừa/quá tải) theo múi giờ agency, nâng từ workload-lite.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test mới (quyền xem/sửa đơn giá chỉ Owner, snapshot đứng yên khi đổi rate, capacity tính đúng theo tuần múi giờ agency); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
+
+## FE-048 — RC-2 frontend: quản lý đơn giá + màn hình capacity tuần (DEC-041)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-029
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4.
+- Phạm vi dự kiến: màn hình đơn giá + sức chứa tuần theo membership chỉ hiện với Owner, màn hình capacity tuần theo người (sức chứa/giờ đã ghi/estimate còn lại/trạng thái quá tải); parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (đặt rate, đổi rate không đổi số cũ, capacity thấy ai quá tải).
+
+## BE-030 — RC-3 backend: chi phí dự án hai loại + lợi nhuận dự án (DEC-041)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ RC-2 (BE-029/FE-048)
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6/5.
+- Phạm vi: migration bảng `project_expenses` tenant scope (dự án, loại `pass_through`/`internal`, hạng mục cố định, mô tả, số tiền + tiền tệ gốc + số quy đổi nhập tay theo tiền tệ cơ sở, `markup_percent` tuỳ chọn từng khoản mặc định 0, ngày chi, người ghi, chứng từ riêng tư không serialize đường dẫn thô, `invoice_item_id` nullable cho dấu đã billed ở RC-4, soft delete); quyền `expenses.view`/`expenses.manage` (Owner/Admin/Project Manager/Accountant); API lợi nhuận dự án cổng `projects.profitability.view` chỉ Owner (chứa chi phí tiền) — ngân sách/đã xuất hoá đơn/đã thu, chi phí giờ từ snapshot, chi nội bộ, lãi/lỗ tạm tính hai góc, chi hộ đã chi/đã billed/chưa billed tách riêng, giờ theo người/task, estimate vs actual; Project Manager chỉ nhận phần giờ/estimate, không chi phí tiền.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test mới (chi phí hai loại + chứng từ riêng tư, lợi nhuận khớp tính tay, PM không thấy chi phí tiền, tenant isolation); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
+
+## FE-049 — RC-3 frontend: chi phí dự án + màn hình lợi nhuận dự án (DEC-041)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-030
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6.
+- Phạm vi dự kiến: ghi/sửa/xoá chi phí dự án hai loại kèm đính kèm chứng từ, màn hình lợi nhuận dự án cho Owner (ngân sách/đã xuất/đã thu, chi phí giờ + chi nội bộ, lãi/lỗ, chi hộ tách riêng, cảnh báo tỷ lệ chi phí trên ngân sách), PM thấy bản chỉ giờ/estimate; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi chi hộ/chi nội bộ, lợi nhuận khớp tính tay).
+
+## BE-031 — RC-4 backend: Time-to-Billing sinh hoá đơn nháp từ giờ + chi hộ (DEC-041)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ RC-3 (BE-030/FE-049)
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7/5.
+- Phạm vi: từ dự án chọn bản ghi giờ billable chưa billed + chi hộ chưa billed sinh hoá đơn nháp theo luồng Finance hiện có (quyền `invoices.create` dùng lại): giờ gom theo người/đơn giá thành dòng hoá đơn quantity = số giờ đúng phút thực tế, unit_price = billable rate snapshot; chi hộ mỗi khoản một dòng riêng ghi rõ chi hộ, áp `markup_percent` của khoản nếu có, số tiền theo tiền tệ cơ sở; đánh dấu đã billed gắn `invoice_item_id` chống billed trùng; xoá/huỷ hoá đơn nháp thả bản ghi (`nullOnDelete`), hoá đơn đã gửi khoá cứng theo luồng huỷ hiện có.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
+
+## FE-050 — RC-4 frontend: chọn giờ/chi hộ chưa billed sinh hoá đơn nháp (DEC-041)
+- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: ⏸ chờ BE-031
+- Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7.
+- Phạm vi dự kiến: từ dự án, danh sách giờ billable + chi hộ chưa billed có chọn lựa, xem trước tổng tiền, sinh hoá đơn nháp rồi mở hoá đơn theo luồng Finance hiện có; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (sinh hoá đơn từ giờ thật, xoá nháp thả bản ghi, không billed trùng).
+
 ## FIX-086 — Nút trong card vừa nội dung trên desktop (luật nút PO 2026-12-11)
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: DONE
 - Branch: fix/FIX-086-card-buttons-desktop · PR: —
