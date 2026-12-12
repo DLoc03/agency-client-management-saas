@@ -2,7 +2,7 @@
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
 ## FIX-086 — Nút trong card vừa nội dung trên desktop (luật nút PO 2026-12-11)
-- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: DONE
 - Branch: fix/FIX-086-card-buttons-desktop · PR: —
 - Blocked by: — (Platform Console SA-0 đến SA-4 đã đóng; PO chốt sửa trước khi đóng gói bản phát hành 1.3.0)
 - Nguồn: PO chụp màn hình ngày 2026-12-12 xác nhận nút Đổi mật khẩu ở `/vi/platform/account` và nút Lưu thay đổi ở `/vi/settings` vẫn full width trên desktop sau khi pull main và build lại; rà soát nút trong card ngày 2026-12-11 kết luận đúng 3 vi phạm, nguyên nhân là kéo giãn ngầm của flex-col/grid cha vô hiệu hoá `sm:w-auto`.
@@ -10,7 +10,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt ba màn hình ở desktop (nút vừa nội dung, căn trái) và mobile (full width).
 
 ## BE-027 — SA-4 backend: quản lý người dùng xuyên agency + quản lý tài khoản nền tảng Platform Console (DEC-040 D4 + D7)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-027-platform-users-accounts · PR: —
 - Blocked by: — (SA-3 BE-026/FE-045 đã merge; lát cuối trục SA-0 đến SA-4 theo DEC-040)
 - Nguồn: DEC-040 chốt D4 mức (b) — xem membership xuyên agency + vô hiệu hoá/kích hoạt danh tính kèm thu hồi token ngay, không đặt mật khẩu hộ — và D7 lật lại: quản lý tài khoản nền tảng qua giao diện chỉ Super Admin (quyền `platform.accounts.manage`), Artisan chỉ còn bootstrap/khôi phục; khảo sát mở rộng mục SA-4; contract `docs/PLATFORM_CONTRACT.md` §5.5.
@@ -18,7 +18,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (tìm kiếm + chi tiết membership xuyên agency; vô hiệu hoá giết token + chặn đăng nhập + token còn sót bị từ chối, kích hoạt lại đăng nhập được; Customer Service xem được nhưng deactivate 403; tài khoản nền tảng CRUD + chốt chặn tự khoá mình/Super Admin cuối; Platform Admin vào accounts 403; staff/Portal/guest 401; audit đúng một dòng mỗi hành động, không chứa mật khẩu); byte-check đạt chuẩn.
 
 ## FE-046 — SA-4 frontend: trang Người dùng + trang Tài khoản nền tảng Platform Console (DEC-040)
-- Assignee: Muse (PO uỷ quyền ngoại lệ do OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ do OpenCode hết quota) · Level: L2 · Status: DONE
 - Branch: fe/FE-046-platform-users-accounts · PR: —
 - Blocked by: — (BE-027 đã merge PR #208)
 - Nguồn: DEC-040 chốt D4 mức (b) + D7 lật lại; contract `docs/PLATFORM_CONTRACT.md` §5.5.
@@ -26,7 +26,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## BE-026 — SA-3 backend: xoá workspace (agency) dạng xoá mềm Platform Console (DEC-040 D3)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-026-platform-agency-delete · PR: —
 - Blocked by: — (SA-5 audit BE-025/FE-043 đã merge; thứ tự lát SA-3 sau SA-5 theo DEC-040)
 - Nguồn: DEC-040 chốt D3 (xoá mềm "tạm thời", điều kiện tiên quyết agency đã khoá, xác nhận gõ lại slug, không khôi phục qua UI đợt này, quyền `platform.agencies.delete` chỉ Super Admin) + khảo sát mở rộng mục SA-3; contract `docs/PLATFORM_CONTRACT.md` §5.4.
@@ -34,21 +34,21 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test xoá agency mới (xoá đúng + audit một dòng + biến khỏi list/detail/overview; chưa khoá/sai slug 422 không xoá; 403/401; xoá lần hai 404; thành viên không đăng nhập được vào workspace đã xoá; slug vẫn bị chiếm); byte-check đạt chuẩn.
 
 ## FE-045 — SA-3 frontend: nút xoá workspace + dialog gõ slug xác nhận Platform Console (DEC-040 D3)
-- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: DONE
 - Branch: fe/FE-045-platform-agency-delete · PR: —
 - Nguồn: DEC-040 chốt D3 + khảo sát mục SA-3; contract `docs/PLATFORM_CONTRACT.md` §5.4.
 - Phạm vi dự kiến: ở trang chi tiết agency, nút Xoá workspace theo quy tắc danger chỉ hiện khi có quyền `platform.agencies.delete` và agency đang khoá; dialog xác nhận yêu cầu gõ lại đúng slug mới cho bấm Xoá (mẫu xác nhận mạnh, ConfirmDialog hiện tại chưa hỗ trợ ô nhập — mở rộng nhẹ hoặc dựng dialog riêng); xoá thành công quay về danh sách agency; lỗi 422/403 hiện bản địa hoá, không mã thô; parity i18n EN = VI, thêm nhãn hành động `agency.deleted` cho trang Nhật ký kiểm toán.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## FIX-084 — Script nghiệm thu web trên Windows PowerShell 5.1 + lệnh chạy trong tài liệu local
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-084-web-prod-ps1-encoding · PR: —
 - Blocked by: —
 - Nguồn: PO báo ngày 2026-12-10 khi chạy `scripts/web-prod.ps1` trên Windows: PowerShell báo ParserError thiếu Catch/Finally và thiếu dấu đóng ngoặc, dù cấu trúc try/catch trong repo cân bằng. Kiểm chứng byte cho thấy file là UTF-8 không BOM và chứa ký tự tiếng Việt cùng dấu gạch dài; Windows PowerShell 5.1 đọc file `.ps1` không BOM theo ANSI/Windows-1252 nên nội dung đa byte bị phá và làm hỏng bước parse.
 - Phạm vi: chuyển toàn bộ comment và ký tự ngoài ASCII trong `scripts/web-prod.ps1` sang ASCII thuần, giữ nguyên logic lệnh; file sau sửa không BOM và dùng LF. Bổ sung vào `docs/LOCAL_RUN_GUIDE.md` chuỗi lệnh lấy code, khởi động stack, kiểm tra container, chạy script nghiệm thu và tạo tài khoản Platform Console theo hệ điều hành Windows (PowerShell) / Ubuntu-Linux (bash), gồm cổng mặc định, ghi chú override cổng và đối chiếu `/build-info.json`. Không đổi logic Docker, API, giao diện hay dữ liệu.
 - Acceptance Criteria: `scripts/web-prod.ps1` đạt 100% ASCII, không BOM, LF; PO pull branch và chạy script thành công trên Windows PowerShell 5.1; guide có đủ lệnh theo hai hệ điều hành và không nhắc địa điểm sử dụng máy; byte-check đạt chuẩn.
 ## BE-025 — SA-5 backend: nhật ký kiểm toán Platform Console (audit log, DEC-040)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-025-platform-audit-log · PR: —
 - Blocked by: — (SA-2 backend BE-024 đã merge; thứ tự lát SA-5 trước SA-3/SA-4 theo DEC-040)
 - Nguồn: DEC-040 (audit log ở SA-5, actor là tài khoản nền tảng kèm ảnh chụp vai trò, không khoá ngoại cứng — chốt E7; đảo ngược một phần DEC-033) + khảo sát mở rộng quản trị hệ thống mục SA-5; contract `docs/PLATFORM_CONTRACT.md` §5.3.
@@ -56,7 +56,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test audit mới (tạo/khoá/mở khoá/sửa agency mỗi hành động đúng một dòng kèm ảnh chụp actor + vai trò; PATCH ghi cũ/mới và không chứa secret; hành động thất bại không ghi dòng; xoá tài khoản nền tảng không mất dòng audit; phân trang + lọc; 403/401); byte-check đạt chuẩn; máy nghiệm thu chạy `docker compose exec api php artisan migrate`.
 
 ## FE-043 — SA-5 frontend: trang Nhật ký kiểm toán Platform Console (DEC-040)
-- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ, OpenCode hết quota) · Level: L2 · Status: DONE
 - Branch: fe/FE-043-platform-audit-log-v2 · PR: —
 - Blocked by: — (BE-025 đã merge)
 - Nguồn: DEC-040 + khảo sát mục SA-5; contract `docs/PLATFORM_CONTRACT.md` §5.3.
@@ -72,7 +72,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: chốt khi phân công.
 
 ## FIX-085 — Căn giữa nút Lưu ở Cài đặt workspace + gọn hàng file Portal trong chi tiết dự án
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fix/FIX-085-settings-save-button-portal-file-row · PR: —
 - Blocked by: —
 - Nguồn: PO chụp màn hình báo lỗi UI ngày 2026-12-11 (nút "Lưu thay đổi" ở `/vi/settings` full width nhưng icon + nhãn dồn về trái; hàng file trong mục Cổng khách hàng ở chi tiết dự án thiếu logic thị giác). PO uỷ quyền Muse làm FE trực tiếp vì OpenCode ở máy công ty hết quota.
@@ -80,7 +80,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## BE-024 — SA-2 backend: chi tiết agency sâu + chỉnh sửa cơ bản Platform Console (DEC-040 D6)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-024-platform-agency-detail · PR: —
 - Blocked by: — (SA-1 đã đóng: BE-023 + FE-041 merge)
 - Nguồn: DEC-040 chốt D6 + khảo sát mở rộng quản trị hệ thống mục SA-2; thứ tự lát SA-0 → SA-1 → SA-2 → SA-5 → SA-3 → SA-4.
@@ -88,7 +88,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test chi tiết sâu mới (đủ mục sâu + `locked_by` là tên; PATCH sửa 3 trường; customer_service PATCH 403 nhưng xem được; validate currency/timezone sai 422; slug bất biến; agency không tồn tại/soft-deleted 404; token staff/Portal 401); byte-check đạt chuẩn.
 
 ## FE-042 — SA-2 frontend: trang chi tiết agency sâu + form sửa thông tin cơ bản Platform Console (DEC-040 D6)
-- Assignee: Muse (PO uỷ quyền ngoại lệ ngày 2026-12-11 do OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ ngày 2026-12-11 do OpenCode hết quota) · Level: L2 · Status: DONE
 - Branch: fe/FE-042-platform-agency-detail · PR: —
 - Blocked by: — (BE-024 đã merge PR #200)
 - Nguồn: DEC-040 chốt D6 + khảo sát mục SA-2; contract `docs/PLATFORM_CONTRACT.md` §5.2.
@@ -96,7 +96,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## BE-023 — SA-1 backend: dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-023-platform-overview · PR: —
 - Blocked by: — (SA-0 đã đóng: BE-022 + FE-040 merge)
 - Nguồn: DEC-040 chốt D5 + khảo sát mở rộng quản trị hệ thống mục SA-1; thứ tự lát SA-0 → SA-1 → SA-2 → SA-5 → SA-3 → SA-4.
@@ -104,7 +104,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test overview mới (3 role gọi được; guest + token staff/Portal → 401; đếm đúng với membership deactivated không được đếm và cửa sổ 30 ngày; hai danh sách đúng thứ tự + giới hạn 5); byte-check đạt chuẩn.
 
 ## FE-041 — SA-1 frontend: trang dashboard tổng quan hệ thống Platform Console (DEC-040 D5)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FE-041-platform-overview · PR: —
 - Blocked by: — (BE-023 merged)
 - Nguồn: DEC-040 chốt D5 + khảo sát mục SA-1; ghi chú PO khi nghiệm thu FE-040 (2026-12-10): nội dung Platform Console kéo full width, căn chỉnh như Workspace.
@@ -112,7 +112,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## BE-022 — SA-0 backend: nền Platform Console (đổi tên realm + role/quyền/`is_active`) theo DEC-040
-- Assignee: Muse · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L3 · Status: DONE
 - Branch: feat/BE-022-platform-console-foundation · PR: —
 - Blocked by: — (không phụ thuộc, làm trước mọi lát SA)
 - Nguồn: DEC-040 — PO chốt D1–D8 (khảo sát mở rộng quản trị hệ thống) và E1–E7 (đề xuất kiến trúc Platform Console) ngày 2026-12-10, tất cả theo khuyến nghị. Đây là lát nền SA-0 đứng đầu thứ tự SA-0 → SA-1 → SA-2 → SA-5 → SA-3 → SA-4 (SA-6 tuỳ chọn cuối); không thêm tính năng quản trị cho người dùng cuối, chỉ đổi khung để các lát sau xây đúng một lần.
@@ -121,7 +121,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Ghi chú thứ tự: các lát SA-1 (dashboard), SA-2 (chi tiết/sửa agency), SA-5 (audit log), SA-3 (xoá workspace soft delete), SA-4 (người dùng + tài khoản nền tảng) sẽ được tạo task khi tới lượt theo thứ tự DEC-040 — không cấp ID trước.
 
 ## FE-040 - SA-0 frontend: đổi tên bề mặt `/super-admin` thành `/platform` + khung sidebar theo role (DEC-040)
-- Assignee: Frontend (OpenCode) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Frontend (OpenCode) · Level: L2 · Status: DONE
 - Branch: fe/FE-040-platform-console-shell · PR: -
 - Blocked by: BE-022 + PO duyệt mẫu Platform Console (đã gỡ bởi BE-022 merge; khung theo mẫu đã duyệt)
 - Nguồn: DEC-040 — PO chốt D1–D8 và E1–E7 ngày 2026-12-10. Phần frontend của lát nền SA-0; mẫu giao diện Platform Console (7 màn hình, chuyển vai trò xem quyền) đang chờ PO xem và duyệt trước khi triển khai khung.
