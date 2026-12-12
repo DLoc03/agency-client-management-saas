@@ -61,8 +61,16 @@ class TimeEntryController extends Controller
         $started = $request->date('started_at');
         $ended = $request->date('ended_at');
 
+        $membership = $request->user()->currentMembership();
+
         $entry = TimeEntry::create([
-            'membership_id' => $request->user()->currentMembership()->id,
+            'membership_id' => $membership->id,
+            // RC-2 snapshot: rates as they stand at record time.
+            // Later rate changes never rewrite history; entries
+            // recorded before rates were set keep null snapshots
+            // (RC-3 profitability must surface that, not count 0).
+            'cost_rate_snapshot' => $membership->cost_rate,
+            'billable_rate_snapshot' => $membership->billable_rate,
             'project_id' => $data['project_id'],
             'task_id' => $data['task_id'] ?? null,
             'started_at' => $started,

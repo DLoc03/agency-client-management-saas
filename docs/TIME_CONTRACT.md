@@ -101,8 +101,57 @@ aggregate, other responses compute it on read).
 
 ## 6. Later slices (recorded, not built here)
 
-- RC-2: membership cost/billable rates (Owner-only), snapshot into
-  entries at record time, weekly capacity.
 - RC-3: project expenses (pass-through/internal) + profitability.
 - RC-4: draft invoice generation from billable unbilled entries and
   pass-through expenses, billed marking, release on draft delete.
+
+## 7. RC-2 scope (BE-029)
+
+### Membership rates + capacity
+- `memberships.cost_rate`, `memberships.billable_rate` (decimal,
+  nullable) — hourly rates in the agency `base_currency`.
+- `memberships.weekly_capacity_minutes` (unsigned integer, default
+  2400 — a 40-hour week).
+- Permissions `time.rates.view` / `time.rates.manage` exist in the
+  catalogue but **no non-Owner role holds them this round** (PO
+  ruling: cost rate Owner-only; Admin/Accountant not yet). The
+  Owner holds every permission implicitly. Billable rate travels
+  with the same permissions. Rates are serialized **only** by the
+  two endpoints below — directory, time-entry and capacity
+  payloads never carry a rate field.
+
+### Rate endpoints
+- `GET /time/rates` (`permission:time.rates.view`) — active staff
+  memberships with `membership_id`, `user_id`, `name`, `email`,
+  `roles`, `cost_rate`, `billable_rate`,
+  `weekly_capacity_minutes`, plus top-level `currency`.
+- `PATCH /time/rates/{membership}` (`permission:time.rates.manage`)
+  — partial update of the three fields; rates nullable, numeric,
+  `min:0`; capacity integer 0–10080. A membership from another
+  agency or a client membership answers 404.
+
+### Snapshot rule
+`POST /time-entries` copies the recording membership's current
+`cost_rate`/`billable_rate` into `cost_rate_snapshot` /
+`billable_rate_snapshot`. Editing an entry never re-snapshots, and
+changing a rate never rewrites existing entries. Entries recorded
+before rates were set keep null snapshots; RC-3 profitability must
+surface missing snapshots instead of counting them as zero.
+
+### Weekly capacity
+- `GET /time/capacity` (`permission:workload.view`, same own-vs-team
+  scope as workload; workload-lite itself is untouched).
+- Week runs Monday–Sunday in the agency timezone; `?week=YYYY-MM-DD`
+  selects any day inside the wanted week (default: current week).
+  Response carries `week {start, end, timezone}`.
+- Per active staff member: `weekly_capacity_minutes`,
+  `logged_minutes` (entries whose `started_at` falls inside the
+  agency-local week), `remaining_estimate_minutes` (open assigned
+  tasks, per task `max(estimated_minutes − logged on task, 0)`;
+  tasks without an estimate contribute 0), `committed_minutes`
+  (logged + remaining), `utilization_percent` (committed/capacity,
+  null when capacity is 0) and `status`: `available` below 80%
+  committed, `busy` from 80% to 100%, `overloaded` above 100%
+  (any committed minutes with zero capacity is overloaded).
+- Capacity is observational only: no auto-assignment, no leave
+  calendar.

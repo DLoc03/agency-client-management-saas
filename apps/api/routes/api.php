@@ -47,6 +47,8 @@ use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
 use App\Http\Controllers\Api\TaskCommentController;
 use App\Http\Controllers\Api\TaskController;
+use App\Http\Controllers\Api\CapacityController;
+use App\Http\Controllers\Api\MemberRateController;
 use App\Http\Controllers\Api\TimeEntryController;
 use App\Http\Controllers\Api\TeamController;
 use App\Http\Controllers\Api\TeamMemberController;
@@ -310,6 +312,13 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/time-entries/{timeEntry}', [TimeEntryController::class, 'show'])->middleware('permission:time.view');
     Route::patch('/time-entries/{timeEntry}', [TimeEntryController::class, 'update'])->middleware('permission:time.view');
     Route::delete('/time-entries/{timeEntry}', [TimeEntryController::class, 'destroy'])->middleware('permission:time.view');
+
+    // RC-2 (BE-029): member rates are Owner-only this round — the
+    // time.rates.* permissions are held by no non-Owner role.
+    // Weekly capacity reuses the workload permission and scope.
+    Route::get('/time/rates', [MemberRateController::class, 'index'])->middleware('permission:time.rates.view');
+    Route::patch('/time/rates/{membership}', [MemberRateController::class, 'update'])->middleware('permission:time.rates.manage');
+    Route::get('/time/capacity', [CapacityController::class, 'index'])->middleware('permission:workload.view');
 });
 
 // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019) — same

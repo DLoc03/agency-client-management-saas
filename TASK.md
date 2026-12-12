@@ -25,9 +25,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi giờ một ngày làm việc thật, sửa tay thấy dấu vết).
 
 ## BE-029 — RC-2 backend: đơn giá membership + snapshot vào bản ghi giờ + capacity tuần (DEC-041)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ RC-1 (BE-028/FE-047)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-029-member-rates-capacity · PR: —
+- Blocked by: RC-1 đã merge (BE-028/FE-047)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4/5. PO chốt cost rate tạm giữ riêng Owner.
 - Phạm vi: migration `memberships` thêm `cost_rate`, `billable_rate`, `weekly_capacity_minutes` (mặc định 2400); quyền `time.rates.view`/`time.rates.manage` chỉ Owner ở đợt này (Admin/Accountant chưa thấy, không serialize đơn giá cho role khác); snapshot cost/billable rate vào `time_entries` tại thời điểm ghi giờ, đổi rate không đổi số cũ, giờ ghi trước khi đặt rate thiếu snapshot phải lộ rõ thay vì tính 0 âm thầm; API capacity tuần theo người (sức chứa, giờ đã ghi trong tuần, estimate còn lại của task mở, trạng thái rảnh/vừa/quá tải) theo múi giờ agency, nâng từ workload-lite.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (quyền xem/sửa đơn giá chỉ Owner, snapshot đứng yên khi đổi rate, capacity tính đúng theo tuần múi giờ agency); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.

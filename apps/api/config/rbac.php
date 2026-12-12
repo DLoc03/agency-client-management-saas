@@ -58,6 +58,11 @@ return [
         'workload.view',
         // Resource & Time module (docs/TIME_CONTRACT.md, DEC-041).
         'time.view',
+        // RC-2 rates: PO ruling keeps cost rate Owner-only this
+        // round, so no non-Owner role below holds these keys; the
+        // Owner holds every permission implicitly.
+        'time.rates.view',
+        'time.rates.manage',
         // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019).
         'invoices.view',
         'invoices.create',
