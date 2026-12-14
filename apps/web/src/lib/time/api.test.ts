@@ -3,7 +3,10 @@ import {
   createProjectExpense,
   createTimeEntry,
   deleteProjectExpense,
+  generateDraftInvoice,
   getProjectProfitability,
+  getUnbilledPreview,
+  unbilledSelectionTotals,
   listProjectExpensesPage,
   updateProjectExpense,
   deleteTimeEntry,
@@ -322,5 +325,101 @@ describe("Member rates + weekly capacity API (FE-048)", () => {
       "/api/projects/7/profitability",
       expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
     );
+  });
+});
+
+describe("Time-to-billing API (FE-050)", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const preview = {
+    project_id: 7,
+    client: { id: 3, name: "Client Co" },
+    currency: "VND",
+    time_groups: [
+      {
+        membership_id: 11,
+        member_name: "An",
+        billable_rate: "600000.00",
+        minutes: 100,
+        hours: "1.6667",
+        amount: "1000000.00",
+        entry_ids: [1, 2],
+        entries: [
+          { id: 1, task_id: null, task_title: null, started_at: "2026-12-01T02:00:00Z", duration_minutes: 60 },
+          { id: 2, task_id: 5, task_title: "Design", started_at: "2026-12-02T02:00:00Z", duration_minutes: 40 },
+        ],
+      },
+    ],
+    missing_rate_entries: [
+      { id: 9, membership_id: 12, member_name: "Binh", task_id: null, started_at: "2026-12-03T02:00:00Z", duration_minutes: 30 },
+    ],
+    expenses: [
+      {
+        id: 21,
+        category: "domain" as const,
+        description: "Domain",
+        spent_on: "2026-12-01",
+        converted_amount: "300000.00",
+        markup_percent: "10.00",
+        billable_amount: "330000.00",
+      },
+    ],
+    totals: { time_amount: "1000000.00", expense_amount: "330000.00", total: "1330000.00" },
+  };
+
+  it("loads the unbilled preview through the BFF", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ data: preview }),
+    } as Response);
+
+    const result = await getUnbilledPreview(7);
+    expect(result.totals.total).toBe("1330000.00");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/projects/7/unbilled",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("generates a draft invoice with the explicit selection", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 201,
+      json: async () => ({ data: { id: 42 } }),
+    } as Response);
+
+    const result = await generateDraftInvoice(7, {
+      time_entry_ids: [1, 2],
+      expense_ids: [21],
+      tax_rate: 8,
+    });
+    expect(result.id).toBe(42);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/projects/7/unbilled/invoice",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ time_entry_ids: [1, 2], expense_ids: [21], tax_rate: 8 }),
+      })
+    );
+  });
+
+  it("totals only the selected entries and expenses, exact minutes", () => {
+    const all = unbilledSelectionTotals(preview, new Set([1, 2]), new Set([21]));
+    expect(all).toEqual({ minutes: 100, timeAmount: 1000000, expenseAmount: 330000, total: 1330000 });
+
+    const partial = unbilledSelectionTotals(preview, new Set([2]), new Set());
+    expect(partial.minutes).toBe(40);
+    expect(partial.timeAmount).toBe(400000);
+    expect(partial.total).toBe(400000);
+
+    const none = unbilledSelectionTotals(preview, new Set(), new Set());
+    expect(none.total).toBe(0);
   });
 });

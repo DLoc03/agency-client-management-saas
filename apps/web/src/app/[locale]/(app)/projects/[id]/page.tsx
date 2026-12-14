@@ -18,6 +18,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { ProjectExpensesSection } from "@/components/projects/ProjectExpensesSection";
 import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfitabilitySection";
+import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
 import {
   getProject,
   updateProject,
@@ -258,6 +259,8 @@ export default function ProjectDetailPage() {
   // money is Owner-only, PMs receive the hours-only payload.
   const canViewExpenses = !!session?.user.permissions.includes("expenses.view");
   const canManageExpenses = !!session?.user.permissions.includes("expenses.manage");
+  // RC-4 (FE-050): time-to-billing behind invoices.create (DEC-041).
+  const canCreateInvoice = !!session?.user.permissions.includes("invoices.create");
   const canViewProfitability =
     !!session?.user.permissions.includes("projects.profitability.view") ||
     !!session?.user.roles.includes("project_manager");
@@ -669,6 +672,7 @@ export default function ProjectDetailPage() {
           canManage={canManageExpenses}
         />
       )}
+      {canCreateInvoice && <ProjectUnbilledSection projectId={id} />}
 
       {/* Members */}
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">

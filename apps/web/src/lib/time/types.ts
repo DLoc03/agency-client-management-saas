@@ -184,3 +184,62 @@ export interface ProjectProfitability {
   /** Present only for the Owner (projects.profitability.view). */
   money?: ProfitabilityMoney;
 }
+
+/** RC-4 (BE-031): time-to-billing preview + draft generation. */
+export interface UnbilledTimeEntry {
+  id: number;
+  task_id: number | null;
+  task_title: string | null;
+  started_at: string;
+  duration_minutes: number;
+}
+
+export interface UnbilledTimeGroup {
+  membership_id: number;
+  member_name: string | null;
+  /** Decimal strings from the API, e.g. "150000.00". */
+  billable_rate: string;
+  minutes: number;
+  hours: string;
+  amount: string;
+  entry_ids: number[];
+  entries: UnbilledTimeEntry[];
+}
+
+export interface UnbilledMissingRateEntry {
+  id: number;
+  membership_id: number;
+  member_name: string | null;
+  task_id: number | null;
+  started_at: string;
+  duration_minutes: number;
+}
+
+export interface UnbilledExpense {
+  id: number;
+  category: ExpenseCategory;
+  description: string;
+  spent_on: string;
+  converted_amount: string;
+  markup_percent: string;
+  billable_amount: string;
+}
+
+export interface UnbilledPreview {
+  project_id: number;
+  client: { id: number; name: string | null };
+  currency: string;
+  time_groups: UnbilledTimeGroup[];
+  missing_rate_entries: UnbilledMissingRateEntry[];
+  expenses: UnbilledExpense[];
+  totals: { time_amount: string; expense_amount: string; total: string };
+}
+
+export interface GenerateDraftInvoicePayload {
+  time_entry_ids: number[];
+  expense_ids: number[];
+  issue_date?: string;
+  due_date?: string;
+  tax_rate?: number;
+  notes?: string;
+}

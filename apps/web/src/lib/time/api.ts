@@ -8,8 +8,10 @@ import type {
   ProjectExpense,
   ProjectExpensePage,
   ProjectExpensePayload,
+  GenerateDraftInvoicePayload,
   ProjectProfitability,
   TimeEntry,
+  UnbilledPreview,
   TimeEntryPage,
   TimeEntryPayload,
 } from "./types";
@@ -225,4 +227,57 @@ export async function getProjectProfitability(
     `/api/projects/${projectId}/profitability`
   );
   return res.data;
+}
+
+/** RC-4 (BE-031): unbilled preview — invoices.create permission. */
+export async function getUnbilledPreview(
+  projectId: number
+): Promise<UnbilledPreview> {
+  const res = await request<{ data: UnbilledPreview }>(
+    `/api/projects/${projectId}/unbilled`
+  );
+  return res.data;
+}
+
+export async function generateDraftInvoice(
+  projectId: number,
+  payload: GenerateDraftInvoicePayload
+): Promise<{ id: number }> {
+  const res = await request<{ data: { id: number } }>(
+    `/api/projects/${projectId}/unbilled/invoice`,
+    { method: "POST", body: JSON.stringify(payload) }
+  );
+  return res.data;
+}
+
+/**
+ * Selected totals for the unbilled preview, exact minutes at the
+ * snapshot rate (half-up 2dp per group, mirroring BE-031) plus the
+ * selected pass-through billable amounts.
+ */
+export function unbilledSelectionTotals(
+  preview: UnbilledPreview,
+  selectedEntryIds: ReadonlySet<number>,
+  selectedExpenseIds: ReadonlySet<number>
+): { minutes: number; timeAmount: number; expenseAmount: number; total: number } {
+  let minutes = 0;
+  let timeAmount = 0;
+  for (const group of preview.time_groups) {
+    const selected = group.entries.filter((e) => selectedEntryIds.has(e.id));
+    if (selected.length === 0) continue;
+    const groupMinutes = selected.reduce((sum, e) => sum + e.duration_minutes, 0);
+    minutes += groupMinutes;
+    timeAmount +=
+      Math.round(((groupMinutes / 60) * Number(group.billable_rate)) * 100) / 100;
+  }
+  const expenseAmount = preview.expenses
+    .filter((e) => selectedExpenseIds.has(e.id))
+    .reduce((sum, e) => sum + Number(e.billable_amount), 0);
+  const round2 = (v: number) => Math.round(v * 100) / 100;
+  return {
+    minutes,
+    timeAmount: round2(timeAmount),
+    expenseAmount: round2(expenseAmount),
+    total: round2(timeAmount + expenseAmount),
+  };
 }
