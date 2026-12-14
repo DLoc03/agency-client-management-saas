@@ -243,3 +243,88 @@ export interface GenerateDraftInvoicePayload {
   tax_rate?: number;
   notes?: string;
 }
+
+/** RC-5 (BE-032): backfill missing cost snapshots — Owner-only. */
+export type BackfillMethod = "current" | "historical";
+export type BackfillStatusFilter = "missing" | "has_snapshot" | "all";
+export type BackfillMissingReason = "recorded_before_rate" | "no_rate_ever";
+export type BackfillIneligibleReason =
+  | "already_has_snapshot"
+  | "no_cost_rate"
+  | "no_billable_rate"
+  | "no_rate_for_date"
+  | "overlapping_rates";
+export type BackfillWarning = "current_differs_from_historical" | "billable_rate_missing";
+
+export interface BackfillEntry {
+  id: number;
+  membership: { id: number; name: string };
+  project: { id: number; name: string };
+  task: { id: number; title: string } | null;
+  work_date: string;
+  started_at: string;
+  duration_minutes: number;
+  billable: boolean;
+  billed: boolean;
+  cost_rate_snapshot: number | null;
+  billable_rate_snapshot: number | null;
+}
+
+export interface BackfillMissingEntry extends BackfillEntry {
+  missing_reason: BackfillMissingReason | null;
+}
+
+export interface BackfillMissingPage {
+  data: BackfillMissingEntry[];
+  meta?: { current_page: number; last_page: number; per_page: number; total: number };
+  totals?: { entries: number; minutes: number };
+  currency?: string;
+}
+
+export interface BackfillRecord extends BackfillEntry {
+  eligible: boolean;
+  reason: BackfillIneligibleReason | null;
+  applied_cost_rate: number | null;
+  applied_billable_rate: number | null;
+  rate_history_id: number | null;
+  rate_source: "current" | "history" | null;
+  estimated_cost: number | null;
+  warnings: BackfillWarning[];
+  /** Present on execute results only. */
+  status?: "success" | "failed";
+}
+
+export interface BackfillPreview {
+  method: BackfillMethod;
+  include_billable: boolean;
+  currency: string;
+  records: BackfillRecord[];
+  totals: {
+    selected: number;
+    eligible: number;
+    ineligible: number;
+    minutes: number;
+    estimated_cost: number;
+  };
+}
+
+export interface BackfillResult {
+  batch_id: string;
+  method: BackfillMethod;
+  include_billable: boolean;
+  currency: string;
+  records: BackfillRecord[];
+  totals: {
+    selected: number;
+    succeeded: number;
+    failed: number;
+    cost_added: number;
+  };
+}
+
+export interface BackfillSelectionPayload {
+  time_entry_ids: number[];
+  method: BackfillMethod;
+  include_billable?: boolean;
+  reason?: string;
+}

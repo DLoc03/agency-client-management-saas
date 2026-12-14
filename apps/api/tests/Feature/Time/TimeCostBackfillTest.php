@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Time;
 
+use App\Models\Agency;
 use App\Models\MembershipRateHistory;
 use App\Models\Project;
 use App\Models\Role;
@@ -11,6 +12,7 @@ use App\Models\WorkspaceAuditLog;
 use App\Support\Tenant;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /**
@@ -546,5 +548,61 @@ class TimeCostBackfillTest extends TestCase
             'method' => 'current',
         ])->assertOk()
             ->assertJsonPath('data.records.0.warnings.0', 'current_differs_from_historical');
+    }
+
+    // RC-5 acceptance regression (2026-12-14): the generated index
+    // name for (agency_id, membership_id, effective_from) exceeded
+    // MySQL's 64-char identifier limit, so the migration died
+    // mid-run on MySQL — history table present, audit table and
+    // seed missing — and execute returned 500 writing the audit
+    // row. The migration must use short index names and be safely
+    // resumable on a partially migrated database.
+    public function test_migration_resumes_after_partial_mysql_failure(): void
+    {
+        $owner = $this->makeMembershipUser();
+        Agency::find($owner->agency_id)->update(['timezone' => 'UTC']);
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $member->testMembership->update(['cost_rate' => 22]);
+        $existing = $this->history($member, [
+            'cost_rate' => 22,
+            'billable_rate' => null,
+            'effective_from' => now()->subDay()->toDateString(),
+        ]);
+        $project = $this->projectFor($owner);
+        $entry = $this->entry($member, $project, [
+            'started_at' => now()->format('Y-m-d').' 09:00:00',
+            'ended_at' => now()->format('Y-m-d').' 10:05:00',
+            'duration_minutes' => 65,
+        ]);
+
+        // Simulate the partial state the failed MySQL run left:
+        // no audit table, history rows already written by rate edits.
+        Schema::drop('workspace_audit_logs');
+        $this->assertFalse(Schema::hasTable('workspace_audit_logs'));
+
+        $migration = require database_path(
+            'migrations/2026_12_14_100003_create_rate_history_and_workspace_audit_tables.php'
+        );
+        $migration->up();
+
+        $this->assertTrue(Schema::hasTable('workspace_audit_logs'));
+        $this->assertContains(
+            'mrh_agency_member_from_idx',
+            Schema::getIndexListing('membership_rate_history')
+        );
+        // Seed did not duplicate the member's existing period.
+        $this->assertSame(1, Tenant::run($owner->agency_id, fn () => MembershipRateHistory::query()
+            ->where('membership_id', $member->testMembership->id)->count()));
+        $this->assertSame($existing->id, Tenant::run($owner->agency_id, fn () => MembershipRateHistory::query()
+            ->where('membership_id', $member->testMembership->id)->value('id')));
+
+        // The exact acceptance flow now succeeds end to end.
+        $this->as($owner)->postJson('/api/v1/time/backfill', [
+            'time_entry_ids' => [$entry->id],
+            'method' => 'historical',
+        ])->assertOk()
+            ->assertJsonPath('data.records.0.status', 'success')
+            ->assertJsonPath('data.totals.cost_added', 23.83);
+        $this->assertCount(1, $this->auditRows($owner));
     }
 }

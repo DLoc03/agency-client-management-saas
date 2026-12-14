@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  BACKFILL_MAX_BATCH,
   createProjectExpense,
+  executeBackfill,
+  listBackfillMissingPage,
+  previewBackfill,
   createTimeEntry,
   deleteProjectExpense,
   generateDraftInvoice,
@@ -421,5 +425,126 @@ describe("Time-to-billing API (FE-050)", () => {
 
     const none = unbilledSelectionTotals(preview, new Set(), new Set());
     expect(none.total).toBe(0);
+  });
+});
+
+describe("Backfill time entry costs API (FE-051)", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("lists entries missing a snapshot with filters through the BFF", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: [{ id: 7, missing_reason: "recorded_before_rate" }],
+        totals: { entries: 1, minutes: 90 },
+        meta: { current_page: 1, last_page: 1, per_page: 15, total: 1 },
+        currency: "VND",
+      }),
+    } as Response);
+
+    const page = await listBackfillMissingPage({
+      membership_id: 3,
+      status: "missing",
+      from: "2026-12-01",
+      to: "2026-12-14 23:59:59",
+      page: 1,
+      per_page: 15,
+      task_id: undefined,
+    });
+    expect(page.totals?.entries).toBe(1);
+    expect(page.currency).toBe("VND");
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/time/backfill/missing?membership_id=3&status=missing&from=2026-12-01&to=2026-12-14+23%3A59%3A59&page=1&per_page=15",
+      expect.objectContaining({ headers: expect.objectContaining({ Accept: "application/json" }) })
+    );
+  });
+
+  it("previews a selection with method and billable opt-in", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          method: "historical",
+          include_billable: true,
+          currency: "VND",
+          records: [{ id: 7, eligible: true, estimated_cost: 150000 }],
+          totals: { selected: 1, eligible: 1, ineligible: 0, minutes: 90, estimated_cost: 150000 },
+        },
+      }),
+    } as Response);
+
+    const preview = await previewBackfill({
+      time_entry_ids: [7],
+      method: "historical",
+      include_billable: true,
+    });
+    expect(preview.totals.estimated_cost).toBe(150000);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/time/backfill/preview",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ time_entry_ids: [7], method: "historical", include_billable: true }),
+      })
+    );
+  });
+
+  it("executes with an optional reason and surfaces the error code", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: {
+          batch_id: "batch-1",
+          method: "current",
+          include_billable: false,
+          currency: "VND",
+          records: [{ id: 7, status: "success" }],
+          totals: { selected: 1, succeeded: 1, failed: 0, cost_added: 150000 },
+        },
+      }),
+    } as Response);
+
+    const result = await executeBackfill({
+      time_entry_ids: [7],
+      method: "current",
+      include_billable: false,
+      reason: "Rates set late",
+    });
+    expect(result.totals.succeeded).toBe(1);
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/time/backfill",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          time_entry_ids: [7],
+          method: "current",
+          include_billable: false,
+          reason: "Rates set late",
+        }),
+      })
+    );
+
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 422,
+      json: async () => ({
+        error: { code: "CROSS_TENANT_REFERENCE", message: "Cross tenant" },
+      }),
+    } as Response);
+    await expect(
+      executeBackfill({ time_entry_ids: [999], method: "current" })
+    ).rejects.toMatchObject({ code: "CROSS_TENANT_REFERENCE", status: 422 });
+  });
+
+  it("pins the backend batch cap", () => {
+    expect(BACKFILL_MAX_BATCH).toBe(500);
   });
 });
