@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\CapacityController;
 use App\Http\Controllers\Api\MemberRateController;
 use App\Http\Controllers\Api\ProjectExpenseController;
 use App\Http\Controllers\Api\ProjectProfitabilityController;
+use App\Http\Controllers\Api\TimeToBillingController;
 use App\Http\Controllers\Api\TimeEntryController;
 use App\Http\Controllers\Api\TeamController;
 use App\Http\Controllers\Api\TeamMemberController;
@@ -333,6 +334,12 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::delete('/projects/{project}/expenses/{expenseId}', [ProjectExpenseController::class, 'destroy'])->middleware('permission:expenses.manage');
     Route::get('/projects/{project}/expenses/{expenseId}/receipt', [ProjectExpenseController::class, 'downloadReceipt'])->middleware('permission:expenses.view');
     Route::get('/projects/{project}/profitability', [ProjectProfitabilityController::class, 'show'])->middleware('permission:projects.view');
+
+    // RC-4 (BE-031): time-to-billing — preview unbilled billable
+    // time + pass-through expenses and generate a draft invoice.
+    // Reuses the Finance invoices.create permission (DEC-041).
+    Route::get('/projects/{project}/unbilled', [TimeToBillingController::class, 'preview'])->middleware('permission:invoices.create');
+    Route::post('/projects/{project}/unbilled/invoice', [TimeToBillingController::class, 'store'])->middleware('permission:invoices.create');
 });
 
 // Finance & Billing module (docs/FINANCE_CONTRACT.md, DEC-019) — same

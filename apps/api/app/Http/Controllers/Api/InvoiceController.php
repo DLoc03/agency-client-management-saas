@@ -157,7 +157,15 @@ class InvoiceController extends Controller
             throw new ApiException('CANNOT_DELETE_INVOICE', 422);
         }
 
-        $invoice->delete();
+        // Deleting the draft deletes its line items first: the
+        // nullOnDelete FK on time_entries/project_expenses then
+        // releases any billed records back to unbilled (BE-031,
+        // DEC-041 RC-4). A sent invoice never reaches here, so its
+        // records stay locked through the cancel flow.
+        DB::transaction(function () use ($invoice) {
+            $invoice->items()->delete();
+            $invoice->delete();
+        });
 
         return response()->noContent();
     }
