@@ -1062,7 +1062,8 @@
       "title": "Chi tiết nhóm",
       "members": "Thành viên",
       "noMembers": "Chưa có thành viên.",
-      "selectMember": "Chọn thành viên"
+      "selectMember": "Chọn thành viên",
+      "info": "Thông tin nhóm"
     },
     "invitationsForm": {
       "email": "Email",

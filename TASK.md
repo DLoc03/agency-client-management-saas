@@ -1,6 +1,16 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FIX-088 — Phân quyền Nhóm cho Accountant + trưởng nhóm hiện id thô sau khi lưu
+- Assignee: Muse (PO uỷ quyền) · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-088-team-permissions-leader-display · PR: —
+- Blocked by: —
+- Nguồn: PO rà giao diện 2026-12-14: Accountant vào chi tiết Team thấy thao tác Lưu/Xoá/Thêm/Gỡ thành viên; Owner sửa Team xong ô Trưởng nhóm hiện số thô "559" và mục Thành viên báo "Chưa có thành viên".
+- Thiết kế gốc (DEC-017 điểm 10): Sales/Accountant chỉ tra cứu danh bạ — `teams.view`/`users.view`, không có `teams.create/update/delete/members.manage` (PM tạo/sửa/gán thành viên nhưng không xoá; Admin/Owner toàn quyền). Backend chặn đúng bằng permission middleware; giao diện chi tiết đã gate theo `session.user.permissions`. Đợt này không đổi quyền, chỉ sửa hiển thị + chốt bằng test hồi quy Accountant chỉ đọc.
+- Nguyên nhân lỗi hiển thị: `PATCH /teams/{id}` trả TeamResource không nạp quan hệ `members` nên trang chi tiết thay state bằng response thiếu members → danh sách trống; options Trưởng nhóm chỉ lấy từ members hiện tại trong khi trưởng nhóm không bắt buộc là thành viên (DEC-017) → Select không có option khớp và hiện id thô.
+- Phạm vi: backend nạp `lead` + `members` ở create/update; giao diện options Trưởng nhóm từ danh bạ nhân viên + luôn kèm trưởng nhóm hiện tại, giữ members nếu response thiếu, vai không có `teams.update` thấy mục Thông tin nhóm chỉ đọc thay vì trống; 1 key i18n mới EN/VI.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test Accountant chỉ đọc (mọi ghi 403) + update trả đủ members/lead; tsc + Vitest + next build PASS; parity EN = VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt hai tài khoản Accountant/Owner.
+
 ## FIX-087 — Thanh cuộn dọc thừa ở thanh tab chi tiết dự án Portal
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-087-portal-tab-scrollbar · PR: —

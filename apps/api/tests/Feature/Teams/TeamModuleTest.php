@@ -76,6 +76,43 @@ class TeamModuleTest extends TestCase
         $this->assertSoftDeleted('teams', ['id' => $team->id]);
     }
 
+    // FIX-088: DEC-017 gives Sales/Accountant directory lookup only —
+    // every team write must stay forbidden for the Accountant.
+    public function test_accountant_is_read_only_on_teams(): void
+    {
+        $owner = $this->makeUser();
+        $accountant = $this->makeUser([Role::ACCOUNTANT], $owner->agency_id);
+        $member = $this->makeUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $team = Team::factory()->create(['agency_id' => $owner->agency_id]);
+        $team->members()->attach($member->id);
+
+        $this->as($accountant)->getJson("/api/v1/teams/{$team->id}")->assertOk();
+        $this->as($accountant)->postJson('/api/v1/teams', ['name' => 'Nope'])->assertForbidden();
+        $this->as($accountant)->patchJson("/api/v1/teams/{$team->id}", ['name' => 'Renamed'])->assertForbidden();
+        $this->as($accountant)->deleteJson("/api/v1/teams/{$team->id}")->assertForbidden();
+        $this->as($accountant)->postJson("/api/v1/teams/{$team->id}/members", ['user_id' => $accountant->id])->assertForbidden();
+        $this->as($accountant)->deleteJson("/api/v1/teams/{$team->id}/members/{$member->id}")->assertForbidden();
+        $this->assertSame(1, $team->members()->count());
+    }
+
+    // FIX-088: the update response must carry members + lead, or the
+    // detail page renders an empty member list and a raw lead id.
+    public function test_team_update_response_includes_members_and_lead(): void
+    {
+        $owner = $this->makeUser();
+        $lead = $this->makeUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $member = $this->makeUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $team = Team::factory()->create(['agency_id' => $owner->agency_id, 'lead_id' => $lead->id]);
+        $team->members()->attach($member->id);
+
+        $this->as($owner)->patchJson("/api/v1/teams/{$team->id}", ['name' => 'Renamed Team'])
+            ->assertOk()
+            ->assertJsonPath('data.lead.id', $lead->id)
+            ->assertJsonPath('data.lead.name', $lead->name)
+            ->assertJsonCount(1, 'data.members')
+            ->assertJsonPath('data.members.0.id', $member->id);
+    }
+
     public function test_team_members_add_remove_and_cross_tenant_422(): void
     {
         $owner = $this->makeUser();

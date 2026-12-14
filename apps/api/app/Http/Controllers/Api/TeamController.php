@@ -38,7 +38,7 @@ class TeamController extends Controller
     public function store(StoreTeamRequest $request): JsonResponse
     {
         $team = Team::create($request->validated());
-        $team->load('lead')->loadCount('members');
+        $team->load(['lead', 'members'])->loadCount('members');
 
         return (new TeamResource($team))->response()->setStatusCode(201);
     }
@@ -60,7 +60,10 @@ class TeamController extends Controller
     public function update(UpdateTeamRequest $request, Team $team): JsonResponse
     {
         $team->update($request->validated());
-        $team->load('lead')->loadCount('members');
+        // FIX-088: load members too — the detail page replaces its
+        // state with this response, and a missing members key made
+        // the member list render empty after every save.
+        $team->load(['lead', 'members'])->loadCount('members');
 
         return (new TeamResource($team))->response();
     }

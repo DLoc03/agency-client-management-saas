@@ -1062,7 +1062,8 @@
       "title": "Team detail",
       "members": "Members",
       "noMembers": "No members yet.",
-      "selectMember": "Select a member"
+      "selectMember": "Select a member",
+      "info": "Team information"
     },
     "invitationsForm": {
       "email": "Email",
