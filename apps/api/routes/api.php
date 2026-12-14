@@ -280,6 +280,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::patch('/projects/{project}/files/{fileId}', [ProjectFileController::class, 'update'])->middleware('permission:portal.files.manage');
     Route::delete('/projects/{project}/files/{fileId}', [ProjectFileController::class, 'destroy'])->middleware('permission:portal.files.manage');
     Route::get('/projects/{project}/files/{fileId}/download', [ProjectFileController::class, 'download'])->middleware('permission:projects.view');
+    Route::get('/projects/{project}/files/{fileId}/versions', [ProjectFileController::class, 'versions'])->middleware('permission:projects.view');
+    Route::post('/projects/{project}/files/{fileId}/versions', [ProjectFileController::class, 'storeVersion'])->middleware('permission:portal.files.manage');
 
     Route::get('/projects/{project}/portal-comments', [ProjectPortalCommentController::class, 'index'])->middleware('permission:projects.view');
     Route::post('/projects/{project}/portal-comments', [ProjectPortalCommentController::class, 'store'])->middleware('permission:projects.view');
@@ -456,6 +458,8 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
     Route::get('/projects/{projectId}/files', [PortalProjectFileController::class, 'index']);
     Route::post('/projects/{projectId}/files', [PortalProjectFileController::class, 'store']);
     Route::get('/projects/{projectId}/files/{fileId}/download', [PortalProjectFileController::class, 'download']);
+    Route::get('/projects/{projectId}/files/{fileId}/versions', [PortalProjectFileController::class, 'versions']);
+    Route::post('/projects/{projectId}/files/{fileId}/versions', [PortalProjectFileController::class, 'storeVersion']);
     Route::delete('/projects/{projectId}/files/{fileId}', [PortalProjectFileController::class, 'destroy']);
 
     Route::get('/projects/{projectId}/comments', [PortalCommentController::class, 'index']);

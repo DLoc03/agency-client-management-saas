@@ -199,3 +199,13 @@ No new table, no duplicated records. The Portal receives exactly these events (a
 3. **QA-008** (OpenCode): cross-review of BE-011 against section 8, including running the suite on MySQL 8.
 4. **FE-023** (OpenCode FE): Portal + internal per section 7, starting from PO-approved design samples for the Portal; Muse reviews; Nguyen accepts visually.
 5. End-to-end acceptance (Ubuntu/Linux, demo data): sign in as `client@demo.test` → the dashboard shows a pending approval + recent files; hide an internal task on the staff side → the Portal loses that task and the progress percent changes accordingly; the client uploads a file and staff see it in the project; the client comments → the staff bell (pm@/owner@) shows `portal.comment`; staff create an approval for the file → the client approves with a comment → staff receive `portal.approval_response`; History shows the full event feed in order.
+
+## 11. File versions (AP-1, DEC-042, BE-033)
+
+- `project_files` carries `version_group_id` + `version_number`; pre-existing rows were backfilled as version 1 of their own group (`version_group_id = id`). One logical file = one group; each upload of a new version is a new row in the group with the next number (soft-deleted numbers are never reused).
+- The **current version** is derived at read time: the highest surviving `version_number` in the group. Deleting the newest version resurfaces the previous one; there is no stored current flag to drift.
+- File lists (`GET /projects/{id}/files`, Portal twin, Portal dashboard recent files) return only current versions. On the Portal, "current" is computed among client-visible versions, so a hidden newer staff version never hides the latest visible one.
+- History: `GET /projects/{id}/files/{fileId}/versions` (staff, `projects.view`) and the Portal twin return every surviving version newest first, each with `is_current_version`; Portal history is visibility-filtered and a hidden base file answers 404.
+- Upload new version: `POST .../files/{fileId}/versions` with the same upload validation (20 MB, extension allowlist). Staff need `portal.files.manage`; the new version inherits the base version's `client_visible` unless explicitly sent. Clients may version only files their own side uploaded (agency files answer 404, mirroring delete).
+- File payloads add `version_group_id`, `version_number`, `is_current_version`. Old versions download by id under the existing permission/visibility gates.
+- Approvals pin a concrete version through the existing `file_id`; approval payloads add `file_version_number` (null for milestone/title requests).

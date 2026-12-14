@@ -26,7 +26,7 @@ class ProjectApprovalController extends Controller
         abort_unless($project->isVisibleTo($request->user()), 404);
 
         $approvals = $project->approvalRequests()
-            ->with(['creator', 'responder'])
+            ->with(['creator', 'responder', 'file'])
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
 
@@ -53,7 +53,7 @@ class ProjectApprovalController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
-        return ApprovalRequestResource::make($approval->refresh()->load(['creator', 'responder']))
+        return ApprovalRequestResource::make($approval->refresh()->load(['creator', 'responder', 'file']))
             ->response()->setStatusCode(201);
     }
 

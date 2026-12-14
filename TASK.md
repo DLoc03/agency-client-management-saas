@@ -1,5 +1,85 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## BE-033 — AP-1 backend: phiên bản file dự án (DEC-042)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-033-file-versions · PR: —
+- Blocked by: — (PO duyệt đề xuất phạm vi Hướng 2 + 5 câu hỏi theo mặc định 2026-12-14)
+- Nguồn: DEC-042 + đề xuất phạm vi Hướng 2 lát AP-1.
+- Phạm vi: migration `project_files` thêm `version_group_id` + `version_number` (index ngắn `pf_group_version_idx`), file cũ thành phiên bản 1 của chính nó; bản hiện hành suy ra từ số phiên bản lớn nhất còn tồn tại, xoá bản mới nhất thì bản trước hiện lại, số phiên bản không tái sử dụng; danh sách file hai phía chỉ hiện bản hiện hành (Portal: bản hiện hành trong phần khách được thấy, bản mới bị ẩn không che bản cũ); API lịch sử phiên bản + tải phiên bản mới hai phía (staff cần `portal.files.manage`, khách chỉ thêm phiên bản cho file phía mình tải); tải phiên bản cũ theo quyền/hiển thị như hiện tại; yêu cầu duyệt gắn đúng phiên bản qua `file_id`, payload duyệt thêm `file_version_number`; payload file thêm `version_group_id`/`version_number`/`is_current_version`.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test phiên bản mới; migration kiểm chứng MySQL thật; byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
+
+## FE-054 — AP-1 frontend: chip phiên bản + lịch sử phiên bản + tải bản mới (DEC-042)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-033 merge
+- Nguồn: DEC-042 lát AP-1.
+- Phạm vi dự kiến: hàng file hiện chip phiên bản, dialog lịch sử phiên bản, tải bản mới từ kebab, Portal thấy bản mới nhất kèm nhãn; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
+## BE-034 — AP-2 backend: hạn duyệt + nhắc duyệt (DEC-042)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: AP-1 đóng
+- Nguồn: DEC-042 lát AP-2 (DEC-039 mục 3).
+- Phạm vi dự kiến: `approval_requests.due_date` nullable, quá hạn suy ra lúc đọc, job nhắc email khách trước hạn 1 ngày + khi quá hạn tối đa 2 lần/yêu cầu, thông báo nội bộ người tạo, chống nhắc trùng.
+- Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
+
+## FE-055 — AP-2 frontend: đặt hạn duyệt + chip còn hạn/quá hạn (DEC-042)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-034 merge
+- Nguồn: DEC-042 lát AP-2.
+- Phạm vi dự kiến: đặt hạn khi tạo yêu cầu duyệt, chip hạn hai phía, thẻ Chờ bạn duyệt sắp theo hạn; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
+
+## BE-035 — AP-3 backend: bình luận trên file/phiên bản (DEC-042)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: AP-2 đóng
+- Nguồn: DEC-042 lát AP-3.
+- Phạm vi dự kiến: `portal_comments.file_id` nullable, API comment theo file hai phía, lịch sử hợp nhất giữ nguyên, tab trao đổi dự án giữ ẩn.
+- Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
+
+## FE-056 — AP-3 frontend: panel bình luận trong xem trước file (DEC-042)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-035 merge
+- Nguồn: DEC-042 lát AP-3.
+- Phạm vi dự kiến: panel bình luận gắn file/phiên bản, đếm bình luận trên hàng file; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
+
+## BE-036 — AP-4 backend: khoá tải file bàn giao theo thanh toán (DEC-042)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: AP-3 đóng
+- Nguồn: DEC-042 lát AP-4, PO chốt khoá từng file, mở khi hoá đơn dự án thanh toán đủ, mở tay kèm audit.
+- Phạm vi dự kiến: cờ khoá tải trên file/phiên bản, endpoint tải kiểm tra phía server, mở khoá tay ghi audit Workspace, mặc định tắt cho file cũ.
+- Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
+
+## FE-057 — AP-4 frontend: đặt/gỡ khoá tải + Portal thấy lý do khoá (DEC-042)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-036 merge
+- Nguồn: DEC-042 lát AP-4.
+- Phạm vi dự kiến: Workspace đặt/gỡ khoá trong kebab file, Portal thấy file bị khoá kèm lý do + hoá đơn liên quan; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
+
+## BE-037 — AP-5 backend: biên bản nghiệm thu PDF (DEC-042)
+- Assignee: Muse · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: AP-4 đóng; mẫu nội dung biên bản trình PO duyệt trước khi code
+- Nguồn: DEC-042 lát AP-5, một biên bản cho một yêu cầu duyệt đã duyệt.
+- Phạm vi dự kiến: endpoint sinh PDF từ yêu cầu duyệt đã duyệt hai phía, mẫu dompdf dùng chung.
+- Acceptance Criteria: PHPUnit full suite PASS.
+
+## FE-058 — AP-5 frontend: nút tải biên bản nghiệm thu (DEC-042)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: — · PR: —
+- Blocked by: BE-037 merge
+- Nguồn: DEC-042 lát AP-5.
+- Phạm vi dự kiến: nút tải biên bản ở yêu cầu duyệt đã duyệt cả Workspace lẫn Portal; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
+
 
 ## FIX-088 — Phân quyền Nhóm cho Accountant + trưởng nhóm hiện id thô sau khi lưu
 - Assignee: Muse (PO uỷ quyền) · Level: L1 · Status: IN_PROGRESS

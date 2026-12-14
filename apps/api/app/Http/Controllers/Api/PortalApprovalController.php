@@ -31,7 +31,7 @@ class PortalApprovalController extends Controller
         // Pending first, then newest — the client sees what needs
         // their decision before the answered history.
         $approvals = $project->approvalRequests()
-            ->with(['creator', 'responder'])
+            ->with(['creator', 'responder', 'file'])
             ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [ApprovalRequest::STATUS_PENDING])
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
@@ -79,7 +79,7 @@ class PortalApprovalController extends Controller
         );
 
         return ApprovalRequestResource::make(
-            $approval->refresh()->load(['creator', 'responder'])
+            $approval->refresh()->load(['creator', 'responder', 'file'])
         );
     }
 }

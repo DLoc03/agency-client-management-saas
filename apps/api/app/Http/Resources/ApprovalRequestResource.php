@@ -14,6 +14,12 @@ class ApprovalRequestResource extends JsonResource
             'id' => $this->id,
             'project_id' => $this->project_id,
             'file_id' => $this->file_id,
+            // The approval pins one concrete file version (DEC-042);
+            // null when the request targets a milestone/title or the
+            // file relation was not loaded.
+            'file_version_number' => $this->whenLoaded('file', fn () => $this->file
+                ? (int) ($this->file->version_number ?? 1)
+                : null),
             'milestone_id' => $this->milestone_id,
             'title' => $this->title,
             'description' => $this->description,

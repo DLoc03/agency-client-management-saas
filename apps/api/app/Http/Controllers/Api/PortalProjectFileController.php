@@ -31,6 +31,7 @@ class PortalProjectFileController extends Controller
         $project = $this->portalProject($projectId);
 
         $files = $project->portalFiles()
+            ->currentVersions(clientVisibleOnly: true)
             ->with('uploader')
             ->where(fn ($q) => $q
                 ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
@@ -50,6 +51,49 @@ class PortalProjectFileController extends Controller
         $file = ProjectFileStore::store(
             $request->file('file'),
             $project,
+            $request->user(),
+            ProjectFile::UPLOADER_CLIENT,
+        );
+
+        return ProjectFileResource::make($file->refresh()->load('uploader'))
+            ->response()->setStatusCode(201);
+    }
+
+    /** Version history the client may see, newest first (AP-1). */
+    public function versions(int $projectId, int $fileId): AnonymousResourceCollection
+    {
+        $project = $this->portalProject($projectId);
+        $base = $project->portalFiles()->findOrFail($fileId);
+        abort_unless($base->isVisibleToClient(), 404);
+
+        $versions = $project->portalFiles()
+            ->where('version_group_id', $base->versionGroupId())
+            ->where(fn ($q) => $q
+                ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
+                ->orWhere('client_visible', true))
+            ->with('uploader')
+            ->orderByDesc('version_number')
+            ->get();
+        $current = $versions->max('version_number');
+        $versions->each(fn (ProjectFile $v) => $v->is_current_version = $v->version_number === $current);
+
+        return ProjectFileResource::collection($versions);
+    }
+
+    /**
+     * The client may add a version only to files its own side
+     * uploaded — agency deliverables stay agency-owned (404,
+     * mirroring delete).
+     */
+    public function storeVersion(UploadProjectFileRequest $request, int $projectId, int $fileId): JsonResponse
+    {
+        $project = $this->portalProject($projectId);
+        $base = $project->portalFiles()->findOrFail($fileId);
+        abort_unless($base->uploader_kind === ProjectFile::UPLOADER_CLIENT, 404);
+
+        $file = ProjectFileStore::storeVersion(
+            $request->file('file'),
+            $base,
             $request->user(),
             ProjectFile::UPLOADER_CLIENT,
         );

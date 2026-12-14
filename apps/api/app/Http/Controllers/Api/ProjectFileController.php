@@ -29,6 +29,7 @@ class ProjectFileController extends Controller
         abort_unless($project->isVisibleTo($request->user()), 404);
 
         $files = $project->portalFiles()
+            ->currentVersions()
             ->with('uploader')
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
@@ -46,6 +47,41 @@ class ProjectFileController extends Controller
             $request->user(),
             ProjectFile::UPLOADER_STAFF,
             $request->validated('client_visible', true),
+        );
+
+        return ProjectFileResource::make($file->refresh()->load('uploader'))
+            ->response()->setStatusCode(201);
+    }
+
+    /** Version history of one logical file, newest first (AP-1). */
+    public function versions(Request $request, Project $project, int $fileId): AnonymousResourceCollection
+    {
+        abort_unless($project->isVisibleTo($request->user()), 404);
+
+        $base = $project->portalFiles()->findOrFail($fileId);
+        $versions = $project->portalFiles()
+            ->where('version_group_id', $base->versionGroupId())
+            ->with('uploader')
+            ->orderByDesc('version_number')
+            ->get();
+        $current = $versions->max('version_number');
+        $versions->each(fn (ProjectFile $v) => $v->is_current_version = $v->version_number === $current);
+
+        return ProjectFileResource::collection($versions);
+    }
+
+    /** Upload a new version replacing the given file (AP-1). */
+    public function storeVersion(UploadProjectFileRequest $request, Project $project, int $fileId): JsonResponse
+    {
+        abort_unless($project->isVisibleTo($request->user()), 404);
+
+        $base = $project->portalFiles()->findOrFail($fileId);
+        $file = ProjectFileStore::storeVersion(
+            $request->file('file'),
+            $base,
+            $request->user(),
+            ProjectFile::UPLOADER_STAFF,
+            $request->validated('client_visible'),
         );
 
         return ProjectFileResource::make($file->refresh()->load('uploader'))
