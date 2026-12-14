@@ -97,3 +97,63 @@ export async function proxyToBackend(
     );
   }
 }
+/**
+ * Streaming variant for multipart uploads and binary downloads
+ * (FE-049 project expense receipts): the text-based proxy above
+ * would corrupt file bytes, so request and response bodies pass
+ * through as streams, mirroring the project files upload route.
+ */
+export async function proxyToBackendStream(
+  request: NextRequest,
+  backendPath: string
+): Promise<NextResponse> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(TOKEN_STORAGE_KEY)?.value;
+
+  const baseUrl = getBackendApiUrl();
+  const cleaned = backendPath.replace(/^\/+/, "");
+  const url = new URL(`${baseUrl}/v1/${cleaned}`);
+  request.nextUrl.searchParams.forEach((value, key) => {
+    url.searchParams.append(key, value);
+  });
+
+  const headers: Record<string, string> = {
+    Accept: request.headers.get("accept") || "application/json",
+    "Accept-Language": request.headers.get("accept-language") || "en",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const ct = request.headers.get("content-type");
+  if (ct) headers["Content-Type"] = ct;
+
+  const hasBody = !["GET", "HEAD"].includes(request.method);
+  try {
+    const res = await fetch(url.toString(), {
+      method: request.method,
+      headers,
+      body: hasBody ? request.body : undefined,
+      duplex: "half",
+    } as RequestInit);
+    if (res.status === 401 && token) {
+      cookieStore.delete(TOKEN_STORAGE_KEY);
+    }
+    if (res.status === 204 || res.status === 205 || res.status === 304) {
+      return new NextResponse(null, { status: res.status });
+    }
+    const outHeaders: Record<string, string> = {
+      "Content-Type": res.headers.get("content-type") || "application/json",
+    };
+    const disposition = res.headers.get("content-disposition");
+    if (disposition) outHeaders["Content-Disposition"] = disposition;
+    return new NextResponse(res.body, { status: res.status, headers: outHeaders });
+  } catch (err: unknown) {
+    return NextResponse.json(
+      {
+        error: {
+          code: "NETWORK_ERROR",
+          message: err instanceof Error ? err.message : "Network error.",
+        },
+      },
+      { status: 500 }
+    );
+  }
+}

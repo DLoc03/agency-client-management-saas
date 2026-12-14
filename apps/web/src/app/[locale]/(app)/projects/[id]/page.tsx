@@ -16,6 +16,8 @@ import { formatMoney } from "@/lib/currency";
 import { formatMinutes } from "@/lib/time/api";
 import { Avatar } from "@/components/ui/Avatar";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
+import { ProjectExpensesSection } from "@/components/projects/ProjectExpensesSection";
+import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfitabilitySection";
 import {
   getProject,
   updateProject,
@@ -252,6 +254,13 @@ export default function ProjectDetailPage() {
   const canDeleteProject = !!session?.user.permissions.includes("projects.delete");
   const canManagePortalFiles = !!session?.user.permissions.includes("portal.files.manage");
   const canManagePortalApprovals = !!session?.user.permissions.includes("portal.approvals.manage");
+  // RC-3 (FE-049): expenses behind expenses.view/manage; profitability
+  // money is Owner-only, PMs receive the hours-only payload.
+  const canViewExpenses = !!session?.user.permissions.includes("expenses.view");
+  const canManageExpenses = !!session?.user.permissions.includes("expenses.manage");
+  const canViewProfitability =
+    !!session?.user.permissions.includes("projects.profitability.view") ||
+    !!session?.user.roles.includes("project_manager");
   const currency = session?.agency.base_currency || "USD";
   // FIX-021 (option A): surface which teams currently contribute members.
   const teamNameFor = (teamId: number) =>
@@ -650,6 +659,16 @@ export default function ProjectDetailPage() {
           {t("budget.note")}
         </p>
       </section>
+
+      {/* RC-3 (FE-049): profitability + project expenses. */}
+      {canViewProfitability && <ProjectProfitabilitySection projectId={id} />}
+      {canViewExpenses && (
+        <ProjectExpensesSection
+          projectId={id}
+          baseCurrency={currency}
+          canManage={canManageExpenses}
+        />
+      )}
 
       {/* Members */}
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">

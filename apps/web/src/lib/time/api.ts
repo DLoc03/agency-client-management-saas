@@ -5,6 +5,10 @@ import type {
   MemberRate,
   MemberRatePayload,
   MemberRatesResponse,
+  ProjectExpense,
+  ProjectExpensePage,
+  ProjectExpensePayload,
+  ProjectProfitability,
   TimeEntry,
   TimeEntryPage,
   TimeEntryPayload,
@@ -120,4 +124,105 @@ export function shiftWeek(anchor: string, weeks: number): string {
   const d = new Date(`${anchor}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + weeks * 7);
   return d.toISOString().slice(0, 10);
+}
+
+/** RC-3 (BE-030): project expenses. Create/update ride multipart so a
+ * receipt file can travel with the fields; update uses POST with
+ * _method=PATCH, exactly like the backend contract. */
+function expenseFormData(payload: ProjectExpensePayload, receipt?: File | null): FormData {
+  const fd = new FormData();
+  fd.set("kind", payload.kind);
+  fd.set("category", payload.category);
+  fd.set("description", payload.description);
+  fd.set("amount", String(payload.amount));
+  fd.set("currency", payload.currency);
+  if (payload.converted_amount !== undefined && payload.converted_amount !== null) {
+    fd.set("converted_amount", String(payload.converted_amount));
+  }
+  if (payload.markup_percent !== undefined && payload.markup_percent !== null) {
+    fd.set("markup_percent", String(payload.markup_percent));
+  }
+  fd.set("spent_on", payload.spent_on);
+  if (receipt) fd.set("receipt", receipt);
+  return fd;
+}
+
+async function requestForm<T>(path: string, fd: FormData): Promise<T> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: fd,
+  });
+  expireSessionIfUnauthorized("staff", res.status, path);
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg = body?.error?.message || `Request failed (${res.status})`;
+    const err = new Error(msg) as Error & {
+      code?: string;
+      status?: number;
+      field?: string;
+    };
+    err.code = body?.error?.code;
+    err.status = res.status;
+    err.field = body?.error?.details?.field;
+    throw err;
+  }
+  return body as T;
+}
+
+export async function listProjectExpensesPage(
+  projectId: number,
+  params: Record<string, string | number | undefined> = {}
+): Promise<ProjectExpensePage> {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== "") qs.set(k, String(v));
+  });
+  const q = qs.toString();
+  return request<ProjectExpensePage>(
+    `/api/projects/${projectId}/expenses${q ? `?${q}` : ""}`
+  );
+}
+
+export async function createProjectExpense(
+  projectId: number,
+  payload: ProjectExpensePayload,
+  receipt?: File | null
+): Promise<ProjectExpense> {
+  const res = await requestForm<{ data: ProjectExpense }>(
+    `/api/projects/${projectId}/expenses`,
+    expenseFormData(payload, receipt)
+  );
+  return res.data;
+}
+
+export async function updateProjectExpense(
+  projectId: number,
+  expenseId: number,
+  payload: ProjectExpensePayload,
+  receipt?: File | null
+): Promise<ProjectExpense> {
+  const fd = expenseFormData(payload, receipt);
+  fd.set("_method", "PATCH");
+  const res = await requestForm<{ data: ProjectExpense }>(
+    `/api/projects/${projectId}/expenses/${expenseId}`,
+    fd
+  );
+  return res.data;
+}
+
+export async function deleteProjectExpense(projectId: number, expenseId: number) {
+  await request(`/api/projects/${projectId}/expenses/${expenseId}`, {
+    method: "DELETE",
+  });
+}
+
+/** RC-3 (BE-030): profitability — money block only for the Owner. */
+export async function getProjectProfitability(
+  projectId: number
+): Promise<ProjectProfitability> {
+  const res = await request<{ data: ProjectProfitability }>(
+    `/api/projects/${projectId}/profitability`
+  );
+  return res.data;
 }
