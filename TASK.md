@@ -64,6 +64,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: từ dự án chọn bản ghi giờ billable chưa billed + chi hộ chưa billed sinh hoá đơn nháp theo luồng Finance hiện có (quyền `invoices.create` dùng lại): giờ gom theo người/đơn giá thành dòng hoá đơn quantity = số giờ đúng phút thực tế, unit_price = billable rate snapshot; chi hộ mỗi khoản một dòng riêng ghi rõ chi hộ, áp `markup_percent` của khoản nếu có, số tiền theo tiền tệ cơ sở; đánh dấu đã billed gắn `invoice_item_id` chống billed trùng; xoá/huỷ hoá đơn nháp thả bản ghi (`nullOnDelete`), hoá đơn đã gửi khoá cứng theo luồng huỷ hiện có.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
 
+## FE-052 — Đồng bộ giao diện Portal với Workspace/Platform + ảnh hồ sơ (PO 2026-12-14)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-052-portal-ui-sync · PR: —
+- Blocked by: — (FE-051 dành cho Backfill Time Entry Costs)
+- Nguồn: PO yêu cầu 2026-12-14, bố cục giữ nguyên.
+- Phạm vi: card Portal theo ngôn ngữ §17 Workspace/Platform (trắng, không viền, bo 16px, bóng mềm, nền slate-50; bỏ viền card Chờ bạn duyệt, chỉ nền cam nhạt nhận biết); màu giao diện theo màu agency (`--brand`/`--brand-hover`/`--brand-tint`) ở mọi phần có màu thương hiệu, ngoại lệ phần hoá đơn giữ xanh emerald cũ, màu ngữ nghĩa trạng thái/nguy hiểm giữ nguyên; header chuyển ngôn ngữ theo phong cách Workspace (nút cờ tròn); bổ sung ảnh hồ sơ người dùng trọn vẹn phía Portal — migration `users.avatar_path`, endpoint upload/xoá/stream ảnh của chính danh tính theo mẫu logo agency, trang Tài khoản tải/đổi/xoá ảnh, header/menu/drawer hiển thị ảnh; parity i18n EN = VI.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (card, màu agency, hoá đơn vẫn xanh, nút cờ, ảnh hồ sơ). Máy nghiệm thu chạy `php artisan migrate`.
+
 ## FE-050 — RC-4 frontend: chọn giờ/chi hộ chưa billed sinh hoá đơn nháp (DEC-041)
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-050-time-to-billing · PR: —

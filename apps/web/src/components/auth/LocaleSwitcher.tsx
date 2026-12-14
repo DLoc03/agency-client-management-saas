@@ -1,10 +1,11 @@
 /**
- * LocaleSwitcher — FE-002, FIX-060; FE-038: text form.
- * Portal language toggle as plain text "VI / EN" (the flag button is
- * gone with the white-label header): the active locale is semibold
- * slate-900, the other is muted and clickable. Keeps the FIX-054
- * write-through to the client account. Used only by the Portal
- * header — the staff surface has its own LanguageToggle.
+ * LocaleSwitcher — FE-002, FIX-060; FE-052: Workspace style.
+ * The Portal header language control now matches the Workspace
+ * topbar (PO 2026-12-14): a round flag button that toggles VI/EN,
+ * instead of the plain "VI / EN" text pair. Mechanics unchanged —
+ * router.replace plus the FIX-054 write-through to the client
+ * account. The staff surface keeps its own LanguageToggle (staff
+ * auth); this one writes through the Portal profile.
  */
 
 "use client";
@@ -12,6 +13,7 @@
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
+import { FlagIcon } from "@/components/ui/FlagIcon";
 import { updateProfileLocale, usePortalAuth } from "@/lib/portal-auth";
 
 export function LocaleSwitcher() {
@@ -22,8 +24,8 @@ export function LocaleSwitcher() {
   const [isPending, startTransition] = useTransition();
   const { session } = usePortalAuth();
 
-  const switchTo = (next: string) => {
-    if (next === locale || isPending) return;
+  const handleSwitch = () => {
+    const next = locale === "vi" ? "en" : "vi";
     startTransition(() => {
       router.replace(pathname, { locale: next });
     });
@@ -32,40 +34,18 @@ export function LocaleSwitcher() {
     }
   };
 
-  const optionClass = (active: boolean) =>
-    `rounded px-1 py-0.5 text-sm transition-colors ${
-      active
-        ? "font-semibold text-slate-900"
-        : "font-medium text-slate-500 hover:text-slate-900"
-    }`;
-
   return (
-    <div
-      role="group"
+    <button
+      type="button"
+      onClick={handleSwitch}
+      disabled={isPending}
       aria-label={t("switchLanguage")}
-      className="flex items-center gap-1"
+      title={t("switchLanguage")}
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-900 transition-colors hover:bg-slate-100 disabled:opacity-60"
     >
-      <button
-        type="button"
-        onClick={() => switchTo("vi")}
-        disabled={isPending}
-        aria-pressed={locale === "vi"}
-        className={optionClass(locale === "vi")}
-      >
-        VI
-      </button>
-      <span aria-hidden="true" className="text-sm text-slate-300">
-        /
+      <span className="inline-flex h-[20px] w-[20px] overflow-hidden rounded-full">
+        <FlagIcon locale={locale} className="h-full w-full" />
       </span>
-      <button
-        type="button"
-        onClick={() => switchTo("en")}
-        disabled={isPending}
-        aria-pressed={locale === "en"}
-        className={optionClass(locale === "en")}
-      >
-        EN
-      </button>
-    </div>
+    </button>
   );
 }

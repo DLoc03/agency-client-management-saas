@@ -323,7 +323,7 @@ export default function PortalDashboardPage() {
                     </p>
                     <Link
                       href="/portal/invoices"
-                      className="mt-5 inline-flex items-center justify-center rounded-lg border border-[#D0D5DD] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                      className="mt-5 inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-soft-sm transition-colors hover:bg-slate-50"
                     >
                       {to("payButton")}
                     </Link>
@@ -376,7 +376,7 @@ export default function PortalDashboardPage() {
                       <Link
                         key={project.id}
                         href={`/portal/projects/${project.id}`}
-                        className={`${portalCardClass} block min-w-0 p-5 transition-shadow hover:shadow-[0_2px_4px_rgb(16_24_40/0.06),0_8px_24px_rgb(16_24_40/0.10)] sm:p-6`}
+                        className={`${portalCardClass} block min-w-0 p-5 transition-shadow hover:shadow-soft-lg sm:p-6`}
                       >
                         <div className="flex min-w-0 items-start justify-between gap-3">
                           <h3 className="min-w-0 truncate text-base font-semibold text-slate-900 sm:text-lg">

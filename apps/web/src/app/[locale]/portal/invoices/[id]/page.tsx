@@ -106,7 +106,7 @@ export default function PortalInvoiceDetailPage() {
   if (error || !invoice) {
     return (
       <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-4 pb-10 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 shadow-sm sm:p-6 text-center">
+        <div className="rounded-card bg-red-50 p-4 shadow-soft sm:p-6 text-center">
           <h2 className="text-lg font-bold text-red-800">
             {t("notFound")}
           </h2>
@@ -127,7 +127,7 @@ export default function PortalInvoiceDetailPage() {
         <Icon name="chevron-left" className="h-4 w-4" />
         {t("detail.back")}
       </Link>
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <div className="rounded-card bg-white p-4 shadow-soft sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between mb-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -155,7 +155,7 @@ export default function PortalInvoiceDetailPage() {
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloading}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-50"
             >
               <Icon name="download" className="h-4 w-4" />
               {t("actions.downloadPdf")}
@@ -243,7 +243,7 @@ export default function PortalInvoiceDetailPage() {
 
         {/* Bank / VietQR details for the client to transfer */}
         {invoice.payment_details && (
-          <div className="mt-6 rounded-lg border border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+          <div className="mt-6 rounded-card bg-emerald-50 p-4 sm:p-6">
             <h2 className="text-lg font-semibold text-emerald-900 mb-4">
               {t("detail.bankDetails")}
             </h2>
@@ -300,7 +300,7 @@ function QrImage({ src, caption }: { src: string; caption: string }) {
   if (!visible) return null;
   return (
     <div className="mt-3">
-      <img src={src} alt={caption} className="max-h-40 rounded-md border border-border" onError={() => setVisible(false)} />
+      <img src={src} alt={caption} className="max-h-40 rounded-md" onError={() => setVisible(false)} />
       <p className="mt-1 text-xs text-muted-foreground">{caption}</p>
     </div>
   );

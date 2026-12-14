@@ -22,6 +22,8 @@ export interface PortalClient {
   locale: "en" | "vi";
   /** ISO-8601 timestamp of the identity's last sign-in; null when never recorded (DEC-035 D7). */
   last_login_at?: string | null;
+  /** FE-052: profile picture exists (streamed via /api/portal/auth/avatar). */
+  has_avatar?: boolean;
 }
 
 export interface PortalAgency {

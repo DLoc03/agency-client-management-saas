@@ -50,13 +50,13 @@ export function PortalForgotPasswordForm() {
       <div className="flex flex-col gap-6">
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-800"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand)]"
         >
           {t("successNotice")}
         </div>
         <Link
           href="/portal/login"
-          className="text-center text-sm font-medium text-emerald-600 hover:underline"
+          className="text-center text-sm font-medium text-[var(--brand)] hover:underline"
         >
           ← {t("backToLogin")}
         </Link>
@@ -74,7 +74,7 @@ export function PortalForgotPasswordForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="forgot-email"
-          className="text-sm font-medium text-neutral-700"
+          className="text-sm font-medium text-slate-700"
         >
           {t("emailLabel")}
         </label>
@@ -87,10 +87,10 @@ export function PortalForgotPasswordForm() {
           aria-describedby={errors.email ? "forgot-email-error" : undefined}
           className={[
             "rounded-lg border px-3.5 py-2.5 text-sm shadow-sm outline-none transition",
-            "placeholder:text-neutral-400 focus:ring-2",
+            "placeholder:text-slate-400 focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-neutral-300 focus:border-emerald-500 focus:ring-emerald-200",
+              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
           ].join(" ")}
           {...register("email")}
         />
@@ -107,10 +107,10 @@ export function PortalForgotPasswordForm() {
         className={[
           "inline-flex items-center justify-center gap-2",
           "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
           isSubmitting
-            ? "cursor-not-allowed bg-emerald-400"
-            : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
+            ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
+            : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
         ].join(" ")}
       ><Icon name="mail" className="h-4 w-4" /> 
         {isSubmitting ? t("submitting") : t("submit")}
@@ -119,7 +119,7 @@ export function PortalForgotPasswordForm() {
       <div className="mt-2 text-center">
         <Link
           href="/portal/login"
-          className="text-xs text-neutral-500 hover:text-neutral-800 hover:underline"
+          className="text-xs text-slate-500 hover:text-slate-800 hover:underline"
         >
           ← {t("backToLogin")}
         </Link>

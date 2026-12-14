@@ -8,8 +8,7 @@
  * FE-038 (Portal redesign, Part 1): the Portal scope carries the
  * design foundation for the whole surface — Inter (loaded here and
  * applied only inside .portal-scope, the Workspace keeps its own
- * stack), the flat #F6F7F9 page background (the emerald gradient
- * backdrop is gone) and the --brand / --brand-tint variables the
+ * stack), the flat slate-50 page background (§17, FE-052) and the --brand / --brand-tint variables the
  * white-label header runs on.
  */
 
@@ -41,7 +40,7 @@ export default async function PortalLayout({ children }: { children: ReactNode }
     <PortalAuthProvider>
       <ConfirmDialogProvider>
         <div
-          className={`portal-scope ${inter.variable} flex min-h-screen flex-col bg-[#F6F7F9] text-slate-900`}
+          className={`portal-scope ${inter.variable} flex min-h-screen flex-col bg-slate-50 text-slate-900`}
         >
           {/* BE-021: override --brand* from the viewed agency's
               brand colour when it has one (defaults otherwise). */}

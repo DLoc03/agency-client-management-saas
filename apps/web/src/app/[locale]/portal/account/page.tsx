@@ -13,8 +13,8 @@
  *    `CURRENT_PASSWORD_MISMATCH` mapped to a localized form error.
  *
  * No language picker here (DEC-035 D6 — header switcher owns locale),
- * email is read-only (D4). Portal stays emerald; text on light emerald
- * uses darker emerald tones for readability. `PasswordInput` reused.
+ * email is read-only (D4). Colours follow the agency brand (FE-052).
+ * `PasswordInput` reused.
  */
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -23,13 +23,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { PortalGlassCard } from "@/components/portal/PortalGlass";
-import { changePassword, usePortalAuth } from "@/lib/portal-auth";
+import { changePassword, deleteAvatar, uploadAvatar, usePortalAuth } from "@/lib/portal-auth";
 
 const INPUT_CLASS =
-  "rounded-lg border border-neutral-300 bg-white/80 px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 disabled:opacity-60";
+  "rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)] disabled:opacity-60";
 
 export default function PortalAccountPage() {
-  const { session, isLoading, updateProfileName } = usePortalAuth();
+  const { session, isLoading, updateProfileName, avatarVersion, setAvatarPresent } = usePortalAuth();
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Portal.account");
@@ -86,6 +86,48 @@ export default function PortalAccountPage() {
   }, [clearSavedTimers]);
 
   useEffect(() => clearSavedTimers, [clearSavedTimers]);
+
+  // ---- Profile picture (FE-052) ------------------------------------
+  const [avatarBusy, setAvatarBusy] = useState(false);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => setAvatarFailed(false), [avatarVersion]);
+
+  async function onAvatarFile(file: File | undefined) {
+    if (!file) return;
+    setAvatarError(null);
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setAvatarError(t("avatarInvalid"));
+      return;
+    }
+    setAvatarBusy(true);
+    try {
+      const result = await uploadAvatar(file);
+      if (result.success) setAvatarPresent(result.present);
+      else setAvatarError(t("avatarError"));
+    } catch {
+      setAvatarError(t("avatarError"));
+    } finally {
+      setAvatarBusy(false);
+      if (avatarInputRef.current) avatarInputRef.current.value = "";
+    }
+  }
+
+  async function onAvatarRemove() {
+    setAvatarError(null);
+    setAvatarBusy(true);
+    try {
+      const result = await deleteAvatar();
+      if (result.success) setAvatarPresent(result.present);
+      else setAvatarError(t("avatarError"));
+    } catch {
+      setAvatarError(t("avatarError"));
+    } finally {
+      setAvatarBusy(false);
+    }
+  }
 
   // ---- Change password form ----------------------------------------
   const [currentPassword, setCurrentPassword] = useState("");
@@ -201,6 +243,64 @@ export default function PortalAccountPage() {
           </dl>
         </PortalGlassCard>
 
+        {/* Profile picture (FE-052) */}
+        <PortalGlassCard className="min-w-0 p-6 sm:p-7">
+          <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t("avatarTitle")}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t("avatarHint")}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {session.client.has_avatar && !avatarFailed ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`/api/portal/auth/avatar?v=${avatarVersion}`}
+                alt=""
+                onError={() => setAvatarFailed(true)}
+                className="h-16 w-16 shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xl font-semibold text-white"
+              >
+                {(session.client.name.trim().split(/\s+/).pop() ?? "?").charAt(0).toUpperCase()}
+              </span>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={avatarInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={(e) => void onAvatarFile(e.target.files?.[0])}
+              />
+              <button
+                type="button"
+                disabled={avatarBusy}
+                onClick={() => avatarInputRef.current?.click()}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
+              >
+                <Icon name="upload" className="h-4 w-4" />
+                {avatarBusy ? t("avatarUploading") : session.client.has_avatar ? t("avatarChange") : t("avatarUpload")}
+              </button>
+              {session.client.has_avatar && (
+                <button
+                  type="button"
+                  disabled={avatarBusy}
+                  onClick={() => void onAvatarRemove()}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-60 sm:w-auto"
+                >
+                  <Icon name="trash-2" className="h-4 w-4" />
+                  {t("avatarRemove")}
+                </button>
+              )}
+            </div>
+          </div>
+          {avatarError && (
+            <p role="alert" className="mt-3 text-xs font-medium text-red-600">
+              {avatarError}
+            </p>
+          )}
+        </PortalGlassCard>
+
         {/* Display name */}
         <PortalGlassCard className="min-w-0 p-6 sm:p-7">
           <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t("nameTitle")}</h2>
@@ -234,9 +334,9 @@ export default function PortalAccountPage() {
                 disabled={savingName}
                 className={[
                   "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
+                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
                   "w-full sm:w-auto",
-                  savingName ? "cursor-not-allowed bg-emerald-400" : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
+                  savingName ? "cursor-not-allowed bg-[var(--brand)] opacity-60" : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
                 ].join(" ")}
               >
                 <Icon name="check" className="h-4 w-4" />
@@ -247,7 +347,7 @@ export default function PortalAccountPage() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`flex items-center gap-1.5 text-sm font-medium text-emerald-700 transition-opacity duration-500 ${
+                  className={`flex items-center gap-1.5 text-sm font-medium text-[var(--brand)] transition-opacity duration-500 ${
                     savedFading ? "opacity-0" : "opacity-100"
                   }`}
                 >
@@ -304,7 +404,7 @@ export default function PortalAccountPage() {
               <p
                 role="status"
                 aria-live="polite"
-                className="flex items-center gap-1.5 text-sm font-medium text-emerald-700"
+                className="flex items-center gap-1.5 text-sm font-medium text-[var(--brand)]"
               >
                 <Icon name="check" className="h-4 w-4" />
                 {t("passwordChanged")}
@@ -315,9 +415,9 @@ export default function PortalAccountPage() {
               disabled={changingPassword}
               className={[
                 "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
+                "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
                 "w-full sm:w-auto sm:self-start",
-                changingPassword ? "cursor-not-allowed bg-emerald-400" : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
+                changingPassword ? "cursor-not-allowed bg-[var(--brand)] opacity-60" : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
               ].join(" ")}
             >
               {changingPassword ? t("changingPassword") : t("changePassword")}

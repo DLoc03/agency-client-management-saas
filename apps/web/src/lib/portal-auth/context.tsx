@@ -57,6 +57,9 @@ interface PortalAuthContextValue {
    * refetched under the new membership.
    */
   switchAgency: (membershipId: number) => Promise<boolean>;
+  /** FE-052: bump after avatar upload/remove so header/account images refetch. */
+  avatarVersion: number;
+  setAvatarPresent: (present: boolean) => void;
   isLoading: boolean;
 }
 
@@ -83,6 +86,7 @@ async function readMessage(res: Response): Promise<string> {
 
 export function PortalAuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<PortalAuthSession | null>(null);
+  const [avatarVersion, setAvatarVersion] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const locale = useLocale();
   const router = useRouter();
@@ -324,6 +328,13 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
     [locale]
   );
 
+  const setAvatarPresent = useCallback((present: boolean) => {
+    setSession((prev) =>
+      prev ? { ...prev, client: { ...prev.client, has_avatar: present } } : prev
+    );
+    setAvatarVersion((v) => v + 1);
+  }, []);
+
   return (
     <PortalAuthContext.Provider
       value={{
@@ -334,6 +345,8 @@ export function PortalAuthProvider({ children }: { children: ReactNode }) {
         resetPassword,
         updateProfileName,
         switchAgency,
+        avatarVersion,
+        setAvatarPresent,
         isLoading,
       }}
     >

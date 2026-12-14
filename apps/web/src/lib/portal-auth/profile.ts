@@ -39,6 +39,7 @@ export interface PortalProfilePatchResponse {
   email: string;
   locale: "en" | "vi";
   last_login_at?: string | null;
+  has_avatar?: boolean;
   membership?: PortalMembership | null;
 }
 
@@ -130,5 +131,45 @@ export function mergeProfileUpdate(
     email: data.email ?? client.email,
     locale: data.locale ?? client.locale,
     last_login_at: data.last_login_at ?? client.last_login_at ?? null,
+    has_avatar: data.has_avatar ?? client.has_avatar ?? false,
   };
+}
+
+export type PortalAvatarResult =
+  | { success: true; present: boolean }
+  | { success: false; code: string };
+
+/** FE-052: upload/replace the identity profile picture (multipart). */
+export async function uploadAvatar(file: File): Promise<PortalAvatarResult> {
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/portal/auth/avatar", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: form,
+    });
+    expireSessionIfUnauthorized("portal", res.status, "/api/portal/auth/avatar");
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
+  }
+}
+
+/** FE-052: remove the identity profile picture (idempotent). */
+export async function deleteAvatar(): Promise<PortalAvatarResult> {
+  try {
+    const res = await fetch("/api/portal/auth/avatar", {
+      method: "DELETE",
+      headers: { Accept: "application/json" },
+    });
+    expireSessionIfUnauthorized("portal", res.status, "/api/portal/auth/avatar");
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
+  }
 }

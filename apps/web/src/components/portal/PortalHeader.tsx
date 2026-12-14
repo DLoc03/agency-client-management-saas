@@ -70,7 +70,7 @@ function DrawerLanguageRow() {
       <div
         role="group"
         aria-label={t("switchLanguage")}
-        className="flex items-center gap-1 rounded-lg border border-slate-200 p-0.5"
+        className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5"
       >
         <button type="button" onClick={() => switchTo("en")} aria-pressed={locale === "en"} className={optionClass(locale === "en")}>
           EN
@@ -192,7 +192,7 @@ function AgencyBlock() {
             aria-haspopup="menu"
             aria-expanded={open}
             aria-label={t("header.switchAgency")}
-            className="flex max-w-[220px] items-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 sm:max-w-[280px]"
+            className="flex max-w-[220px] items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-soft-sm transition-colors hover:bg-slate-50 sm:max-w-[280px]"
           >
             <span className="min-w-0 truncate">{agencyName}</span>
             <Icon name="chevron-down" className="h-4 w-4 shrink-0 text-slate-500" />
@@ -244,6 +244,33 @@ function AgencyBlock() {
         </span>
       )}
     </div>
+  );
+}
+
+// FE-052: profile picture when the identity has uploaded one,
+// otherwise the brand initial tile (unchanged fallback).
+function UserAvatar({ name, sizeClass }: { name: string; sizeClass: string }) {
+  const { session, avatarVersion } = usePortalAuth();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [avatarVersion]);
+  if (session?.client?.has_avatar && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/api/portal/auth/avatar?v=${avatarVersion}`}
+        alt=""
+        onError={() => setFailed(true)}
+        className={`${sizeClass} shrink-0 rounded-full object-cover`}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white`}
+    >
+      {initialOf(name || "?")}
+    </span>
   );
 }
 
@@ -406,7 +433,7 @@ export function PortalHeader() {
     // as plain text (FE-038 removed the Brewbase logo tile and the
     // "Partner Access" chip), language switch and the sign-in action.
     return (
-      <header className="border-b border-slate-200 bg-white">
+      <header className="bg-white shadow-soft-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <span className="truncate text-lg font-bold tracking-tight text-slate-900">
             {t("brand")}
@@ -426,7 +453,7 @@ export function PortalHeader() {
   }
 
   return (
-    <header className="relative z-50 border-b border-slate-200 bg-white">
+    <header className="relative z-50 bg-white shadow-soft-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: white-label agency block (tile + name / switcher) */}
         <AgencyBlock />
@@ -467,9 +494,9 @@ export function PortalHeader() {
                 if (dropdownOpen) setDropdownPos(null);
                 setDropdownOpen((v) => !v);
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
             >
-              {initialOf(userName || "?")}
+              <UserAvatar name={userName} sizeClass="h-10 w-10" />
             </button>
 
             {dropdownOpen &&
@@ -485,12 +512,7 @@ export function PortalHeader() {
                   className={`${portalCardClass} fixed z-50 w-64 overflow-hidden`}
                 >
                 <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white"
-                  >
-                    {initialOf(userName || "?")}
-                  </span>
+                  <UserAvatar name={userName} sizeClass="h-9 w-9" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900">
                       {userName}
@@ -600,12 +622,7 @@ export function PortalHeader() {
               {/* Account block */}
               <div className="mt-auto flex flex-col gap-1 border-t border-slate-100 px-2 py-3">
                 <div className="flex items-center gap-3 px-3 py-2">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white"
-                  >
-                    {initialOf(userName || "?")}
-                  </span>
+                  <UserAvatar name={userName} sizeClass="h-9 w-9" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900">{userName}</p>
                     <p className="truncate text-xs text-slate-500">{userEmail}</p>
