@@ -57,9 +57,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi chi hộ/chi nội bộ, lợi nhuận khớp tính tay).
 
 ## BE-031 — RC-4 backend: Time-to-Billing sinh hoá đơn nháp từ giờ + chi hộ (DEC-041)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ RC-3 (BE-030/FE-049)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-031-time-to-billing · PR: —
+- Blocked by: — (RC-3 BE-030/FE-049 đã merge PR #218/#219)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7/5.
 - Phạm vi: từ dự án chọn bản ghi giờ billable chưa billed + chi hộ chưa billed sinh hoá đơn nháp theo luồng Finance hiện có (quyền `invoices.create` dùng lại): giờ gom theo người/đơn giá thành dòng hoá đơn quantity = số giờ đúng phút thực tế, unit_price = billable rate snapshot; chi hộ mỗi khoản một dòng riêng ghi rõ chi hộ, áp `markup_percent` của khoản nếu có, số tiền theo tiền tệ cơ sở; đánh dấu đã billed gắn `invoice_item_id` chống billed trùng; xoá/huỷ hoá đơn nháp thả bản ghi (`nullOnDelete`), hoá đơn đã gửi khoá cứng theo luồng huỷ hiện có.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.

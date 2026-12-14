@@ -205,3 +205,48 @@ surface missing snapshots instead of counting them as zero.
   `pass_through {spent_total, billed_total, unbilled_total}` —
   recoverable money, kept out of the service profit figures.
   Markup is not part of spent totals; RC-4 applies it at billing.
+
+## 9. RC-4 scope (BE-031)
+
+### Time-to-billing
+- `GET /projects/{project}/unbilled` and
+  `POST /projects/{project}/unbilled/invoice`, both behind the
+  Finance `invoices.create` permission (DEC-041 — no new key).
+  Another agency's project, or one the caller cannot view, 404.
+- Preview: unbilled billable entries grouped by member + billable
+  rate snapshot (`minutes`, exact `hours`, `billable_rate`,
+  `amount`, `entry_ids`, per-entry detail), entries without a
+  billable snapshot under `missing_rate_entries` (surfaced, never
+  priced by guessing), unbilled pass-through expenses
+  (`converted_amount`, `markup_percent`, `billable_amount`), and
+  `totals` in the agency base currency. Non-billable time and
+  internal expenses never appear.
+- Generate: optional `time_entry_ids` / `expense_ids` selection —
+  omitting a list bills everything eligible on that side, an
+  explicit empty list bills nothing from it; optional
+  `issue_date`, `due_date`, `tax_rate`, `notes` mirror the Finance
+  store request. The invoice is a draft on the project's client
+  through the existing Finance flow (numbering, stored totals).
+- Money: time counts exact minutes (PO ruling, no rounding to
+  increments) — line quantity is minutes/60 hours
+  (`invoice_items.quantity` widened to decimal(12,4) by migration
+  so 100 minutes stores 1.6667), unit_price is the billable rate
+  snapshot, amount is minutes/60 x rate rounded half-up to 2
+  decimals. Each pass-through expense is its own line labelled
+  `Pass-through — {description}` at
+  converted_amount x (1 + markup_percent/100), half-up 2 decimals,
+  base currency.
+- Marking: selected rows are locked and eligibility re-checked
+  inside the generating transaction, then stamped with
+  `invoice_item_id`; concurrent generations cannot double-bill.
+  Refusals (422, localized): `BILLING_NOTHING_SELECTED` (nothing
+  eligible/selected), `BILLING_MISSING_RATE` (explicit selection
+  contains a snapshot-less entry; generate-all simply skips
+  those), `BILLING_RECORD_NOT_ELIGIBLE` (already billed,
+  non-billable, or internal), `CROSS_TENANT_REFERENCE` (selected
+  id outside this project/agency).
+- Release: deleting a draft invoice deletes its line items first,
+  so the nullOnDelete marker returns its time entries and
+  expenses to unbilled. Editing a draft's items wholesale releases
+  the same way. A sent invoice keeps its records locked; cancel
+  follows the existing Finance flow and does not release.

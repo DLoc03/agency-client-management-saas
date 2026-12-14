@@ -22,7 +22,9 @@ class InvoiceItem extends Model
     protected function casts(): array
     {
         return [
-            'quantity' => 'decimal:2',
+            // 4dp since BE-031: time-to-billing quantities are exact
+            // hours (minutes/60), e.g. 100 minutes = 1.6667.
+            'quantity' => 'decimal:4',
             'unit_price' => 'decimal:2',
             'amount' => 'decimal:2',
         ];
