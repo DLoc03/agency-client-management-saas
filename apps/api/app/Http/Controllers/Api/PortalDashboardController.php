@@ -66,6 +66,7 @@ class PortalDashboardController extends Controller
             ->values();
 
         $recentFiles = ProjectFile::query()
+            ->currentVersions(clientVisibleOnly: true)
             ->whereHas('project', fn ($q) => $q
                 ->where('client_id', $clientId)
                 ->whereNotIn('status', [Project::STATUS_DRAFT, Project::STATUS_CANCELLED]))

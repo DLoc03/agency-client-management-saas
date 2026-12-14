@@ -5,7 +5,10 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToAgency;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -26,7 +29,7 @@ class ProjectFile extends Model
     protected $fillable = [
         'agency_id', 'project_id', 'uploaded_by', 'uploader_kind',
         'original_name', 'stored_path', 'mime_type', 'size_bytes',
-        'client_visible',
+        'client_visible', 'version_group_id', 'version_number',
     ];
 
     protected function casts(): array
@@ -34,6 +37,8 @@ class ProjectFile extends Model
         return [
             'size_bytes' => 'integer',
             'client_visible' => 'boolean',
+            'version_group_id' => 'integer',
+            'version_number' => 'integer',
         ];
     }
 
@@ -45,6 +50,53 @@ class ProjectFile extends Model
     public function uploader(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploaded_by');
+    }
+
+    /** Group id shared by every version; legacy rows group to themselves. */
+    public function versionGroupId(): int
+    {
+        return $this->version_group_id ?? $this->id;
+    }
+
+    /** All surviving versions of this file, newest first. */
+    public function versions(): HasMany
+    {
+        return $this->hasMany(self::class, 'version_group_id', 'version_group_id')
+            ->orderByDesc('version_number');
+    }
+
+    /** The current version is the highest surviving version_number. */
+    public function isCurrentVersion(): bool
+    {
+        return ! self::query()
+            ->where('version_group_id', $this->versionGroupId())
+            ->where('version_number', '>', $this->version_number ?? 1)
+            ->exists();
+    }
+
+    /**
+     * Only the current version of each group (AP-1, DEC-042): file
+     * lists show one row per logical file; older versions live in
+     * the version history endpoints.
+     */
+    public function scopeCurrentVersions(Builder $query, bool $clientVisibleOnly = false): Builder
+    {
+        // Raw subquery on the same tenant table: agency_id is
+        // matched column-to-column, so it can never widen scope
+        // beyond the outer BelongsToAgency-scoped query.
+        return $query->whereNotExists(function ($sub) use ($clientVisibleOnly) {
+            $sub->select(DB::raw(1))
+                ->from('project_files as newer')
+                ->whereColumn('newer.agency_id', 'project_files.agency_id')
+                ->whereColumn('newer.version_group_id', 'project_files.version_group_id')
+                ->whereColumn('newer.version_number', '>', 'project_files.version_number')
+                ->whereNull('newer.deleted_at')
+                // Portal lists: a hidden newer version must not
+                // suppress the latest version the client may see.
+                ->when($clientVisibleOnly, fn ($q) => $q->where(fn ($w) => $w
+                    ->where('newer.uploader_kind', self::UPLOADER_CLIENT)
+                    ->orWhere('newer.client_visible', true)));
+        });
     }
 
     /** Whether a Portal account may see (and download) this file. */
