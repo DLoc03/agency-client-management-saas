@@ -1762,6 +1762,63 @@
       "errors": {
         "loadFailed": "Could not load project profitability."
       }
+    },
+    "billing": {
+      "title": "Unbilled time & pass-through",
+      "description": "Select billable time and pass-through expenses to generate a draft invoice.",
+      "generate": "Generate draft invoice",
+      "selectAll": "Select all",
+      "timeHeading": "Billable time",
+      "expensesHeading": "Pass-through expenses",
+      "missingRateHeading": "Missing billable rate",
+      "missingRate": "{duration} across {entries} entries has no billable rate snapshot and cannot be billed yet. Set the member rate, then re-record or bill manually.",
+      "empty": {
+        "title": "Nothing unbilled",
+        "description": "All billable time and pass-through expenses on this project have been invoiced."
+      },
+      "stats": {
+        "selectedTime": "Selected time",
+        "timeAmount": "Time amount",
+        "expenseAmount": "Pass-through amount",
+        "total": "Estimated total"
+      },
+      "fields": {
+        "member": "Member",
+        "rate": "Rate / hour",
+        "duration": "Duration",
+        "amount": "Amount",
+        "description": "Description",
+        "spentOn": "Spent on",
+        "converted": "Converted",
+        "markup": "Markup",
+        "task": "Task",
+        "date": "Date"
+      },
+      "dialog": {
+        "title": "Generate draft invoice",
+        "description": "A draft invoice for {client} will be created from the selection. Billed records lock until the draft is deleted.",
+        "issueDate": "Issue date",
+        "dueDate": "Due date",
+        "taxRate": "Tax rate (%)",
+        "notes": "Notes",
+        "summary": "{entries} time entries · {expenses} pass-through expenses",
+        "confirm": "Generate draft",
+        "cancel": "Cancel"
+      },
+      "placeholders": {
+        "taxRate": "e.g. 8",
+        "notes": "Optional note on the invoice"
+      },
+      "errors": {
+        "loadFailed": "Could not load unbilled items.",
+        "generateFailed": "Could not generate the draft invoice.",
+        "nothingSelected": "Select at least one time entry or pass-through expense.",
+        "missingRate": "A selected entry has no billable rate snapshot.",
+        "notEligible": "A selected record was already billed or is not eligible. Refresh and try again.",
+        "crossTenant": "A selected record does not belong to this project.",
+        "taxInvalid": "Tax rate must be between 0 and 100.",
+        "dueBeforeIssue": "Due date must be on or after the issue date."
+      }
     }
   },
   "Platform": {

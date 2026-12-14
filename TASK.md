@@ -65,9 +65,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
 
 ## FE-050 — RC-4 frontend: chọn giờ/chi hộ chưa billed sinh hoá đơn nháp (DEC-041)
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: ⏸ chờ BE-031
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-050-time-to-billing · PR: —
+- Blocked by: — (BE-031 đã merge PR #220)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7.
 - Phạm vi dự kiến: từ dự án, danh sách giờ billable + chi hộ chưa billed có chọn lựa, xem trước tổng tiền, sinh hoá đơn nháp rồi mở hoá đơn theo luồng Finance hiện có; parity i18n EN = VI; nút trong card theo luật PO 2026-12-11.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (sinh hoá đơn từ giờ thật, xoá nháp thả bản ghi, không billed trùng).

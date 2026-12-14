@@ -1762,6 +1762,63 @@
       "errors": {
         "loadFailed": "Không tải được lợi nhuận dự án."
       }
+    },
+    "billing": {
+      "title": "Giờ và chi hộ chưa billed",
+      "description": "Chọn giờ tính phí và chi hộ để sinh hoá đơn nháp.",
+      "generate": "Sinh hoá đơn nháp",
+      "selectAll": "Chọn tất cả",
+      "timeHeading": "Giờ tính phí",
+      "expensesHeading": "Chi hộ",
+      "missingRateHeading": "Thiếu đơn giá tính phí",
+      "missingRate": "{duration} trong {entries} bản ghi chưa có snapshot đơn giá tính phí nên chưa billed được. Hãy đặt đơn giá thành viên rồi ghi lại hoặc xuất hoá đơn thủ công.",
+      "empty": {
+        "title": "Không còn khoản chưa billed",
+        "description": "Toàn bộ giờ tính phí và chi hộ của dự án này đã được xuất hoá đơn."
+      },
+      "stats": {
+        "selectedTime": "Giờ đã chọn",
+        "timeAmount": "Tiền giờ",
+        "expenseAmount": "Tiền chi hộ",
+        "total": "Tổng dự kiến"
+      },
+      "fields": {
+        "member": "Thành viên",
+        "rate": "Đơn giá / giờ",
+        "duration": "Thời lượng",
+        "amount": "Thành tiền",
+        "description": "Mô tả",
+        "spentOn": "Ngày chi",
+        "converted": "Số quy đổi",
+        "markup": "Phí quản lý",
+        "task": "Tác vụ",
+        "date": "Ngày"
+      },
+      "dialog": {
+        "title": "Sinh hoá đơn nháp",
+        "description": "Hoá đơn nháp cho {client} sẽ được tạo từ phần đã chọn. Bản ghi đã billed bị khoá cho tới khi xoá hoá đơn nháp.",
+        "issueDate": "Ngày xuất",
+        "dueDate": "Hạn thanh toán",
+        "taxRate": "Thuế suất (%)",
+        "notes": "Ghi chú",
+        "summary": "{entries} bản ghi giờ · {expenses} khoản chi hộ",
+        "confirm": "Sinh hoá đơn nháp",
+        "cancel": "Huỷ"
+      },
+      "placeholders": {
+        "taxRate": "Ví dụ 8",
+        "notes": "Ghi chú tuỳ chọn trên hoá đơn"
+      },
+      "errors": {
+        "loadFailed": "Không tải được các khoản chưa billed.",
+        "generateFailed": "Không sinh được hoá đơn nháp.",
+        "nothingSelected": "Hãy chọn ít nhất một bản ghi giờ hoặc khoản chi hộ.",
+        "missingRate": "Một bản ghi đã chọn chưa có snapshot đơn giá tính phí.",
+        "notEligible": "Một bản ghi đã chọn đã billed hoặc không đủ điều kiện. Hãy tải lại rồi thử lại.",
+        "crossTenant": "Một bản ghi đã chọn không thuộc dự án này.",
+        "taxInvalid": "Thuế suất phải từ 0 đến 100.",
+        "dueBeforeIssue": "Hạn thanh toán phải từ ngày xuất trở đi."
+      }
     }
   },
   "Platform": {
