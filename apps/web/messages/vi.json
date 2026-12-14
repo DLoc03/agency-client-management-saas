@@ -33,6 +33,23 @@
     "select": {
       "searchPlaceholder": "Tìm kiếm…",
       "noResults": "Không tìm thấy kết quả"
+    },
+    "fileVersions": {
+      "history": "Lịch sử phiên bản",
+      "uploadNewVersion": "Tải bản mới",
+      "uploading": "Đang tải…",
+      "uploadHint": "Thả bản mới vào đây hoặc chọn file. Các phiên bản trước vẫn giữ để tải lại.",
+      "current": "Hiện hành",
+      "close": "Đóng",
+      "retry": "Thử lại",
+      "download": "Tải xuống",
+      "noVersions": "Chưa có phiên bản nào.",
+      "approvalVersion": "Phiên bản {version}",
+      "errors": {
+        "notAvailable": "Phiên bản file này không khả dụng với bạn.",
+        "invalidFile": "File không được chấp nhận. Kiểm tra định dạng và dung lượng (tối đa 20 MB).",
+        "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
+      }
     }
   },
   "Home": {
@@ -739,7 +756,10 @@
         "approval_responded": "{actor} đã {decision}: {title}",
         "invoice_issued": "Hoá đơn {number} đã phát hành: {amount}",
         "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}"
-      }
+      },
+      "attachFile": "Gắn phiên bản file hiện hành (tuỳ chọn)",
+      "noFileAttached": "Không gắn file",
+      "requestApproval": "Yêu cầu duyệt"
     }
   },
   "Leads": {

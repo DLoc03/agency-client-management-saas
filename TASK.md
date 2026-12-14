@@ -9,8 +9,8 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test phiên bản mới; migration kiểm chứng MySQL thật; byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-054 — AP-1 frontend: chip phiên bản + lịch sử phiên bản + tải bản mới (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
-- Branch: — · PR: —
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-054-file-versions · PR: —
 - Blocked by: BE-033 merge
 - Nguồn: DEC-042 lát AP-1.
 - Phạm vi dự kiến: hàng file hiện chip phiên bản, dialog lịch sử phiên bản, tải bản mới từ kebab, Portal thấy bản mới nhất kèm nhãn; parity i18n EN = VI.
