@@ -52,4 +52,5 @@ return [
     'BILLING_NOTHING_SELECTED' => 'There is no unbilled billable time or pass-through expense to invoice.',
     'BILLING_MISSING_RATE' => 'Some selected time entries have no billable rate snapshot and cannot be invoiced yet.',
     'BILLING_RECORD_NOT_ELIGIBLE' => 'Some selected records are not eligible for billing (already billed, non-billable, or internal).',
+    'BACKFILL_RATE_OVERLAP' => 'The rate effective date overlaps an existing rate period for this member.',
 ];

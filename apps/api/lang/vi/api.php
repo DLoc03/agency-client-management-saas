@@ -52,4 +52,5 @@ return [
     'BILLING_NOTHING_SELECTED' => 'Không có giờ tính phí hoặc chi hộ chưa xuất hoá đơn để tạo hoá đơn.',
     'BILLING_MISSING_RATE' => 'Một số bản ghi giờ đã chọn chưa có đơn giá tính phí nên chưa thể xuất hoá đơn.',
     'BILLING_RECORD_NOT_ELIGIBLE' => 'Một số bản ghi đã chọn không đủ điều kiện xuất hoá đơn (đã xuất, không tính phí, hoặc chi nội bộ).',
+    'BACKFILL_RATE_OVERLAP' => 'Ngày hiệu lực đơn giá chồng lấn với một giai đoạn đơn giá đã có của thành viên này.',
 ];

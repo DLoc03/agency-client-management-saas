@@ -63,6 +63,11 @@ return [
         // Owner holds every permission implicitly.
         'time.rates.view',
         'time.rates.manage',
+        // RC-5a backfill (BE-032): filling missing cost snapshots
+        // exposes and writes salary-cost figures, so like the cost
+        // rate it is Owner-only this round — no non-Owner role
+        // below holds this key.
+        'time.backfill',
         // RC-3 project expenses + profitability (DEC-041). The
         // profitability money block is Owner-only this round (it
         // contains cost-rate figures), so no non-Owner role holds

@@ -205,4 +205,26 @@ class MemberRateCapacityTest extends TestCase
         // Default capacity is a 40-hour week.
         $this->assertSame(2400, $rows[$owner->testMembership->id]['weekly_capacity_minutes']);
     }
+
+    // BE-032 (RC-5a): every rate edit writes effective-dated
+    // history; capacity-only edits do not.
+    public function test_rate_edits_write_history_capacity_edits_do_not(): void
+    {
+        $owner = $this->makeMembershipUser();
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+
+        $this->as($owner)->patchJson("/api/v1/time/rates/{$member->testMembership->id}", [
+            'weekly_capacity_minutes' => 1800,
+        ])->assertOk();
+
+        $count = fn () => Tenant::run($owner->agency_id, fn () => \App\Models\MembershipRateHistory::query()
+            ->where('membership_id', $member->testMembership->id)->count());
+        $this->assertSame(0, $count());
+
+        $this->as($owner)->patchJson("/api/v1/time/rates/{$member->testMembership->id}", [
+            'cost_rate' => 60000,
+            'effective_from' => '2026-11-01',
+        ])->assertOk();
+        $this->assertSame(1, $count());
+    }
 }
