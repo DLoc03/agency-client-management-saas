@@ -68,6 +68,18 @@ export default function TeamDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, id]);
 
+  // FIX-088: lead options come from the staff directory, not only
+  // current members — a lead need not be a member (DEC-017), and
+  // options missing the current value made the Select render the
+  // raw user id. The current lead is always included as a fallback.
+  const leadOptions = [
+    { value: "", label: "—" },
+    ...directory.map((u) => ({ value: String(u.id), label: `${u.name} (${u.email})` })),
+    ...(team?.lead && !directory.some((u) => u.id === team.lead!.id)
+      ? [{ value: String(team.lead.id), label: `${team.lead.name} (${team.lead.email})` }]
+      : []),
+  ];
+
   const canUpdate = !!session?.user.permissions.includes("teams.update");
   const canManageMembers = !!session?.user.permissions.includes("teams.members.manage");
   const canDelete = !!session?.user.permissions.includes("teams.delete");
@@ -80,7 +92,9 @@ export default function TeamDetailPage() {
         description: form.description || null,
         lead_id: form.lead_id ? Number(form.lead_id) : null,
       });
-      setTeam(updated);
+      // FIX-088: keep the member list if a response ever omits it,
+      // instead of rendering "no members" after a successful save.
+      setTeam((prev) => ({ ...updated, members: updated.members ?? prev?.members }));
       teamSaved.flashSaved();
     } catch (e) {
       setEditError(e instanceof Error ? e.message : t("errors.updateFailed"));
@@ -92,7 +106,7 @@ export default function TeamDetailPage() {
     if (!newMemberId) return;
     try {
       const updated = await addTeamMember(id, Number(newMemberId));
-      setTeam(updated);
+      setTeam((prev) => ({ ...updated, members: updated.members ?? prev?.members }));
       setNewMemberId("");
     } catch (e) {
       setMemberError(e instanceof Error ? e.message : t("errors.updateFailed"));
@@ -146,6 +160,26 @@ export default function TeamDetailPage() {
         <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
       )}
 
+      {!canUpdate && (
+        <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
+          <h2 className="mb-4 text-lg font-semibold">{t("teamsDetail.info")}</h2>
+          <dl className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <dt className="text-sm font-medium text-muted-foreground">{t("fields.teamName")}</dt>
+              <dd className="mt-1 text-sm">{team.name}</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-medium text-muted-foreground">{t("fields.lead")}</dt>
+              <dd className="mt-1 text-sm">{team.lead ? `${team.lead.name} (${team.lead.email})` : "—"}</dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-sm font-medium text-muted-foreground">{t("fields.description")}</dt>
+              <dd className="mt-1 whitespace-pre-wrap text-sm">{team.description || "—"}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
+
       {canUpdate && (
         <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="mb-4 text-lg font-semibold">{t("actions.edit")}</h2>
@@ -171,10 +205,7 @@ export default function TeamDetailPage() {
                 <Select
                   value={form.lead_id}
                   onValueChange={(v) => setForm({ ...form, lead_id: v })}
-                  options={[
-                    { value: "", label: "—" },
-                    ...(team?.members ?? []).map((u) => ({ value: String(u.id), label: `${u.name} (${u.email})` })),
-                  ]}
+                  options={leadOptions}
                   className="w-full"
                 />
               </div>
