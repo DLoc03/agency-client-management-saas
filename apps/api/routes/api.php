@@ -153,6 +153,10 @@ Route::prefix('v1/portal/auth')->group(function () {
         Route::post('/logout', [PortalAuthController::class, 'logout']);
         // Identity-level (BE-013): Portal mirror of PATCH /auth/profile.
         Route::patch('/profile', [PortalAuthController::class, 'updateProfile']);
+        // Identity-level (FE-052): own profile picture upload/remove/stream.
+        Route::post('/avatar', [PortalAuthController::class, 'uploadAvatar']);
+        Route::delete('/avatar', [PortalAuthController::class, 'destroyAvatar']);
+        Route::get('/avatar', [PortalAuthController::class, 'showAvatar']);
         Route::get('/me', [PortalAuthController::class, 'me'])->middleware('tenant');
         // BE-018 (DEC-035, D3): mirrors the staff change-password
         // route, tenant middleware included.

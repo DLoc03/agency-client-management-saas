@@ -9,13 +9,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\UpdateProfileRequest;
+use App\Http\Requests\Auth\UploadAvatarRequest;
 use App\Models\Membership;
 use App\Models\User;
 use App\Support\AgencyLogoStore;
 use App\Support\Tenant;
+use App\Support\UserAvatarStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Client Portal authentication (DEC-018). The Portal no longer has
@@ -141,6 +144,51 @@ class PortalAuthController extends Controller
         return response()->json(['data' => ['changed' => true]]);
     }
 
+
+    /**
+     * FE-052: the identity's profile picture. Identity-level like
+     * name/locale (DEC-035) — the route sits outside the tenant
+     * middleware and only ever touches the caller's own avatar.
+     * Upload replaces, delete is idempotent, the stream 404s when
+     * no avatar exists; the storage path never leaves the backend.
+     */
+    public function uploadAvatar(UploadAvatarRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::store($request->file('file'), $user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function destroyAvatar(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::delete($user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function showAvatar(Request $request): StreamedResponse
+    {
+        $path = UserAvatarStore::presentPath($request->user());
+        abort_if($path === null, 404);
+
+        $disk = UserAvatarStore::disk();
+
+        return $disk->response($path, null, [
+            'Content-Type' => $disk->mimeType($path) ?: 'application/octet-stream',
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function avatarPayload(User $user): array
+    {
+        return [
+            'present' => UserAvatarStore::presentPath($user) !== null,
+            'url' => '/api/v1/portal/auth/avatar',
+        ];
+    }
+
     public function me(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -196,6 +244,9 @@ class PortalAuthController extends Controller
             // BE-018 (DEC-035, D7): the identity's own last sign-in
             // moment (stamped at every successful login).
             'last_login_at' => $user->last_login_at?->toISOString(),
+            // FE-052: profile picture presence only — the image is
+            // streamed by GET /portal/auth/avatar, path stays internal.
+            'has_avatar' => UserAvatarStore::presentPath($user) !== null,
         ];
     }
 }

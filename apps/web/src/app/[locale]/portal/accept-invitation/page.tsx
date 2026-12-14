@@ -86,7 +86,7 @@ function PortalAcceptInner() {
 
   const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(locale);
   const inputCls =
-    "w-full rounded-lg border border-neutral-300 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-neutral-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200";
+    "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-neutral-400 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]";
 
   const doAccept = async (withPassword: boolean) => {
     if (!preview) return;
@@ -127,7 +127,7 @@ function PortalAcceptInner() {
 
   return (
     <main className="flex-1 bg-[linear-gradient(135deg,#d9f5e8_0%,#eefaf4_45%,#e3f2ec_100%)] px-4 py-10 md:py-12">
-      <div className="mx-auto w-full max-w-[400px] rounded-[22px] border border-white/80 bg-white/80 p-8 shadow-[0_24px_60px_rgba(6,60,40,0.13)] backdrop-blur-md">
+      <div className="mx-auto w-full max-w-[400px] rounded-card bg-white p-8 shadow-soft-lg">
         <div className="mb-6 text-center">
           <Logo variant="emerald" className="mx-auto h-11 w-11" />
           <h1 className="mt-4 text-[21px] font-extrabold tracking-tight text-slate-900">
@@ -163,17 +163,17 @@ function PortalAcceptInner() {
               </div>
             )}
             {preview && (
-              <div className="space-y-1 rounded-2xl border border-white/70 bg-white/60 px-4 py-3 text-xs text-slate-600 backdrop-blur">
+              <div className="space-y-1 rounded-card bg-slate-50 px-4 py-3 text-xs text-slate-600">
                 <p>
-                  <span className="font-semibold text-emerald-950">{t("agencyLabel")}:</span>{" "}
+                  <span className="font-semibold text-slate-900">{t("agencyLabel")}:</span>{" "}
                   {preview.agency.name}
                 </p>
                 <p>
-                  <span className="font-semibold text-emerald-950">{t("emailLabel")}:</span>{" "}
+                  <span className="font-semibold text-slate-900">{t("emailLabel")}:</span>{" "}
                   {preview.email}
                 </p>
                 <p>
-                  <span className="font-semibold text-emerald-950">{t("expiresLabel")}:</span>{" "}
+                  <span className="font-semibold text-slate-900">{t("expiresLabel")}:</span>{" "}
                   {fmtDate(preview.expires_at)}
                 </p>
               </div>
@@ -181,10 +181,10 @@ function PortalAcceptInner() {
 
             {accepted && (
               <div className="space-y-3 text-center">
-                <p className="text-sm font-medium text-emerald-950">{t("success")}</p>
+                <p className="text-sm font-medium text-slate-900">{t("success")}</p>
                 <Link
                   href="/portal"
-                  className="inline-flex rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]"
                 >
                   {t("goToPortal")}
                 </Link>
@@ -227,7 +227,7 @@ function PortalAcceptInner() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:bg-emerald-400"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
                 >
                   <Icon name="check" className="h-4 w-4" /> {submitting ? t("submitting") : t("submit")}
                 </button>
@@ -255,7 +255,7 @@ function PortalAcceptInner() {
                   type="button"
                   onClick={() => void doAccept(false)}
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:bg-emerald-400"
+                  className="inline-flex items-center justify-center gap-2 w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
                 ><Icon name="check" className="h-4 w-4" /> 
                   {submitting ? t("submitting") : t("confirmAction")}
                 </button>
@@ -284,9 +284,9 @@ function PortalAcceptInner() {
         {tiles.map((tile) => (
           <div
             key={tile.title}
-            className="rounded-2xl border border-white/70 bg-white/60 px-3.5 py-3.5 backdrop-blur"
+            className="rounded-card bg-slate-50 px-3.5 py-3.5"
           >
-            <p className="text-[15px] font-extrabold text-emerald-950">{tile.title}</p>
+            <p className="text-[15px] font-extrabold text-slate-900">{tile.title}</p>
             <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{tile.text}</p>
           </div>
         ))}

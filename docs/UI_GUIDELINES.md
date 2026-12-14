@@ -125,7 +125,7 @@ Tài liệu ràng buộc cho mọi công việc Frontend của dự án, theo DE
 
 ## 17. Ngôn ngữ thiết kế Workspace (DEC-038, PO chốt 2026-12-07)
 
-Chuẩn trình bày cho toàn bộ bề mặt Workspace (staff), thay phần trình bày của khung Classic Sidebar tại §1; các quy ước hành vi ở các mục khác (§2–§16) giữ nguyên. Portal và Platform Console không thuộc mục này.
+Chuẩn trình bày cho toàn bộ bề mặt Workspace (staff), thay phần trình bày của khung Classic Sidebar tại §1; các quy ước hành vi ở các mục khác (§2–§16) giữ nguyên. Platform Console theo cùng ngôn ngữ; Portal đồng bộ theo mục này từ FE-052 (xem §19), riêng màu thương hiệu theo agency và ngoại lệ hoá đơn.
 
 - **Tông nền sáng, thoáng:** nền app slate-50 `#F8FAFC`; card và panel nền trắng `#FFFFFF`; chữ chính slate-900 `#0F172A`, chữ phụ slate-500 `#64748B`. Màu thương hiệu giữ nguyên: primary `#7B61FF`; chữ/link cần độ tương phản dùng primary-text (hsl 250 84% 60%, xấp xỉ `#6346E8`).
 - **Nguyên tắc không đường viền:** card/section phân tách bằng **nền + bóng đổ mềm + khoảng cách**, không dùng border bao quanh card hay section (mở rộng §3/DEC-022: từ "một cấp viền mỗi khối dữ liệu" hướng tới **0 cấp viền cho card**). Đường kẻ chỉ còn ở nơi chức năng bắt buộc: ô input, và hairline rất nhạt (slate-100/200) chia hàng bên trong bảng/danh sách hoặc tại điểm giao khung khi thật cần. Cấm quay lại kiểu card trắng viền xám + section lồng thêm viền.
@@ -150,3 +150,10 @@ Mỗi bề mặt có favicon riêng, cùng một dấu hiệu logo (ô vuông bo
 - **Platform Console (quản trị nền tảng):** đỏ sẫm `#991B1B` — `public/favicon-red.svg`.
 
 Cơ chế: metadata `icons` khai báo theo layout của từng bề mặt (layout con override layout gốc). Đổi màu favicon một bề mặt phải sửa đúng file SVG của bề mặt đó và cập nhật mục này; không dùng chung một file cho hai bề mặt.
+
+## 19. Đồng bộ giao diện Portal (FE-052, PO chốt 2026-12-14)
+
+- **Card Portal dùng chung ngôn ngữ §17:** nền trắng, không viền, bo góc 16px, bóng mềm nhiều tầng, nền trang slate-50; header phân tách bằng bóng mềm, không kẻ ngang. Card "Chờ bạn duyệt" không viền — chỉ nền cam nhạt `#FFFAEB` để nhận biết. Viền chỉ còn ở nơi chức năng bắt buộc (ô nhập, dropzone nét đứt, nút nguy hiểm mềm, hairline chia hàng).
+- **Màu theo agency:** mọi phần giao diện mang màu thương hiệu dùng `--brand` / `--brand-hover` / `--brand-tint` của agency đang xem (mặc định `#0E7C66` khi chưa đặt màu). **Ngoại lệ: phần hoá đơn giữ xanh emerald cũ**, không đổi theo brand. Màu ngữ nghĩa (trạng thái cam/xanh dương/xanh lá, nguy hiểm đỏ) giữ nguyên ngữ nghĩa.
+- **Header:** chuyển ngôn ngữ theo phong cách Workspace — nút cờ tròn bật/tắt VI/EN; drawer mobile giữ hàng chọn ngôn ngữ. Bố cục Portal giữ nguyên khi đồng bộ phong cách.
+- **Ảnh hồ sơ:** người dùng Portal tải/đổi/xoá ảnh hồ sơ ở trang Tài khoản; header, menu tài khoản và drawer hiển thị ảnh, chưa có ảnh thì ô chữ cái đầu trên màu brand.

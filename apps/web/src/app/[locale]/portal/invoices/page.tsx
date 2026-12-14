@@ -103,7 +103,7 @@ export default function PortalInvoicesPage() {
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-4 pb-10 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <div className="rounded-card bg-white p-4 shadow-soft sm:p-6">
         <div className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -131,10 +131,10 @@ export default function PortalInvoicesPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setStatusFilter(filter.value)}
-                className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "border-emerald-600 bg-emerald-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:text-emerald-700"
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 {t(filter.key)}
@@ -150,7 +150,7 @@ export default function PortalInvoicesPage() {
         )}
 
         {error ? (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {t("loadError")}
           </p>
         ) : invoices.length === 0 ? (
@@ -170,7 +170,7 @@ export default function PortalInvoicesPage() {
               return (
                 <li
                   key={invoice.id}
-                  className="flex items-stretch rounded-xl border border-slate-200 transition hover:border-emerald-300 hover:shadow-sm"
+                  className="flex items-stretch rounded-card bg-slate-50 transition hover:bg-emerald-50"
                 >
                   <Link
                     href={`/portal/invoices/${invoice.id}`}
@@ -221,7 +221,7 @@ export default function PortalInvoicesPage() {
                         disabled={downloadingId === invoice.id}
                         aria-label={t("actions.downloadPdf")}
                         title={t("actions.downloadPdf")}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-emerald-300 hover:text-emerald-700 disabled:opacity-50"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 shadow-soft-sm transition-colors hover:text-emerald-700 disabled:opacity-50"
                       >
                         <Icon name="download" className="h-4 w-4" />
                       </button>

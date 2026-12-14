@@ -31,7 +31,7 @@ export default async function PortalLoginPage({
   return (
     <main className="flex-1 bg-[linear-gradient(135deg,#d9f5e8_0%,#eefaf4_45%,#e3f2ec_100%)] px-4 py-10 md:py-12">
       {/* Frosted-glass sign-in card */}
-      <div className="mx-auto w-full max-w-[400px] rounded-[22px] border border-white/80 bg-white/80 p-8 shadow-[0_24px_60px_rgba(6,60,40,0.13)] backdrop-blur-md">
+      <div className="mx-auto w-full max-w-[400px] rounded-card bg-white p-8 shadow-soft-lg">
         <div className="mb-7 text-center">
           <Logo variant="emerald" className="mx-auto h-11 w-11" />
           <h1 className="mt-4 text-[21px] font-extrabold tracking-tight text-slate-900">
@@ -53,20 +53,20 @@ export default async function PortalLoginPage({
         {tiles.map((tile) => (
           <div
             key={tile.title}
-            className="rounded-2xl border border-white/70 bg-white/60 px-3.5 py-3.5 backdrop-blur"
+            className="rounded-card bg-slate-50 px-3.5 py-3.5"
           >
-            <p className="text-[15px] font-extrabold text-emerald-950">{tile.title}</p>
+            <p className="text-[15px] font-extrabold text-slate-900">{tile.title}</p>
             <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{tile.text}</p>
           </div>
         ))}
       </div>
 
       {/* Internal sign-in cross-link */}
-      <p className="mt-5 text-center text-sm text-emerald-950/70">
+      <p className="mt-5 text-center text-sm text-slate-600">
         {t("staffPrompt")}{" "}
         <Link
           href="/login"
-          className="border-b border-emerald-600/40 pb-0.5 font-semibold text-emerald-950 transition-colors hover:text-emerald-700"
+          className="border-b border-[var(--brand)] pb-0.5 font-semibold text-slate-900 transition-colors hover:text-[var(--brand)]"
         >
           {t("staffLink")} →
         </Link>

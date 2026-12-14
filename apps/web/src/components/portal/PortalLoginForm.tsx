@@ -1,7 +1,7 @@
 /**
  * PortalLoginForm — FE-003
  * Calls POST /api/v1/portal/auth/login (mocked per AUTH_CONTRACT.md §3)
- * Distinct styling for Client Portal (emerald branding)
+ * Portal sign-in styling in the agency brand colour (FE-052; default brand when signed out)
  */
 
 "use client";
@@ -111,7 +111,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
       {invitationAgency && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3 text-sm text-[var(--brand)]"
         >
           <p className="font-medium">{tAuth("invitationPendingTitle")}</p>
           <p>{tAuth("invitationPendingBody", { agency: invitationAgency })}</p>
@@ -133,7 +133,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="portal-email"
-          className="text-sm font-medium text-neutral-700"
+          className="text-sm font-medium text-slate-700"
         >
           {t("emailLabel")}
         </label>
@@ -146,10 +146,10 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
           aria-describedby={errors.email ? "portal-email-error" : undefined}
           className={[
             "rounded-lg border px-3.5 py-2.5 text-sm shadow-sm outline-none transition",
-            "placeholder:text-neutral-400 focus:ring-2",
+            "placeholder:text-slate-400 focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-neutral-300 focus:border-emerald-500 focus:ring-emerald-200",
+              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
           ].join(" ")}
           {...register("email")}
         />
@@ -165,13 +165,13 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
         <div className="flex items-center justify-between">
           <label
             htmlFor="portal-password"
-            className="text-sm font-medium text-neutral-700"
+            className="text-sm font-medium text-slate-700"
           >
             {t("passwordLabel")}
           </label>
           <Link
             href="/portal/forgot-password"
-            className="text-xs text-emerald-600 hover:underline focus:outline-none focus-visible:underline"
+            className="text-xs text-[var(--brand)] hover:underline focus:outline-none focus-visible:underline"
           >
             {t("forgotPassword")}
           </Link>
@@ -184,10 +184,10 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
           aria-describedby={errors.password ? "portal-password-error" : undefined}
           className={[
             "rounded-lg border px-3.5 py-2.5 text-sm shadow-sm outline-none transition",
-            "placeholder:text-neutral-400 focus:ring-2",
+            "placeholder:text-slate-400 focus:ring-2",
             errors.password
               ? "border-red-400 focus:ring-red-300"
-              : "border-neutral-300 focus:border-emerald-500 focus:ring-emerald-200",
+              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
           ].join(" ")}
           {...register("password")}
         />
@@ -209,10 +209,10 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
         className={[
           "inline-flex items-center justify-center gap-2",
           "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
           isSubmitting
-            ? "cursor-not-allowed bg-emerald-400"
-            : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
+            ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
+            : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
         ].join(" ")}
       ><Icon name="arrow-right" className="h-4 w-4" /> 
         {isSubmitting ? t("submitting") : t("submit")}

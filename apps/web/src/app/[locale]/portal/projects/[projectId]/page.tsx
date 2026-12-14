@@ -566,13 +566,12 @@ function ProjectDetail({ projectId }: { projectId: string }) {
             {tab === "overview" && (
               <div className="grid min-w-0 gap-6 lg:grid-cols-3">
                 <div className="min-w-0 space-y-6 lg:col-span-2">
-                  {/* FE-038 Part 3: the pinned "waiting for your approval"
-                      block is the ONE place in the whole Portal that
-                      uses a coloured border — a deliberate exception
-                      from the PO brief, so the client's eye lands on
-                      the single action that is blocking the agency. */}
+                  {/* FE-052 (PO 2026-12-14): the pinned "waiting for
+                      your approval" block carries NO border — the
+                      pale-orange fill alone marks it as the action
+                      blocking the agency. */}
                   {pendingApprovals.length > 0 && (
-                    <div className="rounded-[var(--portal-card-radius)] border border-[#F79009] bg-[#FFFAEB] p-5 shadow-[var(--portal-card-shadow)] sm:p-6">
+                    <div className="rounded-[var(--portal-card-radius)] bg-[#FFFAEB] p-5 shadow-[var(--portal-card-shadow)] sm:p-6">
                       <div className="flex items-center gap-3">
                         <CardIcon icon="check-square" tone="action" />
                         <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
@@ -743,7 +742,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                         {a.description && <p className="mt-1 text-sm text-slate-500">{a.description}</p>}
                         {a.status === "pending" && (
                           <div className="mt-3 space-y-2">
-                            <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-xl border border-[#D0D5DD] bg-white px-3 py-2 text-sm" placeholder={t("comment")} />
+                            <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]" placeholder={t("comment")} />
                             <div className="flex flex-wrap gap-2">
                               <button type="button" disabled={respondingId === a.id} onClick={() => handleRespond(a.id, "approved")} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[var(--brand-hover)] disabled:opacity-50">
                                 <Icon name="check" className="h-3.5 w-3.5" />

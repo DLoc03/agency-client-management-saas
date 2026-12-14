@@ -76,13 +76,13 @@ export function PortalResetPasswordForm({
       <div className="flex flex-col gap-6">
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-800"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand)]"
         >
           {t("successNotice")}
         </div>
         <Link
           href="/portal/login"
-          className="text-center text-sm font-semibold text-emerald-600 hover:underline"
+          className="text-center text-sm font-semibold text-[var(--brand)] hover:underline"
         >
           {t("backToLogin")} →
         </Link>
@@ -111,7 +111,7 @@ export function PortalResetPasswordForm({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="reset-token"
-          className="text-sm font-medium text-neutral-700"
+          className="text-sm font-medium text-slate-700"
         >
           {t("tokenLabel")}
         </label>
@@ -120,7 +120,7 @@ export function PortalResetPasswordForm({
           type="text"
           placeholder={t("tokenPlaceholder")}
           aria-invalid={!!errors.token}
-          className="rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]"
           {...register("token")}
         />
         {errors.token && (
@@ -137,7 +137,7 @@ export function PortalResetPasswordForm({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="new-password"
-          className="text-sm font-medium text-neutral-700"
+          className="text-sm font-medium text-slate-700"
         >
           {t("passwordLabel")}
         </label>
@@ -146,7 +146,7 @@ export function PortalResetPasswordForm({
           autoComplete="new-password"
           placeholder={t("passwordPlaceholder")}
           aria-invalid={!!errors.password}
-          className="rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]"
           {...register("password")}
         />
         {errors.password && (
@@ -162,10 +162,10 @@ export function PortalResetPasswordForm({
         className={[
           "inline-flex items-center justify-center gap-2",
           "mt-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
           isSubmitting
-            ? "cursor-not-allowed bg-emerald-400"
-            : "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800",
+            ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
+            : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
         ].join(" ")}
       ><Icon name="check" className="h-4 w-4" /> 
         {isSubmitting ? t("submitting") : t("submit")}
@@ -174,7 +174,7 @@ export function PortalResetPasswordForm({
       <div className="mt-2 text-center">
         <Link
           href="/portal/login"
-          className="text-xs text-neutral-500 hover:text-neutral-800 hover:underline"
+          className="text-xs text-slate-500 hover:text-slate-800 hover:underline"
         >
           ← {t("backToLogin")}
         </Link>
