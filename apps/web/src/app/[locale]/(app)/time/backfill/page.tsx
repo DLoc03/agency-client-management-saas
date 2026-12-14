@@ -170,8 +170,15 @@ export default function BackfillPage() {
 
   const localizedError = (e: unknown, fallbackKey: string) => {
     const code = (e as { code?: string })?.code;
+    const status = (e as { status?: number })?.status;
     if (code === "CROSS_TENANT_REFERENCE") return t("backfill.errors.crossTenant");
-    return e instanceof Error && e.message ? e.message : t(fallbackKey);
+    // Backend business errors carry a code and an already-localized
+    // message; anything else (5xx, network, raw "Request failed")
+    // gets the friendly localized fallback, never the raw text.
+    if (code && status !== undefined && status < 500 && e instanceof Error && e.message) {
+      return e.message;
+    }
+    return t(fallbackKey);
   };
 
   const handlePreview = async () => {
@@ -316,9 +323,11 @@ export default function BackfillPage() {
         </span>
       );
     }
+    // Preview state: eligible and not yet written — the snapshot
+    // is still missing until execute succeeds.
     return (
       <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
-        {t("backfill.missingReason.hasSnapshot")}
+        {t("backfill.result.eligible")}
       </span>
     );
   };

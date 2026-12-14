@@ -1901,6 +1901,7 @@
         "title": "Backfill result",
         "summary": "{succeeded} filled · {failed} failed · cost added {amount}",
         "success": "Filled",
+        "eligible": "Eligible",
         "failed": "Failed",
         "close": "Close",
         "notice": "Backfill finished: {succeeded} filled, {failed} failed, cost added {amount}. Project profitability already reflects the new cost."
@@ -1911,8 +1912,8 @@
       },
       "errors": {
         "loadFailed": "Could not load entries missing a cost snapshot.",
-        "previewFailed": "Could not preview the backfill.",
-        "executeFailed": "Could not run the backfill.",
+        "previewFailed": "Could not preview the backfill. Please try again in a few minutes.",
+        "executeFailed": "Could not run the backfill. Nothing was changed — please try again in a few minutes.",
         "crossTenant": "A selected entry does not belong to this agency. Refresh and try again.",
         "nothingSelected": "Select at least one entry first."
       }
