@@ -1,4 +1,8 @@
 import type {
+  BackfillMissingPage,
+  BackfillPreview,
+  BackfillResult,
+  BackfillSelectionPayload,
   CapacityResponse,
   CapacityRow,
   CapacityStatus,
@@ -281,3 +285,38 @@ export function unbilledSelectionTotals(
     total: round2(timeAmount + expenseAmount),
   };
 }
+
+/** RC-5 (BE-032): backfill missing cost snapshots — Owner-only. */
+export async function listBackfillMissingPage(
+  params: Record<string, string | number | undefined> = {}
+): Promise<BackfillMissingPage> {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== "") qs.set(k, String(v));
+  });
+  const q = qs.toString();
+  return request<BackfillMissingPage>(`/api/time/backfill/missing${q ? `?${q}` : ""}`);
+}
+
+export async function previewBackfill(
+  payload: BackfillSelectionPayload
+): Promise<BackfillPreview> {
+  const res = await request<{ data: BackfillPreview }>("/api/time/backfill/preview", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return res.data;
+}
+
+export async function executeBackfill(
+  payload: BackfillSelectionPayload
+): Promise<BackfillResult> {
+  const res = await request<{ data: BackfillResult }>("/api/time/backfill", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return res.data;
+}
+
+/** Backend batch cap (BE-032): one preview/execute covers at most 500 entries. */
+export const BACKFILL_MAX_BATCH = 500;

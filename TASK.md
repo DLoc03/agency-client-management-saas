@@ -1,6 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 
+## FE-051 — RC-5b frontend: giao diện Bổ sung chi phí giờ (Backfill Time Entry Costs)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-051-backfill-time-entry-costs · PR: —
+- Blocked by: — (BE-032 đã merge PR #223; PO phê duyệt Implementation Plan Backfill 2026-12-14, 6 câu hỏi theo mặc định: chỉ Owner, lý do tuỳ chọn, seed lịch sử ngày migration, billable tuỳ chọn mặc định tắt, batch tối đa 500, tên tiếng Việt)
+- Nguồn: spec Backfill Time Entry Costs PO gửi 2026-12-14 + Implementation Plan đã duyệt + contract `docs/TIME_CONTRACT.md` §10.
+- Phạm vi: tab **Bổ sung chi phí giờ** trong Giờ công, chỉ hiện với quyền `time.backfill` (Owner), URL trực tiếp vẫn 403 bản địa hoá; danh sách bản ghi thiếu snapshot lọc thành viên/dự án/task/khoảng ngày/trạng thái snapshot, phân trang chuẩn, chọn nhiều bản ghi qua các trang, lý do thiếu bản địa hoá, thẻ thống kê có icon (bản ghi/tổng thời lượng/đã chọn); chọn phương thức Đơn giá hiện tại/Đơn giá hiệu lực lịch sử + điền luôn billable tuỳ chọn mặc định tắt + lý do tuỳ chọn, cảnh báo vượt trần 500; dialog xem trước giới hạn chiều cao cuộn trong — từng bản ghi thành viên/dự án/task/ngày làm việc/thời lượng/đơn giá áp dụng/nguồn đơn giá/chi phí dự kiến, cảnh báo đơn giá hiện tại khác lịch sử, bản ghi không đủ điều kiện nêu lý do bản địa hoá và bị bỏ qua, tổng đủ điều kiện/thời lượng/chi phí; xác nhận mới thực thi; dialog kết quả thành công/thất bại từng bản ghi kèm lý do, tổng chi phí đã bổ sung, bản ghi thất bại giữ chọn để thử lại, danh sách thiếu tải lại sau thực thi; BFF `app/api/time/backfill` + `missing` + `preview` qua proxy chuẩn, lib kiểu/hàm/test; i18n parity EN = VI, lỗi không mã thô.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; dangling scan sạch namespace Time; byte-check đạt chuẩn; PO nghiệm thu RC-5 bằng mắt (lọc/chọn, hai phương thức, xem trước, kết quả từng bản ghi, lợi nhuận cập nhật, khổ điện thoại).
+
 ## FIX-087 — Thanh cuộn dọc thừa ở thanh tab chi tiết dự án Portal
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-087-portal-tab-scrollbar · PR: —
