@@ -72,6 +72,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: card Portal theo ngôn ngữ §17 Workspace/Platform (trắng, không viền, bo 16px, bóng mềm, nền slate-50; bỏ viền card Chờ bạn duyệt, chỉ nền cam nhạt nhận biết); màu giao diện theo màu agency (`--brand`/`--brand-hover`/`--brand-tint`) ở mọi phần có màu thương hiệu, ngoại lệ phần hoá đơn giữ xanh emerald cũ, màu ngữ nghĩa trạng thái/nguy hiểm giữ nguyên; header chuyển ngôn ngữ theo phong cách Workspace (nút cờ tròn); bổ sung ảnh hồ sơ người dùng trọn vẹn phía Portal — migration `users.avatar_path`, endpoint upload/xoá/stream ảnh của chính danh tính theo mẫu logo agency, trang Tài khoản tải/đổi/xoá ảnh, header/menu/drawer hiển thị ảnh; parity i18n EN = VI.
 - Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (card, màu agency, hoá đơn vẫn xanh, nút cờ, ảnh hồ sơ). Máy nghiệm thu chạy `php artisan migrate`.
 
+## BE-032 — RC-5a backend: Backfill Time Entry Costs (lịch sử đơn giá + audit Workspace + engine backfill)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-032-backfill-time-entry-costs · PR: —
+- Blocked by: — (Hướng 1 RC-1→RC-4 đã khép; PO phê duyệt Implementation Plan Backfill 2026-12-14, 6 câu hỏi theo mặc định đề xuất: chỉ Owner backfill, lý do tuỳ chọn, seed lịch sử hiệu lực từ ngày migration, billable tuỳ chọn mặc định tắt, batch tối đa 500, tên tiếng Việt)
+- Nguồn: spec Backfill Time Entry Costs PO gửi 2026-12-14 + Implementation Plan đã duyệt.
+- Phạm vi: migration bảng `membership_rate_history` (effective_from/to, seed từ đơn giá hiện có hiệu lực ngày migration) + `workspace_audit_logs` tenant scope theo mẫu PlatformAudit; sửa đơn giá ghi lịch sử cùng transaction (đóng giai đoạn mở, mở giai đoạn mới, chống chồng lấn 422 `BACKFILL_RATE_OVERLAP`, nhận `effective_from` tuỳ chọn); quyền `time.backfill` chỉ Owner; API `GET /v1/time/backfill/missing` (lọc thành viên/dự án/task/khoảng ngày/trạng thái snapshot, lý do thiếu), `POST /v1/time/backfill/preview` + `POST /v1/time/backfill` (Current/Historical, nguồn đơn giá, chi phí dự kiến, bản ghi không đủ điều kiện nêu lý do máy đọc được, batch tối đa 500); execute khoá hàng + kiểm tra lại + cập nhật có điều kiện `whereNull` không ghi đè, kết quả từng bản ghi thành công/thất bại, retry an toàn, audit một dòng mỗi bản ghi thành công cùng transaction kèm batch_id/phương thức/lý do tuỳ chọn, billable tuỳ chọn mặc định tắt; lợi nhuận tính lúc đọc tự cập nhật, không chạm Time-to-Billing.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test đủ 12 ca spec mục 7; byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
+
 ## FE-050 — RC-4 frontend: chọn giờ/chi hộ chưa billed sinh hoá đơn nháp (DEC-041)
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-050-time-to-billing · PR: —

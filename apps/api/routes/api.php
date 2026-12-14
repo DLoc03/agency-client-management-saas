@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\CapacityController;
 use App\Http\Controllers\Api\MemberRateController;
 use App\Http\Controllers\Api\ProjectExpenseController;
 use App\Http\Controllers\Api\ProjectProfitabilityController;
+use App\Http\Controllers\Api\TimeCostBackfillController;
 use App\Http\Controllers\Api\TimeToBillingController;
 use App\Http\Controllers\Api\TimeEntryController;
 use App\Http\Controllers\Api\TeamController;
@@ -326,6 +327,12 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/time/rates', [MemberRateController::class, 'index'])->middleware('permission:time.rates.view');
     Route::patch('/time/rates/{membership}', [MemberRateController::class, 'update'])->middleware('permission:time.rates.manage');
     Route::get('/time/capacity', [CapacityController::class, 'index'])->middleware('permission:workload.view');
+
+    // RC-5a (BE-032): backfill missing cost snapshots — Owner-only
+    // via time.backfill, held by no non-Owner role this round.
+    Route::get('/time/backfill/missing', [TimeCostBackfillController::class, 'missing'])->middleware('permission:time.backfill');
+    Route::post('/time/backfill/preview', [TimeCostBackfillController::class, 'preview'])->middleware('permission:time.backfill');
+    Route::post('/time/backfill', [TimeCostBackfillController::class, 'execute'])->middleware('permission:time.backfill');
 
     // RC-3 (BE-030): project expenses (pass-through + internal) and
     // profitability. The profitability route carries projects.view;

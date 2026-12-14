@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\User;
+use App\Models\WorkspaceAuditLog;
+
+/**
+ * The single write point for the Workspace audit log (BE-032,
+ * RC-5a) — the PlatformAudit pattern applied inside the agency
+ * tenant. Rules enforced here so no call site can get them wrong:
+ * - The actor is snapshotted (id + name + email + first role key at
+ *   action time) with no foreign key: rows survive the account.
+ * - Action keys are stable machine codes; the FE translates them.
+ * - Metadata is scrubbed recursively: any key naming a password,
+ *   token or secret is dropped before the row is written.
+ * - Callers record inside the same DB transaction as the action
+ *   itself, so the trace and the change commit or roll back
+ *   together — never a success row before commit.
+ */
+class WorkspaceAudit
+{
+    public const TIME_ENTRY_COST_BACKFILLED = 'time_entry.cost_backfilled';
+
+    public const TARGET_TIME_ENTRY = 'time_entry';
+
+    /**
+     * @param  array<string, mixed>  $metadata
+     */
+    public static function record(
+        User $actor,
+        string $action,
+        ?string $targetType = null,
+        ?int $targetId = null,
+        ?string $targetLabel = null,
+        array $metadata = [],
+        ?string $ipAddress = null,
+    ): WorkspaceAuditLog {
+        return WorkspaceAuditLog::create([
+            'actor_id' => $actor->id,
+            'actor_name' => $actor->name,
+            'actor_email' => $actor->email,
+            'actor_role' => $actor->currentMembership()?->roleKeys()[0] ?? null,
+            'action' => $action,
+            'target_type' => $targetType,
+            'target_id' => $targetId,
+            'target_label' => $targetLabel,
+            'metadata' => self::scrub($metadata),
+            'ip_address' => $ipAddress,
+        ]);
+    }
+
+    /**
+     * Drop secret-bearing keys at any depth. Matching is on the key
+     * name only; values of ordinary keys pass through untouched.
+     *
+     * @param  array<string, mixed>  $metadata
+     * @return array<string, mixed>
+     */
+    private static function scrub(array $metadata): array
+    {
+        $clean = [];
+
+        foreach ($metadata as $key => $value) {
+            if (is_string($key) && preg_match('/password|token|secret/i', $key) === 1) {
+                continue;
+            }
+
+            $clean[$key] = is_array($value) ? self::scrub($value) : $value;
+        }
+
+        return $clean;
+    }
+}

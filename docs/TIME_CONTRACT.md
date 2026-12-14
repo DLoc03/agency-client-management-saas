@@ -250,3 +250,76 @@ surface missing snapshots instead of counting them as zero.
   expenses to unbilled. Editing a draft's items wholesale releases
   the same way. A sent invoice keeps its records locked; cancel
   follows the existing Finance flow and does not release.
+
+## 10. RC-5a scope (BE-032) — Backfill Time Entry Costs
+
+PO-approved Implementation Plan 2026-12-14 (six rulings: Owner-only
+backfill, optional reason, history seeded from the migration day,
+billable fill optional default off, batch cap 500, Vietnamese UI
+name in FE-051).
+
+### Rate history
+- Migration adds `membership_rate_history` (tenant-scoped:
+  membership, nullable cost/billable rate, `effective_from` date,
+  `effective_to` date null = in force, `created_by`) and seeds one
+  open period per membership already carrying a rate, effective
+  the day the migration runs. Past overwritten rates cannot be
+  reconstructed, so entries older than the seed price through
+  Current Rate instead.
+- `memberships.cost_rate/billable_rate` remain the current rates;
+  every RC-2 -> RC-4 reader is unchanged. A rate edit via
+  `PATCH /time/rates/{membership}` writes history in the same
+  transaction under a membership row lock: the open period closes
+  the day before the new `effective_from` (optional, default today
+  in the agency timezone) and a new period opens carrying the
+  member's full rate pair; clearing both rates closes the open
+  period without opening one; a same-day correction rewrites the
+  open period in place. A new period reaching into a closed period
+  or starting before the open period began is refused 422
+  `BACKFILL_RATE_OVERLAP` (localized EN/VI). Capacity-only edits
+  write no history.
+
+### Workspace audit
+- Migration adds `workspace_audit_logs` (tenant-scoped, actor
+  id/name/email/role snapshot with no foreign key, stable action
+  key, target snapshot, secret-scrubbed metadata JSON, ip,
+  `created_at` only), mirroring the Platform Console audit design
+  (SA-5) without touching `platform_audit_logs`. The single write
+  point is `App\Support\WorkspaceAudit`; callers record inside the
+  action's transaction. First action:
+  `time_entry.cost_backfilled`. No audit UI in this slice.
+
+### Backfill endpoints (permission `time.backfill`, Owner-only)
+- `GET /time/backfill/missing` — entries missing a cost snapshot
+  (filters `membership_id`, `project_id`, `task_id`, `from`, `to`,
+  `status=missing|has_snapshot|all`, standard pagination, totals
+  over the filtered set, `missing_reason` =
+  `recorded_before_rate` | `no_rate_ever`).
+- `POST /time/backfill/preview` and `POST /time/backfill` — body
+  `time_entry_ids` (1..500), `method=current|historical`,
+  optional `include_billable` (default false), execute also takes
+  optional `reason`. Ids outside the agency refuse the whole
+  request 422 `CROSS_TENANT_REFERENCE`.
+- Resolution per record: an existing snapshot is never
+  overwritten (`already_has_snapshot`); Current prices from the
+  membership's current rates and warns
+  `current_differs_from_historical` when a covering history period
+  priced the member differently; Historical prices from the one
+  period covering the work date (agency timezone) — none is
+  `no_rate_for_date`, several is `overlapping_rates` and never
+  auto-picked. Estimated cost is exact minutes/60 x applied rate,
+  half-up 2 decimals, base currency. Already-billed entries may
+  still be backfilled (cost never affects a generated invoice).
+- Execute re-checks under row locks in id order inside one
+  transaction, fills only still-null snapshot columns via
+  conditional update, and returns per-record `success`/`failed`
+  with reasons — partial batches keep their successes, retries
+  are safe, and a concurrent execute turns into
+  `already_has_snapshot` instead of an overwrite. One audit row
+  per success in the same transaction carries batch id, method,
+  rate-history id (null for Current), applied rates, minutes,
+  cost before (null) / after, and the optional reason.
+- Profitability computes at read time, so backfilled cost lands
+  in project figures immediately and the missing-snapshot warning
+  drops; Time-to-Billing is untouched unless `include_billable`
+  fills a missing billable snapshot from the same source.
