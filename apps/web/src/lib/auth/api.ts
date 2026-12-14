@@ -606,6 +606,7 @@ export async function updateProfile(
       roles: (data.roles as string[]) ?? [],
       permissions: (data.permissions as string[]) ?? [],
       last_login_at: (data.last_login_at as string | null) ?? null,
+      has_avatar: Boolean(data.has_avatar),
     };
     const membership = data.membership as AuthSession["membership"];
     const agency = membership?.agency as AuthSession["agency"] | undefined;
@@ -663,5 +664,44 @@ export async function changePassword(
       code: "NETWORK_ERROR",
       message: err instanceof Error ? err.message : "Network error.",
     };
+  }
+}
+
+export type AvatarResult =
+  | { success: true; present: boolean }
+  | { success: false; code: string };
+
+/** FE-053: upload/replace the identity profile picture (multipart). */
+export async function uploadAvatar(file: File): Promise<AvatarResult> {
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/auth/avatar", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: form,
+    });
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/avatar");
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
+  }
+}
+
+/** FE-053: remove the identity profile picture (idempotent). */
+export async function deleteAvatar(): Promise<AvatarResult> {
+  try {
+    const res = await fetch("/api/auth/avatar", {
+      method: "DELETE",
+      headers: { Accept: "application/json" },
+    });
+    expireSessionIfUnauthorized("staff", res.status, "/api/auth/avatar");
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
   }
 }

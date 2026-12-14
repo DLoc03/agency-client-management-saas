@@ -24,7 +24,7 @@ const boxTone: Record<CardIconTone, string> = {
   progress: "bg-blue-100 text-blue-600",
   done: "bg-green-100 text-green-600",
   idle: "bg-slate-100 text-slate-500",
-  brand: "bg-[var(--brand-tint)] text-[var(--brand)]",
+  brand: "bg-[var(--brand-tint)] text-[var(--brand-ink)]",
 };
 
 export function CardIcon({

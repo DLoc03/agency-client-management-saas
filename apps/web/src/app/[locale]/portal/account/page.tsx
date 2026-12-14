@@ -26,7 +26,7 @@ import { PortalGlassCard } from "@/components/portal/PortalGlass";
 import { changePassword, deleteAvatar, uploadAvatar, usePortalAuth } from "@/lib/portal-auth";
 
 const INPUT_CLASS =
-  "rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)] disabled:opacity-60";
+  "rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30 disabled:opacity-60";
 
 export default function PortalAccountPage() {
   const { session, isLoading, updateProfileName, avatarVersion, setAvatarPresent } = usePortalAuth();
@@ -259,7 +259,7 @@ export default function PortalAccountPage() {
             ) : (
               <span
                 aria-hidden="true"
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xl font-semibold text-white"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-xl font-semibold text-[var(--brand-on)]"
               >
                 {(session.client.name.trim().split(/\s+/).pop() ?? "?").charAt(0).toUpperCase()}
               </span>
@@ -276,7 +276,7 @@ export default function PortalAccountPage() {
                 type="button"
                 disabled={avatarBusy}
                 onClick={() => avatarInputRef.current?.click()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition hover:bg-[var(--brand-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
               >
                 <Icon name="upload" className="h-4 w-4" />
                 {avatarBusy ? t("avatarUploading") : session.client.has_avatar ? t("avatarChange") : t("avatarUpload")}
@@ -333,8 +333,8 @@ export default function PortalAccountPage() {
                 type="submit"
                 disabled={savingName}
                 className={[
-                  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
+                  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition",
+                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2",
                   "w-full sm:w-auto",
                   savingName ? "cursor-not-allowed bg-[var(--brand)] opacity-60" : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
                 ].join(" ")}
@@ -347,7 +347,7 @@ export default function PortalAccountPage() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className={`flex items-center gap-1.5 text-sm font-medium text-[var(--brand)] transition-opacity duration-500 ${
+                  className={`flex items-center gap-1.5 text-sm font-medium text-[var(--brand-ink)] transition-opacity duration-500 ${
                     savedFading ? "opacity-0" : "opacity-100"
                   }`}
                 >
@@ -404,7 +404,7 @@ export default function PortalAccountPage() {
               <p
                 role="status"
                 aria-live="polite"
-                className="flex items-center gap-1.5 text-sm font-medium text-[var(--brand)]"
+                className="flex items-center gap-1.5 text-sm font-medium text-[var(--brand-ink)]"
               >
                 <Icon name="check" className="h-4 w-4" />
                 {t("passwordChanged")}
@@ -414,8 +414,8 @@ export default function PortalAccountPage() {
               type="submit"
               disabled={changingPassword}
               className={[
-                "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
+                "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition",
+                "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2",
                 "w-full sm:w-auto sm:self-start",
                 changingPassword ? "cursor-not-allowed bg-[var(--brand)] opacity-60" : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",
               ].join(" ")}

@@ -231,7 +231,8 @@
       "signOutConfirmTitle": "Sign out?",
       "signOutConfirmMessage": "Are you sure you want to sign out of the Portal?",
       "switchAgency": "Switch agency",
-      "switchFailed": "Could not switch agency. Please try again."
+      "switchFailed": "Could not switch agency. Please try again.",
+      "agencySubtitle": "Your agency"
     },
     "footer": {
       "poweredBy": "Powered by Brewbase"
@@ -1457,6 +1458,16 @@
   "Profile": {
     "title": "Profile",
     "subtitle": "Manage your personal information and password.",
+    "avatar": {
+      "title": "Profile picture",
+      "hint": "This picture shows across your Workspace. PNG, JPG or WebP, up to 5 MB.",
+      "upload": "Upload picture",
+      "change": "Change picture",
+      "remove": "Remove picture",
+      "uploading": "Uploading…",
+      "invalid": "Please choose a PNG, JPG or WebP image up to 5 MB.",
+      "error": "Could not update the picture. Please try again."
+    },
     "sections": {
       "personal": "Personal information",
       "personalHint": "Your name applies to all of your workspaces.",
@@ -1874,6 +1885,14 @@
         "VALIDATION_FAILED": "Please check your input and try again.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
       },
+      "avatarTitle": "Profile picture",
+      "avatarHint": "This picture shows across the Platform Console. PNG, JPG or WebP, up to 5 MB.",
+      "avatarUpload": "Upload picture",
+      "avatarChange": "Change picture",
+      "avatarRemove": "Remove picture",
+      "avatarUploading": "Uploading…",
+      "avatarInvalid": "Please choose a PNG, JPG or WebP image up to 5 MB.",
+      "avatarError": "Could not update the picture. Please try again.",
       "profileTitle": "Profile",
       "roleLabel": "Role"
     },

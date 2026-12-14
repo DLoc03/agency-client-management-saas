@@ -76,13 +76,13 @@ export function PortalResetPasswordForm({
       <div className="flex flex-col gap-6">
         <div
           role="status"
-          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand)]"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand-ink)]"
         >
           {t("successNotice")}
         </div>
         <Link
           href="/portal/login"
-          className="text-center text-sm font-semibold text-[var(--brand)] hover:underline"
+          className="text-center text-sm font-semibold text-[var(--brand-ink)] hover:underline"
         >
           {t("backToLogin")} →
         </Link>
@@ -120,7 +120,7 @@ export function PortalResetPasswordForm({
           type="text"
           placeholder={t("tokenPlaceholder")}
           aria-invalid={!!errors.token}
-          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]"
+          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30"
           {...register("token")}
         />
         {errors.token && (
@@ -146,7 +146,7 @@ export function PortalResetPasswordForm({
           autoComplete="new-password"
           placeholder={t("passwordPlaceholder")}
           aria-invalid={!!errors.password}
-          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]"
+          className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm shadow-sm outline-none focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30"
           {...register("password")}
         />
         {errors.password && (
@@ -161,8 +161,8 @@ export function PortalResetPasswordForm({
         disabled={isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2",
-          "mt-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
+          "mt-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2",
           isSubmitting
             ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
             : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",

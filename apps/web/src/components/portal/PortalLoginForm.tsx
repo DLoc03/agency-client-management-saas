@@ -111,7 +111,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
       {invitationAgency && (
         <div
           role="status"
-          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3 text-sm text-[var(--brand)]"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3 text-sm text-[var(--brand-ink)]"
         >
           <p className="font-medium">{tAuth("invitationPendingTitle")}</p>
           <p>{tAuth("invitationPendingBody", { agency: invitationAgency })}</p>
@@ -149,7 +149,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
             "placeholder:text-slate-400 focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
+              : "border-slate-300 focus:border-[var(--brand-ink)] focus:ring-[var(--brand-ink)]/30",
           ].join(" ")}
           {...register("email")}
         />
@@ -171,7 +171,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
           </label>
           <Link
             href="/portal/forgot-password"
-            className="text-xs text-[var(--brand)] hover:underline focus:outline-none focus-visible:underline"
+            className="text-xs text-[var(--brand-ink)] hover:underline focus:outline-none focus-visible:underline"
           >
             {t("forgotPassword")}
           </Link>
@@ -187,7 +187,7 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
             "placeholder:text-slate-400 focus:ring-2",
             errors.password
               ? "border-red-400 focus:ring-red-300"
-              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
+              : "border-slate-300 focus:border-[var(--brand-ink)] focus:ring-[var(--brand-ink)]/30",
           ].join(" ")}
           {...register("password")}
         />
@@ -208,8 +208,8 @@ export function PortalLoginForm({ redirectTo, onInvitationLogin }: { redirectTo?
         disabled={!mounted || isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2",
-          "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
+          "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2",
           isSubmitting
             ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
             : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",

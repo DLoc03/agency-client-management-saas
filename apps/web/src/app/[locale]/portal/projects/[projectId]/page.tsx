@@ -59,9 +59,9 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
       onDragLeave={() => setDragging(false)}
       onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) { setSelected(f); onFile(f); } }}
       onClick={() => inputRef.current?.click()}
-      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-[var(--brand)] bg-[var(--brand-tint)]" : "border-slate-300 bg-white hover:border-slate-400"}`}
+      className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-colors ${dragging ? "border-[var(--brand-ink)] bg-[var(--brand-tint)]" : "border-slate-300 bg-white hover:border-slate-400"}`}
     >
-      <Icon name="upload" className="h-6 w-6 text-[var(--brand)]" />
+      <Icon name="upload" className="h-6 w-6 text-[var(--brand-ink)]" />
       <p className="mt-2 text-sm text-slate-500">{selected ? selected.name : label}</p>
       {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
       <input ref={inputRef} type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setSelected(f); onFile(f); } e.target.value = ""; }} />
@@ -527,7 +527,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       <div className="h-2 overflow-hidden rounded-full bg-slate-200">
                         <div className="h-full rounded-full bg-[var(--brand)] transition-all" style={{ width: `${pct}%` }} />
                       </div>
-                      <p className={`mt-2.5 truncate text-sm ${current ? "font-semibold text-[var(--brand)]" : "font-medium text-slate-700"}`}>
+                      <p className={`mt-2.5 truncate text-sm ${current ? "font-semibold text-[var(--brand-ink)]" : "font-medium text-slate-700"}`}>
                         {i + 1} · {m.name}
                       </p>
                       <p className="mt-0.5 truncate text-[13px] text-slate-500">{sub}</p>
@@ -548,7 +548,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                   type="button"
                   onClick={() => setTab(tb.id)}
                   className={`-mb-px inline-flex shrink-0 items-center whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                    tab === tb.id ? "border-[var(--brand)] text-slate-900" : "border-transparent text-slate-500 hover:text-slate-700"
+                    tab === tb.id ? "border-[var(--brand-ink)] text-slate-900" : "border-transparent text-slate-500 hover:text-slate-700"
                   }`}
                 >
                   {tb.label}
@@ -586,7 +586,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       <button
                         type="button"
                         onClick={() => setTab("approvals")}
-                        className="mt-4 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                        className="mt-4 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)]"
                       >
                         {td("openReview")}
                       </button>
@@ -657,7 +657,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                         <span className="text-slate-600">{td("financePaid", { amount: formatMoney(finance.paid, "USD", locale) ?? finance.paid })}</span>
                         <span className="text-slate-600">{td("financeRemaining", { amount: formatMoney(finance.remaining, "USD", locale) ?? finance.remaining })}</span>
                       </div>
-                      <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-[var(--brand)] hover:underline">
+                      <Link href="/portal/invoices" className="mt-3 inline-block text-sm font-medium text-[var(--brand-ink)] hover:underline">
                         {td("viewInvoices")}
                       </Link>
                     </PortalCard>
@@ -686,7 +686,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                     <button
                       type="button"
                       onClick={() => sideUploadRef.current?.click()}
-                      className="mt-4 flex w-full items-center justify-center rounded-lg border border-dashed border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                      className="mt-4 flex w-full items-center justify-center rounded-lg border border-dashed border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-[var(--brand-ink)] hover:text-[var(--brand-ink)]"
                     >
                       {td("uploadFile")}
                     </button>
@@ -701,7 +701,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       <button
                         type="button"
                         onClick={() => setTab("files")}
-                        className="mt-3 text-sm font-medium text-[var(--brand)] hover:underline"
+                        className="mt-3 text-sm font-medium text-[var(--brand-ink)] hover:underline"
                       >
                         {t("viewAll")}
                       </button>
@@ -742,9 +742,9 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                         {a.description && <p className="mt-1 text-sm text-slate-500">{a.description}</p>}
                         {a.status === "pending" && (
                           <div className="mt-3 space-y-2">
-                            <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]" placeholder={t("comment")} />
+                            <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30" placeholder={t("comment")} />
                             <div className="flex flex-wrap gap-2">
-                              <button type="button" disabled={respondingId === a.id} onClick={() => handleRespond(a.id, "approved")} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[var(--brand-hover)] disabled:opacity-50">
+                              <button type="button" disabled={respondingId === a.id} onClick={() => handleRespond(a.id, "approved")} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3 py-1.5 text-xs font-medium text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)] disabled:opacity-50">
                                 <Icon name="check" className="h-3.5 w-3.5" />
                                 {t("approve")}
                               </button>

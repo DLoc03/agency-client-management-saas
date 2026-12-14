@@ -40,7 +40,7 @@ export function PortalProgressRing({
           cy="60"
           r={radius}
           fill="none"
-          stroke="var(--brand)"
+          stroke="var(--brand-ink)"
           strokeWidth={stroke}
           className={strokeClass}
           strokeLinecap="round"
@@ -49,7 +49,7 @@ export function PortalProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-4xl font-bold tracking-tight text-[var(--brand)] sm:text-3xl">{percent}%</span>
+        <span className="text-4xl font-bold tracking-tight text-[var(--brand-ink)] sm:text-3xl">{percent}%</span>
       </div>
     </div>
   );

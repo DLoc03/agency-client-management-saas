@@ -6,10 +6,13 @@ use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\UploadAvatarRequest;
 use App\Models\PlatformUser;
+use App\Support\UserAvatarStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Platform Console authentication (BE-022, DEC-040; docs/PLATFORM_CONTRACT.md).
@@ -55,6 +58,50 @@ class PlatformAuthController extends Controller
         return response()->json(['data' => $this->userPayload($request->user())]);
     }
 
+
+    /**
+     * FE-053: the identity's profile picture (same store/discipline
+     * as the Portal surface, FE-052). Identity-level — outside the
+     * tenant middleware, only ever the caller's own avatar; upload
+     * replaces, delete is idempotent, the stream 404s when none.
+     */
+    public function uploadAvatar(UploadAvatarRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::store($request->file('file'), $user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function destroyAvatar(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::delete($user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function showAvatar(Request $request): StreamedResponse
+    {
+        $path = UserAvatarStore::presentPath($request->user());
+        abort_if($path === null, 404);
+
+        $disk = UserAvatarStore::disk();
+
+        return $disk->response($path, null, [
+            'Content-Type' => $disk->mimeType($path) ?: 'application/octet-stream',
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function avatarPayload(PlatformUser $user): array
+    {
+        return [
+            'present' => UserAvatarStore::presentPath($user) !== null,
+            'url' => '/api/v1/platform/auth/avatar',
+        ];
+    }
+
     public function changePassword(ChangePasswordRequest $request): JsonResponse
     {
         $user = $request->user();
@@ -87,6 +134,9 @@ class PlatformAuthController extends Controller
             'email' => $user->email,
             'role' => $user->role,
             'permissions' => $user->permissions(),
+            // FE-053: profile picture presence; streamed via
+            // GET /platform/auth/avatar, path stays internal.
+            'has_avatar' => UserAvatarStore::presentPath($user) !== null,
         ];
     }
 }

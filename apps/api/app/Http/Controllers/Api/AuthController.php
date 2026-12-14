@@ -9,11 +9,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\UpdateProfileRequest;
+use App\Http\Requests\Auth\UploadAvatarRequest;
 use App\Models\Membership;
 use App\Models\User;
 use App\Support\Tenant;
+use App\Support\UserAvatarStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -145,6 +148,50 @@ class AuthController extends Controller
         return response()->json(['data' => $payload]);
     }
 
+
+    /**
+     * FE-053: the identity's profile picture (same store/discipline
+     * as the Portal surface, FE-052). Identity-level — outside the
+     * tenant middleware, only ever the caller's own avatar; upload
+     * replaces, delete is idempotent, the stream 404s when none.
+     */
+    public function uploadAvatar(UploadAvatarRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::store($request->file('file'), $user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function destroyAvatar(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        UserAvatarStore::delete($user);
+
+        return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
+    }
+
+    public function showAvatar(Request $request): StreamedResponse
+    {
+        $path = UserAvatarStore::presentPath($request->user());
+        abort_if($path === null, 404);
+
+        $disk = UserAvatarStore::disk();
+
+        return $disk->response($path, null, [
+            'Content-Type' => $disk->mimeType($path) ?: 'application/octet-stream',
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function avatarPayload(User $user): array
+    {
+        return [
+            'present' => UserAvatarStore::presentPath($user) !== null,
+            'url' => '/api/v1/auth/avatar',
+        ];
+    }
+
     public function changePassword(ChangePasswordRequest $request): JsonResponse
     {
         $user = $request->user();
@@ -184,6 +231,9 @@ class AuthController extends Controller
             // BE-018 (DEC-035, D7): the identity's own last sign-in
             // moment (stamped at every successful login).
             'last_login_at' => $user->last_login_at?->toISOString(),
+            // FE-053: profile picture presence; the image streams
+            // through GET /auth/avatar, path stays internal.
+            'has_avatar' => UserAvatarStore::presentPath($user) !== null,
         ];
     }
 

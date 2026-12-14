@@ -151,6 +151,12 @@
   --brand: #0e7c66;
   --brand-hover: #0a5f4e;
   --brand-tint: rgb(14 124 102 / 0.1);
+  /* FE-053 (FE-044 guard): text on a brand fill + brand-as-foreground
+     on white, derived per agency in lib/portal-auth/brand.ts so a
+     white/near-white brand never vanishes. Defaults match the
+     default brand above (white text, brand already reads on white). */
+  --brand-on: #ffffff;
+  --brand-ink: #0e7c66;
   /* FE-052 (PO 2026-12-14): Portal cards now share the Workspace /
      Platform Console card language (§17) — 16px radius and the soft
      layered shadow, superseding the FE-038 own values. The variables

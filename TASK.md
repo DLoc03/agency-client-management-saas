@@ -64,6 +64,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: từ dự án chọn bản ghi giờ billable chưa billed + chi hộ chưa billed sinh hoá đơn nháp theo luồng Finance hiện có (quyền `invoices.create` dùng lại): giờ gom theo người/đơn giá thành dòng hoá đơn quantity = số giờ đúng phút thực tế, unit_price = billable rate snapshot; chi hộ mỗi khoản một dòng riêng ghi rõ chi hộ, áp `markup_percent` của khoản nếu có, số tiền theo tiền tệ cơ sở; đánh dấu đã billed gắn `invoice_item_id` chống billed trùng; xoá/huỷ hoá đơn nháp thả bản ghi (`nullOnDelete`), hoá đơn đã gửi khoá cứng theo luồng huỷ hiện có.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
 
+## FE-053 — Bổ sung giao diện Portal + ảnh hồ sơ Workspace/Platform (PO 2026-12-14)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-053-portal-refinements-avatar · PR: —
+- Blocked by: — (FE-052 đã merge PR #222; FE-051 dành cho Backfill)
+- Nguồn: PO bổ sung 2026-12-14 sau nghiệm thu FE-052, bố cục giữ nguyên; PO sắp demo giao diện cho cấp trên.
+- Phạm vi: hoá đơn Portal đổi màu theo agency như phần còn lại (bỏ ngoại lệ emerald); nút chuyển ngữ lớn bằng avatar, avatar viền nhẹ màu agency, dropdown avatar hiện avatar cạnh tên + email (chưa có ảnh: chữ cái đầu kèm viền); khối logo + tên agency thêm dòng chữ nhỏ xám "Agency phụ trách"; chốt chặn tương phản brand trắng/gần trắng (FE-044) bằng `--brand-on`/`--brand-ink` suy ra theo WCAG; ảnh hồ sơ bổ sung cho Workspace (trang Hồ sơ + sidebar) và Platform Console (trang Tài khoản + sidebar, migration `platform_users.avatar_path`), tái sử dụng store/endpoint mẫu FE-052; parity i18n EN = VI.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt gồm brand trắng. Máy nghiệm thu chạy `php artisan migrate`.
+
 ## FE-052 — Đồng bộ giao diện Portal với Workspace/Platform + ảnh hồ sơ (PO 2026-12-14)
 - Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/FE-052-portal-ui-sync · PR: —
@@ -150,10 +158,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: trang Nhật ký kiểm toán trong Platform Console theo mẫu đã duyệt: bảng thời gian — người thực hiện (tên + vai trò bản địa hoá), hành động (nhãn i18n theo action key), đối tượng (nhãn + id), chi tiết thay đổi khi có, thời gian; bộ lọc theo loại hành động và đối tượng; mục điều hướng hiện theo quyền `platform.audit.view`; phân trang chuẩn; parity i18n EN = VI từ đầu.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
-## FE-044 — (Backlog, giai đoạn sau) Chốt chặn tương phản màu brand trắng/gần trắng phía Portal
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: giai đoạn sau, chưa tới lượt (PO bổ sung 2026-12-11, ghi nhận để không thất lạc)
+## FE-044 — Chốt chặn tương phản màu brand trắng/gần trắng phía Portal (làm trong FE-053)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-053-portal-refinements-avatar · PR: —
+- Blocked by: — (PO đưa vào đợt FE-053 ngày 2026-12-14)
 - Nguồn: PO bổ sung ngày 2026-12-11 khi soi Portal: agency đặt `brand_color` trắng hoặc gần trắng thì các phần tử Portal dùng biến `--brand` tàng hình trên nền trắng.
 - Phạm vi dự kiến: chốt chặn tương phản cho màu thương hiệu — cảnh báo/chặn ở Workspace Settings khi màu quá sáng và/hoặc suy ra biến thể đọc được phía Portal (đổi màu chữ/nền suy ra từ `--brand`); chi tiết chốt khi tới lượt làm, kèm mẫu/demo màu khớp mã production theo quy ước PO.
 - Acceptance Criteria: chốt khi phân công.

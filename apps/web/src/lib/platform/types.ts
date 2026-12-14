@@ -12,6 +12,8 @@ export interface PlatformUser {
   email: string;
   role: PlatformRole;
   permissions: string[];
+  /** FE-053: profile picture presence. */
+  has_avatar?: boolean;
 }
 
 export interface PlatformLoginRequest {
