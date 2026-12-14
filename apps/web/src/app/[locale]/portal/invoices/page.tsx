@@ -133,8 +133,8 @@ export default function PortalInvoicesPage() {
                 onClick={() => setStatusFilter(filter.value)}
                 className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-emerald-600 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                    ? "bg-[var(--brand)] text-[var(--brand-on)]"
+                    : "bg-slate-100 text-slate-600 hover:bg-[var(--brand-tint)] hover:text-[var(--brand-ink)]"
                 }`}
               >
                 {t(filter.key)}
@@ -155,7 +155,7 @@ export default function PortalInvoicesPage() {
           </p>
         ) : invoices.length === 0 ? (
           <div className="my-10 flex flex-col items-center justify-center text-center">
-            <Icon name="receipt" className="mb-4 h-12 w-12 text-emerald-600" />
+            <Icon name="receipt" className="mb-4 h-12 w-12 text-[var(--brand-ink)]" />
             <p className="text-sm font-medium text-slate-700">
               {statusFilter ? t("filters.empty") : t("empty")}
             </p>
@@ -170,7 +170,7 @@ export default function PortalInvoicesPage() {
               return (
                 <li
                   key={invoice.id}
-                  className="flex items-stretch rounded-card bg-slate-50 transition hover:bg-emerald-50"
+                  className="flex items-stretch rounded-card bg-slate-50 transition hover:bg-[var(--brand-tint)]"
                 >
                   <Link
                     href={`/portal/invoices/${invoice.id}`}
@@ -221,7 +221,7 @@ export default function PortalInvoicesPage() {
                         disabled={downloadingId === invoice.id}
                         aria-label={t("actions.downloadPdf")}
                         title={t("actions.downloadPdf")}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 shadow-soft-sm transition-colors hover:text-emerald-700 disabled:opacity-50"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 shadow-soft-sm transition-colors hover:text-[var(--brand-ink)] disabled:opacity-50"
                       >
                         <Icon name="download" className="h-4 w-4" />
                       </button>

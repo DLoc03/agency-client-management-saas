@@ -29,14 +29,14 @@ export function PortalLanding() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/portal/login"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)]"
             >
               {t("ctaPrimary")}
               <Icon name="arrow-right" className="h-4 w-4" />
             </Link>
             <a
               href="#features"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white shadow-soft-sm px-6 py-3 text-sm font-semibold text-[var(--brand)] transition-colors hover:bg-[var(--brand-tint)]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white shadow-soft-sm px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-tint)]"
             >
               {t("ctaSecondary")}
             </a>
@@ -49,7 +49,7 @@ export function PortalLanding() {
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
                 {t("previewProgress")}
               </p>
-              <span className="text-xs font-semibold text-[var(--brand)]">72%</span>
+              <span className="text-xs font-semibold text-[var(--brand-ink)]">72%</span>
             </div>
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--brand-tint)]">
               <div className="h-full w-[72%] rounded-full bg-[var(--brand)]" />
@@ -74,7 +74,7 @@ export function PortalLanding() {
               {t("previewMilestone")}
             </p>
             <div className="mt-3 flex items-center gap-3">
-              <Icon name="check-square" className="h-5 w-5 text-[var(--brand)]" />
+              <Icon name="check-square" className="h-5 w-5 text-[var(--brand-ink)]" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-slate-900">
                   Phase 2 — Design approval
@@ -99,7 +99,7 @@ export function PortalLanding() {
             <PortalGlassCard key={f.key} className="min-w-0 p-6">
               <Icon
                 name={f.icon}
-                className="h-6 w-6 text-[var(--brand)]"
+                className="h-6 w-6 text-[var(--brand-ink)]"
               />
               <h3 className="mt-4 text-base font-semibold text-slate-900">
                 {t(`feature${capitalize(f.key)}Title` as never)}
@@ -113,7 +113,7 @@ export function PortalLanding() {
       </section>
 
       {/* Steps band */}
-      <section className="mt-16 overflow-hidden rounded-2xl bg-[var(--brand-hover)] px-6 py-10 text-white shadow-soft-lg sm:px-10">
+      <section className="mt-16 overflow-hidden rounded-2xl bg-[var(--brand-hover)] px-6 py-10 text-[var(--brand-on)] shadow-soft-lg sm:px-10">
         <h2 className="text-center text-2xl font-bold tracking-tight">{t("stepsTitle")}</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {[1, 2, 3].map((n) => (
@@ -124,7 +124,7 @@ export function PortalLanding() {
               <h3 className="mt-3 text-base font-semibold">
                 {t(`step${n}Title` as never)}
               </h3>
-              <p className="mt-1 text-sm text-white/80">
+              <p className="mt-1 text-sm opacity-80">
                 {t(`step${n}Desc` as never)}
               </p>
             </div>

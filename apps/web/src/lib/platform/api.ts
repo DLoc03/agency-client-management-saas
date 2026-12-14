@@ -411,3 +411,40 @@ export async function reactivatePlatformAccount(id: number) {
   });
   return res.data;
 }
+
+export type PlatformAvatarResult =
+  | { success: true; present: boolean }
+  | { success: false; code: string };
+
+/** FE-053: upload/replace the platform account profile picture. */
+export async function uploadPlatformAvatar(file: File): Promise<PlatformAvatarResult> {
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/platform/auth/avatar", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: form,
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
+  }
+}
+
+/** FE-053: remove the platform account profile picture (idempotent). */
+export async function deletePlatformAvatar(): Promise<PlatformAvatarResult> {
+  try {
+    const res = await fetch("/api/platform/auth/avatar", {
+      method: "DELETE",
+      headers: { Accept: "application/json" },
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) return { success: false, code: body?.error?.code || "REQUEST_FAILED" };
+    return { success: true, present: Boolean(body?.data?.avatar?.present) };
+  } catch {
+    return { success: false, code: "NETWORK_ERROR" };
+  }
+}

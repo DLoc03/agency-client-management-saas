@@ -42,7 +42,7 @@ function isActivePath(currentPathname: string | null, href: string): boolean {
 export function PlatformSidebar({ onNavigate }: SidebarProps) {
   const t = useTranslations("Platform");
   const pathname = usePathname();
-  const { session, logout, hasPermission } = usePlatformAuth();
+  const { session, logout, hasPermission, avatarVersion } = usePlatformAuth();
   const confirm = useConfirm();
   const router = useRouter();
 
@@ -107,7 +107,7 @@ export function PlatformSidebar({ onNavigate }: SidebarProps) {
       {/* User card */}
       <div className="p-3">
         <div className="flex items-center gap-3 rounded-lg bg-slate-50 px-2 py-2">
-          <Avatar name={session?.platformUser.name ?? "?"} seed={session?.platformUser.id} className="h-9 w-9 text-sm" />
+          <Avatar name={session?.platformUser.name ?? "?"} seed={session?.platformUser.id} src={session?.platformUser.has_avatar ? `/api/platform/auth/avatar?v=${avatarVersion}` : null} className="h-9 w-9 text-sm ring-2 ring-red-200" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-slate-900">
               {session?.platformUser.name ?? t("brand")}

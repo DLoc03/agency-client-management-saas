@@ -66,7 +66,7 @@ export default async function PortalLoginPage({
         {t("staffPrompt")}{" "}
         <Link
           href="/login"
-          className="border-b border-[var(--brand)] pb-0.5 font-semibold text-slate-900 transition-colors hover:text-[var(--brand)]"
+          className="border-b border-[var(--brand-ink)] pb-0.5 font-semibold text-slate-900 transition-colors hover:text-[var(--brand-ink)]"
         >
           {t("staffLink")} →
         </Link>

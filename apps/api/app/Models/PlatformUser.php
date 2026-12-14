@@ -34,9 +34,9 @@ class PlatformUser extends Authenticatable
         self::ROLE_CUSTOMER_SERVICE,
     ];
 
-    protected $fillable = ['name', 'email', 'password', 'role', 'is_active'];
+    protected $fillable = ['name', 'email', 'password', 'role', 'is_active', 'avatar_path'];
 
-    protected $hidden = ['password'];
+    protected $hidden = ['password', 'avatar_path'];
 
     protected $attributes = [
         'role' => self::ROLE_SUPER_ADMIN,

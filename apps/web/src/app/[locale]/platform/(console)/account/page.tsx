@@ -6,13 +6,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { usePlatformAuth } from "@/lib/platform";
-import { clientPlatformChangePassword } from "@/lib/platform";
+import { clientPlatformChangePassword, uploadPlatformAvatar, deletePlatformAvatar } from "@/lib/platform";
+import { AvatarUpload } from "@/components/ui/AvatarUpload";
 
 const INPUT_CLASS =
   "rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-red-800 focus:ring-2 focus:ring-red-100 disabled:opacity-60";
 
 export default function PlatformAccountPage() {
-  const { session, isLoading } = usePlatformAuth();
+  const { session, isLoading, avatarVersion, setAvatarPresent } = usePlatformAuth();
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Platform.account");
@@ -98,6 +99,37 @@ export default function PlatformAccountPage() {
               <dd className="mt-1 break-words text-sm font-medium text-slate-900">{tRoot(`roles.${role}` as never)}</dd>
             </div>
           </dl>
+        </section>
+
+        <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+          <AvatarUpload
+            name={name}
+            seed={session.platformUser.id}
+            imageSrc={`/api/platform/auth/avatar?v=${avatarVersion}`}
+            hasAvatar={Boolean(session.platformUser.has_avatar)}
+            labels={{
+              title: t("avatarTitle"),
+              hint: t("avatarHint"),
+              upload: t("avatarUpload"),
+              change: t("avatarChange"),
+              remove: t("avatarRemove"),
+              uploading: t("avatarUploading"),
+              invalid: t("avatarInvalid"),
+              error: t("avatarError"),
+            }}
+            accentClass="bg-red-800 text-white hover:bg-red-900"
+            ringClass="ring-red-200"
+            onUpload={async (file) => {
+              const result = await uploadPlatformAvatar(file);
+              if (result.success) setAvatarPresent(result.present);
+              return result.success;
+            }}
+            onRemove={async () => {
+              const result = await deletePlatformAvatar();
+              if (result.success) setAvatarPresent(result.present);
+              return result.success;
+            }}
+          />
         </section>
 
         <section className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">

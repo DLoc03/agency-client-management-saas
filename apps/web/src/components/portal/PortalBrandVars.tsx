@@ -21,13 +21,13 @@ export function PortalBrandVars() {
   useEffect(() => {
     const scope = document.querySelector<HTMLElement>(".portal-scope");
     if (!scope || !vars) return;
-    scope.style.setProperty("--brand", vars["--brand"]);
-    scope.style.setProperty("--brand-hover", vars["--brand-hover"]);
-    scope.style.setProperty("--brand-tint", vars["--brand-tint"]);
+    for (const [name, value] of Object.entries(vars)) {
+      scope.style.setProperty(name, value);
+    }
     return () => {
-      scope.style.removeProperty("--brand");
-      scope.style.removeProperty("--brand-hover");
-      scope.style.removeProperty("--brand-tint");
+      for (const name of Object.keys(vars)) {
+        scope.style.removeProperty(name);
+      }
     };
   }, [vars]);
 

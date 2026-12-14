@@ -28,6 +28,9 @@ interface PlatformAuthContextValue {
   >;
   logout: () => Promise<void>;
   hasPermission: (permission: string) => boolean;
+  /** FE-053: bump after avatar upload/remove so shell images refetch. */
+  avatarVersion: number;
+  setAvatarPresent: (present: boolean) => void;
   isLoading: boolean;
 }
 
@@ -35,6 +38,7 @@ const PlatformAuthContext = createContext<PlatformAuthContextValue | null>(null)
 
 export function PlatformAuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<PlatformSession | null>(null);
+  const [avatarVersion, setAvatarVersion] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const locale = useLocale();
   const router = useRouter();
@@ -103,6 +107,18 @@ export function PlatformAuthProvider({ children }: { children: ReactNode }) {
     });
   }, [logout]);
 
+  const setAvatarPresent = useCallback((present: boolean) => {
+    setAvatarVersion((v) => v + 1);
+    setSession((prev) => {
+      if (!prev) return prev;
+      const next: PlatformSession = {
+        platformUser: { ...prev.platformUser, has_avatar: present },
+      };
+      saveSession(next);
+      return next;
+    });
+  }, []);
+
   const hasPermission = useCallback(
     (permission: string) => {
       return session?.platformUser.permissions.includes(permission) ?? false;
@@ -111,7 +127,9 @@ export function PlatformAuthProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <PlatformAuthContext.Provider value={{ session, login, logout, hasPermission, isLoading }}>
+    <PlatformAuthContext.Provider
+      value={{ session, login, logout, hasPermission, avatarVersion, setAvatarPresent, isLoading }}
+    >
       {children}
     </PlatformAuthContext.Provider>
   );

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 /**
  * Default user avatar (FE-012): the initial of the person's LAST name
  * word (Vietnamese name order: the given name comes last) on a colored
@@ -29,11 +33,27 @@ export function Avatar({
   name,
   seed,
   className = "h-8 w-8 text-xs",
+  src,
 }: {
   name: string;
   seed?: string | number;
   className?: string;
+  /** FE-053: profile picture URL; falls back to the initial disc. */
+  src?: string | null;
 }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  if (src && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt=""
+        onError={() => setFailed(true)}
+        className={`shrink-0 rounded-full object-cover ${className}`}
+      />
+    );
+  }
   const words = name.trim().split(/\s+/).filter(Boolean);
   const lastWord = words[words.length - 1] ?? "?";
   const initial = lastWord.charAt(0).toUpperCase();

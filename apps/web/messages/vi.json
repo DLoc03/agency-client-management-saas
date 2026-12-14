@@ -231,7 +231,8 @@
       "signOutConfirmTitle": "Đăng xuất?",
       "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Cổng khách hàng?",
       "switchAgency": "Chuyển agency",
-      "switchFailed": "Không chuyển được agency. Vui lòng thử lại."
+      "switchFailed": "Không chuyển được agency. Vui lòng thử lại.",
+      "agencySubtitle": "Agency phụ trách"
     },
     "footer": {
       "poweredBy": "Powered by Brewbase"
@@ -1458,6 +1459,16 @@
   "Profile": {
     "title": "Hồ sơ cá nhân",
     "subtitle": "Quản lý thông tin cá nhân và mật khẩu của bạn.",
+    "avatar": {
+      "title": "Ảnh hồ sơ",
+      "hint": "Ảnh này hiển thị trong Workspace của bạn. PNG, JPG hoặc WebP, tối đa 5 MB.",
+      "upload": "Tải ảnh lên",
+      "change": "Đổi ảnh",
+      "remove": "Xoá ảnh",
+      "uploading": "Đang tải lên…",
+      "invalid": "Vui lòng chọn ảnh PNG, JPG hoặc WebP tối đa 5 MB.",
+      "error": "Không thể cập nhật ảnh. Vui lòng thử lại."
+    },
     "sections": {
       "personal": "Thông tin cá nhân",
       "personalHint": "Tên của bạn áp dụng cho mọi workspace của tài khoản.",
@@ -1580,7 +1591,8 @@
     "tabs": {
       "entries": "Bản ghi giờ",
       "capacity": "Sức chứa tuần",
-      "rates": "Đơn giá thành viên"
+      "rates": "Đơn giá thành viên",
+      "backfill": "Bổ sung chi phí giờ"
     },
     "capacity": {
       "title": "Sức chứa tuần",
@@ -1828,6 +1840,95 @@
         "taxInvalid": "Thuế suất phải từ 0 đến 100.",
         "dueBeforeIssue": "Hạn thanh toán phải từ ngày xuất trở đi."
       }
+    },
+    "backfill": {
+      "title": "Bổ sung chi phí giờ",
+      "subtitle": "Điền snapshot chi phí còn thiếu cho các bản ghi giờ ghi trước khi thành viên có đơn giá chi phí. Snapshot đã có không bao giờ bị ghi đè.",
+      "filters": {
+        "statusMissing": "Thiếu snapshot",
+        "statusHasSnapshot": "Đã có snapshot",
+        "statusAll": "Tất cả bản ghi"
+      },
+      "stats": {
+        "entries": "Bản ghi",
+        "duration": "Tổng thời lượng",
+        "selected": "Đã chọn"
+      },
+      "fields": {
+        "member": "Thành viên",
+        "projectTask": "Dự án / tác vụ",
+        "workDate": "Ngày làm việc",
+        "duration": "Thời lượng",
+        "snapshot": "Snapshot chi phí",
+        "rate": "Đơn giá áp dụng / giờ",
+        "source": "Nguồn đơn giá",
+        "estimatedCost": "Chi phí dự kiến",
+        "result": "Kết quả"
+      },
+      "missingReason": {
+        "recorded_before_rate": "Ghi trước khi đặt đơn giá",
+        "no_rate_ever": "Chưa đặt đơn giá chi phí",
+        "hasSnapshot": "Đã có snapshot"
+      },
+      "selectPage": "Chọn trang này",
+      "selectEntry": "Chọn bản ghi #{id}",
+      "selectedCount": "Đã chọn {count}",
+      "clearSelection": "Bỏ chọn tất cả",
+      "batchCap": "Một lần bổ sung tối đa {max} bản ghi. Hãy thu hẹp bộ lọc hoặc bỏ chọn bớt.",
+      "method": {
+        "title": "Cách xác định đơn giá",
+        "current": "Đơn giá hiện tại",
+        "currentDescription": "Tính theo đơn giá chi phí hiện tại của thành viên. Có thể khác đơn giá tại thời điểm làm việc.",
+        "historical": "Đơn giá hiệu lực lịch sử",
+        "historicalDescription": "Tính theo đơn giá có hiệu lực vào ngày làm việc. Bản ghi không có giai đoạn đơn giá bao phủ sẽ không bổ sung được theo cách này.",
+        "includeBillable": "Điền luôn snapshot đơn giá tính phí còn thiếu từ cùng nguồn",
+        "reason": "Lý do (tuỳ chọn)",
+        "reasonPlaceholder": "Ví dụ: Đặt đơn giá muộn cho đợt onboarding tháng 12"
+      },
+      "previewAction": "Xem trước bổ sung",
+      "preview": {
+        "title": "Xem trước bổ sung chi phí",
+        "description": "Kiểm tra từng bản ghi trước khi xác nhận. Chỉ bản ghi đủ điều kiện mới được điền; dữ liệu đã có không bị ghi đè.",
+        "summary": "{eligible}/{selected} bản ghi đủ điều kiện · {duration} · chi phí dự kiến {amount}",
+        "ineligibleCount": "{count} bản ghi không bổ sung được và sẽ bị bỏ qua.",
+        "confirm": "Xác nhận bổ sung",
+        "cancel": "Huỷ"
+      },
+      "source": {
+        "current": "Đơn giá hiện tại",
+        "history": "Lịch sử đơn giá"
+      },
+      "ineligible": {
+        "already_has_snapshot": "Đã có snapshot",
+        "no_cost_rate": "Không có đơn giá chi phí",
+        "no_billable_rate": "Không có đơn giá tính phí",
+        "no_rate_for_date": "Không có đơn giá hiệu lực vào ngày làm việc",
+        "overlapping_rates": "Giai đoạn đơn giá chồng lấn — cần sửa lịch sử trước"
+      },
+      "warnings": {
+        "current_differs_from_historical": "Đơn giá hiện tại khác đơn giá lịch sử",
+        "billable_rate_missing": "Thiếu đơn giá tính phí — chỉ điền chi phí"
+      },
+      "result": {
+        "title": "Kết quả bổ sung",
+        "summary": "{succeeded} đã điền · {failed} thất bại · chi phí đã bổ sung {amount}",
+        "success": "Đã điền",
+        "eligible": "Đủ điều kiện",
+        "failed": "Thất bại",
+        "close": "Đóng",
+        "notice": "Bổ sung xong: {succeeded} đã điền, {failed} thất bại, chi phí đã bổ sung {amount}. Lợi nhuận dự án đã phản ánh chi phí mới."
+      },
+      "empty": {
+        "title": "Không có bản ghi phù hợp",
+        "description": "Mọi bản ghi trong chế độ xem này đã có snapshot chi phí, hoặc bộ lọc đang loại hết."
+      },
+      "errors": {
+        "loadFailed": "Không tải được danh sách bản ghi thiếu snapshot chi phí.",
+        "previewFailed": "Không xem trước được phần bổ sung. Hãy thử lại sau ít phút.",
+        "executeFailed": "Không thực hiện được bổ sung chi phí. Dữ liệu chưa thay đổi — hãy thử lại sau ít phút.",
+        "crossTenant": "Một bản ghi đã chọn không thuộc agency này. Hãy tải lại và thử lại.",
+        "nothingSelected": "Hãy chọn ít nhất một bản ghi trước."
+      }
     }
   },
   "Platform": {
@@ -1875,6 +1976,14 @@
         "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       },
+      "avatarTitle": "Ảnh hồ sơ",
+      "avatarHint": "Ảnh này hiển thị trong Platform Console. PNG, JPG hoặc WebP, tối đa 5 MB.",
+      "avatarUpload": "Tải ảnh lên",
+      "avatarChange": "Đổi ảnh",
+      "avatarRemove": "Xoá ảnh",
+      "avatarUploading": "Đang tải lên…",
+      "avatarInvalid": "Vui lòng chọn ảnh PNG, JPG hoặc WebP tối đa 5 MB.",
+      "avatarError": "Không thể cập nhật ảnh. Vui lòng thử lại.",
       "profileTitle": "Hồ sơ",
       "roleLabel": "Vai trò"
     },

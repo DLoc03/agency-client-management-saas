@@ -10,6 +10,13 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Nguyên nhân lỗi hiển thị: `PATCH /teams/{id}` trả TeamResource không nạp quan hệ `members` nên trang chi tiết thay state bằng response thiếu members → danh sách trống; options Trưởng nhóm chỉ lấy từ members hiện tại trong khi trưởng nhóm không bắt buộc là thành viên (DEC-017) → Select không có option khớp và hiện id thô.
 - Phạm vi: backend nạp `lead` + `members` ở create/update; giao diện options Trưởng nhóm từ danh bạ nhân viên + luôn kèm trưởng nhóm hiện tại, giữ members nếu response thiếu, vai không có `teams.update` thấy mục Thông tin nhóm chỉ đọc thay vì trống; 1 key i18n mới EN/VI.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test Accountant chỉ đọc (mọi ghi 403) + update trả đủ members/lead; tsc + Vitest + next build PASS; parity EN = VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt hai tài khoản Accountant/Owner.
+## FE-051 — RC-5b frontend: giao diện Bổ sung chi phí giờ (Backfill Time Entry Costs)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-051-backfill-time-entry-costs · PR: —
+- Blocked by: — (BE-032 đã merge PR #223; PO phê duyệt Implementation Plan Backfill 2026-12-14, 6 câu hỏi theo mặc định: chỉ Owner, lý do tuỳ chọn, seed lịch sử ngày migration, billable tuỳ chọn mặc định tắt, batch tối đa 500, tên tiếng Việt)
+- Nguồn: spec Backfill Time Entry Costs PO gửi 2026-12-14 + Implementation Plan đã duyệt + contract `docs/TIME_CONTRACT.md` §10.
+- Phạm vi: tab **Bổ sung chi phí giờ** trong Giờ công, chỉ hiện với quyền `time.backfill` (Owner), URL trực tiếp vẫn 403 bản địa hoá; danh sách bản ghi thiếu snapshot lọc thành viên/dự án/task/khoảng ngày/trạng thái snapshot, phân trang chuẩn, chọn nhiều bản ghi qua các trang, lý do thiếu bản địa hoá, thẻ thống kê có icon (bản ghi/tổng thời lượng/đã chọn); chọn phương thức Đơn giá hiện tại/Đơn giá hiệu lực lịch sử + điền luôn billable tuỳ chọn mặc định tắt + lý do tuỳ chọn, cảnh báo vượt trần 500; dialog xem trước giới hạn chiều cao cuộn trong — từng bản ghi thành viên/dự án/task/ngày làm việc/thời lượng/đơn giá áp dụng/nguồn đơn giá/chi phí dự kiến, cảnh báo đơn giá hiện tại khác lịch sử, bản ghi không đủ điều kiện nêu lý do bản địa hoá và bị bỏ qua, tổng đủ điều kiện/thời lượng/chi phí; xác nhận mới thực thi; dialog kết quả thành công/thất bại từng bản ghi kèm lý do, tổng chi phí đã bổ sung, bản ghi thất bại giữ chọn để thử lại, danh sách thiếu tải lại sau thực thi; BFF `app/api/time/backfill` + `missing` + `preview` qua proxy chuẩn, lib kiểu/hàm/test; i18n parity EN = VI, lỗi không mã thô.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; dangling scan sạch namespace Time; byte-check đạt chuẩn; PO nghiệm thu RC-5 bằng mắt (lọc/chọn, hai phương thức, xem trước, kết quả từng bản ghi, lợi nhuận cập nhật, khổ điện thoại).
 
 ## FIX-087 — Thanh cuộn dọc thừa ở thanh tab chi tiết dự án Portal
 - Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: IN_PROGRESS
@@ -73,6 +80,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7/5.
 - Phạm vi: từ dự án chọn bản ghi giờ billable chưa billed + chi hộ chưa billed sinh hoá đơn nháp theo luồng Finance hiện có (quyền `invoices.create` dùng lại): giờ gom theo người/đơn giá thành dòng hoá đơn quantity = số giờ đúng phút thực tế, unit_price = billable rate snapshot; chi hộ mỗi khoản một dòng riêng ghi rõ chi hộ, áp `markup_percent` của khoản nếu có, số tiền theo tiền tệ cơ sở; đánh dấu đã billed gắn `invoice_item_id` chống billed trùng; xoá/huỷ hoá đơn nháp thả bản ghi (`nullOnDelete`), hoá đơn đã gửi khoá cứng theo luồng huỷ hiện có.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
+
+## FE-053 — Bổ sung giao diện Portal + ảnh hồ sơ Workspace/Platform (PO 2026-12-14)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-053-portal-refinements-avatar · PR: —
+- Blocked by: — (FE-052 đã merge PR #222; FE-051 dành cho Backfill)
+- Nguồn: PO bổ sung 2026-12-14 sau nghiệm thu FE-052, bố cục giữ nguyên; PO sắp demo giao diện cho cấp trên.
+- Phạm vi: hoá đơn Portal đổi màu theo agency như phần còn lại (bỏ ngoại lệ emerald); nút chuyển ngữ lớn bằng avatar, avatar viền nhẹ màu agency, dropdown avatar hiện avatar cạnh tên + email (chưa có ảnh: chữ cái đầu kèm viền); khối logo + tên agency thêm dòng chữ nhỏ xám "Agency phụ trách"; chốt chặn tương phản brand trắng/gần trắng (FE-044) bằng `--brand-on`/`--brand-ink` suy ra theo WCAG; ảnh hồ sơ bổ sung cho Workspace (trang Hồ sơ + sidebar) và Platform Console (trang Tài khoản + sidebar, migration `platform_users.avatar_path`), tái sử dụng store/endpoint mẫu FE-052; parity i18n EN = VI.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt gồm brand trắng. Máy nghiệm thu chạy `php artisan migrate`.
 
 ## FE-052 — Đồng bộ giao diện Portal với Workspace/Platform + ảnh hồ sơ (PO 2026-12-14)
 - Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
@@ -160,10 +175,10 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: trang Nhật ký kiểm toán trong Platform Console theo mẫu đã duyệt: bảng thời gian — người thực hiện (tên + vai trò bản địa hoá), hành động (nhãn i18n theo action key), đối tượng (nhãn + id), chi tiết thay đổi khi có, thời gian; bộ lọc theo loại hành động và đối tượng; mục điều hướng hiện theo quyền `platform.audit.view`; phân trang chuẩn; parity i18n EN = VI từ đầu.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
-## FE-044 — (Backlog, giai đoạn sau) Chốt chặn tương phản màu brand trắng/gần trắng phía Portal
-- Assignee: — (chưa phân công) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: giai đoạn sau, chưa tới lượt (PO bổ sung 2026-12-11, ghi nhận để không thất lạc)
+## FE-044 — Chốt chặn tương phản màu brand trắng/gần trắng phía Portal (làm trong FE-053)
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-053-portal-refinements-avatar · PR: —
+- Blocked by: — (PO đưa vào đợt FE-053 ngày 2026-12-14)
 - Nguồn: PO bổ sung ngày 2026-12-11 khi soi Portal: agency đặt `brand_color` trắng hoặc gần trắng thì các phần tử Portal dùng biến `--brand` tàng hình trên nền trắng.
 - Phạm vi dự kiến: chốt chặn tương phản cho màu thương hiệu — cảnh báo/chặn ở Workspace Settings khi màu quá sáng và/hoặc suy ra biến thể đọc được phía Portal (đổi màu chữ/nền suy ra từ `--brand`); chi tiết chốt khi tới lượt làm, kèm mẫu/demo màu khớp mã production theo quy ước PO.
 - Acceptance Criteria: chốt khi phân công.

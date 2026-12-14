@@ -20,7 +20,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   const t = useTranslations("Shell");
   const pathname = usePathname();
   const items = useNavItems();
-  const { session, logout } = useAuth();
+  const { session, logout, avatarVersion } = useAuth();
   const confirm = useConfirm();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -119,7 +119,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           aria-haspopup="menu"
           aria-expanded={menuOpen}
         >
-          <Avatar name={session?.user.name ?? "?"} seed={session?.user.id} className="h-9 w-9 text-sm" />
+          <Avatar name={session?.user.name ?? "?"} seed={session?.user.id} src={session?.user.has_avatar ? `/api/auth/avatar?v=${avatarVersion}` : null} className="h-9 w-9 text-sm ring-2 ring-violet-200" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-sidebar-foreground">
               {session?.user.name ?? t("brand")}

@@ -231,7 +231,8 @@
       "signOutConfirmTitle": "Sign out?",
       "signOutConfirmMessage": "Are you sure you want to sign out of the Portal?",
       "switchAgency": "Switch agency",
-      "switchFailed": "Could not switch agency. Please try again."
+      "switchFailed": "Could not switch agency. Please try again.",
+      "agencySubtitle": "Your agency"
     },
     "footer": {
       "poweredBy": "Powered by Brewbase"
@@ -1458,6 +1459,16 @@
   "Profile": {
     "title": "Profile",
     "subtitle": "Manage your personal information and password.",
+    "avatar": {
+      "title": "Profile picture",
+      "hint": "This picture shows across your Workspace. PNG, JPG or WebP, up to 5 MB.",
+      "upload": "Upload picture",
+      "change": "Change picture",
+      "remove": "Remove picture",
+      "uploading": "Uploading…",
+      "invalid": "Please choose a PNG, JPG or WebP image up to 5 MB.",
+      "error": "Could not update the picture. Please try again."
+    },
     "sections": {
       "personal": "Personal information",
       "personalHint": "Your name applies to all of your workspaces.",
@@ -1580,7 +1591,8 @@
     "tabs": {
       "entries": "Entries",
       "capacity": "Weekly capacity",
-      "rates": "Member rates"
+      "rates": "Member rates",
+      "backfill": "Backfill costs"
     },
     "capacity": {
       "title": "Weekly capacity",
@@ -1828,6 +1840,95 @@
         "taxInvalid": "Tax rate must be between 0 and 100.",
         "dueBeforeIssue": "Due date must be on or after the issue date."
       }
+    },
+    "backfill": {
+      "title": "Backfill time entry costs",
+      "subtitle": "Fill the missing cost snapshot on entries recorded before a member had a cost rate. Existing snapshots are never overwritten.",
+      "filters": {
+        "statusMissing": "Missing snapshot",
+        "statusHasSnapshot": "Has snapshot",
+        "statusAll": "All entries"
+      },
+      "stats": {
+        "entries": "Entries",
+        "duration": "Total duration",
+        "selected": "Selected"
+      },
+      "fields": {
+        "member": "Member",
+        "projectTask": "Project / task",
+        "workDate": "Work date",
+        "duration": "Duration",
+        "snapshot": "Cost snapshot",
+        "rate": "Applied rate / hour",
+        "source": "Rate source",
+        "estimatedCost": "Estimated cost",
+        "result": "Result"
+      },
+      "missingReason": {
+        "recorded_before_rate": "Recorded before rate was set",
+        "no_rate_ever": "No cost rate set yet",
+        "hasSnapshot": "Has snapshot"
+      },
+      "selectPage": "Select this page",
+      "selectEntry": "Select entry #{id}",
+      "selectedCount": "{count} selected",
+      "clearSelection": "Clear selection",
+      "batchCap": "One backfill covers at most {max} entries. Narrow the filters or deselect some entries.",
+      "method": {
+        "title": "Rate resolution",
+        "current": "Current rate",
+        "currentDescription": "Price from the member's current cost rate. It may differ from the rate in force when the work was done.",
+        "historical": "Historical effective rate",
+        "historicalDescription": "Price from the rate in force on the work date. Entries with no covering period cannot be backfilled this way.",
+        "includeBillable": "Also fill a missing billable snapshot from the same source",
+        "reason": "Reason (optional)",
+        "reasonPlaceholder": "e.g. Rates set late for December onboarding"
+      },
+      "previewAction": "Preview backfill",
+      "preview": {
+        "title": "Preview backfill",
+        "description": "Review each entry before confirming. Only eligible entries are filled; nothing existing is overwritten.",
+        "summary": "{eligible} of {selected} entries eligible · {duration} · estimated cost {amount}",
+        "ineligibleCount": "{count} entries cannot be backfilled and will be skipped.",
+        "confirm": "Confirm backfill",
+        "cancel": "Cancel"
+      },
+      "source": {
+        "current": "Current rate",
+        "history": "Rate history"
+      },
+      "ineligible": {
+        "already_has_snapshot": "Already has a snapshot",
+        "no_cost_rate": "No cost rate available",
+        "no_billable_rate": "No billable rate available",
+        "no_rate_for_date": "No rate in force on the work date",
+        "overlapping_rates": "Overlapping rate periods — fix the history first"
+      },
+      "warnings": {
+        "current_differs_from_historical": "Current rate differs from the historical rate",
+        "billable_rate_missing": "Billable rate missing — only cost will be filled"
+      },
+      "result": {
+        "title": "Backfill result",
+        "summary": "{succeeded} filled · {failed} failed · cost added {amount}",
+        "success": "Filled",
+        "eligible": "Eligible",
+        "failed": "Failed",
+        "close": "Close",
+        "notice": "Backfill finished: {succeeded} filled, {failed} failed, cost added {amount}. Project profitability already reflects the new cost."
+      },
+      "empty": {
+        "title": "No entries match",
+        "description": "Every entry in this view already has a cost snapshot, or the filters exclude them all."
+      },
+      "errors": {
+        "loadFailed": "Could not load entries missing a cost snapshot.",
+        "previewFailed": "Could not preview the backfill. Please try again in a few minutes.",
+        "executeFailed": "Could not run the backfill. Nothing was changed — please try again in a few minutes.",
+        "crossTenant": "A selected entry does not belong to this agency. Refresh and try again.",
+        "nothingSelected": "Select at least one entry first."
+      }
     }
   },
   "Platform": {
@@ -1875,6 +1976,14 @@
         "VALIDATION_FAILED": "Please check your input and try again.",
         "UNKNOWN": "An unexpected error occurred. Please try again later."
       },
+      "avatarTitle": "Profile picture",
+      "avatarHint": "This picture shows across the Platform Console. PNG, JPG or WebP, up to 5 MB.",
+      "avatarUpload": "Upload picture",
+      "avatarChange": "Change picture",
+      "avatarRemove": "Remove picture",
+      "avatarUploading": "Uploading…",
+      "avatarInvalid": "Please choose a PNG, JPG or WebP image up to 5 MB.",
+      "avatarError": "Could not update the picture. Please try again.",
       "profileTitle": "Profile",
       "roleLabel": "Role"
     },

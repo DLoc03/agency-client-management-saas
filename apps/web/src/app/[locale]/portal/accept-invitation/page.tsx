@@ -86,7 +86,7 @@ function PortalAcceptInner() {
 
   const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(locale);
   const inputCls =
-    "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-neutral-400 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-tint)]";
+    "w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-neutral-400 focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30";
 
   const doAccept = async (withPassword: boolean) => {
     if (!preview) return;
@@ -184,7 +184,7 @@ function PortalAcceptInner() {
                 <p className="text-sm font-medium text-slate-900">{t("success")}</p>
                 <Link
                   href="/portal"
-                  className="inline-flex rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]"
+                  className="inline-flex rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] hover:bg-[var(--brand-hover)]"
                 >
                   {t("goToPortal")}
                 </Link>
@@ -227,7 +227,7 @@ function PortalAcceptInner() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
                 >
                   <Icon name="check" className="h-4 w-4" /> {submitting ? t("submitting") : t("submit")}
                 </button>
@@ -255,7 +255,7 @@ function PortalAcceptInner() {
                   type="button"
                   onClick={() => void doAccept(false)}
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
+                  className="inline-flex items-center justify-center gap-2 w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition hover:bg-[var(--brand-hover)] disabled:bg-[var(--brand)] opacity-60"
                 ><Icon name="check" className="h-4 w-4" /> 
                   {submitting ? t("submitting") : t("confirmAction")}
                 </button>
