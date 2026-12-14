@@ -23,7 +23,7 @@ export function PhaseBar({ segments }: { segments: PhaseSegment[] }) {
         return (
           <div key={segment.id} className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200">
             <div
-              className="h-full rounded-full bg-[var(--brand)] transition-all"
+              className="h-full rounded-full bg-[var(--brand-ink)] transition-all"
               style={{ width: `${pct}%` }}
             />
           </div>

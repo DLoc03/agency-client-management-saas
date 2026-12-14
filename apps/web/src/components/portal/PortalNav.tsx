@@ -19,7 +19,7 @@ export function PortalNav() {
 
   const base =
     "rounded-full px-4 py-1.5 text-sm font-medium transition-colors";
-  const active = "bg-[var(--brand-tint)] font-semibold text-[var(--brand)]";
+  const active = "bg-[var(--brand-tint)] font-semibold text-[var(--brand-ink)]";
   const inactive = "text-slate-600 hover:bg-slate-100 hover:text-slate-900";
 
   return (

@@ -52,6 +52,9 @@ interface AuthContextValue {
     agency?: AuthAgency;
     membership?: AgencyMembership;
   }) => void;
+  /** FE-053: bump after avatar upload/remove so shell images refetch. */
+  avatarVersion: number;
+  setAvatarPresent: (present: boolean) => void;
   isLoading: boolean;
 }
 
@@ -59,6 +62,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
+  const [avatarVersion, setAvatarVersion] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const locale = useLocale();
   const router = useRouter();
@@ -259,9 +263,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const setAvatarPresent = useCallback((present: boolean) => {
+    setAvatarVersion((v) => v + 1);
+    setSession((prev) => {
+      if (!prev) return prev;
+      const next: AuthSession = { ...prev, user: { ...prev.user, has_avatar: present } };
+      saveSession(next);
+      return next;
+    });
+  }, []);
+
   return (
     <AuthContext.Provider
-      value={{ session, login, selectAgency, switchAgency, logout, updateSession, isLoading }}
+      value={{ session, login, selectAgency, switchAgency, logout, updateSession, avatarVersion, setAvatarPresent, isLoading }}
     >
       {children}
     </AuthContext.Provider>

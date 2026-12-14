@@ -61,7 +61,7 @@ function DrawerLanguageRow() {
 
   const optionClass = (active: boolean) =>
     `rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
-      active ? "bg-[var(--brand)] text-white" : "text-slate-600 hover:bg-slate-100"
+      active ? "bg-[var(--brand)] text-[var(--brand-on)]" : "text-slate-600 hover:bg-slate-100"
     }`;
 
   return (
@@ -178,7 +178,7 @@ function AgencyBlock() {
       ) : (
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)] text-base font-bold text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--brand)] text-base font-bold text-[var(--brand-on)]"
         >
           {firstInitialOf(agencyName || "?")}
         </span>
@@ -194,7 +194,12 @@ function AgencyBlock() {
             aria-label={t("header.switchAgency")}
             className="flex max-w-[220px] items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-soft-sm transition-colors hover:bg-slate-50 sm:max-w-[280px]"
           >
-            <span className="min-w-0 truncate">{agencyName}</span>
+            <span className="min-w-0 text-left">
+              <span className="block truncate leading-tight">{agencyName}</span>
+              <span className="block truncate text-xs font-normal leading-tight text-slate-500">
+                {t("header.agencySubtitle")}
+              </span>
+            </span>
             <Icon name="chevron-down" className="h-4 w-4 shrink-0 text-slate-500" />
           </button>
 
@@ -225,7 +230,7 @@ function AgencyBlock() {
                       )}
                     </span>
                     {isCurrent && (
-                      <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--brand)]" />
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--brand-ink)]" />
                     )}
                   </button>
                 );
@@ -239,8 +244,13 @@ function AgencyBlock() {
           )}
         </div>
       ) : (
-        <span className="min-w-0 truncate text-sm font-semibold text-slate-900">
-          {agencyName}
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-semibold leading-tight text-slate-900">
+            {agencyName}
+          </span>
+          <span className="block truncate text-xs leading-tight text-slate-500">
+            {t("header.agencySubtitle")}
+          </span>
         </span>
       )}
     </div>
@@ -260,14 +270,14 @@ function UserAvatar({ name, sizeClass }: { name: string; sizeClass: string }) {
         src={`/api/portal/auth/avatar?v=${avatarVersion}`}
         alt=""
         onError={() => setFailed(true)}
-        className={`${sizeClass} shrink-0 rounded-full object-cover`}
+        className={`${sizeClass} shrink-0 rounded-full object-cover ring-2 ring-[var(--brand-ink)]/40`}
       />
     );
   }
   return (
     <span
       aria-hidden="true"
-      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white`}
+      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-[var(--brand-on)] ring-2 ring-[var(--brand-ink)]/40`}
     >
       {initialOf(name || "?")}
     </span>
@@ -424,7 +434,7 @@ export function PortalHeader() {
   // replacing the Mẫu D emerald-50 pill).
   const mobileItemClass = (active: boolean) =>
     `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-      active ? "bg-[var(--brand-tint)] text-[var(--brand)]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      active ? "bg-[var(--brand-tint)] text-[var(--brand-ink)]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
     }`;
 
   if (!session) {
@@ -442,7 +452,7 @@ export function PortalHeader() {
             <LocaleSwitcher />
             <Link
               href="/portal/login"
-              className="inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]"
+              className="inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)]"
             >
               {t("landing.ctaPrimary")}
             </Link>
@@ -494,7 +504,7 @@ export function PortalHeader() {
                 if (dropdownOpen) setDropdownPos(null);
                 setDropdownOpen((v) => !v);
               }}
-              className="flex h-10 w-10 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2"
             >
               <UserAvatar name={userName} sizeClass="h-10 w-10" />
             </button>
@@ -587,14 +597,14 @@ export function PortalHeader() {
               }`}
             >
               {/* Customer context block */}
-              <div className="flex shrink-0 items-center gap-3 bg-[var(--brand)] px-4 py-4 text-white">
+              <div className="flex shrink-0 items-center gap-3 bg-[var(--brand)] px-4 py-4 text-[var(--brand-on)]">
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold ring-2 ring-[var(--brand-ink)]/40"
                 >
                   {initialOf(customerName || "?")}
                 </span>
-                <p className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+                <p className="min-w-0 flex-1 truncate text-sm font-semibold">
                   {customerName || agencyName}
                 </p>
               </div>

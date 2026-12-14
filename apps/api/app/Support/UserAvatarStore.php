@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\PlatformUser;
 use App\Models\User;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
@@ -24,10 +25,13 @@ class UserAvatarStore
     }
 
     /** Store (or replace) the avatar image; the old file is removed. */
-    public static function store(UploadedFile $file, User $user): string
+    public static function store(UploadedFile $file, User|PlatformUser $user): string
     {
         $disk = self::disk();
-        $directory = 'user-'.$user->id.'/avatar';
+        // FE-053: platform accounts are their own realm/table, so
+        // their files live under a separate prefix — ids never clash
+        // with user identities.
+        $directory = ($user instanceof PlatformUser ? 'platform-user-' : 'user-').$user->id.'/avatar';
         $storedName = Str::uuid().'.'.strtolower($file->getClientOriginalExtension());
 
         $path = $disk->putFileAs($directory, $file, $storedName);
@@ -42,7 +46,7 @@ class UserAvatarStore
     }
 
     /** Remove the physical file and clear the column. */
-    public static function delete(User $user): void
+    public static function delete(User|PlatformUser $user): void
     {
         if ($user->avatar_path !== null) {
             self::disk()->delete($user->avatar_path);
@@ -51,7 +55,7 @@ class UserAvatarStore
     }
 
     /** The stored path when an image is actually present, else null. */
-    public static function presentPath(User $user): ?string
+    public static function presentPath(User|PlatformUser $user): ?string
     {
         if ($user->avatar_path === null) {
             return null;

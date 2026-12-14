@@ -122,7 +122,7 @@ export default function PortalInvoiceDetailPage() {
     <main className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-4 pb-10 sm:px-6 lg:px-8">
       <Link
         href="/portal/invoices"
-        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
+        className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[var(--brand-ink)] hover:underline"
       >
         <Icon name="chevron-left" className="h-4 w-4" />
         {t("detail.back")}
@@ -155,7 +155,7 @@ export default function PortalInvoiceDetailPage() {
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloading}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--brand-tint)] px-4 py-2 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand)] hover:text-[var(--brand-on)] disabled:opacity-50"
             >
               <Icon name="download" className="h-4 w-4" />
               {t("actions.downloadPdf")}
@@ -243,13 +243,13 @@ export default function PortalInvoiceDetailPage() {
 
         {/* Bank / VietQR details for the client to transfer */}
         {invoice.payment_details && (
-          <div className="mt-6 rounded-card bg-emerald-50 p-4 sm:p-6">
-            <h2 className="text-lg font-semibold text-emerald-900 mb-4">
+          <div className="mt-6 rounded-card bg-[var(--brand-tint)] p-4 sm:p-6">
+            <h2 className="text-lg font-semibold text-slate-900 mb-4">
               {t("detail.bankDetails")}
             </h2>
             <dl className="space-y-2 text-sm">
               <div className="flex gap-2">
-                <dt className="text-emerald-700 text-xs w-[160px]">
+                <dt className="text-[var(--brand-ink)] text-xs w-[160px]">
                   {t("paymentDetails.bankName")}
                 </dt>
                 <dd className="text-slate-900">
@@ -257,7 +257,7 @@ export default function PortalInvoiceDetailPage() {
                 </dd>
               </div>
               <div className="flex gap-2">
-                <dt className="text-emerald-700 text-xs w-[160px]">
+                <dt className="text-[var(--brand-ink)] text-xs w-[160px]">
                   {t("paymentDetails.bankAccountNumber")}
                 </dt>
                 <dd className="text-slate-900 truncate">
@@ -265,7 +265,7 @@ export default function PortalInvoiceDetailPage() {
                 </dd>
               </div>
               <div className="flex gap-2">
-                <dt className="text-emerald-700 text-xs w-[160px]">
+                <dt className="text-[var(--brand-ink)] text-xs w-[160px]">
                   {t("paymentDetails.bankAccountHolder")}
                 </dt>
                 <dd className="text-slate-900">
@@ -274,7 +274,7 @@ export default function PortalInvoiceDetailPage() {
               </div>
               {invoice.payment_details.vietqr_payload && (
                 <div className="flex gap-2">
-                  <dt className="text-emerald-700 text-xs w-[160px]">
+                  <dt className="text-[var(--brand-ink)] text-xs w-[160px]">
                     {t("paymentDetails.vietqrPayload")}
                   </dt>
                   <dd className="text-slate-900 truncate text-xs">
@@ -284,7 +284,7 @@ export default function PortalInvoiceDetailPage() {
               )}
             </dl>
             <QrImage src="/api/portal/payment-qr" caption={tSettings("payment.qrCaption")} />
-            <p className="mt-3 text-xs text-emerald-600">
+            <p className="mt-3 text-xs text-[var(--brand-ink)]">
               {t("portalPayHint")}
             </p>
           </div>

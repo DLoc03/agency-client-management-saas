@@ -231,7 +231,8 @@
       "signOutConfirmTitle": "Đăng xuất?",
       "signOutConfirmMessage": "Bạn có chắc muốn đăng xuất khỏi Cổng khách hàng?",
       "switchAgency": "Chuyển agency",
-      "switchFailed": "Không chuyển được agency. Vui lòng thử lại."
+      "switchFailed": "Không chuyển được agency. Vui lòng thử lại.",
+      "agencySubtitle": "Agency phụ trách"
     },
     "footer": {
       "poweredBy": "Powered by Brewbase"
@@ -1457,6 +1458,16 @@
   "Profile": {
     "title": "Hồ sơ cá nhân",
     "subtitle": "Quản lý thông tin cá nhân và mật khẩu của bạn.",
+    "avatar": {
+      "title": "Ảnh hồ sơ",
+      "hint": "Ảnh này hiển thị trong Workspace của bạn. PNG, JPG hoặc WebP, tối đa 5 MB.",
+      "upload": "Tải ảnh lên",
+      "change": "Đổi ảnh",
+      "remove": "Xoá ảnh",
+      "uploading": "Đang tải lên…",
+      "invalid": "Vui lòng chọn ảnh PNG, JPG hoặc WebP tối đa 5 MB.",
+      "error": "Không thể cập nhật ảnh. Vui lòng thử lại."
+    },
     "sections": {
       "personal": "Thông tin cá nhân",
       "personalHint": "Tên của bạn áp dụng cho mọi workspace của tài khoản.",
@@ -1964,6 +1975,14 @@
         "VALIDATION_FAILED": "Vui lòng kiểm tra lại thông tin đã nhập.",
         "UNKNOWN": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau."
       },
+      "avatarTitle": "Ảnh hồ sơ",
+      "avatarHint": "Ảnh này hiển thị trong Platform Console. PNG, JPG hoặc WebP, tối đa 5 MB.",
+      "avatarUpload": "Tải ảnh lên",
+      "avatarChange": "Đổi ảnh",
+      "avatarRemove": "Xoá ảnh",
+      "avatarUploading": "Đang tải lên…",
+      "avatarInvalid": "Vui lòng chọn ảnh PNG, JPG hoặc WebP tối đa 5 MB.",
+      "avatarError": "Không thể cập nhật ảnh. Vui lòng thử lại.",
       "profileTitle": "Hồ sơ",
       "roleLabel": "Vai trò"
     },

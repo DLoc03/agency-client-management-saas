@@ -50,13 +50,13 @@ export function PortalForgotPasswordForm() {
       <div className="flex flex-col gap-6">
         <div
           role="status"
-          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand)]"
+          className="rounded-lg bg-[var(--brand-tint)] px-4 py-3.5 text-sm text-[var(--brand-ink)]"
         >
           {t("successNotice")}
         </div>
         <Link
           href="/portal/login"
-          className="text-center text-sm font-medium text-[var(--brand)] hover:underline"
+          className="text-center text-sm font-medium text-[var(--brand-ink)] hover:underline"
         >
           ← {t("backToLogin")}
         </Link>
@@ -90,7 +90,7 @@ export function PortalForgotPasswordForm() {
             "placeholder:text-slate-400 focus:ring-2",
             errors.email
               ? "border-red-400 focus:ring-red-300"
-              : "border-slate-300 focus:border-[var(--brand)] focus:ring-[var(--brand-tint)]",
+              : "border-slate-300 focus:border-[var(--brand-ink)] focus:ring-[var(--brand-ink)]/30",
           ].join(" ")}
           {...register("email")}
         />
@@ -106,8 +106,8 @@ export function PortalForgotPasswordForm() {
         disabled={isSubmitting}
         className={[
           "inline-flex items-center justify-center gap-2",
-          "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2",
+          "mt-1 rounded-lg px-4 py-2.5 text-sm font-semibold text-[var(--brand-on)] transition",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)] focus-visible:ring-offset-2",
           isSubmitting
             ? "cursor-not-allowed bg-[var(--brand)] opacity-60"
             : "bg-[var(--brand)] hover:bg-[var(--brand-hover)] active:bg-[var(--brand-hover)]",

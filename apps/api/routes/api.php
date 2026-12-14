@@ -76,6 +76,11 @@ Route::prefix('v1/platform')->group(function () {
         Route::post('/auth/logout', [PlatformAuthController::class, 'logout']);
         Route::get('/auth/me', [PlatformAuthController::class, 'me']);
         Route::post('/auth/change-password', [PlatformAuthController::class, 'changePassword']);
+        // FE-053: own profile picture (identity-level, no permission
+        // key — every platform account manages only its own avatar).
+        Route::post('/auth/avatar', [PlatformAuthController::class, 'uploadAvatar']);
+        Route::delete('/auth/avatar', [PlatformAuthController::class, 'destroyAvatar']);
+        Route::get('/auth/avatar', [PlatformAuthController::class, 'showAvatar']);
 
         Route::get('/overview', [PlatformOverviewController::class, 'index'])
             ->middleware('permission:platform.overview.view');
@@ -134,6 +139,10 @@ Route::prefix('v1/auth')->group(function () {
         // Identity-level (BE-013): locale belongs to the identity, so
         // no tenant context — same placement as logout.
         Route::patch('/profile', [AuthController::class, 'updateProfile']);
+        // Identity-level (FE-053): own profile picture, Portal mirror.
+        Route::post('/avatar', [AuthController::class, 'uploadAvatar']);
+        Route::delete('/avatar', [AuthController::class, 'destroyAvatar']);
+        Route::get('/avatar', [AuthController::class, 'showAvatar']);
         Route::get('/me', [AuthController::class, 'me'])->middleware('tenant');
         Route::post('/change-password', [AuthController::class, 'changePassword'])->middleware('tenant');
     });

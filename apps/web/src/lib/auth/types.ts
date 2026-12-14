@@ -16,6 +16,8 @@ export interface AuthUser {
   roles: string[];
   permissions: string[];
   last_login_at?: string | null;
+  /** FE-053: identity profile picture presence. */
+  has_avatar?: boolean;
 }
 
 export interface AuthAgency {

@@ -8,6 +8,8 @@ export {
   clientPlatformGetMe,
   clientPlatformLogin,
   clientPlatformLogout,
+  uploadPlatformAvatar,
+  deletePlatformAvatar,
   createPlatformAccount,
   createPlatformAgency,
   deactivatePlatformAccount,

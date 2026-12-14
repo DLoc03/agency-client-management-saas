@@ -7,7 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
-import { updateProfile, changePassword } from "@/lib/auth";
+import { updateProfile, changePassword, uploadAvatar, deleteAvatar } from "@/lib/auth";
+import { AvatarUpload } from "@/components/ui/AvatarUpload";
 
 const inputCls =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
@@ -16,7 +17,7 @@ const readOnlyCls = inputCls.replace("bg-white", "bg-muted");
 const labelCls = "mb-1 block text-sm font-medium";
 
 export default function ProfilePage() {
-  const { session, isLoading, updateSession } = useAuth();
+  const { session, isLoading, updateSession, avatarVersion, setAvatarPresent } = useAuth();
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Profile");
@@ -210,6 +211,38 @@ export default function ProfilePage() {
         <h1 className="text-xl font-semibold">{t("title")}</h1>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
+
+      {/* Profile picture (FE-053) */}
+      <section className="rounded-card bg-card shadow-soft p-6">
+        <AvatarUpload
+          name={session?.user.name ?? ""}
+          seed={session?.user.id}
+          imageSrc={`/api/auth/avatar?v=${avatarVersion}`}
+          hasAvatar={Boolean(session?.user.has_avatar)}
+          labels={{
+            title: t("avatar.title"),
+            hint: t("avatar.hint"),
+            upload: t("avatar.upload"),
+            change: t("avatar.change"),
+            remove: t("avatar.remove"),
+            uploading: t("avatar.uploading"),
+            invalid: t("avatar.invalid"),
+            error: t("avatar.error"),
+          }}
+          accentClass="bg-primary text-primary-foreground hover:opacity-90"
+          ringClass="ring-violet-200"
+          onUpload={async (file) => {
+            const result = await uploadAvatar(file);
+            if (result.success) setAvatarPresent(result.present);
+            return result.success;
+          }}
+          onRemove={async () => {
+            const result = await deleteAvatar();
+            if (result.success) setAvatarPresent(result.present);
+            return result.success;
+          }}
+        />
+      </section>
 
       {/* Personal info */}
       <form

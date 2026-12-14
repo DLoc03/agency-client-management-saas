@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandHover, brandTint, brandVars, parseBrandColor } from "./brand";
+import { brandHover, brandInk, brandOn, brandTint, brandVars, contrastRatio, parseBrandColor } from "./brand";
 
 describe("parseBrandColor", () => {
   it("accepts a #RRGGBB hex and normalizes case", () => {
@@ -41,11 +41,38 @@ describe("brandVars", () => {
       "--brand": "#1d4ed8",
       "--brand-hover": "#173da8",
       "--brand-tint": "rgb(29 78 216 / 0.1)",
+      "--brand-on": "#ffffff",
+      "--brand-ink": "#1d4ed8",
     });
   });
 
   it("returns null when the agency has no brand colour", () => {
     expect(brandVars(null)).toBeNull();
     expect(brandVars("not-a-color")).toBeNull();
+  });
+});
+
+describe("brand-white guard (FE-044/FE-053)", () => {
+  it("white brand: dark text on the fill, readable ink on white", () => {
+    expect(brandOn("#ffffff")).toBe("#0f172a");
+    const ink = brandInk("#ffffff");
+    expect(ink).not.toBe("#ffffff");
+    expect(contrastRatio(ink, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brandOn("#ffffff"), "#ffffff")).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("near-white and yellow brands also flip to dark text", () => {
+    expect(brandOn("#fef9c3")).toBe("#0f172a");
+    expect(brandOn("#facc15")).toBe("#0f172a");
+    expect(contrastRatio(brandInk("#facc15"), "#ffffff")).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("readable brands keep white text and unchanged ink", () => {
+    expect(brandOn("#0e7c66")).toBe("#ffffff");
+    expect(brandInk("#0e7c66")).toBe("#0e7c66");
+    expect(brandVars("#ffffff")).toMatchObject({
+      "--brand": "#ffffff",
+      "--brand-on": "#0f172a",
+    });
   });
 });

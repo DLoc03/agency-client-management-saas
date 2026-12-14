@@ -296,7 +296,7 @@ export default function PortalDashboardPage() {
                   </p>
                   <Link
                     href={`/portal/projects/${approvals.items[0]?.project_id}?tab=approvals`}
-                    className="mt-5 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                    className="mt-5 inline-flex items-center justify-center rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)]"
                   >
                     {to("reviewButton")}
                   </Link>
@@ -334,7 +334,7 @@ export default function PortalDashboardPage() {
                     <p className="mt-1.5 text-sm text-slate-600">{to("paidUpHint")}</p>
                     <Link
                       href="/portal/invoices"
-                      className="mt-4 inline-block text-sm font-medium text-[var(--brand)] hover:underline"
+                      className="mt-4 inline-block text-sm font-medium text-[var(--brand-ink)] hover:underline"
                     >
                       {to("paymentHistoryLink")}
                     </Link>
