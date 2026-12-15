@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { useRouter as useI18nRouter } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
@@ -132,6 +132,22 @@ export default function ProjectDetailPage() {
   // AP-1 (FE-054): file version history dialog + approval file pick.
   const [versionFile, setVersionFile] = useState<any | null>(null);
   const [commentsFile, setCommentsFile] = useState<any | null>(null);
+  // AP-3 deep link from a file-comment notification
+  // (?fileComments=<id>&fileName=..&fileVersion=..): open that
+  // version's comment dialog, then strip the query so a refresh
+  // does not reopen it.
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const fileId = searchParams.get("fileComments");
+    if (!fileId) return;
+    setCommentsFile({
+      id: Number(fileId),
+      original_name: searchParams.get("fileName") || "",
+      version_number: Number(searchParams.get("fileVersion") || 1),
+    });
+    router.replace(`/projects/${id}`, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
   const [portalApprovalFileId, setPortalApprovalFileId] = useState("");
   // AP-2 (FE-055): optional approval deadline + inline edit.
   const [portalApprovalDue, setPortalApprovalDue] = useState("");

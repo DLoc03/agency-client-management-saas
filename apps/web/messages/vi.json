@@ -1359,6 +1359,7 @@
       "reminder_approval_due": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đến hạn vào ngày mai",
       "reminder_approval_overdue": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đã quá hạn",
       "portal_comment": "{actor} đã bình luận trong dự án {project}",
+      "portal_file_comment": "{actor} đã bình luận trên file {file} (phiên bản v{version}) trong dự án {project}",
       "portal_approval_response": "{actor} đã phản hồi phê duyệt \"{approval}\" trong dự án {project}"
     }
   },

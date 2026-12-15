@@ -1359,6 +1359,7 @@
       "reminder_approval_due": "Approval \"{approval}\" on project {project} is due tomorrow",
       "reminder_approval_overdue": "Approval \"{approval}\" on project {project} is overdue",
       "portal_comment": "{actor} commented on project {project}",
+      "portal_file_comment": "{actor} commented on file {file} (version v{version}) in project {project}",
       "portal_approval_response": "{actor} responded to approval \"{approval}\" on project {project}"
     }
   },
