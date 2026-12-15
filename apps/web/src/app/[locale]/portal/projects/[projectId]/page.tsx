@@ -591,11 +591,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
               ))}
             </div>
             <div className="flex shrink-0 items-center gap-1.5 pb-1.5">
-              <HelpHint topic="fileVersions" variant="portal" />
-              <HelpHint topic="fileComments" variant="portal" />
-              <HelpHint topic="downloadLock" variant="portal" />
-              <HelpHint topic="approvalDeadline" variant="portal" />
-              <HelpHint topic="acceptanceRecord" variant="portal" />
+              <HelpHint topics={["fileVersions", "fileComments", "downloadLock", "approvalDeadline", "acceptanceRecord"]} variant="portal" />
             </div>
           </div>
 

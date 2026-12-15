@@ -2568,9 +2568,14 @@
     "back": "Back",
     "close": "Close",
     "stepOf": "Step {current} of {total}",
+    "chooseTitle": "Feature guides",
+    "chooseDescription": "Choose the feature you want a step-by-step guide for.",
+    "backToList": "All guides",
+    "openListLabel": "Open feature guides",
     "topics": {
       "downloadLock": {
         "title": "Payment download lock",
+        "summary": "Release file downloads only once project invoices are paid.",
         "steps": [
           {
             "title": "Arm the lock on a file",
@@ -2592,6 +2597,7 @@
       },
       "fileVersions": {
         "title": "File versions",
+        "summary": "Upload new versions, browse history, delete mistaken uploads.",
         "steps": [
           {
             "title": "Upload a new version",
@@ -2613,6 +2619,7 @@
       },
       "approvalDeadline": {
         "title": "Approval deadlines and reminders",
+        "summary": "Set approval deadlines with automatic client reminders.",
         "steps": [
           {
             "title": "Set a deadline when requesting approval",
@@ -2634,6 +2641,7 @@
       },
       "fileComments": {
         "title": "Comments on files",
+        "summary": "Discuss the exact file version; the other side is notified.",
         "steps": [
           {
             "title": "Comment on the exact version",
@@ -2655,6 +2663,7 @@
       },
       "backfillRates": {
         "title": "Backfilling time-entry costs",
+        "summary": "Fill missing rate snapshots at historical or current rates.",
         "steps": [
           {
             "title": "Why snapshots are missing",
@@ -2676,6 +2685,7 @@
       },
       "capacity": {
         "title": "Capacity",
+        "summary": "Committed hours against weekly capacity, busy and overload.",
         "steps": [
           {
             "title": "Weekly capacity per member",
@@ -2697,6 +2707,7 @@
       },
       "collaborators": {
         "title": "Task collaborators",
+        "summary": "One accountable owner, collaborators working alongside.",
         "steps": [
           {
             "title": "One accountable assignee",
@@ -2718,6 +2729,7 @@
       },
       "acceptanceRecord": {
         "title": "Acceptance record (PDF)",
+        "summary": "Export a PDF record of a responded approval request.",
         "steps": [
           {
             "title": "One request, one record",

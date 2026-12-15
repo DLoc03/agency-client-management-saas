@@ -1353,11 +1353,7 @@ export default function ProjectDetailPage() {
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{t("portal.portalSection")}</h2>
-          <HelpHint topic="fileVersions" />
-          <HelpHint topic="fileComments" />
-          <HelpHint topic="downloadLock" />
-          <HelpHint topic="approvalDeadline" />
-          <HelpHint topic="acceptanceRecord" />
+          <HelpHint topics={["fileVersions", "fileComments", "downloadLock", "approvalDeadline", "acceptanceRecord"]} />
         </div>
         <p className="mb-4 text-sm text-muted-foreground">{t("portal.sectionDescription")}</p>
         <div className="flex flex-wrap gap-2 border-b border-slate-100 mb-4">

@@ -9,8 +9,9 @@ import type { HelpTopic } from "@/lib/help/topics";
 type HelpStep = { title: string; body: string };
 
 /**
- * FE-062 (PO 2026-12-15, hybrid guidance): a question-mark button on a
- * feature card opening a short step-by-step guide for that feature only.
+ * FE-062 (PO 2026-12-15, hybrid guidance): one question-mark button on a
+ * feature card; multi-feature cards open a guide list first, then the
+ * chosen feature tour (back to list included).
  * No forced first-run tour — the user opens it when needed. Content lives
  * in the Help i18n namespace (EN = VI); each step names the action and
  * what it is for. Portal variant follows the agency brand with the white
@@ -18,23 +19,34 @@ type HelpStep = { title: string; body: string };
  */
 export function HelpHint({
   topic,
+  topics,
   variant = "app",
 }: {
-  topic: HelpTopic;
+  topic?: HelpTopic;
+  topics?: HelpTopic[];
   variant?: "app" | "portal";
 }) {
   const t = useTranslations("Help");
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // PO 2026-12-15: a card holding several features shows ONE question
+  // button opening a guide list; picking a guide starts its tour, with a
+  // way back to the list. A single-feature card opens its tour directly.
+  const multi = (topics?.length ?? 0) > 1;
+  const [selected, setSelected] = useState<HelpTopic | null>(null);
+  const active = multi ? selected : (topic ?? topics?.[0] ?? null);
 
-  const title = t(`topics.${topic}.title`);
-  const steps = t.raw(`topics.${topic}.steps`) as HelpStep[];
+  const title = active ? t(`topics.${active}.title`) : t("chooseTitle");
+  const steps = active
+    ? (t.raw(`topics.${active}.steps`) as HelpStep[])
+    : [];
   const last = steps.length - 1;
 
   useEffect(() => {
     if (!open) return;
     setStep(0);
+    setSelected(null);
     closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -59,8 +71,8 @@ export function HelpHint({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        title={t("openLabel", { topic: title })}
-        aria-label={t("openLabel", { topic: title })}
+        title={multi ? t("openListLabel") : t("openLabel", { topic: title })}
+        aria-label={multi ? t("openListLabel") : t("openLabel", { topic: title })}
         className={`inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors motion-reduce:transition-none ${
           portal ? "" : "bg-primary/10 text-primary hover:bg-primary/20"
         }`}
@@ -98,6 +110,53 @@ export function HelpHint({
                     <Icon name="x" className="h-4 w-4" />
                   </button>
                 </div>
+                {!active ? (
+                  <>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t("chooseDescription")}
+                    </p>
+                    <div className="mt-4 flex flex-col gap-2">
+                      {(topics ?? []).map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => {
+                            setSelected(item);
+                            setStep(0);
+                          }}
+                          className="flex cursor-pointer items-center gap-3 rounded-xl bg-secondary/60 px-4 py-3 text-left transition-colors hover:bg-secondary motion-reduce:transition-none"
+                        >
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold">
+                              {t(`topics.${item}.title`)}
+                            </span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                              {t(`topics.${item}.summary`)}
+                            </span>
+                          </span>
+                          <Icon
+                            name="arrow-right"
+                            className="h-4 w-4 shrink-0 text-muted-foreground"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                {multi ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelected(null);
+                      setStep(0);
+                    }}
+                    className="mt-2 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"
+                  >
+                    <Icon name="chevron-left" className="h-3.5 w-3.5" />
+                    {t("backToList")}
+                  </button>
+                ) : null}
                 <p className="mt-1 text-xs font-medium text-muted-foreground">
                   {t("stepOf", { current: step + 1, total: steps.length })}
                 </p>
@@ -157,6 +216,8 @@ export function HelpHint({
                     </button>
                   )}
                 </div>
+                  </>
+                )}
               </div>
             </div>,
             document.body,

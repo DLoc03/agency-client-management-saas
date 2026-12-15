@@ -7,7 +7,7 @@ type HelpMessages = {
   Help: {
     topics: Record<
       string,
-      { title: string; steps: Array<{ title: string; body: string }> }
+      { title: string; summary: string; steps: Array<{ title: string; body: string }> }
     >;
   };
 };
@@ -19,6 +19,7 @@ describe("help topics", () => {
         const entry = messages.Help.topics[topic];
         expect(entry, topic).toBeDefined();
         expect(entry.title.length).toBeGreaterThan(0);
+        expect(entry.summary.length).toBeGreaterThan(0);
         expect(entry.steps.length).toBeGreaterThanOrEqual(3);
         expect(entry.steps.length).toBeLessThanOrEqual(5);
         for (const step of entry.steps) {

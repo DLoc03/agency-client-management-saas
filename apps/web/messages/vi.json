@@ -2568,9 +2568,14 @@
     "back": "Quay lại",
     "close": "Đóng",
     "stepOf": "Bước {current} trên {total}",
+    "chooseTitle": "Hướng dẫn tính năng",
+    "chooseDescription": "Chọn tính năng bạn muốn xem hướng dẫn từng bước.",
+    "backToList": "Danh sách hướng dẫn",
+    "openListLabel": "Mở hướng dẫn tính năng",
     "topics": {
       "downloadLock": {
         "title": "Khoá tải file theo thanh toán",
+        "summary": "Chỉ mở tải file khi hoá đơn dự án đã thanh toán đủ.",
         "steps": [
           {
             "title": "Bật khoá trên file",
@@ -2592,6 +2597,7 @@
       },
       "fileVersions": {
         "title": "Phiên bản file",
+        "summary": "Tải bản mới, xem lịch sử và xoá bản lỡ upload nhầm.",
         "steps": [
           {
             "title": "Tải bản mới",
@@ -2613,6 +2619,7 @@
       },
       "approvalDeadline": {
         "title": "Hạn duyệt và nhắc duyệt",
+        "summary": "Đặt hạn duyệt và nhắc khách tự động trước hạn, khi quá hạn.",
         "steps": [
           {
             "title": "Đặt hạn khi tạo yêu cầu duyệt",
@@ -2634,6 +2641,7 @@
       },
       "fileComments": {
         "title": "Bình luận trên file",
+        "summary": "Trao đổi đúng phiên bản file, phía còn lại được thông báo.",
         "steps": [
           {
             "title": "Bình luận đúng phiên bản",
@@ -2655,6 +2663,7 @@
       },
       "backfillRates": {
         "title": "Bổ sung chi phí giờ",
+        "summary": "Điền snapshot đơn giá còn thiếu theo giá lịch sử hoặc hiện tại.",
         "steps": [
           {
             "title": "Vì sao thiếu snapshot",
@@ -2676,6 +2685,7 @@
       },
       "capacity": {
         "title": "Sức chứa",
+        "summary": "Giờ cam kết so với sức chứa tuần, ngưỡng bận và quá tải.",
         "steps": [
           {
             "title": "Sức chứa tuần của mỗi thành viên",
@@ -2697,6 +2707,7 @@
       },
       "collaborators": {
         "title": "Người cộng tác task",
+        "summary": "Một người chịu trách nhiệm chính, cộng tác cùng làm.",
         "steps": [
           {
             "title": "Một người chịu trách nhiệm chính",
@@ -2718,6 +2729,7 @@
       },
       "acceptanceRecord": {
         "title": "Biên bản nghiệm thu (PDF)",
+        "summary": "Xuất PDF chứng từ cho yêu cầu duyệt đã phản hồi.",
         "steps": [
           {
             "title": "Một yêu cầu, một biên bản",
