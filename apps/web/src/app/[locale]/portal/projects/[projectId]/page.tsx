@@ -25,6 +25,7 @@ import {
 } from "@/lib/projects/files";
 import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { sortApprovalsByDue } from "@/lib/projects/approvals";
 
 /**
@@ -806,6 +807,11 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                               <span className="text-xs text-slate-400">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                             </div>
                             <p className="mt-1 text-sm text-slate-500">{a.response_comment}</p>
+                          </div>
+                        )}
+                        {a.status !== "pending" && (
+                          <div className="mt-3">
+                            <ApprovalRecordButton surface="portal" projectId={projectId} approvalId={a.id} status={a.status} />
                           </div>
                         )}
                       </li>

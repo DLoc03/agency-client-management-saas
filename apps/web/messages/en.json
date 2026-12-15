@@ -111,6 +111,15 @@
         "invalid": "The comment could not be saved. Check the content and try again.",
         "generic": "Something went wrong. Please try again."
       }
+    },
+    "approvalRecord": {
+      "download": "Download acceptance record (PDF)",
+      "downloading": "Preparing PDF…",
+      "errors": {
+        "notResponded": "This request has not been responded to yet, so there is no acceptance record.",
+        "notAvailable": "This approval request is not available to you.",
+        "generic": "The acceptance record could not be downloaded. Please try again."
+      }
     }
   },
   "Home": {
