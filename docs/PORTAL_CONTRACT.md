@@ -110,7 +110,7 @@ Common conventions: the Portal uses the Sanctum `portal` ability + `tenant` midd
 | `PATCH /tasks/{task}` · `PATCH /projects/{project}/milestones/{milestone}` | existing (`tasks.update` / `milestones.manage`) | Accept the additional `client_visible` field — no new endpoint |
 | `GET /projects/{project}/files` | `projects.view` | All files of the project (including hidden staff uploads and client uploads) |
 | `POST /projects/{project}/files` | `portal.files.manage` (new) | Staff upload; may set `client_visible` |
-| `PATCH /projects/{project}/files/{fileId}` | `portal.files.manage` | Toggle `client_visible` |
+| `PATCH /projects/{project}/files/{fileId}` | `portal.files.manage` | Toggle `client_visible` for the whole file (every version in the group; FIX-089) |
 | `DELETE /projects/{project}/files/{fileId}` | `portal.files.manage` | Delete (soft delete + physical file removal) |
 | `GET /projects/{project}/files/{fileId}/download` | `projects.view` | Stream the file |
 | `GET /projects/{project}/portal-comments` · `POST /projects/{project}/portal-comments` | `projects.view` (replying needs no new key) | Read + reply in the same thread the client sees. A staff POST fires **no** staff notification |

@@ -97,7 +97,16 @@ class ProjectFileController extends Controller
         ]);
 
         $file = $project->portalFiles()->findOrFail($fileId);
-        $file->update($validated);
+
+        // Hiding/showing is a whole-file action (AP-3 acceptance
+        // fix): apply to every version in the group, otherwise an
+        // older still-visible version resurfaces on the Portal as
+        // the client's current version. Uploading a hidden new
+        // version stays per-version (storeVersion), so internal
+        // drafts still do not cover the client's visible version.
+        $project->portalFiles()
+            ->where('version_group_id', $file->versionGroupId())
+            ->update($validated);
 
         return ProjectFileResource::make($file->refresh()->load('uploader'));
     }
