@@ -61,6 +61,13 @@ export interface Milestone {
   updated_at: string | null;
 }
 
+export interface TaskPerson {
+  id: number;
+  name: string;
+  email?: string;
+  has_avatar?: boolean;
+}
+
 export interface Task {
   id: number;
   project_id: number;
@@ -70,7 +77,9 @@ export interface Task {
   client_visible?: boolean;
   priority: TaskPriority;
   milestone: { id: number; name: string } | null;
-  assignee: { id: number; name: string; email: string } | null;
+  assignee: TaskPerson | null;
+  /** DEC-043: collaborators follow the task (notify/comment/log time). */
+  collaborators?: TaskPerson[];
   project: { id: number; name: string } | null;
   due_date: string | null;
   /** BE-028: optional estimate + logged actual, exact minutes. */
@@ -83,6 +92,9 @@ export interface Task {
   created_at: string | null;
   updated_at: string | null;
   can_act?: boolean;
+  /** DEC-043: assignee, collaborator or manager may comment. */
+  can_comment?: boolean;
+  is_collaborator?: boolean;
 }
 
 export interface TaskComment {

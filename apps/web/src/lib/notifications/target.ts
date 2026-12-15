@@ -2,6 +2,7 @@ import type { NotificationItem } from "./types";
 
 const TASK_TYPES = new Set([
   "task.assigned",
+  "task.collaborator_added",
   "task.status_changed",
   "task.commented",
   "reminder.task_due",

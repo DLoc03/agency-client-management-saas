@@ -710,7 +710,9 @@
       "manualProgressPlaceholder": "Auto",
       "manualProgressHint": "Optional. When set, the Client Portal shows this percent for the milestone instead of computing it from tasks. Leave empty to compute automatically.",
       "estimatedHours": "Estimate (hours)",
-      "logged": "Logged"
+      "logged": "Logged",
+      "collaborators": "Collaborators",
+      "team": "Task team"
     },
     "placeholders": {
       "name": "e.g. Website redesign",
@@ -765,7 +767,17 @@
         "dueDate": "Due date",
         "milestone": "Milestone"
       },
-      "readOnlyNote": "Only the assignee or the project manager can modify this task."
+      "readOnlyNote": "Only the assignee or the project manager can modify this task.",
+      "collaborators": "Collaborators",
+      "collaboratorsHint": "Collaborators get task notifications and can comment and log time; the assignee stays accountable.",
+      "noCollaborators": "No collaborators yet.",
+      "addCollaborator": "Add collaborator",
+      "removeCollaborator": "Remove collaborator",
+      "collaboratorNote": "You are a collaborator on this task: you can comment and log time, but only the assignee or the project manager can change it.",
+      "collaboratorIsAssignee": "The assignee cannot also be a collaborator.",
+      "collaboratorNotStaff": "That person is not an active staff member of this agency.",
+      "collaboratorForbidden": "You cannot manage collaborators on this task.",
+      "teamOverflow": "+{count} more on the task team"
     },
     "errors": {
       "loadFailed": "Failed to load projects.",
@@ -1384,6 +1396,7 @@
     "loading": "Loading notifications…",
     "types": {
       "task_assigned": "{actor} assigned you the task {task}",
+      "task_collaborator_added": "{actor} added you as a collaborator on the task {task}",
       "task_status_changed": "{actor} moved {task} from {from} to {to}",
       "task_commented": "{actor} commented on {task}",
       "invoice_status_changed": "Invoice {invoice} changed to {status}",
