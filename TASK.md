@@ -101,11 +101,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## FE-058 — AP-5 frontend: nút tải biên bản nghiệm thu (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: BE-037 merge
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-058-acceptance-record · PR: —
+- Blocked by: — (BE-037 đã merge PR #239)
 - Nguồn: DEC-042 lát AP-5.
-- Phạm vi dự kiến: nút tải biên bản ở yêu cầu duyệt đã duyệt cả Workspace lẫn Portal; parity i18n EN = VI.
+- Phạm vi: nút tải biên bản PDF ở yêu cầu duyệt đã phản hồi (chấp thuận/yêu cầu chỉnh sửa) cả Workspace lẫn Portal, đang chờ duyệt không hiện; BFF stream PDF hai phía giữ tên file bản địa hoá, lỗi bản địa hoá tại chỗ không mã thô; Portal màu agency + guard trắng, Workspace tím; parity i18n EN = VI.
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 

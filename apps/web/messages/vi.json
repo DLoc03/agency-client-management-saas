@@ -111,6 +111,15 @@
         "invalid": "Không lưu được bình luận. Kiểm tra nội dung rồi thử lại.",
         "generic": "Đã có lỗi xảy ra. Vui lòng thử lại."
       }
+    },
+    "approvalRecord": {
+      "download": "Tải biên bản nghiệm thu (PDF)",
+      "downloading": "Đang tạo PDF…",
+      "errors": {
+        "notResponded": "Yêu cầu này chưa được phản hồi nên chưa có biên bản nghiệm thu.",
+        "notAvailable": "Yêu cầu duyệt này không khả dụng với bạn.",
+        "generic": "Không tải được biên bản nghiệm thu. Vui lòng thử lại."
+      }
     }
   },
   "Home": {

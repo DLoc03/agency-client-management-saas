@@ -70,3 +70,54 @@ export function approvalDueErrorKey(status: number | null | undefined): string {
   if (status === 403 || status === 404) return "errors.notAvailable";
   return "errors.generic";
 }
+
+/**
+ * AP-5 acceptance record (DEC-042, BE-037/FE-058): one responded
+ * approval request downloads as one PDF record on both surfaces.
+ * Pending requests have no outcome to record yet, so the button
+ * never renders for them (the backend also answers 422
+ * APPROVAL_NOT_RESPONDED).
+ */
+export function isApprovalResponded(status: string): boolean {
+  return status === "approved" || status === "changes_requested";
+}
+
+/** BFF path of the acceptance-record PDF for a surface. */
+export function approvalRecordPath(
+  surface: "app" | "portal",
+  projectId: string | number,
+  approvalId: string | number,
+): string {
+  return surface === "portal"
+    ? `/api/portal/projects/${projectId}/approvals/${approvalId}/record.pdf`
+    : `/api/projects/${projectId}/approvals/${approvalId}/record.pdf`;
+}
+
+/**
+ * Map a failed record download to an i18n key suffix under
+ * Common.approvalRecord — never surface a raw status/code.
+ */
+export function approvalRecordErrorKey(status: number | null | undefined): string {
+  if (status === 422) return "errors.notResponded";
+  if (status === 403 || status === 404) return "errors.notAvailable";
+  return "errors.generic";
+}
+
+/** Read the filename from a Content-Disposition header (RFC 6266). */
+export function recordFilenameFromDisposition(
+  disposition: string | null,
+  fallback: string,
+): string {
+  if (!disposition) return fallback;
+  const utf8 = /filename\*=UTF-8''([^;]+)/i.exec(disposition);
+  if (utf8?.[1]) {
+    try {
+      return decodeURIComponent(utf8[1].trim());
+    } catch {
+      // Malformed percent-encoding: fall through to the plain parameter.
+    }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(disposition);
+  if (plain?.[1]) return plain[1].trim();
+  return fallback;
+}
