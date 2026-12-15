@@ -16,6 +16,8 @@ import { StatusDot, projectStatusTone, type StatusTone } from "@/components/port
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
 import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
+import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { sortApprovalsByDue } from "@/lib/projects/approvals";
 
 /**
  * Portal Project Detail — FE-038 Part 3 redesign.
@@ -72,7 +74,7 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
 }
 
 interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; created_at: string; uploaded_by?: { id: number; name: string } }
-interface PortalApproval { id: number; title: string; description: string | null; status: string; file_version_number?: number | null; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
+interface PortalApproval { id: number; title: string; description: string | null; status: string; due_date?: string | null; is_overdue?: boolean; file_version_number?: number | null; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
 interface HistoryEvent { type: string; occurred_at: string; [k: string]: unknown }
 interface PortalInvoiceLite { id: number; status: string; total: string | number; paid_total: string | number; balance_due: string | number; project: { id: number; name: string } | null }
 
@@ -344,7 +346,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
   };
 
   const milestones = project?.milestones ?? [];
-  const pendingApprovals = approvals.filter((a) => a.status === "pending");
+  const pendingApprovals = sortApprovalsByDue(approvals.filter((a) => a.status === "pending"));
   const currentPhaseIdx = milestones.findIndex((m) => m.status !== "completed");
   const nextMilestone = currentPhaseIdx >= 0 ? milestones[currentPhaseIdx] : undefined;
 
@@ -438,7 +440,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
               </p>
               {a.description && <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-500">{a.description}</p>}
             </div>
-            <StatusDot tone={approvalTone(a.status)} label={deliverableLabel(a.status)} className="shrink-0" />
+            <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+              <ApprovalDueChip approval={a} surface="portal" />
+              <StatusDot tone={approvalTone(a.status)} label={deliverableLabel(a.status)} className="shrink-0" />
+            </span>
           </li>
         ))}
       </ul>
@@ -582,6 +587,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                         <StatusDot tone="action" label={t("pendingApprovals")} className="font-medium" />
                       </div>
                       <h3 className="mt-3 text-lg font-semibold text-slate-900">{pendingApprovals[0].title}</h3>
+                      <p className="mt-2 flex"><ApprovalDueChip approval={pendingApprovals[0]} surface="portal" /></p>
                       {pendingApprovals[0].description && (
                         <p className="mt-1 line-clamp-2 text-sm text-slate-600">{pendingApprovals[0].description}</p>
                       )}
@@ -734,7 +740,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                   <p className="mt-4 text-sm text-slate-500">{t("noApprovals")}</p>
                 ) : (
                   <ul className="divide-y divide-slate-100">
-                    {approvals.map((a) => (
+                    {sortApprovalsByDue(approvals).map((a) => (
                       <li key={a.id} className="min-w-0 py-4 first:pt-3">
                         <div className="flex min-w-0 items-center justify-between gap-2">
                           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
@@ -743,6 +749,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                               {tc("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
                             </span>
                           )}
+                          <ApprovalDueChip approval={a} surface="portal" />
                           <StatusDot tone={approvalTone(a.status)} label={t(`approvalStatuses.${a.status}`)} className="shrink-0" />
                         </div>
                         {/* §12: name + avatar of the person behind the item */}

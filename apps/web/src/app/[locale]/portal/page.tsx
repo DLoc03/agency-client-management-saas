@@ -12,6 +12,7 @@ import { StatusDot, projectStatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { PortalLanding } from "@/components/portal/PortalLanding";
 import { formatMoney } from "@/lib/currency";
+import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 
 /**
  * Portal Overview — FE-038 Part 2 redesign.
@@ -47,7 +48,7 @@ interface DashboardData {
   projects: DashboardProject[];
   pending_approvals: {
     count: number;
-    items: Array<{ id: number; project_id: number; project_name: string; title: string; created_at: string }>;
+    items: Array<{ id: number; project_id: number; project_name: string; title: string; due_date?: string | null; is_overdue?: boolean; created_at: string }>;
   };
   unpaid_invoices: {
     count: number;
@@ -288,6 +289,11 @@ export default function PortalDashboardPage() {
                   <h2 className="mt-3 line-clamp-2 text-lg font-semibold text-slate-900">
                     {approvals.items[0]?.title}
                   </h2>
+                  {approvals.items[0] && (
+                    <p className="mt-2 flex">
+                      <ApprovalDueChip approval={{ status: "pending", due_date: approvals.items[0].due_date, is_overdue: approvals.items[0].is_overdue }} surface="portal" />
+                    </p>
+                  )}
                   <p className="mt-1.5 truncate text-sm text-slate-600">
                     {approvals.items[0]?.project_name}
                     {approvals.count > 1 && (

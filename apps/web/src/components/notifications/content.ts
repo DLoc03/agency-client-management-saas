@@ -63,6 +63,16 @@ export function buildNotificationContent(
       return t("types.reminder_lead_followup", { lead });
     case "reminder.invoice_overdue":
       return t("types.reminder_invoice_overdue", { invoice });
+    case "reminder.approval_due":
+      return t("types.reminder_approval_due", {
+        approval: String(d.approval_title ?? ""),
+        project: String(d.project_name ?? ""),
+      });
+    case "reminder.approval_overdue":
+      return t("types.reminder_approval_overdue", {
+        approval: String(d.approval_title ?? ""),
+        project: String(d.project_name ?? ""),
+      });
     case "portal.comment":
       return t("types.portal_comment", {
         actor: String((n.data || {}).actor_name ?? ""),
