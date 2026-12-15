@@ -43,6 +43,7 @@ return [
     'PROJECT_CLIENT_MISMATCH' => 'The selected project belongs to a different client than this invoice.',
     'OVERPAYMENT_NOT_ALLOWED' => 'The payment exceeds the balance due on this invoice.',
     'APPROVAL_ALREADY_RESPONDED' => 'This approval request has already been responded to.',
+    'APPROVAL_NOT_RESPONDED' => 'This approval request has not been responded to yet, so there is no acceptance record to download.',
     'AGENCY_SLUG_IMMUTABLE' => 'The workspace slug cannot be changed.',
     'AGENCY_DELETE_REQUIRES_LOCK' => 'Lock this workspace before deleting it.',
     'AGENCY_DELETE_SLUG_MISMATCH' => 'Type the workspace slug exactly to confirm deletion.',
