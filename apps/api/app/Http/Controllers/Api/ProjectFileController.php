@@ -7,7 +7,10 @@ use App\Http\Requests\Portal\UploadProjectFileRequest;
 use App\Http\Resources\ProjectFileResource;
 use App\Models\Project;
 use App\Models\ProjectFile;
+use App\Support\DownloadLock;
 use App\Support\ProjectFileStore;
+use App\Support\WorkspaceAudit;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -93,20 +96,52 @@ class ProjectFileController extends Controller
         abort_unless($project->isVisibleTo($request->user()), 404);
 
         $validated = $request->validate([
-            'client_visible' => ['required', 'boolean'],
+            'client_visible' => ['sometimes', 'boolean'],
+            'download_locked' => ['sometimes', 'boolean'],
         ]);
+        abort_if($validated === [], 422);
 
         $file = $project->portalFiles()->findOrFail($fileId);
 
-        // Hiding/showing is a whole-file action (AP-3 acceptance
-        // fix): apply to every version in the group, otherwise an
-        // older still-visible version resurfaces on the Portal as
-        // the client's current version. Uploading a hidden new
-        // version stays per-version (storeVersion), so internal
-        // drafts still do not cover the client's visible version.
-        $project->portalFiles()
-            ->where('version_group_id', $file->versionGroupId())
-            ->update($validated);
+        // Hiding/showing and arming/disarming the payment download
+        // lock (AP-4, DEC-042) are whole-file actions: apply to
+        // every version in the group, otherwise an older version
+        // resurfaces on the Portal untouched. Uploading a hidden
+        // new version stays per-version (storeVersion), so internal
+        // drafts still do not cover the client's visible version;
+        // a new version inherits the group's lock flag the same
+        // way it inherits visibility (ProjectFileStore).
+        DB::transaction(function () use ($request, $project, $file, $validated) {
+            $lockChanged = array_key_exists('download_locked', $validated)
+                && (bool) $validated['download_locked'] !== (bool) $file->download_locked;
+
+            $project->portalFiles()
+                ->where('version_group_id', $file->versionGroupId())
+                ->update($validated);
+
+            if ($lockChanged) {
+                // Switching the lock off while money is still owed
+                // is the manual unlock the PO ruled in; both
+                // directions are audited inside the transaction.
+                $outstanding = DownloadLock::outstandingInvoices($project);
+                WorkspaceAudit::record(
+                    $request->user(),
+                    $validated['download_locked']
+                        ? WorkspaceAudit::FILE_DOWNLOAD_LOCKED
+                        : WorkspaceAudit::FILE_DOWNLOAD_UNLOCKED,
+                    WorkspaceAudit::TARGET_PROJECT_FILE,
+                    $file->id,
+                    $file->original_name,
+                    [
+                        'project_id' => $project->id,
+                        'version_group_id' => $file->versionGroupId(),
+                        'manual' => ! $validated['download_locked'] && $outstanding->isNotEmpty(),
+                        'outstanding_invoice_numbers' => $outstanding->pluck('number')->all(),
+                    ],
+                    $request->ip(),
+                );
+            }
+        });
 
         return ProjectFileResource::make($file->refresh()->load('uploader'));
     }

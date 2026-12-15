@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Invoice;
 use App\Models\Project;
+use App\Models\WorkspaceAuditLog;
 use Illuminate\Support\Collection;
 
 /**
@@ -98,6 +99,35 @@ class ProjectHistory
                     'amount' => $invoice->total,
                 ]);
             }
+        }
+
+        // AP-4 (DEC-042): arming/disarming the payment download
+        // lock is audited in workspace_audit_logs; the composed
+        // feed surfaces it on both sides, since the client sees
+        // the lock state on the file itself anyway.
+        $fileIds = $project->portalFiles()->withTrashed()->pluck('id');
+        $lockEvents = WorkspaceAuditLog::query()
+            ->where('target_type', WorkspaceAudit::TARGET_PROJECT_FILE)
+            ->whereIn('target_id', $fileIds)
+            ->whereIn('action', [
+                WorkspaceAudit::FILE_DOWNLOAD_LOCKED,
+                WorkspaceAudit::FILE_DOWNLOAD_UNLOCKED,
+            ])
+            ->get();
+        foreach ($lockEvents as $log) {
+            $events->push([
+                'type' => $log->action === WorkspaceAudit::FILE_DOWNLOAD_LOCKED
+                    ? 'file_download_locked'
+                    : 'file_download_unlocked',
+                'occurred_at' => $log->created_at,
+                'file_id' => $log->target_id,
+                'file_name' => $log->target_label,
+                'manual' => (bool) ($log->metadata['manual'] ?? false),
+                'actor' => $log->actor_id ? [
+                    'id' => $log->actor_id,
+                    'name' => $log->actor_name,
+                ] : null,
+            ]);
         }
 
         return $events

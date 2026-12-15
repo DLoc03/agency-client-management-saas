@@ -29,7 +29,7 @@ class ProjectFile extends Model
     protected $fillable = [
         'agency_id', 'project_id', 'uploaded_by', 'uploader_kind',
         'original_name', 'stored_path', 'mime_type', 'size_bytes',
-        'client_visible', 'version_group_id', 'version_number',
+        'client_visible', 'download_locked', 'version_group_id', 'version_number',
     ];
 
     protected function casts(): array
@@ -37,6 +37,7 @@ class ProjectFile extends Model
         return [
             'size_bytes' => 'integer',
             'client_visible' => 'boolean',
+            'download_locked' => 'boolean',
             'version_group_id' => 'integer',
             'version_number' => 'integer',
         ];
