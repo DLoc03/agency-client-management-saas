@@ -22,7 +22,13 @@ class WorkspaceAudit
 {
     public const TIME_ENTRY_COST_BACKFILLED = 'time_entry.cost_backfilled';
 
+    public const FILE_DOWNLOAD_LOCKED = 'project_file.download_locked';
+
+    public const FILE_DOWNLOAD_UNLOCKED = 'project_file.download_unlocked';
+
     public const TARGET_TIME_ENTRY = 'time_entry';
+
+    public const TARGET_PROJECT_FILE = 'project_file';
 
     /**
      * @param  array<string, mixed>  $metadata

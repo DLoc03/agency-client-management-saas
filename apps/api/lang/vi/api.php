@@ -53,5 +53,6 @@ return [
     'BILLING_MISSING_RATE' => 'Một số bản ghi giờ đã chọn chưa có đơn giá tính phí nên chưa thể xuất hoá đơn.',
     'BILLING_RECORD_NOT_ELIGIBLE' => 'Một số bản ghi đã chọn không đủ điều kiện xuất hoá đơn (đã xuất, không tính phí, hoặc chi nội bộ).',
     'BACKFILL_RATE_OVERLAP' => 'Ngày hiệu lực đơn giá chồng lấn với một giai đoạn đơn giá đã có của thành viên này.',
+    'FILE_DOWNLOAD_LOCKED' => 'File này sẽ mở tải khi hoá đơn của dự án được thanh toán đủ.',
     'FILE_VERSION_IN_APPROVAL' => 'Phiên bản file này đang gắn với một yêu cầu duyệt nên không xoá được. Hãy tải lên một phiên bản mới thay thế.',
 ];

@@ -49,11 +49,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-036 — AP-4 backend: khoá tải file bàn giao theo thanh toán (DEC-042)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: AP-3 đóng
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-036-download-lock · PR: —
+- Blocked by: — (AP-3 đã đóng, PR #235 merge)
 - Nguồn: DEC-042 lát AP-4, PO chốt khoá từng file, mở khi hoá đơn dự án thanh toán đủ, mở tay kèm audit.
-- Phạm vi dự kiến: cờ khoá tải trên file/phiên bản, endpoint tải kiểm tra phía server, mở khoá tay ghi audit Workspace, mặc định tắt cho file cũ.
+- Phạm vi: migration `project_files.download_locked` mặc định tắt (guard chạy lại); bật/tắt khoá cả nhóm phiên bản qua PATCH file hiện có sau `portal.files.manage`, bản mới thừa hưởng khoá; khoá hiệu lực suy ra lúc đọc — chỉ chặn tải phía Portal khi dự án còn hoá đơn đã gửi còn dư nợ (thanh toán một phần vẫn khoá; nháp/đã huỷ không tính; dự án không hoá đơn còn nợ thì file vẫn tải được, hoá đơn mới phát hành sau sẽ đóng khoá lại); tải bị chặn trả 403 `FILE_DOWNLOAD_LOCKED` kèm hoá đơn còn nợ; mở tay khi còn nợ ghi workspace audit `project_file.download_unlocked` (bật khoá cũng audit); payload file hai phía thêm `download_locked` + `download_lock {armed, effective_locked, reason, outstanding_invoices}`; lịch sử hợp nhất ghi sự kiện khoá/mở khoá hai phía; file khách tải lên không bị khoá, staff tải không bị chặn; contract §14.
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-057 — AP-4 frontend: đặt/gỡ khoá tải + Portal thấy lý do khoá (DEC-042)

@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Portal\UploadProjectFileRequest;
 use App\Http\Resources\ProjectFileResource;
 use App\Models\ProjectFile;
+use App\Support\ApiError;
+use App\Support\DownloadLock;
 use App\Support\ProjectFileStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -102,12 +104,23 @@ class PortalProjectFileController extends Controller
             ->response()->setStatusCode(201);
     }
 
-    public function download(int $projectId, int $fileId): StreamedResponse
+    public function download(Request $request, int $projectId, int $fileId): StreamedResponse|JsonResponse
     {
         $project = $this->portalProject($projectId);
         $file = $project->portalFiles()->findOrFail($fileId);
 
         abort_unless($file->isVisibleToClient(), 404);
+
+        // AP-4 (DEC-042): an armed payment lock blocks the client
+        // download server-side while project invoices are still
+        // owed; the file stays listed with its lock state so the
+        // client sees what to pay. Staff downloads never block.
+        $lock = DownloadLock::state($file, $request);
+        if ($lock['effective_locked']) {
+            return ApiError::respond('FILE_DOWNLOAD_LOCKED', 403, [
+                'outstanding_invoices' => $lock['outstanding_invoices'],
+            ]);
+        }
 
         return Storage::disk(config('portal.files.disk'))
             ->download($file->stored_path, $file->original_name);

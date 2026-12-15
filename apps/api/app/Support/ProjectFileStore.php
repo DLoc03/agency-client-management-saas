@@ -85,6 +85,9 @@ class ProjectFileStore
                 'mime_type' => $file->getMimeType(),
                 'size_bytes' => $file->getSize(),
                 'client_visible' => $clientVisible ?? (bool) $base->client_visible,
+                // AP-4: the payment lock is a whole-file flag, so a
+                // new version of a locked deliverable stays locked.
+                'download_locked' => (bool) $base->download_locked,
                 'version_group_id' => $groupId,
                 'version_number' => $next,
             ]);

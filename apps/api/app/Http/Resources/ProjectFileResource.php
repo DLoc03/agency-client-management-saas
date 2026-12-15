@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Support\DownloadLock;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,6 +27,11 @@ class ProjectFileResource extends JsonResource
                 'name' => $this->uploader->name,
             ] : null),
             'client_visible' => (bool) $this->client_visible,
+            // AP-4 (DEC-042): armed flag + derived effective state
+            // with the reason and the invoices still owed, so both
+            // surfaces can explain the lock without guessing.
+            'download_locked' => (bool) $this->download_locked,
+            'download_lock' => DownloadLock::state($this->resource, $request),
             'comments_count' => (int) ($this->comments_count ?? 0),
             'version_group_id' => $this->version_group_id ?? $this->id,
             'version_number' => (int) ($this->version_number ?? 1),

@@ -53,5 +53,6 @@ return [
     'BILLING_MISSING_RATE' => 'Some selected time entries have no billable rate snapshot and cannot be invoiced yet.',
     'BILLING_RECORD_NOT_ELIGIBLE' => 'Some selected records are not eligible for billing (already billed, non-billable, or internal).',
     'BACKFILL_RATE_OVERLAP' => 'The rate effective date overlaps an existing rate period for this member.',
+    'FILE_DOWNLOAD_LOCKED' => 'This file unlocks for download once the project invoices are paid in full.',
     'FILE_VERSION_IN_APPROVAL' => 'This file version is attached to an approval request and cannot be deleted. Upload a new version instead.',
 ];
