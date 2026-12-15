@@ -104,11 +104,15 @@ Route::prefix('v1/platform')->group(function () {
             ->middleware('permission:platform.users.view');
         Route::get('/users/{userId}', [PlatformUserController::class, 'show'])
             ->middleware('permission:platform.users.view');
+        Route::get('/users/{userId}/avatar', [PlatformUserController::class, 'showAvatar'])
+            ->middleware('permission:platform.users.view');
         Route::post('/users/{userId}/deactivate', [PlatformUserController::class, 'deactivate'])
             ->middleware('permission:platform.users.deactivate');
         Route::post('/users/{userId}/reactivate', [PlatformUserController::class, 'reactivate'])
             ->middleware('permission:platform.users.deactivate');
         Route::get('/accounts', [PlatformAccountController::class, 'index'])
+            ->middleware('permission:platform.accounts.manage');
+        Route::get('/accounts/{accountId}/avatar', [PlatformAccountController::class, 'showAvatar'])
             ->middleware('permission:platform.accounts.manage');
         Route::post('/accounts', [PlatformAccountController::class, 'store'])
             ->middleware('permission:platform.accounts.manage');
@@ -308,6 +312,10 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
 
     Route::get('/users', [UserController::class, 'index'])->middleware('permission:users.view');
     Route::get('/users/{user}', [UserController::class, 'show'])->middleware('permission:users.view');
+    // FE-059: fellow member avatar stream (same-agency pinned in
+    // the controller); no extra permission — avatars show wherever
+    // a member name already shows.
+    Route::get('/users/{userId}/avatar', [UserController::class, 'showAvatar']);
     Route::patch('/users/{user}', [UserController::class, 'update'])->middleware('permission:users.update');
     Route::put('/users/{user}/roles', [UserController::class, 'updateRoles'])->middleware('permission:users.roles.manage');
     Route::post('/ownership/transfer', [OwnershipController::class, 'transfer']);
@@ -447,6 +455,10 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
     // The agency's branding logo (BE-021, DEC-039) — same pinning
     // and 404 semantics as the payment QR above.
     Route::get('/agency-logo', [PortalAgencyLogoController::class, 'show']);
+
+    // FE-059: agency member avatar stream for Portal surfaces
+    // (same-agency pinned in the controller).
+    Route::get('/users/{userId}/avatar', [PortalAuthController::class, 'showMemberAvatar']);
 
     // Group 7 — Client Portal & Collaboration (docs/
     // PORTAL_CONTRACT.md section 3.1, DEC-028): dashboard aggregate,

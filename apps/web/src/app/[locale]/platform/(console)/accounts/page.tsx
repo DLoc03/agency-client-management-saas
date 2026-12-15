@@ -258,7 +258,7 @@ export default function PlatformAccountsPage() {
 
   const accountCell = (account: PlatformAccount) => (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar name={account.name} seed={account.id} className="h-9 w-9 text-sm" />
+      <Avatar name={account.name} seed={account.id} userId={account.id} surface="platform-account" className="h-9 w-9 text-sm" />
       <div className="min-w-0">
         <p className="flex min-w-0 items-center gap-2 text-sm font-medium text-slate-900">
           <span className="truncate">{account.name}</span>

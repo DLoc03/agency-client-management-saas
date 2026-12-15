@@ -84,7 +84,7 @@ function MemberStatusChip({ isActive }: { isActive: boolean }) {
 function PersonCell({ name, email, seed }: { name: string; email: string; seed: number }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar name={name} seed={seed} />
+      <Avatar name={name} seed={seed} userId={seed} surface="platform" />
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-slate-900">{name}</p>
         <p className="truncate text-xs text-slate-500">{email}</p>

@@ -65,6 +65,28 @@ class WorkspacePlatformAvatarTest extends TestCase
             ->assertStatus(403);
     }
 
+    public function test_member_avatar_streams_within_agency_only(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $outsider = $this->makeMembershipUser([Role::OWNER]);
+
+        // Member uploads a picture; a fellow member can stream it,
+        // an outsider agency cannot (FE-059 avatar sync).
+        $this->withFreshToken($this->boundTokenFor($member))->post('/api/v1/auth/avatar', [
+            'file' => UploadedFile::fake()->image('member.png', 64, 64),
+        ])->assertOk();
+
+        $this->withFreshToken($this->boundTokenFor($owner))
+            ->get("/api/v1/users/{$member->id}/avatar")->assertOk();
+        $this->withFreshToken($this->boundTokenFor($outsider))
+            ->get("/api/v1/users/{$member->id}/avatar")->assertNotFound();
+
+        // No picture set -> 404 so the UI keeps the initial disc.
+        $this->withFreshToken($this->boundTokenFor($member))
+            ->get("/api/v1/users/{$owner->id}/avatar")->assertNotFound();
+    }
+
     public function test_platform_avatar_upload_stream_and_delete(): void
     {
         $admin = PlatformUser::create([

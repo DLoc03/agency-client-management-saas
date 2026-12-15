@@ -372,6 +372,7 @@ class TimeCostBackfillController extends Controller
             'id' => $entry->id,
             'membership' => [
                 'id' => $entry->membership_id,
+                'user_id' => $entry->membership->user_id,
                 'name' => $entry->membership->user->name,
             ],
             'project' => [

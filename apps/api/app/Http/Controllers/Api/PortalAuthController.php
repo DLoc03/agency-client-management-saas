@@ -168,6 +168,20 @@ class PortalAuthController extends Controller
         return response()->json(['data' => ['avatar' => $this->avatarPayload($user)]]);
     }
 
+    /**
+     * Stream an agency member's profile picture for the Portal
+     * (FE-059): the target must hold a membership in the token
+     * agency (staff or client), so avatars never leak across
+     * tenants. 404 when none is set.
+     */
+    public function showMemberAvatar(int $userId): StreamedResponse
+    {
+        $membership = Membership::query()->where('user_id', $userId)->first();
+        abort_if($membership === null, 404);
+
+        return UserAvatarStore::stream($membership->user);
+    }
+
     public function showAvatar(Request $request): StreamedResponse
     {
         $path = UserAvatarStore::presentPath($request->user());

@@ -14,6 +14,8 @@ import { PortalCard } from "@/components/portal/PortalCard";
 import { CardIcon } from "@/components/portal/CardIcon";
 import { StatusDot, projectStatusTone, type StatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
+import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
+import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
 
 /**
  * Portal Project Detail — FE-038 Part 3 redesign.
@@ -69,8 +71,8 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
   );
 }
 
-interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; created_at: string; uploaded_by?: { id: number; name: string } }
-interface PortalApproval { id: number; title: string; description: string | null; status: string; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
+interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; created_at: string; uploaded_by?: { id: number; name: string } }
+interface PortalApproval { id: number; title: string; description: string | null; status: string; file_version_number?: number | null; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
 interface HistoryEvent { type: string; occurred_at: string; [k: string]: unknown }
 interface PortalInvoiceLite { id: number; status: string; total: string | number; paid_total: string | number; balance_due: string | number; project: { id: number; name: string } | null }
 
@@ -193,6 +195,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
   const tNav = useTranslations("Portal.nav");
   const tProject = useTranslations("Portal.projects");
   const ts = useTranslations("Projects");
+  const tc = useTranslations("Common");
   const locale = useLocale();
 
   const [project, setProject] = useState<PortalProject | null>(null);
@@ -270,6 +273,8 @@ function ProjectDetail({ projectId }: { projectId: string }) {
   }, [session, project, projectId]);
 
   const [fileError, setFileError] = useState<string | null>(null);
+  // AP-1 (FE-054): version history dialog for one current file.
+  const [versionFile, setVersionFile] = useState<PortalFile | null>(null);
   const sideUploadRef = useRef<HTMLInputElement>(null);
   const handleUpload = async (file: File) => {
     setFileError(null);
@@ -495,7 +500,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
               </div>
               {project.project_manager && (
                 <div className="flex shrink-0 items-center gap-3">
-                  <Avatar name={project.project_manager.name} seed={project.project_manager.id} className="h-10 w-10 text-sm" />
+                  <Avatar name={project.project_manager.name} seed={project.project_manager.id} userId={project.project_manager.id} surface="portal" className="h-10 w-10 text-sm" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900">{project.project_manager.name}</p>
                     <p className="truncate text-xs text-slate-500">{td("projectManager")}</p>
@@ -676,7 +681,10 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           <li key={f.id} className="flex min-w-0 items-center gap-2.5">
                             <Icon name={fileIcon(f.original_name, f.mime_type)} className="h-5 w-5 shrink-0 text-slate-500" />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-slate-900">{f.original_name}</p>
+                              <p className="flex min-w-0 items-center gap-2">
+                                <span className="truncate text-sm font-medium text-slate-900">{f.original_name}</span>
+                                <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">{versionLabel(f.version_number)}</span>
+                              </p>
                               <p className="text-xs text-slate-500">{formatDateShort(f.created_at, locale)}</p>
                             </div>
                           </li>
@@ -730,12 +738,17 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       <li key={a.id} className="min-w-0 py-4 first:pt-3">
                         <div className="flex min-w-0 items-center justify-between gap-2">
                           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
+                          {a.file_version_number != null && (
+                            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">
+                              {tc("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
+                            </span>
+                          )}
                           <StatusDot tone={approvalTone(a.status)} label={t(`approvalStatuses.${a.status}`)} className="shrink-0" />
                         </div>
                         {/* §12: name + avatar of the person behind the item */}
                         {a.created_by && (
                           <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
-                            <Avatar name={a.created_by.name} seed={a.created_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                            <Avatar name={a.created_by.name} seed={a.created_by.id} userId={a.created_by.id} surface="portal" className="h-5 w-5 shrink-0 text-[9px]" />
                             <span className="truncate font-semibold text-slate-700">{a.created_by.name}</span>
                           </p>
                         )}
@@ -760,7 +773,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2">
                             <div className="flex min-w-0 flex-wrap items-center gap-2">
                               <Icon name="reply" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                              <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
+                              <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="portal" className="h-5 w-5 text-[9px]" />
                               <span className="text-xs font-medium text-slate-700">{a.responded_by?.name ?? "Unknown"}</span>
                               <span className="text-xs text-slate-400">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                             </div>
@@ -786,16 +799,24 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       <li key={f.id} className="flex min-w-0 items-start gap-3 py-3">
                         <Icon name={fileIcon(f.original_name, f.mime_type)} className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-slate-900">{f.original_name}</p>
+                          <p className="flex min-w-0 items-center gap-2">
+                            <span className="truncate text-sm font-medium text-slate-900">{f.original_name}</span>
+                            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">{versionLabel(f.version_number)}</span>
+                          </p>
                           {f.uploaded_by && (
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-                              <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                              <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} userId={f.uploaded_by.id} surface="portal" className="h-5 w-5 shrink-0 text-[9px]" />
                               <span className="truncate"><span className="font-semibold text-slate-700">{f.uploaded_by.name}</span> · {String(f.created_at).slice(0, 10)}</span>
                             </p>
                           )}
                         </div>
                         <ActionMenu
                           items={[
+                            {
+                              label: tc("fileVersions.history"),
+                              icon: "clock",
+                              onClick: () => setVersionFile(f),
+                            },
                             {
                               label: t("download"),
                               icon: "download",
@@ -831,7 +852,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       const actorId = Number((d.actor as { id?: number } | null)?.id ?? (d.author as { id?: number } | null)?.id ?? 0);
                       return (
                         <li key={i} className="flex min-w-0 gap-3 py-3 text-sm text-slate-700">
-                          <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
+                          <Avatar name={actorName || "?"} seed={actorId} userId={actorId} surface="portal" className="h-8 w-8 shrink-0 text-xs" />
                           <div className="min-w-0 flex-1">
                             <p className="text-slate-900">{historyText(e)}</p>
                             <p className="mt-1 text-xs text-slate-500">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
@@ -845,6 +866,31 @@ function ProjectDetail({ projectId }: { projectId: string }) {
             )}
           </div>
         </div>
+      )}
+      {versionFile && (
+        <FileVersionsDialog
+          file={versionFile}
+          versionsPath={`/api/portal/projects/${projectId}/files/${versionFile.id}/versions`}
+          downloadPath={(fileId) => `/api/portal/projects/${projectId}/files/${fileId}/download`}
+          canUpload={versionFile.uploader_kind === "client"}
+          canDeleteVersion={(v) => v.uploader_kind === "client"}
+          deletePath={(fileId) => `/api/portal/projects/${projectId}/files/${fileId}`}
+          variant="portal"
+          surface="portal"
+          onUploaded={(next) => {
+            setFiles((prev) => replaceCurrentVersion(prev, next as PortalFile));
+            setVersionFile(next as PortalFile);
+          }}
+          onDeleted={(current) => {
+            setFiles((prev) =>
+              current
+                ? replaceCurrentVersion(prev, current as PortalFile)
+                : prev.filter((f) => (f.version_group_id ?? f.id) !== (versionFile.version_group_id ?? versionFile.id)),
+            );
+            if (current) setVersionFile(current as PortalFile);
+          }}
+          onClose={() => setVersionFile(null)}
+        />
       )}
     </main>
   );

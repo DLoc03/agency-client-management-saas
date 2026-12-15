@@ -19,6 +19,8 @@ import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { ProjectExpensesSection } from "@/components/projects/ProjectExpensesSection";
 import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfitabilitySection";
 import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
+import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
+import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
 import {
   getProject,
   updateProject,
@@ -124,6 +126,9 @@ export default function ProjectDetailPage() {
   const [portalApprovalTitle, setPortalApprovalTitle] = useState("");
   const [portalApprovalDesc, setPortalApprovalDesc] = useState("");
   const [portalError, setPortalError] = useState<string | null>(null);
+  // AP-1 (FE-054): file version history dialog + approval file pick.
+  const [versionFile, setVersionFile] = useState<any | null>(null);
+  const [portalApprovalFileId, setPortalApprovalFileId] = useState("");
 
   // task filters
   const [taskStatus, setTaskStatus] = useState("");
@@ -713,7 +718,7 @@ export default function ProjectDetailPage() {
                 key={m.id}
                 className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-1 pl-1 pr-3 text-xs font-medium text-secondary-foreground"
               >
-                <Avatar name={m.name} seed={m.id} className="h-5 w-5 text-[10px]" />
+                <Avatar name={m.name} seed={m.id} userId={m.id} surface="app" className="h-5 w-5 text-[10px]" />
                 <span className="whitespace-nowrap">{m.name}</span>
                 {m.via_team_id != null && (
                   <span className="whitespace-nowrap rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary-text">
@@ -996,7 +1001,7 @@ export default function ProjectDetailPage() {
                     render: (task) =>
                       task.assignee ? (
                         <span className="flex min-w-0 items-center gap-2">
-                          <Avatar name={task.assignee.name} seed={task.assignee.id} className="h-7 w-7 shrink-0 text-[10px]" />
+                          <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-7 w-7 shrink-0 text-[10px]" />
                           <span className="truncate">{task.assignee.name}</span>
                         </span>
                       ) : (
@@ -1073,7 +1078,7 @@ export default function ProjectDetailPage() {
                   <p className="truncate font-medium text-foreground">{task.title}</p>
                   {task.assignee ? (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Avatar name={task.assignee.name} seed={task.assignee.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                      <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
                       <span className="truncate"><span className="font-semibold text-foreground">{task.assignee.name}</span>{task.due_date ? ` · ${task.due_date.slice(0, 10)}` : ""}</span>
                     </p>
                   ) : task.due_date ? (
@@ -1317,7 +1322,7 @@ export default function ProjectDetailPage() {
                       <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                         {f.uploaded_by && (
                           <span className="flex min-w-0 items-center gap-1.5">
-                            <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                            <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} userId={f.uploaded_by.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
                             <span className="truncate">
                               <span className="font-semibold text-foreground">{f.uploaded_by.name}</span>
                               {" · "}
@@ -1327,6 +1332,9 @@ export default function ProjectDetailPage() {
                             </span>
                           </span>
                         )}
+                        <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
+                          {versionLabel(f.version_number)}
+                        </span>
                         <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${f.client_visible ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
                           <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-3 w-3" />
                           {f.client_visible ? t("portal.clientVisible") : t("portal.clientHidden")}
@@ -1346,6 +1354,11 @@ export default function ProjectDetailPage() {
                               },
                             }]
                           : []),
+                        {
+                          label: c("fileVersions.history"),
+                          icon: "clock",
+                          onClick: () => setVersionFile(f),
+                        },
                         {
                           label: t("portal.download"),
                           icon: "download",
@@ -1381,7 +1394,7 @@ export default function ProjectDetailPage() {
               <ul className="space-y-3">
                 {portalComments.map((c: any) => (
                   <li key={c.id} className={`flex gap-3 rounded-xl px-4 py-3 text-sm ${c.author_kind === "client" ? "bg-emerald-50/60" : "bg-violet-50/60"}`}>
-                    <Avatar name={c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} seed={c.author_id ?? c.id} className="h-8 w-8 shrink-0 text-xs" />
+                    <Avatar name={c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} seed={c.author_id ?? c.id} userId={c.author_id} className="h-8 w-8 shrink-0 text-xs" />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-medium text-muted-foreground">{c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} · {String(c.created_at).slice(0, 10)}</p>
                       <p className="mt-1 whitespace-pre-wrap">{c.body}</p>
@@ -1418,12 +1431,22 @@ export default function ProjectDetailPage() {
             {canManagePortalApprovals && (
               <form onSubmit={async (e) => {
                 e.preventDefault();
-                if (!portalApprovalTitle.trim()) return;
-                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim(), description: portalApprovalDesc.trim() || undefined }) });
-                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
+                if (!portalApprovalTitle.trim() && !portalApprovalFileId) return;
+                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim() || undefined, description: portalApprovalDesc.trim() || undefined, file_id: portalApprovalFileId ? Number(portalApprovalFileId) : undefined }) });
+                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); setPortalApprovalFileId(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
               }} className="space-y-2 rounded-md bg-muted/30 p-3">
                 <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" />
                 <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("fields.description")} />
+                <Select
+                  value={portalApprovalFileId}
+                  onValueChange={setPortalApprovalFileId}
+                  options={[
+                    { value: "", label: t("portal.noFileAttached") },
+                    ...portalFiles.map((f: any) => ({ value: String(f.id), label: `${f.original_name} · ${versionLabel(f.version_number)}` })),
+                  ]}
+                  className="w-full"
+                  ariaLabel={t("portal.attachFile")}
+                />
                 <div className="flex justify-end">
                   <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
                 </div>
@@ -1437,14 +1460,21 @@ export default function ProjectDetailPage() {
                   <li key={a.id} className="py-4 text-sm first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">{a.title}</p>
-                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
+                      <span className="flex shrink-0 items-center gap-2">
+                        {a.file_version_number != null && (
+                          <span className="inline-flex items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
+                            {c("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
+                          </span>
+                        )}
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
+                      </span>
                     </div>
                     {a.description && <p className="mt-1 text-muted-foreground">{a.description}</p>}
                     {a.response_comment && a.responded_at && (
                       <div className="mt-3 rounded-lg bg-muted/50 px-3 py-2">
                         <div className="flex items-center gap-2">
                           <Icon name="reply" className="h-3.5 w-3.5 text-muted-foreground" />
-                          <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
+                          <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="app" className="h-5 w-5 text-[9px]" />
                           <span className="text-xs font-medium">{a.responded_by?.name ?? "Unknown"}</span>
                           <span className="text-xs text-muted-foreground">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                         </div>
@@ -1504,7 +1534,7 @@ export default function ProjectDetailPage() {
                   }
                   return (
                     <li key={i} className="flex gap-3 rounded-xl bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
-                      <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
+                      <Avatar name={actorName || "?"} seed={actorId} userId={actorId} surface="app" className="h-8 w-8 shrink-0 text-xs" />
                       <div className="min-w-0 flex-1">
                         <p className="text-foreground">{text}</p>
                         <p className="mt-1 text-xs">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
@@ -1517,6 +1547,32 @@ export default function ProjectDetailPage() {
           </div>
         )}
       </section>
+
+      {versionFile && (
+        <FileVersionsDialog
+          file={versionFile}
+          versionsPath={`/api/projects/${id}/files/${versionFile.id}/versions`}
+          downloadPath={(fileId) => `/api/projects/${id}/files/${fileId}/download`}
+          canUpload={canManagePortalFiles}
+          canDeleteVersion={() => canManagePortalFiles}
+          deletePath={(fileId) => `/api/projects/${id}/files/${fileId}`}
+          variant="workspace"
+          surface="staff"
+          onUploaded={(next) => {
+            setPortalFiles((prev) => replaceCurrentVersion(prev, next as any));
+            setVersionFile(next);
+          }}
+          onDeleted={(current) => {
+            setPortalFiles((prev) =>
+              current
+                ? replaceCurrentVersion(prev, current as any)
+                : prev.filter((f) => (f.version_group_id ?? f.id) !== (versionFile.version_group_id ?? versionFile.id)),
+            );
+            if (current) setVersionFile(current);
+          }}
+          onClose={() => setVersionFile(null)}
+        />
+      )}
 
       {showTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

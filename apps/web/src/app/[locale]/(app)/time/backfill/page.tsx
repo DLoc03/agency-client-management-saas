@@ -267,7 +267,7 @@ export default function BackfillPage() {
 
   const memberCell = (r: BackfillMissingEntry | BackfillRecord) => (
     <span className="flex min-w-0 items-center gap-3">
-      <Avatar name={r.membership.name} seed={r.membership.id} className="h-9 w-9 shrink-0 text-xs" />
+      <Avatar name={r.membership.name} seed={r.membership.id} userId={r.membership.user_id} className="h-9 w-9 shrink-0 text-xs" />
       <span className="min-w-0">
         <span className="block truncate font-medium text-foreground">{r.membership.name}</span>
         <span className="block truncate text-xs text-muted-foreground">#{r.id}</span>

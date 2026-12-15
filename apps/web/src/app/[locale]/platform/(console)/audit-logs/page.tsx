@@ -93,7 +93,7 @@ function ActorCell({ log }: { log: PlatformAuditLog }) {
     : null;
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar name={name} seed={actor.id ?? name} className="h-8 w-8 text-xs" />
+      <Avatar name={name} seed={actor.id ?? name} userId={actor.id} surface="platform-account" className="h-8 w-8 text-xs" />
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-slate-900" title={actor.email ?? undefined}>
           {name}

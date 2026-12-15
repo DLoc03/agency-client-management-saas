@@ -118,7 +118,7 @@ export default function WorkloadPage() {
                     width: "w-[40%]",
                     render: (r) => (
                       <span className="flex min-w-0 items-center gap-3">
-                        <Avatar name={r.name} seed={r.user_id ?? r.name} className="h-9 w-9 shrink-0 text-xs" />
+                        <Avatar name={r.name} seed={r.user_id ?? r.name} userId={r.user_id} surface="app" className="h-9 w-9 shrink-0 text-xs" />
                         <span className="min-w-0">
                           <span className="block truncate font-medium text-foreground">{r.name}</span>
                           <span className="block truncate text-xs text-muted-foreground">{r.email}</span>
@@ -171,7 +171,7 @@ export default function WorkloadPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <Avatar name={r.name} seed={r.user_id ?? r.name} className="h-10 w-10 text-sm" />
+                    <Avatar name={r.name} seed={r.user_id ?? r.name} userId={r.user_id} surface="app" className="h-10 w-10 text-sm" />
                     <div className="min-w-0">
                       <p className="truncate font-medium">{r.name}</p>
                       <p className="truncate text-xs text-muted-foreground">{r.email}</p>

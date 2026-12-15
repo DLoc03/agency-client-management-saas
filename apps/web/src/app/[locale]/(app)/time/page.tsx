@@ -398,7 +398,7 @@ export default function TimePage() {
                       <span className="flex min-w-0 items-center gap-3">
                         <Avatar
                           name={r.member?.name ?? "?"}
-                          seed={r.member?.id ?? r.membership_id}
+                          seed={r.member?.id ?? r.membership_id} userId={r.member?.id}
                           className="h-9 w-9 shrink-0 text-xs"
                         />
                         <span className="min-w-0">
@@ -478,7 +478,7 @@ export default function TimePage() {
                   <div className="flex min-w-0 items-start gap-3">
                     <Avatar
                       name={r.member?.name ?? "?"}
-                      seed={r.member?.id ?? r.membership_id}
+                      seed={r.member?.id ?? r.membership_id} userId={r.member?.id}
                       className="h-10 w-10 shrink-0 text-sm"
                     />
                     <div className="min-w-0 flex-1">
