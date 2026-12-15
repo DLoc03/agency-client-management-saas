@@ -19,6 +19,8 @@ import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { ProjectExpensesSection } from "@/components/projects/ProjectExpensesSection";
 import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfitabilitySection";
 import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
+import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
+import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
 import {
   getProject,
   updateProject,
@@ -124,6 +126,9 @@ export default function ProjectDetailPage() {
   const [portalApprovalTitle, setPortalApprovalTitle] = useState("");
   const [portalApprovalDesc, setPortalApprovalDesc] = useState("");
   const [portalError, setPortalError] = useState<string | null>(null);
+  // AP-1 (FE-054): file version history dialog + approval file pick.
+  const [versionFile, setVersionFile] = useState<any | null>(null);
+  const [portalApprovalFileId, setPortalApprovalFileId] = useState("");
 
   // task filters
   const [taskStatus, setTaskStatus] = useState("");
@@ -1327,6 +1332,9 @@ export default function ProjectDetailPage() {
                             </span>
                           </span>
                         )}
+                        <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
+                          {versionLabel(f.version_number)}
+                        </span>
                         <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${f.client_visible ? "bg-slate-100 text-slate-700" : "bg-slate-50 text-slate-400"}`}>
                           <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-3 w-3" />
                           {f.client_visible ? t("portal.clientVisible") : t("portal.clientHidden")}
@@ -1346,6 +1354,11 @@ export default function ProjectDetailPage() {
                               },
                             }]
                           : []),
+                        {
+                          label: c("fileVersions.history"),
+                          icon: "clock",
+                          onClick: () => setVersionFile(f),
+                        },
                         {
                           label: t("portal.download"),
                           icon: "download",
@@ -1418,12 +1431,22 @@ export default function ProjectDetailPage() {
             {canManagePortalApprovals && (
               <form onSubmit={async (e) => {
                 e.preventDefault();
-                if (!portalApprovalTitle.trim()) return;
-                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim(), description: portalApprovalDesc.trim() || undefined }) });
-                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
+                if (!portalApprovalTitle.trim() && !portalApprovalFileId) return;
+                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim() || undefined, description: portalApprovalDesc.trim() || undefined, file_id: portalApprovalFileId ? Number(portalApprovalFileId) : undefined }) });
+                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); setPortalApprovalFileId(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
               }} className="space-y-2 rounded-md bg-muted/30 p-3">
                 <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" />
                 <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("fields.description")} />
+                <Select
+                  value={portalApprovalFileId}
+                  onValueChange={setPortalApprovalFileId}
+                  options={[
+                    { value: "", label: t("portal.noFileAttached") },
+                    ...portalFiles.map((f: any) => ({ value: String(f.id), label: `${f.original_name} · ${versionLabel(f.version_number)}` })),
+                  ]}
+                  className="w-full"
+                  ariaLabel={t("portal.attachFile")}
+                />
                 <div className="flex justify-end">
                   <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
                 </div>
@@ -1437,7 +1460,14 @@ export default function ProjectDetailPage() {
                   <li key={a.id} className="py-4 text-sm first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">{a.title}</p>
-                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
+                      <span className="flex shrink-0 items-center gap-2">
+                        {a.file_version_number != null && (
+                          <span className="inline-flex items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
+                            {c("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
+                          </span>
+                        )}
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
+                      </span>
                     </div>
                     {a.description && <p className="mt-1 text-muted-foreground">{a.description}</p>}
                     {a.response_comment && a.responded_at && (
@@ -1517,6 +1547,22 @@ export default function ProjectDetailPage() {
           </div>
         )}
       </section>
+
+      {versionFile && (
+        <FileVersionsDialog
+          file={versionFile}
+          versionsPath={`/api/projects/${id}/files/${versionFile.id}/versions`}
+          downloadPath={(fileId) => `/api/projects/${id}/files/${fileId}/download`}
+          canUpload={canManagePortalFiles}
+          variant="workspace"
+          surface="staff"
+          onUploaded={(next) => {
+            setPortalFiles((prev) => replaceCurrentVersion(prev, next as any));
+            setVersionFile(next);
+          }}
+          onClose={() => setVersionFile(null)}
+        />
+      )}
 
       {showTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

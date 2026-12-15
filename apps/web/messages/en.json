@@ -33,6 +33,23 @@
     "select": {
       "searchPlaceholder": "Search…",
       "noResults": "No results found"
+    },
+    "fileVersions": {
+      "history": "Version history",
+      "uploadNewVersion": "Upload new version",
+      "uploading": "Uploading…",
+      "uploadHint": "Drop the new version here, or pick a file. Previous versions stay available.",
+      "current": "Current",
+      "close": "Close",
+      "retry": "Retry",
+      "download": "Download",
+      "noVersions": "No versions yet.",
+      "approvalVersion": "Version {version}",
+      "errors": {
+        "notAvailable": "This file version is not available to you.",
+        "invalidFile": "The file was not accepted. Check the type and size (up to 20 MB).",
+        "generic": "Something went wrong. Your data is unchanged — please try again."
+      }
     }
   },
   "Home": {
@@ -739,7 +756,10 @@
         "approval_responded": "{actor} {decision}: {title}",
         "invoice_issued": "Invoice {number} issued: {amount}",
         "invoice_paid": "Invoice {number} paid: {amount}"
-      }
+      },
+      "attachFile": "Attach current file version (optional)",
+      "noFileAttached": "No file attached",
+      "requestApproval": "Request approval"
     }
   },
   "Leads": {
