@@ -31,7 +31,7 @@ class TaskCommentController extends Controller
 
     public function store(StoreTaskCommentRequest $request, Task $task): JsonResponse
     {
-        $this->guardTeamMemberMutation($request->user(), $task);
+        $this->guardTaskComment($request->user(), $task);
 
         $comment = $task->comments()->create([
             'author_id' => $request->user()->id,
@@ -39,8 +39,11 @@ class TaskCommentController extends Controller
         ]);
 
         // BE-009 (docs/WORKFLOW_CONTRACT.md section 4): a new comment
-        // notifies the task's assignee and creator (never the author).
-        Notifier::notifyMany([$task->assignee_id, $task->created_by], Notifier::TYPE_TASK_COMMENTED, [
+        // notifies the task's assignee, creator and collaborators
+        // (DEC-043), never the author.
+        Notifier::notifyMany(
+            [$task->assignee_id, $task->created_by, ...$task->collaboratorIds()],
+            Notifier::TYPE_TASK_COMMENTED, [
             'task_id' => $task->id,
             'task_title' => $task->title,
             'project_id' => $task->project_id,

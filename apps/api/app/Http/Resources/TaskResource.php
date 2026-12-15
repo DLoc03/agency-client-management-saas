@@ -24,7 +24,17 @@ class TaskResource extends JsonResource
                 'id' => $this->assignee->id,
                 'name' => $this->assignee->name,
                 'email' => $this->assignee->email,
+                'has_avatar' => $this->assignee->avatar_path !== null,
             ] : null),
+            // DEC-043: collaborators follow the task; has_avatar lets
+            // the FE stream the profile picture by identity id.
+            'collaborators' => $this->whenLoaded('collaborators', fn () => $this->collaborators
+                ->map(fn ($user) => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'has_avatar' => $user->avatar_path !== null,
+                ])->values()->all()),
             'project' => $this->whenLoaded('project', fn () => $this->project ? [
                 'id' => $this->project->id,
                 'name' => $this->project->name,
@@ -35,6 +45,9 @@ class TaskResource extends JsonResource
             // (e.g. Portal reads carry a client membership, which the
             // rule never privileges).
             'can_act' => $request->user() !== null && $this->canBeActedOnBy($request->user()),
+            // DEC-043: collaborators may comment without acting.
+            'can_comment' => $request->user() !== null && $this->canBeCommentedOnBy($request->user()),
+            'is_collaborator' => $request->user() !== null && $this->isCollaborator($request->user()),
             // Group 7 (DEC-028): Portal visibility flag for the
             // internal Client Portal section toggle.
             'client_visible' => (bool) $this->client_visible,

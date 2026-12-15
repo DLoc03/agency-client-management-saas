@@ -10,6 +10,7 @@ use App\Http\Resources\TaskResource;
 use App\Models\Project;
 use App\Models\Task;
 use App\Support\Notifier;
+use App\Support\TaskCollaborators;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -29,11 +30,13 @@ class TaskController extends Controller
         abort_unless($project->isVisibleTo($request->user()), 404);
 
         $tasks = $project->tasks()
-            ->with(['assignee', 'milestone'])
+            ->with(['assignee', 'milestone', 'collaborators'])
             ->withSum('timeEntries as logged_minutes', 'duration_minutes')
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->when($request->filled('priority'), fn ($q) => $q->where('priority', $request->string('priority')))
             ->when($request->filled('assignee_id'), fn ($q) => $q->where('assignee_id', $request->integer('assignee_id')))
+            // DEC-043: tasks a given user follows as collaborator.
+            ->when($request->filled('collaborator_id'), fn ($q) => $q->whereHas('collaborators', fn ($c) => $c->where('users.id', $request->integer('collaborator_id'))))
             ->when($request->filled('milestone_id'), fn ($q) => $q->where('milestone_id', $request->integer('milestone_id')))
             ->when($request->filled('due_before'), fn ($q) => $q->where('due_date', '<=', $request->date('due_before')))
             ->when($request->filled('due_after'), fn ($q) => $q->where('due_date', '>=', $request->date('due_after')))
@@ -50,9 +53,17 @@ class TaskController extends Controller
 
     public function store(StoreTaskRequest $request, Project $project): JsonResponse
     {
-        $task = $project->tasks()->create(array_merge($request->validated(), [
+        $data = $request->validated();
+        $collaboratorIds = $data['collaborator_ids'] ?? null;
+        unset($data['collaborator_ids']);
+
+        $task = $project->tasks()->create(array_merge($data, [
             'created_by' => $request->user()->id,
         ]));
+
+        if ($collaboratorIds !== null) {
+            TaskCollaborators::sync($task, $collaboratorIds, $request->user());
+        }
 
         // BE-009 (docs/WORKFLOW_CONTRACT.md section 4): a task created
         // with an assignee notifies the new assignee.
@@ -66,7 +77,7 @@ class TaskController extends Controller
         }
 
         // FIX-005 pattern: reload so column defaults are reflected.
-        return TaskResource::make($task->refresh()->load(['assignee', 'milestone']))
+        return TaskResource::make($task->refresh()->load(['assignee', 'milestone', 'collaborators']))
             ->response()->setStatusCode(201);
     }
 
@@ -79,6 +90,7 @@ class TaskController extends Controller
         return TaskResource::make($task->load([
             'assignee',
             'milestone',
+            'collaborators',
             'project',
             'checklistItems' => fn ($q) => $q->orderBy('position'),
             'comments.author',
@@ -91,15 +103,30 @@ class TaskController extends Controller
         $this->guardTeamMemberMutation($user, $task);
 
         $data = $request->validated();
+        $collaboratorIds = $data['collaborator_ids'] ?? null;
+        unset($data['collaborator_ids']);
         if ($this->isTeamMemberOnly($user)) {
-            // Team Members may only move their own tasks' status.
+            // Team Members may only move their own tasks' status;
+            // managing collaborators stays with the DEC-027 actors
+            // above them (DEC-043).
             $data = array_intersect_key($data, array_flip(['status']));
+            $collaboratorIds = null;
         }
 
         $previousStatus = $task->status;
         $previousAssigneeId = $task->assignee_id;
 
         $task->update($data);
+
+        // DEC-043: the new assignee is accountable, so a collaborator
+        // row for them is dropped before any explicit sync.
+        if ($task->assignee_id && $task->assignee_id !== $previousAssigneeId) {
+            TaskCollaborators::remove($task, $task->assignee_id);
+        }
+
+        if ($collaboratorIds !== null) {
+            TaskCollaborators::sync($task, $collaboratorIds, $user);
+        }
 
         // BE-009 (docs/WORKFLOW_CONTRACT.md section 4): reassignment
         // notifies the NEW assignee; a status change notifies the
@@ -114,7 +141,9 @@ class TaskController extends Controller
         }
 
         if ($task->status !== $previousStatus) {
-            Notifier::notifyMany([$task->assignee_id, $task->created_by], Notifier::TYPE_TASK_STATUS_CHANGED, [
+            Notifier::notifyMany(
+                [$task->assignee_id, $task->created_by, ...$task->collaboratorIds()],
+                Notifier::TYPE_TASK_STATUS_CHANGED, [
                 'task_id' => $task->id,
                 'task_title' => $task->title,
                 'project_id' => $task->project_id,
@@ -124,7 +153,7 @@ class TaskController extends Controller
             ], actorId: $user->id);
         }
 
-        return TaskResource::make($task->refresh()->load(['assignee', 'milestone']));
+        return TaskResource::make($task->refresh()->load(['assignee', 'milestone', 'collaborators']));
     }
 
     public function destroy(Request $request, Task $task): Response
@@ -143,11 +172,13 @@ class TaskController extends Controller
         $user = $request->user();
 
         $tasks = Task::query()
-            ->with(['assignee', 'milestone', 'project'])
+            ->with(['assignee', 'milestone', 'collaborators', 'project'])
             ->where('status', '!=', Task::STATUS_DONE)
             ->whereNotNull('due_date')
             ->where('due_date', '<=', now()->addDays($days)->endOfDay())
-            ->when($this->isTeamMemberOnly($user), fn ($q) => $q->where('assignee_id', $user->id))
+            ->when($this->isTeamMemberOnly($user), fn ($q) => $q->where(fn ($w) => $w
+                ->where('assignee_id', $user->id)
+                ->orWhereHas('collaborators', fn ($c) => $c->where('users.id', $user->id))))
             ->orderBy('due_date')
             ->paginate(min($request->integer('per_page', 15), 100));
 

@@ -41,6 +41,10 @@ abstract class TaskRequest extends FormRequest
             'priority' => ['sometimes', Rule::in(Task::PRIORITIES)],
             'milestone_id' => ['nullable', 'integer'],
             'assignee_id' => ['nullable', 'integer'],
+            // DEC-043: collaborators follow the task; the assignee
+            // stays the one accountable person.
+            'collaborator_ids' => ['sometimes', 'array', 'max:50'],
+            'collaborator_ids.*' => ['integer', 'distinct'],
             'due_date' => ['nullable', 'date'],
             'position' => ['sometimes', 'integer', 'min:0'],
             // Group 7 (DEC-028 Q1): per-task Portal visibility flag,
@@ -64,6 +68,17 @@ abstract class TaskRequest extends FormRequest
                     $validator->errors()->add('assignee_id', 'User not found.');
                 } elseif (! $assignee->hasActiveMembershipIn(Tenant::id())) {
                     throw new ApiException('CROSS_TENANT_REFERENCE', 422, ['field' => 'assignee_id']);
+                }
+            }
+
+            if ($this->filled('collaborator_ids')) {
+                foreach ((array) $this->input('collaborator_ids') as $collaboratorId) {
+                    $collaborator = User::find($collaboratorId);
+                    if (! $collaborator) {
+                        $validator->errors()->add('collaborator_ids', 'User not found.');
+                    } elseif (! $collaborator->hasActiveMembershipIn(Tenant::id())) {
+                        throw new ApiException('CROSS_TENANT_REFERENCE', 422, ['field' => 'collaborator_ids']);
+                    }
                 }
             }
 

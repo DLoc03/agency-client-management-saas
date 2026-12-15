@@ -44,11 +44,12 @@ No create/update/delete endpoints — notifications are system-generated. No new
 | Type | Trigger | Recipients | Email? |
 |---|---|---|---|
 | `task.assigned` | Task created with an assignee, or assignee changes | The new assignee | YES |
-| `task.status_changed` | Task status changes | Assignee + task creator (except the actor) | no |
-| `task.commented` | Comment added to a task | Assignee + task creator (except the actor) | no |
+| `task.status_changed` | Task status changes | Assignee + task creator + collaborators (except the actor) | no |
+| `task.commented` | Comment added to a task | Assignee + task creator + collaborators (except the actor) | no |
+| `task.collaborator_added` | Added as a task collaborator (DEC-043) | The new collaborator | no |
 | `invoice.status_changed` | Invoice sent / paid / cancelled | Invoice creator | only `paid` |
-| `reminder.task_due` | Reminder rule (section 6) | Task assignee | no |
-| `reminder.task_overdue` | Reminder rule (section 6) | Task assignee | no |
+| `reminder.task_due` | Reminder rule (section 6) | Task assignee + collaborators | no |
+| `reminder.task_overdue` | Reminder rule (section 6) | Task assignee + collaborators | no |
 | `reminder.milestone_due` / `reminder.milestone_overdue` | Reminder rule (section 6) | Project manager | no |
 | `reminder.lead_followup` | Reminder rule (section 6) | Lead assignee (`leads.owner_id`) | no |
 | `reminder.invoice_overdue` | Reminder rule (section 6) | Accountant role holders + Owner (internal only) | no |
@@ -64,7 +65,7 @@ Email is sent ONLY for `task.assigned` and `invoice.status_changed` → paid. Ev
 
 - Artisan command `reminders:run`, registered in `routes/console.php` to run daily at 01:00 UTC (= 08:00 Asia/Saigon, decision Q5); each agency's rules are evaluated against that agency's own timezone. The command is also runnable manually for acceptance/testing.
 - The command iterates agencies (agency ids listed outside any tenant — Agency is the tenant itself — then `Tenant::run($agencyId, …)` per agency) and applies the rules:
-  - **Task due**: `due_date` falls on tomorrow (agency-local) and the task is open → `reminder.task_due` to the assignee. **Task overdue**: `due_date` before today (agency-local), same filter → `reminder.task_overdue`. "Open" means status ≠ `done` (tasks have no cancelled status: todo / in_progress / in_review / done).
+  - **Task due**: `due_date` falls on tomorrow (agency-local) and the task is open → `reminder.task_due` to the assignee and collaborators (DEC-043). **Task overdue**: `due_date` before today (agency-local), same filter → `reminder.task_overdue`. "Open" means status ≠ `done` (tasks have no cancelled status: todo / in_progress / in_review / done).
   - **Milestone due/overdue**: same windows on milestone due dates, status ≠ `completed` → the project's manager only (decision Q6).
   - **Lead follow-up**: pipeline stage in (new, contacted, qualified), not converted, and `last_contacted_at` older than 3 days (decision Q4) — or never contacted and created more than 3 days ago → `reminder.lead_followup` to the lead's assignee.
   - **Invoice overdue**: derived-overdue invoices (stored Sent, due date passed, balance > 0) → `reminder.invoice_overdue` to Accountant role holders + the Owner. NEVER sent to the client in the MVP.
