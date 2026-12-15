@@ -22,6 +22,11 @@ class PlatformIdentityResource extends JsonResource
             'email' => $this->email,
             'locale' => $this->locale,
             'is_active' => (bool) $this->is_active,
+            // FIX-091 (PO follow-up): the Status column must tell the
+            // person's real platform situation, not just the identity
+            // flag — "Active" beside "0 active · Agency deleted" read
+            // as contradictory data.
+            'platform_status' => $this->platformStatus(),
             'last_login_at' => $this->last_login_at?->toISOString(),
             'created_at' => $this->created_at?->toISOString(),
             'memberships_count' => $this->when(
@@ -59,5 +64,40 @@ class PlatformIdentityResource extends JsonResource
                 ])->all(),
             ),
         ];
+    }
+
+    /**
+     * Derived status for the directory: a deactivated identity keeps
+     * its own status; a person whose every membership sits in a
+     * soft-deleted agency reads "agency_deleted", never "active";
+     * anyone with a usable membership is active; otherwise there is
+     * simply no active membership. Works for both shapes: the list
+     * carries counters, the detail carries the memberships.
+     */
+    private function platformStatus(): string
+    {
+        if (! $this->is_active) {
+            return 'deactivated';
+        }
+
+        if (isset($this->detailMemberships)) {
+            $memberships = $this->detailMemberships;
+            if ($memberships->isNotEmpty()
+                && $memberships->every(fn ($m) => $m->agency?->deleted_at !== null)) {
+                return 'agency_deleted';
+            }
+            $usable = $memberships->contains(
+                fn ($m) => $m->is_active && $m->agency?->deleted_at === null
+            );
+        } else {
+            $total = (int) ($this->memberships_count ?? 0);
+            $deleted = (int) ($this->deleted_agency_memberships_count ?? 0);
+            if ($total > 0 && $deleted >= $total) {
+                return 'agency_deleted';
+            }
+            $usable = (int) ($this->active_memberships_count ?? 0) > 0;
+        }
+
+        return $usable ? 'active' : 'no_active_membership';
     }
 }

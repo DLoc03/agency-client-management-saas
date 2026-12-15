@@ -2374,9 +2374,10 @@
       },
       "statuses": {
         "active": "Đang hoạt động",
-        "inactive": "Đã vô hiệu hoá"
+        "inactive": "Đã vô hiệu hoá",
+        "agencyDeleted": "Agency đã xoá",
+        "noActiveMembership": "Không có membership hoạt động"
       },
-      "deletedAgency": "Agency đã xoá",
       "membershipsSummary": "{active} đang hoạt động · {total} tổng",
       "empty": {
         "title": "Không tìm thấy người dùng",

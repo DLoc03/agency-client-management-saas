@@ -57,6 +57,7 @@ export type {
   PlatformAgencyUpdatePayload,
   PlatformChangePasswordRequest,
   PlatformDirectoryUser,
+  PlatformDirectoryUserStatus,
   PlatformDirectoryUserDetail,
   PlatformLoginRequest,
   PlatformLoginResponse,
