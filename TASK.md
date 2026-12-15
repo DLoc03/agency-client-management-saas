@@ -41,9 +41,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-056 — AP-3 frontend: panel bình luận trong xem trước file (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: BE-035 merge
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-056-file-comments · PR: —
+- Blocked by: — (BE-035 đã merge PR #234)
 - Nguồn: DEC-042 lát AP-3.
 - Phạm vi dự kiến: panel bình luận gắn file/phiên bản, đếm bình luận trên hàng file; parity i18n EN = VI.
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.

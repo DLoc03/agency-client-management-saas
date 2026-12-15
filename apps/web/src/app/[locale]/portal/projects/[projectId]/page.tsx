@@ -15,6 +15,7 @@ import { CardIcon } from "@/components/portal/CardIcon";
 import { StatusDot, projectStatusTone, type StatusTone } from "@/components/portal/StatusDot";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
+import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
 import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { sortApprovalsByDue } from "@/lib/projects/approvals";
@@ -73,7 +74,7 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
   );
 }
 
-interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; created_at: string; uploaded_by?: { id: number; name: string } }
+interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; comments_count?: number; created_at: string; uploaded_by?: { id: number; name: string } }
 interface PortalApproval { id: number; title: string; description: string | null; status: string; due_date?: string | null; is_overdue?: boolean; file_version_number?: number | null; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
 interface HistoryEvent { type: string; occurred_at: string; [k: string]: unknown }
 interface PortalInvoiceLite { id: number; status: string; total: string | number; paid_total: string | number; balance_due: string | number; project: { id: number; name: string } | null }
@@ -277,6 +278,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
   const [fileError, setFileError] = useState<string | null>(null);
   // AP-1 (FE-054): version history dialog for one current file.
   const [versionFile, setVersionFile] = useState<PortalFile | null>(null);
+  const [commentsFile, setCommentsFile] = useState<PortalFile | null>(null);
   const sideUploadRef = useRef<HTMLInputElement>(null);
   const handleUpload = async (file: File) => {
     setFileError(null);
@@ -402,7 +404,9 @@ function ProjectDetail({ projectId }: { projectId: string }) {
       case "comment": {
         const body = String(d.body ?? "");
         const excerpt = body.length > 80 ? body.slice(0, 80) + "…" : body;
-        return t("historyTypes.comment", { actor: actorName, excerpt });
+        return d.file_name
+          ? t("historyTypes.fileComment", { actor: actorName, file: String(d.file_name), version: versionLabel(d.file_version_number as number), excerpt })
+          : t("historyTypes.comment", { actor: actorName, excerpt });
       }
       case "approval_requested":
         return t("historyTypes.approval_requested", { title });
@@ -819,8 +823,27 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                             </p>
                           )}
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setCommentsFile(f)}
+                          aria-label={`${tc("fileVersions.comments")} ${versionLabel(f.version_number)}`}
+                          title={tc("fileVersions.comments")}
+                          className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                        >
+                          <Icon name="message-circle" className="h-5 w-5" />
+                          {(f.comments_count ?? 0) > 0 && (
+                            <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-[var(--brand-tint)] px-1 text-[10px] font-semibold leading-4 text-[var(--brand-ink)]">
+                              {f.comments_count}
+                            </span>
+                          )}
+                        </button>
                         <ActionMenu
                           items={[
+                            {
+                              label: tc("fileVersions.comments"),
+                              icon: "message-circle",
+                              onClick: () => setCommentsFile(f),
+                            },
                             {
                               label: tc("fileVersions.history"),
                               icon: "clock",
@@ -899,6 +922,26 @@ function ProjectDetail({ projectId }: { projectId: string }) {
             if (current) setVersionFile(current as PortalFile);
           }}
           onClose={() => setVersionFile(null)}
+          commentsPathFor={(fileId) => `/api/portal/projects/${projectId}/files/${fileId}/comments`}
+          currentUserId={session.client.id}
+          canModerateComments={false}
+          onCommentsCountChange={(fileId, count) =>
+            setFiles((prev) => prev.map((x) => (x.id === fileId ? { ...x, comments_count: count } : x)))
+          }
+        />
+      )}
+      {commentsFile && (
+        <FileCommentsDialog
+          file={commentsFile}
+          commentsPath={`/api/portal/projects/${projectId}/files/${commentsFile.id}/comments`}
+          variant="portal"
+          surface="portal"
+          currentUserId={session.client.id}
+          canModerate={false}
+          onCountChange={(fileId, count) =>
+            setFiles((prev) => prev.map((x) => (x.id === fileId ? { ...x, comments_count: count } : x)))
+          }
+          onClose={() => setCommentsFile(null)}
         />
       )}
     </main>

@@ -15,6 +15,8 @@ export interface ProjectFileItem {
   version_group_id?: number;
   version_number?: number;
   is_current_version?: boolean;
+  /** AP-3 (BE-035): comments pinned to this version, for the badge. */
+  comments_count?: number;
   created_at: string;
   uploaded_by?: { id: number; name: string } | null;
 }

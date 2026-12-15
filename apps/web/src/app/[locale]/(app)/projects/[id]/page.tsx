@@ -20,6 +20,7 @@ import { ProjectExpensesSection } from "@/components/projects/ProjectExpensesSec
 import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfitabilitySection";
 import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
+import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
 import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
@@ -130,6 +131,7 @@ export default function ProjectDetailPage() {
   const [portalError, setPortalError] = useState<string | null>(null);
   // AP-1 (FE-054): file version history dialog + approval file pick.
   const [versionFile, setVersionFile] = useState<any | null>(null);
+  const [commentsFile, setCommentsFile] = useState<any | null>(null);
   const [portalApprovalFileId, setPortalApprovalFileId] = useState("");
   // AP-2 (FE-055): optional approval deadline + inline edit.
   const [portalApprovalDue, setPortalApprovalDue] = useState("");
@@ -1350,6 +1352,20 @@ export default function ProjectDetailPage() {
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center">
+                    <button
+                      type="button"
+                      onClick={() => setCommentsFile(f)}
+                      aria-label={`${c("fileVersions.comments")} ${versionLabel(f.version_number)}`}
+                      title={c("fileVersions.comments")}
+                      className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                    >
+                      <Icon name="message-circle" className="h-5 w-5" />
+                      {(f.comments_count ?? 0) > 0 && (
+                        <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-violet-100 px-1 text-[10px] font-semibold leading-4 text-violet-700">
+                          {f.comments_count}
+                        </span>
+                      )}
+                    </button>
                     <ActionMenu
                       items={[
                         ...(canManagePortalFiles
@@ -1362,6 +1378,11 @@ export default function ProjectDetailPage() {
                               },
                             }]
                           : []),
+                        {
+                          label: c("fileVersions.comments"),
+                          icon: "message-circle",
+                          onClick: () => setCommentsFile(f),
+                        },
                         {
                           label: c("fileVersions.history"),
                           icon: "clock",
@@ -1552,7 +1573,9 @@ export default function ProjectDetailPage() {
                   let text = "";
                   switch (String(d.type)) {
                     case "comment":
-                      text = t("portal.historyTypes.comment", { actor: actorName, excerpt: excerptDisplay });
+                      text = d.file_name
+                        ? t("portal.historyTypes.fileComment", { actor: actorName, file: String(d.file_name), version: versionLabel(d.file_version_number as number), excerpt: excerptDisplay })
+                        : t("portal.historyTypes.comment", { actor: actorName, excerpt: excerptDisplay });
                       break;
                     case "approval_requested":
                       text = t("portal.historyTypes.approval_requested", { title });
@@ -1610,6 +1633,27 @@ export default function ProjectDetailPage() {
             if (current) setVersionFile(current);
           }}
           onClose={() => setVersionFile(null)}
+          commentsPathFor={(fileId) => `/api/projects/${id}/files/${fileId}/comments`}
+          currentUserId={session?.user.id ?? null}
+          canModerateComments={!!session?.user.roles.some((r) => r === "agency_owner" || r === "admin")}
+          onCommentsCountChange={(fileId, count) =>
+            setPortalFiles((prev) => prev.map((x) => (x.id === fileId ? { ...x, comments_count: count } : x)))
+          }
+        />
+      )}
+
+      {commentsFile && (
+        <FileCommentsDialog
+          file={commentsFile}
+          commentsPath={`/api/projects/${id}/files/${commentsFile.id}/comments`}
+          variant="workspace"
+          surface="staff"
+          currentUserId={session?.user.id ?? null}
+          canModerate={!!session?.user.roles.some((r) => r === "agency_owner" || r === "admin")}
+          onCountChange={(fileId, count) =>
+            setPortalFiles((prev) => prev.map((x) => (x.id === fileId ? { ...x, comments_count: count } : x)))
+          }
+          onClose={() => setCommentsFile(null)}
         />
       )}
 

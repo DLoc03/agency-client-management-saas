@@ -205,6 +205,7 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
     </>
   ),
+  "message-circle": <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />
