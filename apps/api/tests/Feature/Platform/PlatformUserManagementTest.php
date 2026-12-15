@@ -199,6 +199,8 @@ class PlatformUserManagementTest extends TestCase
         // membership in the deleted agency.
         $this->assertSame(2, $list->json('data.0.memberships_count'));
         $this->assertSame(1, $list->json('data.0.active_memberships_count'));
+        // FIX-091: the list labels the deleted agency explicitly.
+        $this->assertSame(1, $list->json('data.0.deleted_agency_memberships_count'));
 
         $detail = $this->withFreshToken($token)
             ->getJson("/api/v1/platform/users/{$person->id}")

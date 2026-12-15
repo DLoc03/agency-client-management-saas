@@ -150,6 +150,27 @@ class PlatformAgencyTest extends TestCase
             ->assertJsonPath('data.locked_at', null);
     }
 
+    public function test_deleted_agency_stays_listed_flagged_and_sorted_last(): void
+    {
+        // FIX-091: a soft-deleted agency vanished from the list
+        // while its members read "0 active" — the deleted state
+        // must be explicit in the list itself.
+        $live = Agency::factory()->create(['slug' => 'live-co']);
+        $gone = Agency::factory()->create(['slug' => 'gone-co']);
+        $gone->delete();
+
+        $list = $this->asPlatformUser()->getJson('/api/v1/platform/agencies')->assertOk();
+        $this->assertSame(2, $list->json('meta.total'));
+        $this->assertSame($live->id, $list->json('data.0.id'));
+        $this->assertFalse($list->json('data.0.is_deleted'));
+        $this->assertSame($gone->id, $list->json('data.1.id'));
+        $this->assertTrue($list->json('data.1.is_deleted'));
+        $this->assertNotNull($list->json('data.1.deleted_at'));
+
+        // Detail/mutations for a deleted agency stay 404.
+        $this->asPlatformUser()->getJson("/api/v1/platform/agencies/{$gone->id}")->assertNotFound();
+    }
+
     public function test_lock_blocks_staff_and_portal_login_and_revokes_live_tokens_then_unlock_restores(): void
     {
         $owner = $this->makeMembershipUser([Role::OWNER]);

@@ -67,9 +67,11 @@ class PlatformAgencyDeleteTest extends TestCase
 
         $this->assertSoftDeleted('agencies', ['id' => $agency->id]);
 
-        // Gone from list, detail and overview; the other agency stays.
+        // FIX-091: still in the list, flagged deleted and sorted
+        // after live agencies; gone from detail and overview.
         $list = $this->withFreshToken($token)->getJson('/api/v1/platform/agencies')->assertOk();
-        $this->assertSame([$other->id], array_column($list->json('data'), 'id'));
+        $this->assertSame([$other->id, $agency->id], array_column($list->json('data'), 'id'));
+        $this->assertTrue($list->json('data.1.is_deleted'));
         $this->withFreshToken($token)
             ->getJson("/api/v1/platform/agencies/{$agency->id}")
             ->assertNotFound();

@@ -72,9 +72,7 @@ class PortalDashboardController extends Controller
             ->whereHas('project', fn ($q) => $q
                 ->where('client_id', $clientId)
                 ->whereNotIn('status', [Project::STATUS_DRAFT, Project::STATUS_CANCELLED]))
-            ->where(fn ($q) => $q
-                ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
-                ->orWhere('client_visible', true))
+            ->where('client_visible', true)
             ->with(['uploader', 'project'])->withCount('comments')
             ->latest()
             ->limit(5)

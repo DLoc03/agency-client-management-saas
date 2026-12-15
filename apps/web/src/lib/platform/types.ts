@@ -58,6 +58,9 @@ export interface PlatformAgency {
   base_currency: string;
   timezone: string;
   is_locked: boolean;
+  /** FIX-091: soft-deleted agencies stay listed, flagged. */
+  is_deleted?: boolean;
+  deleted_at?: string | null;
   locked_at: string | null;
   locked_by: number | null;
   created_at: string | null;
@@ -186,6 +189,8 @@ export interface PlatformDirectoryUser {
   created_at: string | null;
   memberships_count: number;
   active_memberships_count: number;
+  /** FIX-091: memberships in soft-deleted agencies, for the label. */
+  deleted_agency_memberships_count?: number;
 }
 
 export interface PlatformUserMembership {

@@ -144,8 +144,8 @@ export default function PlatformAgenciesPage() {
                     header: t("fields.status"),
                     width: "w-[12%]",
                     render: (a) => (
-                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
-                        {a.is_locked ? t("statuses.locked") : t("statuses.active")}
+                      <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${a.is_deleted ? "bg-red-100 text-red-800" : statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
+                        {a.is_deleted ? t("statuses.deleted") : a.is_locked ? t("statuses.locked") : t("statuses.active")}
                       </span>
                     ),
                   },
@@ -168,20 +168,20 @@ export default function PlatformAgenciesPage() {
                 ]}
                 rows={agencies}
                 rowKey={(a) => a.id}
-                onRowClick={(a) => router.push(`/platform/agencies/${a.id}`)}
+                onRowClick={(a) => { if (!a.is_deleted) router.push(`/platform/agencies/${a.id}`); }}
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 lg:hidden">
               {agencies.map((a) => (
                 <div
                   key={a.id}
-                  onClick={() => router.push(`/platform/agencies/${a.id}`)}
-                  className="flex cursor-pointer flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md"
+                  onClick={() => { if (!a.is_deleted) router.push(`/platform/agencies/${a.id}`); }}
+                  className={`flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 ${a.is_deleted ? "opacity-70" : "cursor-pointer transition-shadow hover:shadow-md"}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-semibold text-slate-900">{a.name}</span>
-                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
-                      {a.is_locked ? t("statuses.locked") : t("statuses.active")}
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${a.is_deleted ? "bg-red-100 text-red-800" : statusBadgeClass(a.is_locked ? "inactive" : "active")}`}>
+                      {a.is_deleted ? t("statuses.deleted") : a.is_locked ? t("statuses.locked") : t("statuses.active")}
                     </span>
                   </div>
                   <p className="text-xs text-slate-500">{a.slug}</p>

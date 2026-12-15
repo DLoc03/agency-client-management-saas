@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FIX-091 — Nghiệm thu tổng hợp Hướng 2: nhãn agency đã xoá + ẩn file khách tải + mô tả khoá tải + avatar trao đổi
+- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-091-platform-deleted-label-portal-hidden-file · PR: —
+- Nguồn: PO nghiệm thu tổng hợp Hướng 2, 2026-12-15 (kèm ảnh).
+- Phạm vi: danh sách agency Platform hiện cả agency soft-deleted kèm chip Đã xoá (xếp cuối, không bấm vào chi tiết), danh sách người dùng thêm chip Agency đã xoá từ `deleted_agency_memberships_count`; `client_visible` là cổng hiển thị Portal duy nhất — staff ẩn file khách tải thì khách không thấy/tải/bình luận được nữa ở mọi nơi; dòng mô tả khoá tải khi không có hoá đơn nợ ghi rõ khách vẫn tải được, hoá đơn phát hành sau đóng khoá (hai phía, EN = VI); tab Trao đổi Workspace hiện avatar hồ sơ thật (đọc `author.id` thay `author_id` không tồn tại trong payload).
+- Acceptance Criteria: PHPUnit hồi quy PASS; tsc/Vitest/build PASS; parity EN = VI; PO kiểm lại bằng mắt.
+
 ## FIX-090 — Platform: membership thuộc agency đã xoá không tính đang hoạt động
 - Assignee: Muse · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-090-platform-deleted-agency-status · PR: —

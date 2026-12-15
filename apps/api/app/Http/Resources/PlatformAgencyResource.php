@@ -29,6 +29,11 @@ class PlatformAgencyResource extends JsonResource
             'base_currency' => $this->base_currency,
             'timezone' => $this->timezone,
             'is_locked' => (bool) $this->is_locked,
+            // FIX-091: a soft-deleted agency stays listed in the
+            // console, explicitly flagged, instead of silently
+            // vanishing while its members read "0 active".
+            'is_deleted' => $this->deleted_at !== null,
+            'deleted_at' => $this->deleted_at?->toISOString(),
             'locked_at' => $this->locked_at?->toISOString(),
             'locked_by' => $this->locked_by,
             'created_at' => $this->created_at?->toISOString(),

@@ -32,6 +32,10 @@ class PlatformIdentityResource extends JsonResource
                 isset($this->active_memberships_count),
                 fn () => (int) $this->active_memberships_count,
             ),
+            'deleted_agency_memberships_count' => $this->when(
+                isset($this->deleted_agency_memberships_count),
+                fn () => (int) $this->deleted_agency_memberships_count,
+            ),
             'memberships' => $this->when(
                 isset($this->detailMemberships),
                 fn () => $this->detailMemberships->map(fn ($membership) => [

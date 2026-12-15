@@ -42,7 +42,13 @@ class PlatformAgencyController extends Controller
     {
         // Bypass reason: the console lists every agency on the
         // platform; there is no tenant to scope to.
+        // Soft-deleted agencies stay in the list, flagged
+        // `is_deleted` and sorted last (FIX-091): support must see
+        // the deleted state explicitly, not infer it from member
+        // counters. Detail/mutations still 404 for them.
         $agencies = Tenant::bypass(fn () => Agency::query()
+            ->withTrashed()
+            ->orderByRaw('deleted_at is not null')
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100)));
 
