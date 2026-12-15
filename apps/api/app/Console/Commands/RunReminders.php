@@ -2,7 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Mail\ApprovalReminderMail;
 use App\Models\Agency;
+use App\Models\ApprovalRequest;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Membership;
@@ -14,6 +16,9 @@ use App\Support\Notifier;
 use App\Support\Tenant;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 /**
  * Deadline reminders (docs/WORKFLOW_CONTRACT.md section 6, DEC-026).
@@ -75,6 +80,7 @@ class RunReminders extends Command
         $this->remindMilestones($today, $tomorrow);
         $this->remindLeads($now);
         $this->remindInvoices($today);
+        $this->remindApprovals($today, $tomorrow);
     }
 
     private function remindTasks(string $today, string $tomorrow, string $timezone): void
@@ -200,5 +206,105 @@ class RunReminders extends Command
                     ], dedupeKey: "reminder:invoice:{$invoice->id}:{$userId}:{$today}");
                 }
             });
+    }
+
+    /**
+     * Approval deadline reminders (DEC-042 AP-2): the client is
+     * emailed one day before the deadline and once when overdue —
+     * at most two emails per due date, claimed through the
+     * reminder_*_sent_at stamps so re-runs never resend. The staff
+     * creator gets the matching in-app notification. A mail failure
+     * releases the claim so the next daily run retries, and never
+     * breaks the rest of the reminder run.
+     */
+    private function remindApprovals(string $today, string $tomorrow): void
+    {
+        $pending = fn ($q) => $q->where('status', ApprovalRequest::STATUS_PENDING)
+            ->whereNotNull('due_date')
+            ->with(['project', 'agency']);
+
+        ApprovalRequest::query()->tap($pending)
+            ->whereDate('due_date', $tomorrow)
+            ->whereNull('reminder_due_sent_at')
+            ->get()
+            ->each(fn (ApprovalRequest $a) => $this->remindApproval($a, 'due'));
+
+        ApprovalRequest::query()->tap($pending)
+            ->whereDate('due_date', '<', $today)
+            ->whereNull('reminder_overdue_sent_at')
+            ->get()
+            ->each(fn (ApprovalRequest $a) => $this->remindApproval($a, 'overdue'));
+    }
+
+    private function remindApproval(ApprovalRequest $approval, string $milestone): void
+    {
+        $stamp = $milestone === 'due' ? 'reminder_due_sent_at' : 'reminder_overdue_sent_at';
+
+        // Claim the milestone atomically: only the run that flips
+        // the stamp from null sends anything.
+        $claimed = ApprovalRequest::query()
+            ->whereKey($approval->id)
+            ->where('status', ApprovalRequest::STATUS_PENDING)
+            ->whereNull($stamp)
+            ->update([$stamp => now()]);
+        if ($claimed === 0) {
+            return;
+        }
+
+        Notifier::notify($approval->created_by,
+            $milestone === 'due' ? Notifier::TYPE_REMINDER_APPROVAL_DUE : Notifier::TYPE_REMINDER_APPROVAL_OVERDUE,
+            [
+                'approval_id' => $approval->id,
+                'approval_title' => $approval->title,
+                'project_id' => $approval->project_id,
+                'project_name' => $approval->project?->name,
+                'due_date' => $approval->due_date?->toDateString(),
+            ],
+            dedupeKey: "reminder:approval:{$approval->id}:{$approval->created_by}:{$milestone}:{$approval->due_date?->toDateString()}");
+
+        $clientId = $approval->project?->client_id;
+        if (! $clientId) {
+            return;
+        }
+
+        $recipients = Membership::query()
+            ->where('kind', Membership::KIND_CLIENT)
+            ->where('client_id', $clientId)
+            ->where('is_active', true)
+            ->with('user')
+            ->get()
+            ->map(fn (Membership $m) => $m->user)
+            ->filter(fn ($user) => $user && $user->email && ($user->is_active ?? true))
+            ->unique('id');
+
+        if ($recipients->isEmpty()) {
+            return;
+        }
+
+        $portalUrl = rtrim(config('app.frontend_url'), '/')
+            ."/portal/projects/{$approval->project_id}?tab=approvals";
+
+        $sent = 0;
+        foreach ($recipients as $user) {
+            try {
+                $locale = in_array($user->locale, ['vi', 'en'], true) ? $user->locale : 'en';
+                Mail::to($user->email)->send(new ApprovalReminderMail(
+                    $approval, $milestone, $user->name, $portalUrl, $locale,
+                ));
+                $sent++;
+            } catch (Throwable $e) {
+                Log::warning('Approval reminder email failed.', [
+                    'approval_id' => $approval->id,
+                    'milestone' => $milestone,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        // Nobody received it: release the claim for tomorrow's run.
+        if ($sent === 0) {
+            ApprovalRequest::query()->whereKey($approval->id)
+                ->update([$stamp => null]);
+        }
     }
 }

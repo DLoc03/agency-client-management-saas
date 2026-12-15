@@ -17,9 +17,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## BE-034 — AP-2 backend: hạn duyệt + nhắc duyệt (DEC-042)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: AP-1 đóng
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-034-approval-due-reminders · PR: —
+- Blocked by: — (AP-1 đã đóng)
 - Nguồn: DEC-042 lát AP-2 (DEC-039 mục 3).
 - Phạm vi dự kiến: `approval_requests.due_date` nullable, quá hạn suy ra lúc đọc, job nhắc email khách trước hạn 1 ngày + khi quá hạn tối đa 2 lần/yêu cầu, thông báo nội bộ người tạo, chống nhắc trùng.
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.

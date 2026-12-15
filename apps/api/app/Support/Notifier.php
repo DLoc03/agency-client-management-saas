@@ -55,6 +55,13 @@ class Notifier
 
     public const TYPE_PORTAL_APPROVAL_RESPONSE = 'portal.approval_response';
 
+    // AP-2 (DEC-042): approval deadline reminders for the staff
+    // creator; the client side is emailed separately by the
+    // reminders command (clients never get in-app notifications).
+    public const TYPE_REMINDER_APPROVAL_DUE = 'reminder.approval_due';
+
+    public const TYPE_REMINDER_APPROVAL_OVERDUE = 'reminder.approval_overdue';
+
     /**
      * Notify one recipient. $recipient may be a User or a user id;
      * null recipients (e.g. an unassigned task) are a no-op.

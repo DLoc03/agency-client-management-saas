@@ -7,6 +7,19 @@
  * the replacement params are the notification's `data` payload.
  */
 return [
+    'approval_reminder' => [
+        'greeting' => 'Hello :name,',
+        'action' => 'Review in the Client Portal',
+        'signoff' => 'on Brewbase',
+        'due' => [
+            'subject' => 'Approval due tomorrow: :title',
+            'body' => ':agency is waiting for your approval of ":title" in project :project. The deadline is :due_date — please review it in the Client Portal.',
+        ],
+        'overdue' => [
+            'subject' => 'Approval overdue: :title',
+            'body' => 'The approval of ":title" in project :project was due on :due_date and is still waiting for your decision. Please review it in the Client Portal so :agency can continue.',
+        ],
+    ],
     'notifications' => [
         'task' => [
             'assigned' => [
