@@ -179,12 +179,20 @@ export interface PlatformOverview {
 
 /* ---------- cross-agency users + platform accounts (SA-4, BE-027, §5.5) ---------- */
 
+export type PlatformDirectoryUserStatus =
+  | "active"
+  | "deactivated"
+  | "agency_deleted"
+  | "no_active_membership";
+
 export interface PlatformDirectoryUser {
   id: number;
   name: string;
   email: string;
   locale: string | null;
   is_active: boolean;
+  /** FIX-091: derived directory status (see PlatformIdentityResource). */
+  platform_status: PlatformDirectoryUserStatus;
   last_login_at: string | null;
   created_at: string | null;
   memberships_count: number;

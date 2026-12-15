@@ -9,7 +9,7 @@ import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Pagination } from "@/components/ui/Pagination";
 import { SkeletonCardGrid, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { listPlatformUsersPage, usePlatformAuth } from "@/lib/platform";
-import type { PlatformDirectoryUser } from "@/lib/platform";
+import type { PlatformDirectoryUser, PlatformDirectoryUserStatus } from "@/lib/platform";
 
 const PAGE = "w-full px-4 py-4 sm:px-6 sm:py-6 lg:px-8 2xl:px-12";
 const CARD = "rounded-2xl bg-white shadow-soft";
@@ -19,25 +19,34 @@ const INPUT =
 
 type UsersError = "forbidden" | "loadFailed";
 
-function StatusChip({ isActive }: { isActive: boolean }) {
+const STATUS_STYLES: Record<PlatformDirectoryUserStatus, string> = {
+  active: "bg-emerald-50 text-emerald-700",
+  deactivated: "bg-red-50 text-red-700",
+  agency_deleted: "bg-red-100 text-red-800",
+  no_active_membership: "bg-slate-100 text-slate-600",
+};
+
+const STATUS_KEYS: Record<PlatformDirectoryUserStatus, string> = {
+  active: "statuses.active",
+  deactivated: "statuses.inactive",
+  agency_deleted: "statuses.agencyDeleted",
+  no_active_membership: "statuses.noActiveMembership",
+};
+
+/**
+ * FIX-091 (PO follow-up): the Status column carries the person's
+ * real platform situation — someone whose only agency was deleted
+ * reads "Agency deleted" here, not "Active" beside a contradictory
+ * membership summary. The deleted-agency chip that used to sit in
+ * the Membership column is gone to avoid saying it twice.
+ */
+function StatusChip({ status }: { status: PlatformDirectoryUserStatus }) {
   const t = useTranslations("Platform.users");
   return (
     <span
-      className={`inline-block max-w-full shrink-0 truncate whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${
-        isActive ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
-      }`}
+      className={`inline-block max-w-full shrink-0 truncate whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[status]}`}
     >
-      {t(isActive ? "statuses.active" : "statuses.inactive")}
-    </span>
-  );
-}
-
-function DeletedAgencyChip({ user }: { user: PlatformDirectoryUser }) {
-  const t = useTranslations("Platform.users");
-  if (!user.deleted_agency_memberships_count) return null;
-  return (
-    <span className="inline-block max-w-full shrink-0 truncate whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
-      {t("deletedAgency")}
+      {t(STATUS_KEYS[status])}
     </span>
   );
 }
@@ -215,21 +224,18 @@ export default function PlatformUsersPage() {
                   key: "status",
                   header: t("columns.status"),
                   width: TABLE_COLUMNS[1],
-                  render: (user) => <StatusChip isActive={user.is_active} />,
+                  render: (user) => <StatusChip status={user.platform_status} />,
                 },
                 {
                   key: "memberships",
                   header: t("columns.memberships"),
                   width: TABLE_COLUMNS[2],
                   render: (user) => (
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="truncate text-slate-600">
-                        {t("membershipsSummary", {
-                          active: user.active_memberships_count,
-                          total: user.memberships_count,
-                        })}
-                      </span>
-                      <DeletedAgencyChip user={user} />
+                    <span className="block truncate text-slate-600">
+                      {t("membershipsSummary", {
+                        active: user.active_memberships_count,
+                        total: user.memberships_count,
+                      })}
                     </span>
                   ),
                 },
@@ -261,16 +267,13 @@ export default function PlatformUsersPage() {
                   <div className="min-w-0">
                     <UserCell user={user} />
                   </div>
-                  <StatusChip isActive={user.is_active} />
+                  <StatusChip status={user.platform_status} />
                 </div>
-                <p className="mt-3 flex min-w-0 items-center gap-2 text-xs text-slate-500">
-                  <span className="truncate">
-                    {t("membershipsSummary", {
-                      active: user.active_memberships_count,
-                      total: user.memberships_count,
-                    })}
-                  </span>
-                  <DeletedAgencyChip user={user} />
+                <p className="mt-3 truncate text-xs text-slate-500">
+                  {t("membershipsSummary", {
+                    active: user.active_memberships_count,
+                    total: user.memberships_count,
+                  })}
                 </p>
                 <p className="mt-1 truncate text-xs text-slate-400">
                   {t("columns.lastLogin")}: {formatTime(user.last_login_at)}

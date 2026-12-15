@@ -2374,9 +2374,10 @@
       },
       "statuses": {
         "active": "Active",
-        "inactive": "Deactivated"
+        "inactive": "Deactivated",
+        "agencyDeleted": "Deleted agency",
+        "noActiveMembership": "No active membership"
       },
-      "deletedAgency": "Deleted agency",
       "membershipsSummary": "{active} active · {total} total",
       "empty": {
         "title": "No users found",

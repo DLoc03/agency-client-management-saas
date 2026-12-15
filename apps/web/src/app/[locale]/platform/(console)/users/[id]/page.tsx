@@ -21,7 +21,11 @@ import {
   reactivatePlatformUser,
   usePlatformAuth,
 } from "@/lib/platform";
-import type { PlatformDirectoryUserDetail, PlatformUserMembership } from "@/lib/platform";
+import type {
+  PlatformDirectoryUserDetail,
+  PlatformDirectoryUserStatus,
+  PlatformUserMembership,
+} from "@/lib/platform";
 
 const PAGE = "w-full px-4 py-4 sm:px-6 sm:py-6 lg:px-8 2xl:px-12";
 const CARD = "rounded-2xl bg-white p-4 shadow-soft sm:p-6";
@@ -51,6 +55,30 @@ function StatusChip({ isActive }: { isActive: boolean }) {
   return (
     <span className={`${CHIP} ${isActive ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>
       {t(isActive ? "statuses.active" : "statuses.inactive")}
+    </span>
+  );
+}
+
+const DIRECTORY_STATUS_STYLES: Record<PlatformDirectoryUserStatus, string> = {
+  active: "bg-emerald-50 text-emerald-700",
+  deactivated: "bg-red-50 text-red-700",
+  agency_deleted: "bg-red-100 text-red-800",
+  no_active_membership: "bg-slate-100 text-slate-600",
+};
+
+const DIRECTORY_STATUS_KEYS: Record<PlatformDirectoryUserStatus, string> = {
+  active: "statuses.active",
+  deactivated: "statuses.inactive",
+  agency_deleted: "statuses.agencyDeleted",
+  no_active_membership: "statuses.noActiveMembership",
+};
+
+/** Identity status, same derived value as the directory list (FIX-091). */
+function DirectoryStatusChip({ status }: { status: PlatformDirectoryUserStatus }) {
+  const t = useTranslations("Platform.users");
+  return (
+    <span className={`${CHIP} ${DIRECTORY_STATUS_STYLES[status]}`}>
+      {t(DIRECTORY_STATUS_KEYS[status])}
     </span>
   );
 }
@@ -294,7 +322,7 @@ export default function PlatformUserDetailPage({ params }: { params: Promise<{ i
                 <p className="mt-0.5 truncate text-sm text-slate-500">{user.email}</p>
               </div>
             </div>
-            <StatusChip isActive={user.is_active} />
+            <DirectoryStatusChip status={user.platform_status} />
           </div>
 
           <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

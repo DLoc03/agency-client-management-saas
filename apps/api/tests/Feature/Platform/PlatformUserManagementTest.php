@@ -201,6 +201,33 @@ class PlatformUserManagementTest extends TestCase
         $this->assertSame(1, $list->json('data.0.active_memberships_count'));
         // FIX-091: the list labels the deleted agency explicitly.
         $this->assertSame(1, $list->json('data.0.deleted_agency_memberships_count'));
+        // Still has a usable membership, so the status stays active.
+        $this->assertSame('active', $list->json('data.0.platform_status'));
+
+        // FIX-091 follow-up: a person whose ONLY agency was deleted
+        // must not read "active" in the Status column.
+        $stranded = $this->makeMembershipUser(
+            [Role::OWNER],
+            $deletedAgency->id,
+            ['email' => 'stranded@person.test'],
+        );
+        $strandedList = $this->withFreshToken($token)
+            ->getJson('/api/v1/platform/users?email=stranded@person.test')
+            ->assertOk();
+        $this->assertSame(0, $strandedList->json('data.0.active_memberships_count'));
+        $this->assertSame('agency_deleted', $strandedList->json('data.0.platform_status'));
+        $strandedDetail = $this->withFreshToken($token)
+            ->getJson("/api/v1/platform/users/{$stranded->id}")
+            ->assertOk();
+        $this->assertSame('agency_deleted', $strandedDetail->json('data.platform_status'));
+
+        // A deactivated identity keeps its own status even when its
+        // only agency is deleted.
+        User::whereKey($stranded->id)->update(['is_active' => false]);
+        $deactivatedList = $this->withFreshToken($token)
+            ->getJson('/api/v1/platform/users?email=stranded@person.test')
+            ->assertOk();
+        $this->assertSame('deactivated', $deactivatedList->json('data.0.platform_status'));
 
         $detail = $this->withFreshToken($token)
             ->getJson("/api/v1/platform/users/{$person->id}")
