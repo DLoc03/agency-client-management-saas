@@ -58,6 +58,15 @@ describe("buildNotificationContent", () => {
       },
     },
     {
+      name: "task.collaborator_added",
+      notification: item("task.collaborator_added", {
+        actor_name: "Ann",
+        task_title: "Fix bug",
+      }),
+      expectedKey: "types.task_collaborator_added",
+      expectedValues: { actor: "Ann", task: "Fix bug" },
+    },
+    {
       name: "task.commented",
       notification: item("task.commented", {
         actor_name: "Ann",

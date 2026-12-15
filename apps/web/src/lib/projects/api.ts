@@ -153,6 +153,22 @@ export async function deleteTask(id: number) {
   await request(`/api/tasks/${id}`, { method: "DELETE" });
 }
 
+/** DEC-043: add/remove a task collaborator, returning the task. */
+export async function addTaskCollaborator(taskId: number, userId: number) {
+  const res = await request<{ data: Task }>(`/api/tasks/${taskId}/collaborators`, {
+    method: "POST",
+    body: JSON.stringify({ user_id: userId }),
+  });
+  return res.data;
+}
+
+export async function removeTaskCollaborator(taskId: number, userId: number) {
+  const res = await request<{ data: Task }>(`/api/tasks/${taskId}/collaborators/${userId}`, {
+    method: "DELETE",
+  });
+  return res.data;
+}
+
 export async function getTimeline(projectId: number) {
   const res = await request<{ data: TimelineItem[] }>(`/api/projects/${projectId}/timeline`);
   return res.data || [];

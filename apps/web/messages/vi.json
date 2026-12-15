@@ -710,7 +710,9 @@
       "manualProgressPlaceholder": "Tự động",
       "manualProgressHint": "Tuỳ chọn. Khi đặt, Cổng khách hàng hiện % này cho cột mốc thay vì tính từ công việc. Để trống để tính tự động.",
       "estimatedHours": "Estimate (giờ)",
-      "logged": "Đã ghi"
+      "logged": "Đã ghi",
+      "collaborators": "Người cộng tác",
+      "team": "Đội thực hiện"
     },
     "placeholders": {
       "name": "VD: Thiết kế lại website",
@@ -765,7 +767,17 @@
         "dueDate": "Hạn",
         "milestone": "Cột mốc"
       },
-      "readOnlyNote": "Chỉ người được giao hoặc quản lý dự án mới thay đổi được task này."
+      "readOnlyNote": "Chỉ người được giao hoặc quản lý dự án mới thay đổi được task này.",
+      "collaborators": "Người cộng tác",
+      "collaboratorsHint": "Người cộng tác nhận thông báo, được bình luận và ghi giờ; người phụ trách chính vẫn chịu trách nhiệm.",
+      "noCollaborators": "Chưa có người cộng tác.",
+      "addCollaborator": "Thêm người cộng tác",
+      "removeCollaborator": "Gỡ người cộng tác",
+      "collaboratorNote": "Bạn là người cộng tác của task này: bạn được bình luận và ghi giờ, nhưng chỉ người phụ trách chính hoặc quản lý dự án mới thay đổi được task.",
+      "collaboratorIsAssignee": "Người phụ trách chính không thể đồng thời là người cộng tác.",
+      "collaboratorNotStaff": "Người này không phải thành viên staff đang hoạt động của agency.",
+      "collaboratorForbidden": "Bạn không có quyền quản lý người cộng tác của task này.",
+      "teamOverflow": "+{count} người còn lại trong đội thực hiện task"
     },
     "errors": {
       "loadFailed": "Không tải được danh sách dự án.",
@@ -1384,6 +1396,7 @@
     "loading": "Đang tải thông báo…",
     "types": {
       "task_assigned": "{actor} đã giao cho bạn công việc {task}",
+      "task_collaborator_added": "{actor} đã thêm bạn làm người cộng tác của công việc {task}",
       "task_status_changed": "{actor} chuyển {task} từ {from} sang {to}",
       "task_commented": "{actor} đã bình luận trong {task}",
       "invoice_status_changed": "Hoá đơn {invoice} chuyển sang {status}",

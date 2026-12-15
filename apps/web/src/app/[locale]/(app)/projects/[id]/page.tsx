@@ -30,6 +30,7 @@ import {
 import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
+import { TaskAvatarGroup } from "@/components/projects/TaskAvatarGroup";
 import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
 import {
   getProject,
@@ -195,6 +196,7 @@ export default function ProjectDetailPage() {
     status: "todo",
     priority: "medium",
     assignee_id: "",
+    collaborator_ids: [] as number[],
     due_date: "",
     milestone_id: "",
     estimated_hours: "",
@@ -431,6 +433,7 @@ export default function ProjectDetailPage() {
         status: taskForm.status,
         priority: taskForm.priority,
         assignee_id: taskForm.assignee_id ? Number(taskForm.assignee_id) : null,
+        collaborator_ids: taskForm.collaborator_ids.filter((cid) => cid !== Number(taskForm.assignee_id)),
         due_date: taskForm.due_date || null,
         milestone_id: taskForm.milestone_id ? Number(taskForm.milestone_id) : null,
         estimated_minutes: taskForm.estimated_hours ? Math.round(Number(taskForm.estimated_hours) * 60) : null,
@@ -442,6 +445,7 @@ export default function ProjectDetailPage() {
         status: "todo",
         priority: "medium",
         assignee_id: "",
+        collaborator_ids: [],
         due_date: "",
         milestone_id: "",
         estimated_hours: "",
@@ -1044,7 +1048,7 @@ export default function ProjectDetailPage() {
                   {
                     key: "title",
                     header: t("fields.title"),
-                    width: "w-[38%]",
+                    width: "w-[34%]",
                     render: (task) => (
                       <span className="block max-w-full truncate font-medium text-foreground">{task.title}</span>
                     ),
@@ -1071,16 +1075,14 @@ export default function ProjectDetailPage() {
                   },
                   {
                     key: "assignee",
-                    header: t("fields.assignee"),
-                    width: "w-[8%]",
-                    render: (task) =>
-                      task.assignee ? (
-                        <span title={task.assignee.name} aria-label={task.assignee.name} className="inline-flex">
-                          <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-7 w-7 shrink-0 text-[10px]" />
-                        </span>
-                      ) : (
-                        "—"
-                      ),
+                    header: t("fields.team"),
+                    width: "w-[12%]",
+                    render: (task) => (
+                      <TaskAvatarGroup
+                        task={task}
+                        overflowLabel={(count) => t("task.teamOverflow", { count })}
+                      />
+                    ),
                   },
                   {
                     key: "time",
@@ -1150,11 +1152,13 @@ export default function ProjectDetailPage() {
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-foreground">{task.title}</p>
-                  {task.assignee ? (
+                  {task.assignee || (task.collaborators?.length ?? 0) > 0 ? (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <span title={task.assignee.name} aria-label={task.assignee.name} className="inline-flex shrink-0">
-                        <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
-                      </span>
+                      <TaskAvatarGroup
+                        task={task}
+                        size="sm"
+                        overflowLabel={(count) => t("task.teamOverflow", { count })}
+                      />
                       {task.due_date ? <span className="truncate">{task.due_date.slice(0, 10)}</span> : null}
                     </p>
                   ) : task.due_date ? (
@@ -1756,7 +1760,7 @@ export default function ProjectDetailPage() {
 
       {showTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleCreateTask} className="w-full max-w-lg space-y-4 rounded-lg bg-white p-6 shadow-xl">
+          <form onSubmit={handleCreateTask} className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
             <h2 className="text-lg font-semibold">{t("actions.addTask")}</h2>
             {taskError && (
               <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -1846,6 +1850,33 @@ export default function ProjectDetailPage() {
                   onChange={(e) => setTaskForm({ ...taskForm, estimated_hours: e.target.value })}
                   className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
                 />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">{t("fields.collaborators")}</label>
+              <p className="text-xs text-muted-foreground">{t("task.collaboratorsHint")}</p>
+              <div className="max-h-36 space-y-1 overflow-y-auto rounded-md border border-border p-2">
+                {members
+                  .filter((m) => String(m.id) !== taskForm.assignee_id)
+                  .map((m) => (
+                    <label key={m.id} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent">
+                      <input
+                        type="checkbox"
+                        checked={taskForm.collaborator_ids.includes(m.id)}
+                        onChange={(e) =>
+                          setTaskForm({
+                            ...taskForm,
+                            collaborator_ids: e.target.checked
+                              ? [...taskForm.collaborator_ids, m.id]
+                              : taskForm.collaborator_ids.filter((cid) => cid !== m.id),
+                          })
+                        }
+                        className="h-4 w-4 shrink-0"
+                      />
+                      <Avatar name={m.name} seed={m.id} userId={m.id} surface="app" className="h-6 w-6 shrink-0 text-[10px]" />
+                      <span className="min-w-0 truncate">{m.name}</span>
+                    </label>
+                  ))}
               </div>
             </div>
             <div className="flex justify-end gap-2">
