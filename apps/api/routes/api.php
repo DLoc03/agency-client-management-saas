@@ -300,6 +300,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::post('/projects/{project}/approvals', [ProjectApprovalController::class, 'store'])->middleware('permission:portal.approvals.manage');
     Route::patch('/projects/{project}/approvals/{approvalId}', [ProjectApprovalController::class, 'update'])->middleware('permission:portal.approvals.manage');
     Route::delete('/projects/{project}/approvals/{approvalId}', [ProjectApprovalController::class, 'destroy'])->middleware('permission:portal.approvals.manage');
+    // AP-5 acceptance-record PDF (DEC-042): responded requests only.
+    Route::get('/projects/{project}/approvals/{approvalId}/record.pdf', [ProjectApprovalController::class, 'record'])->middleware('permission:projects.view');
 
     Route::get('/projects/{project}/history', [ProjectHistoryController::class, 'show'])->middleware('permission:projects.view');
     // Team & Resource module (docs/TEAM_CONTRACT.md, DEC-017).
@@ -489,6 +491,7 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
 
     Route::get('/projects/{projectId}/approvals', [PortalApprovalController::class, 'index']);
     Route::post('/projects/{projectId}/approvals/{approvalId}/respond', [PortalApprovalController::class, 'respond']);
+    Route::get('/projects/{projectId}/approvals/{approvalId}/record.pdf', [PortalApprovalController::class, 'record']);
 
     Route::get('/projects/{projectId}/history', [PortalHistoryController::class, 'show']);
 });

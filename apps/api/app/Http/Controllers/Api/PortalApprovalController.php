@@ -8,9 +8,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Portal\RespondApprovalRequest;
 use App\Http\Resources\ApprovalRequestResource;
 use App\Models\ApprovalRequest;
+use App\Support\ApprovalRecordPdf;
 use App\Support\Notifier;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 /**
  * Portal side of approval requests (docs/PORTAL_CONTRACT.md
@@ -84,5 +86,22 @@ class PortalApprovalController extends Controller
         return ApprovalRequestResource::make(
             $approval->refresh()->load(['creator', 'responder', 'file'])
         );
+    }
+
+    /**
+     * Acceptance-record PDF (DEC-042 AP-5), Portal twin of the
+     * staff download: pinned to the client's own project, one
+     * responded request is one record in the downloader's locale.
+     */
+    public function record(int $projectId, int $approvalId): Response
+    {
+        $project = $this->portalProject($projectId);
+        $approval = $project->approvalRequests()->findOrFail($approvalId);
+
+        if ($approval->isPending()) {
+            throw new ApiException('APPROVAL_NOT_RESPONDED', 422);
+        }
+
+        return ApprovalRecordPdf::download($approval, app()->getLocale());
     }
 }

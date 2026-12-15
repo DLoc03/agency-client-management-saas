@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Portal\StoreApprovalRequest;
 use App\Http\Resources\ApprovalRequestResource;
 use App\Models\Project;
+use App\Support\ApprovalRecordPdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -100,5 +101,23 @@ class ProjectApprovalController extends Controller
         $approval->delete();
 
         return response()->noContent();
+    }
+
+    /**
+     * Acceptance-record PDF (DEC-042 AP-5): one responded request
+     * is one record, generated on download in the downloader's
+     * locale. A pending request has no outcome to record yet.
+     */
+    public function record(Request $request, Project $project, int $approvalId): Response
+    {
+        abort_unless($project->isVisibleTo($request->user()), 404);
+
+        $approval = $project->approvalRequests()->findOrFail($approvalId);
+
+        if ($approval->isPending()) {
+            throw new ApiException('APPROVAL_NOT_RESPONDED', 422);
+        }
+
+        return ApprovalRecordPdf::download($approval, app()->getLocale());
     }
 }

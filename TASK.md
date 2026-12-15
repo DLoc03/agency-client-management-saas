@@ -72,11 +72,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-037 — AP-5 backend: biên bản nghiệm thu PDF (DEC-042)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: AP-4 đóng; mẫu nội dung biên bản trình PO duyệt trước khi code
-- Nguồn: DEC-042 lát AP-5, một biên bản cho một yêu cầu duyệt đã duyệt.
-- Phạm vi dự kiến: endpoint sinh PDF từ yêu cầu duyệt đã duyệt hai phía, mẫu dompdf dùng chung.
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-037-acceptance-record-pdf · PR: —
+- Blocked by: — (AP-4 đã đóng, PR #237 merge)
+- Nguồn: DEC-042 lát AP-5, PO chốt một yêu cầu duyệt = một biên bản PDF.
+- Phạm vi: endpoint tải biên bản hai phía (`GET /v1/projects/{project}/approvals/{approvalId}/record.pdf` sau `projects.view` + project visible, Portal song sinh ghim dự án của khách) cho yêu cầu đã phản hồi (chấp thuận/yêu cầu chỉnh sửa; đang chờ → 422 `APPROVAL_NOT_RESPONDED` bản địa hoá); PDF sinh lúc tải bằng dompdf dùng chung một builder như hoá đơn, không lưu trữ, không migration, không chữ ký điện tử; nội dung gồm agency + logo/brand (guard màu trắng phía server), dự án, khách hàng, nội dung duyệt, file + phiên bản gắn kèm hoặc mốc công việc, người gửi/thời gian gửi, hạn duyệt nếu có, kết quả, người phản hồi/thời gian, bình luận phản hồi; song ngữ theo locale người tải, mốc thời gian theo múi giờ agency; contract §15.
 - Acceptance Criteria: PHPUnit full suite PASS.
 
 ## FE-060 — Bảng task chỉ hiển thị avatar người phụ trách (PO 2026-12-15)
