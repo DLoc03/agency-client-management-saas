@@ -30,7 +30,7 @@ class ProjectFileController extends Controller
 
         $files = $project->portalFiles()
             ->currentVersions()
-            ->with('uploader')
+            ->with('uploader')->withCount('comments')
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
 
@@ -61,7 +61,7 @@ class ProjectFileController extends Controller
         $base = $project->portalFiles()->findOrFail($fileId);
         $versions = $project->portalFiles()
             ->where('version_group_id', $base->versionGroupId())
-            ->with('uploader')
+            ->with('uploader')->withCount('comments')
             ->orderByDesc('version_number')
             ->get();
         $current = $versions->max('version_number');

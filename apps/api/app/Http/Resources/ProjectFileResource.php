@@ -26,6 +26,7 @@ class ProjectFileResource extends JsonResource
                 'name' => $this->uploader->name,
             ] : null),
             'client_visible' => (bool) $this->client_visible,
+            'comments_count' => (int) ($this->comments_count ?? 0),
             'version_group_id' => $this->version_group_id ?? $this->id,
             'version_number' => (int) ($this->version_number ?? 1),
             'is_current_version' => $this->is_current_version ?? $this->resource->isCurrentVersion(),

@@ -47,6 +47,12 @@ class ProjectFile extends Model
         return $this->belongsTo(Project::class);
     }
 
+    /** Comments pinned to this concrete version (AP-3, DEC-042). */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(PortalComment::class, 'file_id');
+    }
+
     public function uploader(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploaded_by');

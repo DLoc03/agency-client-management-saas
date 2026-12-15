@@ -25,6 +25,7 @@ class PortalHistoryController extends Controller
             $project,
             max(1, $request->integer('page', 1)),
             min($request->integer('per_page', 15), 100),
+            clientAudience: true,
         ));
     }
 }

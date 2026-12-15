@@ -33,11 +33,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-035 — AP-3 backend: bình luận trên file/phiên bản (DEC-042)
-- Assignee: Muse · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: AP-2 đóng
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-035-file-comments · PR: —
+- Blocked by: — (AP-2 đã đóng, PR #233 merge)
 - Nguồn: DEC-042 lát AP-3.
-- Phạm vi dự kiến: `portal_comments.file_id` nullable, API comment theo file hai phía, lịch sử hợp nhất giữ nguyên, tab trao đổi dự án giữ ẩn.
+- Phạm vi: migration `portal_comments.file_id` nullable (index ngắn `pc_file_created_idx`, guard chạy lại; null = luồng dự án như cũ); API bình luận theo phiên bản file cụ thể hai phía (staff `projects.view` + project visible, khách chỉ file nhìn thấy, file ẩn 404); sửa chỉ tác giả, xoá tác giả hoặc Owner/Admin phía staff, khách chỉ xoá của mình; khách bình luận thông báo nội bộ `portal.comment` kèm file/phiên bản cho PM + thành viên dự án, staff bình luận trên bản khách thấy gửi email song ngữ cho tài khoản Portal đang hoạt động (lỗi gửi không chặn), bản ẩn không email; lịch sử hợp nhất ghi nhận kèm file/phiên bản, phía khách lọc bình luận trên bản ẩn; payload file thêm `comments_count`; tab trao đổi dự án giữ ẩn, annotation ngoài phạm vi.
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-056 — AP-3 frontend: panel bình luận trong xem trước file (DEC-042)

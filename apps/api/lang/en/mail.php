@@ -20,6 +20,13 @@ return [
             'body' => 'The approval of ":title" in project :project was due on :due_date and is still waiting for your decision. Please review it in the Client Portal so :agency can continue.',
         ],
     ],
+    'file_comment' => [
+        'greeting' => 'Hello :name,',
+        'subject' => 'New comment on :file',
+        'body' => ':actor commented on version v:version of ":file" in project :project:',
+        'action' => 'View in the Client Portal',
+        'signoff' => 'on Brewbase',
+    ],
     'notifications' => [
         'task' => [
             'assigned' => [

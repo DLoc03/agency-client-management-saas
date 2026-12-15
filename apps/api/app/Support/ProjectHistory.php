@@ -21,11 +21,16 @@ use Illuminate\Support\Collection;
 class ProjectHistory
 {
     /** @return Collection<int, array<string, mixed>> newest first */
-    public static function forProject(Project $project): Collection
+    public static function forProject(Project $project, bool $clientAudience = false): Collection
     {
         $events = collect();
 
-        foreach ($project->portalComments()->with('author')->get() as $comment) {
+        foreach ($project->portalComments()->with(['author', 'file'])->get() as $comment) {
+            // AP-3: a comment pinned to a staff-hidden file version
+            // is internal; the client feed must never carry it.
+            if ($clientAudience && $comment->file && ! $comment->file->isVisibleToClient()) {
+                continue;
+            }
             $events->push([
                 'type' => 'comment',
                 'occurred_at' => $comment->created_at,
@@ -36,6 +41,9 @@ class ProjectHistory
                 ] : null,
                 'author_kind' => $comment->author_kind,
                 'body' => $comment->body,
+                'file_id' => $comment->file_id,
+                'file_name' => $comment->file?->original_name,
+                'file_version_number' => $comment->file ? (int) ($comment->file->version_number ?? 1) : null,
             ]);
         }
 
@@ -106,9 +114,9 @@ class ProjectHistory
      *
      * @return array{data: array<int, array<string, mixed>>, meta: array<string, int>}
      */
-    public static function paginate(Project $project, int $page, int $perPage): array
+    public static function paginate(Project $project, int $page, int $perPage, bool $clientAudience = false): array
     {
-        $events = static::forProject($project);
+        $events = static::forProject($project, $clientAudience);
         $total = $events->count();
         $lastPage = max(1, (int) ceil($total / $perPage));
 
