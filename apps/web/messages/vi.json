@@ -2312,6 +2312,7 @@
     "brandSubtitle": "Brewbase",
     "sidebarLabel": "Thanh điều hướng quản trị nền tảng",
     "navGroup": "Quản lý",
+    "navGroupPersonal": "Cá nhân",
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "nav": {
@@ -2320,7 +2321,7 @@
       "users": "Người dùng",
       "accounts": "Tài khoản nền tảng",
       "auditLogs": "Nhật ký kiểm toán",
-      "account": "Tài khoản"
+      "account": "Tài khoản của tôi"
     },
     "users": {
       "title": "Người dùng",

@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FIX-090 — Platform: membership thuộc agency đã xoá không tính đang hoạt động
+- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-090-platform-deleted-agency-status · PR: —
+- Nguồn: PO phát hiện 2026-12-15 — danh sách người dùng Platform hiện membership của agency đã xoá (soft delete) là đang hoạt động, vào chi tiết mới thấy agency đã xoá.
+- Phạm vi: `active_memberships_count` danh sách người dùng và chỉ số `staff/client_memberships_active` tổng quan loại membership thuộc agency soft-deleted (tổng vẫn khớp danh sách chi tiết, nơi agency đã xoá được gắn nhãn); chip trạng thái membership ở chi tiết không còn hiện đang hoạt động khi agency đã xoá. Kèm sidebar Platform tách nhóm: Quản lý (Tổng quan/Agency/Người dùng/Tài khoản nền tảng/Nhật ký) và Cá nhân (Tài khoản của tôi) sát thẻ người dùng, giữ phân quyền theo vai trò.
+- Acceptance Criteria: PHPUnit hồi quy PASS; tsc/Vitest PASS; PO kiểm lại bằng mắt.
+
 ## BE-033 — AP-1 backend: phiên bản file dự án (DEC-042)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-033-file-versions · PR: —

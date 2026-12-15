@@ -387,7 +387,7 @@ export default function PlatformUserDetailPage({ params }: { params: Promise<{ i
                       key: "status",
                       header: t("columns.status"),
                       width: TABLE_COLUMNS[4],
-                      render: (membership) => <StatusChip isActive={membership.is_active} />,
+                      render: (membership) => <StatusChip isActive={membership.is_active && !membership.agency?.is_deleted} />,
                     },
                   ]}
                   rows={user.memberships}
@@ -400,7 +400,7 @@ export default function PlatformUserDetailPage({ params }: { params: Promise<{ i
                   <article key={membership.membership_id} className="min-w-0 rounded-2xl bg-slate-50 p-4">
                     <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">{membershipAgencyCell(membership)}</div>
-                      <StatusChip isActive={membership.is_active} />
+                      <StatusChip isActive={membership.is_active && !membership.agency?.is_deleted} />
                     </div>
                     <div className="mt-3 flex min-w-0 flex-wrap items-center gap-1">
                       <span className={`${CHIP} bg-white text-slate-700`}>
