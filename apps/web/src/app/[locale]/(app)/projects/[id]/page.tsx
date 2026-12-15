@@ -969,7 +969,7 @@ export default function ProjectDetailPage() {
                   {
                     key: "title",
                     header: t("fields.title"),
-                    width: "w-[28%]",
+                    width: "w-[38%]",
                     render: (task) => (
                       <span className="block max-w-full truncate font-medium text-foreground">{task.title}</span>
                     ),
@@ -997,12 +997,11 @@ export default function ProjectDetailPage() {
                   {
                     key: "assignee",
                     header: t("fields.assignee"),
-                    width: "w-[18%]",
+                    width: "w-[8%]",
                     render: (task) =>
                       task.assignee ? (
-                        <span className="flex min-w-0 items-center gap-2">
+                        <span title={task.assignee.name} aria-label={task.assignee.name} className="inline-flex">
                           <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-7 w-7 shrink-0 text-[10px]" />
-                          <span className="truncate">{task.assignee.name}</span>
                         </span>
                       ) : (
                         "—"
@@ -1078,8 +1077,10 @@ export default function ProjectDetailPage() {
                   <p className="truncate font-medium text-foreground">{task.title}</p>
                   {task.assignee ? (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
-                      <span className="truncate"><span className="font-semibold text-foreground">{task.assignee.name}</span>{task.due_date ? ` · ${task.due_date.slice(0, 10)}` : ""}</span>
+                      <span title={task.assignee.name} aria-label={task.assignee.name} className="inline-flex shrink-0">
+                        <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
+                      </span>
+                      {task.due_date ? <span className="truncate">{task.due_date.slice(0, 10)}</span> : null}
                     </p>
                   ) : task.due_date ? (
                     <p className="mt-1 text-xs text-muted-foreground">{task.due_date.slice(0, 10)}</p>

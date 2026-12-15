@@ -72,6 +72,13 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi dự kiến: endpoint sinh PDF từ yêu cầu duyệt đã duyệt hai phía, mẫu dompdf dùng chung.
 - Acceptance Criteria: PHPUnit full suite PASS.
 
+## FE-060 — Bảng task chỉ hiển thị avatar người phụ trách (PO 2026-12-15)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L1 · Status: IN_PROGRESS
+- Branch: feat/FE-060-task-table-avatar-only · PR: —
+- Nguồn: PO yêu cầu bảng task gọn hơn; đánh giá task nhiều người phụ trách tại tài liệu riêng, chưa triển khai.
+- Phạm vi: cột người phụ trách bảng task desktop và thẻ mobile chỉ hiện avatar (tooltip/aria-label giữ tên để tra cứu), cột thu hẹp nhường chỗ cho tiêu đề; chi tiết task hiện đầy đủ avatar + tên.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
 ## FE-059 — Xoá phiên bản file + đồng bộ avatar membership (PO 2026-12-15)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/FE-059-avatar-sync-version-delete · PR: —

@@ -309,7 +309,14 @@ export default function TaskDetailPage() {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("fields.assignee")}</p>
-            <p className="font-medium">{task.assignee?.name ?? "—"}</p>
+            {task.assignee ? (
+              <p className="mt-1 flex items-center gap-2 font-medium">
+                <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-7 w-7 shrink-0 text-[10px]" />
+                <span className="truncate">{task.assignee.name}</span>
+              </p>
+            ) : (
+              <p className="font-medium">—</p>
+            )}
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("fields.dueDate")}</p>
