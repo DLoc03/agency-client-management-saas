@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { Avatar } from "@/components/ui/Avatar";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { Pagination } from "@/components/ui/Pagination";
@@ -244,7 +245,10 @@ export default function BackfillPage() {
 
   const header = (
     <div>
-      <h1 className="text-xl font-semibold tracking-tight">{t("backfill.title")}</h1>
+      <div className="flex items-center gap-2">
+        <h1 className="text-xl font-semibold tracking-tight">{t("backfill.title")}</h1>
+        <HelpHint topic="backfillRates" />
+      </div>
       <p className="text-sm text-muted-foreground">{t("backfill.subtitle")}</p>
     </div>
   );

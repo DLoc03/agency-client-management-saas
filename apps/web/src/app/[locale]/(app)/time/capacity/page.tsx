@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { Avatar } from "@/components/ui/Avatar";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
@@ -87,7 +88,10 @@ export default function CapacityPage() {
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{t("capacity.title")}</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight">{t("capacity.title")}</h1>
+          <HelpHint topic="capacity" />
+        </div>
         <p className="text-sm text-muted-foreground">{t("capacity.subtitle")}</p>
         {data && (
           <p className="mt-1 text-sm font-medium tabular-nums">

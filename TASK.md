@@ -1,5 +1,13 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FE-062 — Hướng dẫn dấu hỏi trên card tính năng (phương án lai, PO 2026-12-15)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-062-help-hints · PR: —
+- Blocked by: — (PR #244 đã merge; hạng mục riêng trước bản phát hành kế tiếp)
+- Nguồn: PO chốt phương án lai 2026-12-15 — nút icon dấu hỏi trên card, dialog hướng dẫn từng bước, không ép tour lần đầu, cập nhật dần.
+- Phạm vi đợt đầu: component dùng chung `HelpHint` (nút dấu hỏi góc card, dialog giới hạn chiều cao cuộn trong, Tiếp theo/Quay lại/Đóng, thanh tiến độ bước, Esc/backdrop đóng), nội dung namespace i18n `Help` EN = VI, mỗi chủ đề 4 bước thao tác + mục đích. Gắn 8 tính năng khó hiểu nhất: khoá tải file theo thanh toán, phiên bản file, hạn duyệt + nhắc duyệt, bình luận file, biên bản nghiệm thu (Workspace chi tiết dự án mục Cổng khách hàng + Portal trang dự án màu agency guard trắng), bổ sung chi phí giờ hai phương thức đơn giá, sức chứa, người cộng tác task. Test guard chủ đề đủ bước hai ngôn ngữ từ JSON thật.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
 ## BE-038 — Người cộng tác task backend (DEC-043)
 - Assignee: Muse · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-038-task-collaborators · PR: —

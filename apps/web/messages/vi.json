@@ -2561,5 +2561,182 @@
       "platform_admin": "Quản trị nền tảng",
       "customer_service": "Chăm sóc khách hàng"
     }
+  },
+  "Help": {
+    "openLabel": "Hướng dẫn: {topic}",
+    "next": "Tiếp theo",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "stepOf": "Bước {current} trên {total}",
+    "topics": {
+      "downloadLock": {
+        "title": "Khoá tải file theo thanh toán",
+        "steps": [
+          {
+            "title": "Bật khoá trên file",
+            "body": "Trong kebab của file chọn \"Khoá tải tới khi thanh toán\". Dùng cho sản phẩm bàn giao cuối, chỉ mở khi dự án đã thanh toán."
+          },
+          {
+            "title": "Khoá chỉ đóng khi còn nợ",
+            "body": "Khách vẫn tải được khi dự án không có hoá đơn đã phát hành còn nợ. Phát hành hoá đơn sẽ tự đóng khoá đã bật."
+          },
+          {
+            "title": "Khách thấy rõ lý do",
+            "body": "Trên Portal, file liệt kê các hoá đơn còn nợ kèm link tới từng hoá đơn, để khách biết chính xác cần thanh toán gì."
+          },
+          {
+            "title": "Thanh toán đủ tự mở, hoặc mở tay",
+            "body": "Thanh toán hoá đơn nợ cuối cùng thì khoá tự mở. Mở sớm bằng tay được và được ghi vào lịch sử dự án."
+          }
+        ]
+      },
+      "fileVersions": {
+        "title": "Phiên bản file",
+        "steps": [
+          {
+            "title": "Tải bản mới",
+            "body": "Mở lịch sử phiên bản từ kebab của file và tải file mới tại đó, để vẫn là một file logic thay vì nhiều bản rời rạc."
+          },
+          {
+            "title": "Chip cho biết bản hiện hành",
+            "body": "Danh sách luôn hiện bản mới nhất kèm số phiên bản; yêu cầu duyệt ghim đúng phiên bản khách đã quyết."
+          },
+          {
+            "title": "Bản cũ vẫn truy cập được",
+            "body": "Dialog lịch sử liệt kê mọi phiên bản kèm người tải, thời gian, dung lượng và tải được bản cũ."
+          },
+          {
+            "title": "Xoá bản lỡ upload nhầm",
+            "body": "Xoá bản mới nhất thì bản trước hiện lại làm bản hiện hành. Phiên bản đang gắn yêu cầu duyệt không xoá được."
+          }
+        ]
+      },
+      "approvalDeadline": {
+        "title": "Hạn duyệt và nhắc duyệt",
+        "steps": [
+          {
+            "title": "Đặt hạn khi tạo yêu cầu duyệt",
+            "body": "Hạn duyệt là tuỳ chọn. Nó cho khách biết bạn cần quyết định trước khi nào, thay vì để yêu cầu treo vô hạn."
+          },
+          {
+            "title": "Nhắc duyệt tự động",
+            "body": "Khách được email trước hạn một ngày và một lần khi quá hạn, tối đa hai lần mỗi hạn; bạn nhận thông báo nội bộ cùng mốc."
+          },
+          {
+            "title": "Đổi hoặc bỏ hạn khi còn chờ",
+            "body": "Dùng \"Đổi hạn duyệt\" trên yêu cầu đang chờ. Hạn mới có lượt nhắc riêng; yêu cầu đã phản hồi là cuối cùng."
+          },
+          {
+            "title": "Danh sách sắp theo độ gấp",
+            "body": "Yêu cầu đang chờ sắp hạn gần nhất trước ở cả hai phía, để việc gấp không bị chôn ở cuối."
+          }
+        ]
+      },
+      "fileComments": {
+        "title": "Bình luận trên file",
+        "steps": [
+          {
+            "title": "Bình luận đúng phiên bản",
+            "body": "Nút bình luận trên hàng file mở luồng gắn với phiên bản đó, để góp ý không lẫn giữa các bản sửa."
+          },
+          {
+            "title": "Phía còn lại được thông báo",
+            "body": "Khách bình luận thì đội dự án nhận thông báo nội bộ; staff bình luận trên bản khách thấy thì khách nhận email."
+          },
+          {
+            "title": "Bản ẩn là ghi chú nội bộ",
+            "body": "Bình luận trên phiên bản ẩn khỏi Portal là ghi chú nội bộ — khách không bao giờ thấy, kể cả trong lịch sử."
+          },
+          {
+            "title": "Sửa hoặc xoá của mình",
+            "body": "Tác giả sửa được bình luận của mình; xoá là tác giả, hoặc Owner/Admin phía staff."
+          }
+        ]
+      },
+      "backfillRates": {
+        "title": "Bổ sung chi phí giờ",
+        "steps": [
+          {
+            "title": "Vì sao thiếu snapshot",
+            "body": "Bản ghi giờ trước khi thành viên có đơn giá chi phí không có snapshot đơn giá, nên lợi nhuận báo thiếu thay vì đoán bằng 0."
+          },
+          {
+            "title": "Chọn bản ghi và xem trước",
+            "body": "Chọn các bản ghi còn thiếu và xem trước trước — chưa ghi gì cho tới khi bạn xác nhận, từng bản ghi hiện đơn giá áp dụng và chi phí."
+          },
+          {
+            "title": "Đơn giá hiệu lực lịch sử",
+            "body": "Áp đơn giá có hiệu lực vào ngày làm việc đã ghi giờ. Đây là lựa chọn chính xác khi đơn giá thay đổi theo thời gian."
+          },
+          {
+            "title": "Đơn giá hiện tại",
+            "body": "Áp đơn giá đang cấu hình hôm nay cho bản ghi cũ. Cảnh báo vàng hiện khi khác đơn giá lịch sử, để lựa chọn là có chủ đích."
+          }
+        ]
+      },
+      "capacity": {
+        "title": "Sức chứa",
+        "steps": [
+          {
+            "title": "Sức chứa tuần của mỗi thành viên",
+            "body": "Mỗi thành viên có sức chứa tuần (mặc định 40 giờ). Đó là thước đo tuần của họ đã đầy tới đâu."
+          },
+          {
+            "title": "Giờ đã cam kết",
+            "body": "Giờ cam kết là giờ đã ghi cộng phần ước lượng còn lại của task được giao, nên việc tương lai được tính trước khi xảy ra."
+          },
+          {
+            "title": "Bận và quá tải",
+            "body": "Đạt 80% sức chứa là bận; vượt 100% là quá tải — tín hiệu để cân bằng lại trước khi giao thêm việc."
+          },
+          {
+            "title": "Ước lượng quyết định độ đúng",
+            "body": "Ước lượng task nuôi giờ cam kết, nên giữ ước lượng thực tế giúp bức tranh sức chứa trung thực."
+          }
+        ]
+      },
+      "collaborators": {
+        "title": "Người cộng tác task",
+        "steps": [
+          {
+            "title": "Một người chịu trách nhiệm chính",
+            "body": "Mỗi task giữ một người chịu trách nhiệm về kết quả. Người cộng tác cùng làm mà không làm mờ trách nhiệm."
+          },
+          {
+            "title": "Thêm người cộng tác",
+            "body": "Chọn khi tạo task hoặc từ chi tiết task. Người phụ trách chính không thể đồng thời là người cộng tác."
+          },
+          {
+            "title": "Người cộng tác làm được gì",
+            "body": "Họ nhận thông báo trạng thái, bình luận và hạn chót, đồng thời bình luận và ghi giờ trên task được."
+          },
+          {
+            "title": "Phần giữ cho người chính",
+            "body": "Đổi trạng thái, sửa checklist và xoá task thuộc về người phụ trách chính và quản lý dự án; sức chứa chỉ tính ước lượng của người chính."
+          }
+        ]
+      },
+      "acceptanceRecord": {
+        "title": "Biên bản nghiệm thu (PDF)",
+        "steps": [
+          {
+            "title": "Một yêu cầu, một biên bản",
+            "body": "Mỗi yêu cầu duyệt đã phản hồi — chấp thuận hoặc yêu cầu chỉnh sửa — sinh một biên bản nghiệm thu PDF riêng."
+          },
+          {
+            "title": "Nội dung biên bản",
+            "body": "Agency, dự án, khách hàng, file và phiên bản đã ghim, người gửi, hạn duyệt, kết quả, người phản hồi và bình luận của họ."
+          },
+          {
+            "title": "Cả hai phía tải được",
+            "body": "Staff tải từ tab Phê duyệt của dự án; khách tải cùng biên bản đó từ Portal."
+          },
+          {
+            "title": "Đang chờ thì chưa có biên bản",
+            "body": "Nút chỉ hiện sau khi khách phản hồi, vì biên bản ghi lại một quyết định đã thực sự được đưa ra."
+          }
+        ]
+      }
+    }
   }
 }

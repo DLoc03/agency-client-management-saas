@@ -30,6 +30,7 @@ import {
   removeTaskCollaborator,
 } from "@/lib/projects/api";
 import { collaboratorErrorKey } from "@/lib/projects/collaborators";
+import { HelpHint } from "@/components/ui/HelpHint";
 import type { Task, TaskStatus, TaskPriority, ChecklistItem, TaskComment } from "@/lib/projects/types";
 
 const TASK_STATUSES: TaskStatus[] = ["todo", "in_progress", "in_review", "done"];
@@ -427,7 +428,10 @@ export default function TaskDetailPage() {
 
       {/* Collaborators (DEC-043) */}
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
-        <h2 className="text-lg font-semibold">{t("task.collaborators")}</h2>
+        <div className="flex items-center gap-2">
+          <h2 className="text-lg font-semibold">{t("task.collaborators")}</h2>
+          <HelpHint topic="collaborators" />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">{t("task.collaboratorsHint")}</p>
         {collaboratorError && (
           <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
