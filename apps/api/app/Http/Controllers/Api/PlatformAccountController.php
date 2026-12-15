@@ -9,6 +9,8 @@ use App\Http\Requests\Platform\UpdatePlatformAccountRequest;
 use App\Http\Resources\PlatformAccountResource;
 use App\Models\PlatformUser;
 use App\Support\PlatformAudit;
+use App\Support\UserAvatarStore;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -28,6 +30,15 @@ use Illuminate\Support\Facades\Log;
  */
 class PlatformAccountController extends Controller
 {
+    /** Stream a platform account's profile picture (FE-059); 404 when none. */
+    public function showAvatar(int $accountId): StreamedResponse
+    {
+        $account = PlatformUser::query()->find($accountId);
+        abort_if($account === null, 404);
+
+        return UserAvatarStore::stream($account);
+    }
+
     public function index(Request $request): AnonymousResourceCollection
     {
         $accounts = PlatformUser::query()

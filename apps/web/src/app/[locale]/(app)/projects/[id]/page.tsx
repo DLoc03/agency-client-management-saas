@@ -718,7 +718,7 @@ export default function ProjectDetailPage() {
                 key={m.id}
                 className="inline-flex items-center gap-1.5 rounded-full bg-secondary py-1 pl-1 pr-3 text-xs font-medium text-secondary-foreground"
               >
-                <Avatar name={m.name} seed={m.id} className="h-5 w-5 text-[10px]" />
+                <Avatar name={m.name} seed={m.id} userId={m.id} surface="app" className="h-5 w-5 text-[10px]" />
                 <span className="whitespace-nowrap">{m.name}</span>
                 {m.via_team_id != null && (
                   <span className="whitespace-nowrap rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary-text">
@@ -1001,7 +1001,7 @@ export default function ProjectDetailPage() {
                     render: (task) =>
                       task.assignee ? (
                         <span className="flex min-w-0 items-center gap-2">
-                          <Avatar name={task.assignee.name} seed={task.assignee.id} className="h-7 w-7 shrink-0 text-[10px]" />
+                          <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-7 w-7 shrink-0 text-[10px]" />
                           <span className="truncate">{task.assignee.name}</span>
                         </span>
                       ) : (
@@ -1078,7 +1078,7 @@ export default function ProjectDetailPage() {
                   <p className="truncate font-medium text-foreground">{task.title}</p>
                   {task.assignee ? (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Avatar name={task.assignee.name} seed={task.assignee.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                      <Avatar name={task.assignee.name} seed={task.assignee.id} userId={task.assignee.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
                       <span className="truncate"><span className="font-semibold text-foreground">{task.assignee.name}</span>{task.due_date ? ` · ${task.due_date.slice(0, 10)}` : ""}</span>
                     </p>
                   ) : task.due_date ? (
@@ -1322,7 +1322,7 @@ export default function ProjectDetailPage() {
                       <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                         {f.uploaded_by && (
                           <span className="flex min-w-0 items-center gap-1.5">
-                            <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                            <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} userId={f.uploaded_by.id} surface="app" className="h-5 w-5 shrink-0 text-[9px]" />
                             <span className="truncate">
                               <span className="font-semibold text-foreground">{f.uploaded_by.name}</span>
                               {" · "}
@@ -1394,7 +1394,7 @@ export default function ProjectDetailPage() {
               <ul className="space-y-3">
                 {portalComments.map((c: any) => (
                   <li key={c.id} className={`flex gap-3 rounded-xl px-4 py-3 text-sm ${c.author_kind === "client" ? "bg-emerald-50/60" : "bg-violet-50/60"}`}>
-                    <Avatar name={c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} seed={c.author_id ?? c.id} className="h-8 w-8 shrink-0 text-xs" />
+                    <Avatar name={c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} seed={c.author_id ?? c.id} userId={c.author_id} className="h-8 w-8 shrink-0 text-xs" />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-medium text-muted-foreground">{c.author?.name ?? (c.author_kind === "client" ? "Client" : "Agency")} · {String(c.created_at).slice(0, 10)}</p>
                       <p className="mt-1 whitespace-pre-wrap">{c.body}</p>
@@ -1474,7 +1474,7 @@ export default function ProjectDetailPage() {
                       <div className="mt-3 rounded-lg bg-muted/50 px-3 py-2">
                         <div className="flex items-center gap-2">
                           <Icon name="reply" className="h-3.5 w-3.5 text-muted-foreground" />
-                          <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
+                          <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="app" className="h-5 w-5 text-[9px]" />
                           <span className="text-xs font-medium">{a.responded_by?.name ?? "Unknown"}</span>
                           <span className="text-xs text-muted-foreground">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                         </div>
@@ -1534,7 +1534,7 @@ export default function ProjectDetailPage() {
                   }
                   return (
                     <li key={i} className="flex gap-3 rounded-xl bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
-                      <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
+                      <Avatar name={actorName || "?"} seed={actorId} userId={actorId} surface="app" className="h-8 w-8 shrink-0 text-xs" />
                       <div className="min-w-0 flex-1">
                         <p className="text-foreground">{text}</p>
                         <p className="mt-1 text-xs">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
@@ -1554,11 +1554,21 @@ export default function ProjectDetailPage() {
           versionsPath={`/api/projects/${id}/files/${versionFile.id}/versions`}
           downloadPath={(fileId) => `/api/projects/${id}/files/${fileId}/download`}
           canUpload={canManagePortalFiles}
+          canDeleteVersion={() => canManagePortalFiles}
+          deletePath={(fileId) => `/api/projects/${id}/files/${fileId}`}
           variant="workspace"
           surface="staff"
           onUploaded={(next) => {
             setPortalFiles((prev) => replaceCurrentVersion(prev, next as any));
             setVersionFile(next);
+          }}
+          onDeleted={(current) => {
+            setPortalFiles((prev) =>
+              current
+                ? replaceCurrentVersion(prev, current as any)
+                : prev.filter((f) => (f.version_group_id ?? f.id) !== (versionFile.version_group_id ?? versionFile.id)),
+            );
+            if (current) setVersionFile(current);
           }}
           onClose={() => setVersionFile(null)}
         />

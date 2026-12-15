@@ -9,6 +9,8 @@ use App\Models\Membership;
 use App\Models\User;
 use App\Support\PlatformAudit;
 use App\Support\Tenant;
+use App\Support\UserAvatarStore;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +30,17 @@ use Illuminate\Support\Facades\Log;
  */
 class PlatformUserController extends Controller
 {
+    /** Stream an identity's profile picture (FE-059); 404 when none. */
+    public function showAvatar(int $userId): StreamedResponse
+    {
+        // Bypass reason: identities span tenants by design in the
+        // Platform Console; the route is permission-gated.
+        $user = Tenant::bypass(fn () => User::query()->find($userId));
+        abort_if($user === null, 404);
+
+        return UserAvatarStore::stream($user);
+    }
+
     public function index(Request $request): AnonymousResourceCollection
     {
         // Bypass reason: the console searches identities across the

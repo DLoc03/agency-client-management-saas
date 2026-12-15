@@ -189,7 +189,7 @@ export default function CapacityPage() {
 
   const memberCell = (r: CapacityRow) => (
     <span className="flex min-w-0 items-center gap-3">
-      <Avatar name={r.name} seed={r.user_id} className="h-9 w-9 shrink-0 text-xs" />
+      <Avatar name={r.name} seed={r.user_id} userId={r.user_id} surface="app" className="h-9 w-9 shrink-0 text-xs" />
       <span className="min-w-0">
         <span className="block truncate font-medium text-foreground">{r.name}</span>
         <span className="block truncate text-xs text-muted-foreground">

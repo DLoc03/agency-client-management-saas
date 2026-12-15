@@ -500,7 +500,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
               </div>
               {project.project_manager && (
                 <div className="flex shrink-0 items-center gap-3">
-                  <Avatar name={project.project_manager.name} seed={project.project_manager.id} className="h-10 w-10 text-sm" />
+                  <Avatar name={project.project_manager.name} seed={project.project_manager.id} userId={project.project_manager.id} surface="portal" className="h-10 w-10 text-sm" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900">{project.project_manager.name}</p>
                     <p className="truncate text-xs text-slate-500">{td("projectManager")}</p>
@@ -748,7 +748,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                         {/* §12: name + avatar of the person behind the item */}
                         {a.created_by && (
                           <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
-                            <Avatar name={a.created_by.name} seed={a.created_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                            <Avatar name={a.created_by.name} seed={a.created_by.id} userId={a.created_by.id} surface="portal" className="h-5 w-5 shrink-0 text-[9px]" />
                             <span className="truncate font-semibold text-slate-700">{a.created_by.name}</span>
                           </p>
                         )}
@@ -773,7 +773,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2">
                             <div className="flex min-w-0 flex-wrap items-center gap-2">
                               <Icon name="reply" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                              <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} className="h-5 w-5 text-[9px]" />
+                              <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="portal" className="h-5 w-5 text-[9px]" />
                               <span className="text-xs font-medium text-slate-700">{a.responded_by?.name ?? "Unknown"}</span>
                               <span className="text-xs text-slate-400">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                             </div>
@@ -805,7 +805,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           </p>
                           {f.uploaded_by && (
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-                              <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                              <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} userId={f.uploaded_by.id} surface="portal" className="h-5 w-5 shrink-0 text-[9px]" />
                               <span className="truncate"><span className="font-semibold text-slate-700">{f.uploaded_by.name}</span> · {String(f.created_at).slice(0, 10)}</span>
                             </p>
                           )}
@@ -852,7 +852,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                       const actorId = Number((d.actor as { id?: number } | null)?.id ?? (d.author as { id?: number } | null)?.id ?? 0);
                       return (
                         <li key={i} className="flex min-w-0 gap-3 py-3 text-sm text-slate-700">
-                          <Avatar name={actorName || "?"} seed={actorId} className="h-8 w-8 shrink-0 text-xs" />
+                          <Avatar name={actorName || "?"} seed={actorId} userId={actorId} surface="portal" className="h-8 w-8 shrink-0 text-xs" />
                           <div className="min-w-0 flex-1">
                             <p className="text-slate-900">{historyText(e)}</p>
                             <p className="mt-1 text-xs text-slate-500">{new Date(String(d.occurred_at)).toLocaleString(locale)}</p>
@@ -873,11 +873,21 @@ function ProjectDetail({ projectId }: { projectId: string }) {
           versionsPath={`/api/portal/projects/${projectId}/files/${versionFile.id}/versions`}
           downloadPath={(fileId) => `/api/portal/projects/${projectId}/files/${fileId}/download`}
           canUpload={versionFile.uploader_kind === "client"}
+          canDeleteVersion={(v) => v.uploader_kind === "client"}
+          deletePath={(fileId) => `/api/portal/projects/${projectId}/files/${fileId}`}
           variant="portal"
           surface="portal"
           onUploaded={(next) => {
             setFiles((prev) => replaceCurrentVersion(prev, next as PortalFile));
             setVersionFile(next as PortalFile);
+          }}
+          onDeleted={(current) => {
+            setFiles((prev) =>
+              current
+                ? replaceCurrentVersion(prev, current as PortalFile)
+                : prev.filter((f) => (f.version_group_id ?? f.id) !== (versionFile.version_group_id ?? versionFile.id)),
+            );
+            if (current) setVersionFile(current as PortalFile);
           }}
           onClose={() => setVersionFile(null)}
         />

@@ -72,6 +72,13 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi dự kiến: endpoint sinh PDF từ yêu cầu duyệt đã duyệt hai phía, mẫu dompdf dùng chung.
 - Acceptance Criteria: PHPUnit full suite PASS.
 
+## FE-059 — Xoá phiên bản file + đồng bộ avatar membership (PO 2026-12-15)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/FE-059-avatar-sync-version-delete · PR: —
+- Nguồn: PO yêu cầu bổ sung khi nghiệm thu AP-1.
+- Phạm vi: dialog lịch sử phiên bản xoá từng phiên bản (kể cả bản hiện hành lỡ upload nhầm, xác nhận hai bước, bản trước hiện lại, số không tái sử dụng; phiên bản gắn yêu cầu duyệt bị chặn 422 FILE_VERSION_IN_APPROVAL bản địa hoá); avatar membership đồng bộ khắp Workspace/Portal/Platform qua endpoint stream cùng agency + Avatar userId (404 giữ chữ cái); viền avatar Portal header/dropdown/drawer thống nhất xám nhẹ.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
 ## FE-058 — AP-5 frontend: nút tải biên bản nghiệm thu (DEC-042)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
 - Branch: — · PR: —

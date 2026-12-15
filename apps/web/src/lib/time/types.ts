@@ -258,7 +258,7 @@ export type BackfillWarning = "current_differs_from_historical" | "billable_rate
 
 export interface BackfillEntry {
   id: number;
-  membership: { id: number; name: string };
+  membership: { id: number; user_id: number; name: string };
   project: { id: number; name: string };
   task: { id: number; title: string } | null;
   work_date: string;

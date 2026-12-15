@@ -288,7 +288,7 @@ export default function PlatformUserDetailPage({ params }: { params: Promise<{ i
         <section className={CARD}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
-              <Avatar name={user.name} seed={user.id} className="h-12 w-12 text-base" />
+              <Avatar name={user.name} seed={user.id} userId={user.id} surface="platform" className="h-12 w-12 text-base" />
               <div className="min-w-0">
                 <h1 className="truncate text-xl font-semibold tracking-tight text-slate-900">{user.name}</h1>
                 <p className="mt-0.5 truncate text-sm text-slate-500">{user.email}</p>

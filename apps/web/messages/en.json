@@ -48,8 +48,13 @@
       "errors": {
         "notAvailable": "This file version is not available to you.",
         "invalidFile": "The file was not accepted. Check the type and size (up to 20 MB).",
-        "generic": "Something went wrong. Your data is unchanged — please try again."
-      }
+        "generic": "Something went wrong. Your data is unchanged — please try again.",
+        "inApproval": "This version is attached to an approval request and cannot be deleted. Upload a new version instead."
+      },
+      "deleteVersion": "Delete this version",
+      "deleteConfirm": "Delete",
+      "deleting": "Deleting…",
+      "cancel": "Cancel"
     }
   },
   "Home": {

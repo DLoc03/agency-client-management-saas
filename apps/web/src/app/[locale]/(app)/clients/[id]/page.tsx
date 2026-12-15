@@ -890,7 +890,7 @@ export default function ClientDetailPage() {
                 key={account.id}
                 className="flex items-center gap-3 py-3"
               >
-                <Avatar name={account.name} seed={account.id} className="h-8 w-8 text-xs" />
+                <Avatar name={account.name} seed={account.id} userId={account.id} surface="app" className="h-8 w-8 text-xs" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-foreground">
                     {account.name}

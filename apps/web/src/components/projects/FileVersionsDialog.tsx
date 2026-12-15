@@ -24,9 +24,12 @@ export function FileVersionsDialog({
   versionsPath,
   downloadPath,
   canUpload,
+  canDeleteVersion,
+  deletePath,
   variant,
   surface,
   onUploaded,
+  onDeleted,
   onClose,
 }: {
   file: ProjectFileItem;
@@ -34,9 +37,14 @@ export function FileVersionsDialog({
   versionsPath: string;
   downloadPath: (fileId: number) => string;
   canUpload: boolean;
+  /** FE-059: per-version delete permission (e.g. Portal: own files). */
+  canDeleteVersion: (version: ProjectFileItem) => boolean;
+  deletePath: (fileId: number) => string;
   variant: "workspace" | "portal";
   surface: "staff" | "portal";
   onUploaded: (next: ProjectFileItem) => void;
+  /** Remaining current version after a delete, or null if none left. */
+  onDeleted: (current: ProjectFileItem | null) => void;
   onClose: () => void;
 }) {
   const t = useTranslations("Common.fileVersions");
@@ -44,6 +52,8 @@ export function FileVersionsDialog({
   const [versions, setVersions] = useState<ProjectFileItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -86,6 +96,35 @@ export function FileVersionsDialog({
       setError(t("errors.generic"));
     } finally {
       setUploading(false);
+    }
+  };
+
+  const deleteVersion = async (version: ProjectFileItem) => {
+    setDeletingId(version.id);
+    setError(null);
+    try {
+      const res = await fetch(deletePath(version.id), { method: "DELETE" });
+      expireSessionIfUnauthorized(surface, res.status, deletePath(version.id));
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        // FE-059: a version pinned to an approval request is blocked
+        // by the backend — say so plainly, never a raw code.
+        setError(
+          body?.error?.code === "FILE_VERSION_IN_APPROVAL"
+            ? t("errors.inApproval")
+            : t(versionErrorKey(res.status)),
+        );
+        return;
+      }
+      setConfirmDeleteId(null);
+      const remaining = (versions ?? []).filter((v) => v.id !== version.id);
+      setVersions(remaining);
+      onDeleted(remaining[0] ?? null);
+      if (remaining.length === 0) onClose();
+    } catch {
+      setError(t("errors.generic"));
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -170,7 +209,7 @@ export function FileVersionsDialog({
                   <p className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     {v.uploaded_by && (
                       <span className="flex min-w-0 items-center gap-1.5">
-                        <Avatar name={v.uploaded_by.name} seed={v.uploaded_by.id} className="h-5 w-5 shrink-0 text-[9px]" />
+                        <Avatar name={v.uploaded_by.name} seed={v.uploaded_by.id} userId={v.uploaded_by.id} surface={surface === "portal" ? "portal" : "app"} className="h-5 w-5 shrink-0 text-[9px]" />
                         <span className="truncate font-semibold text-foreground">{v.uploaded_by.name}</span>
                       </span>
                     )}
@@ -179,6 +218,36 @@ export function FileVersionsDialog({
                     </span>
                   </p>
                 </div>
+                {canDeleteVersion(v) &&
+                  (confirmDeleteId === v.id ? (
+                    <span className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={deletingId === v.id}
+                        onClick={() => void deleteVersion(v)}
+                        className="cursor-pointer rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-50"
+                      >
+                        {deletingId === v.id ? t("deleting") : t("deleteConfirm")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100"
+                      >
+                        {t("cancel")}
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(v.id)}
+                      aria-label={`${t("deleteVersion")} ${versionLabel(v.version_number)}`}
+                      title={t("deleteVersion")}
+                      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-red-50 hover:text-red-700"
+                    >
+                      <Icon name="trash-2" className="h-5 w-5" />
+                    </button>
+                  ))}
                 <button
                   type="button"
                   onClick={() => {
