@@ -29,6 +29,7 @@ import {
 } from "@/lib/projects/files";
 import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
 import {
   getProject,
@@ -1596,6 +1597,11 @@ export default function ProjectDetailPage() {
                           <span className="text-xs text-muted-foreground">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                         </div>
                         <p className="mt-1 text-sm text-muted-foreground">{a.response_comment}</p>
+                      </div>
+                    )}
+                    {a.status !== "pending" && (
+                      <div className="mt-2">
+                        <ApprovalRecordButton surface="app" projectId={id} approvalId={a.id} status={a.status} />
                       </div>
                     )}
                     {canManagePortalApprovals && a.status === "pending" && editingDueId !== a.id && (

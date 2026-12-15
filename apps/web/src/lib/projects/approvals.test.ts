@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   approvalDueErrorKey,
   approvalDueState,
+  approvalRecordErrorKey,
+  approvalRecordPath,
   formatDueDate,
+  isApprovalResponded,
+  recordFilenameFromDisposition,
   sortApprovalsByDue,
 } from "./approvals";
 
@@ -45,5 +49,39 @@ describe("formatDueDate / approvalDueErrorKey", () => {
     expect(approvalDueErrorKey(422)).toBe("errors.alreadyResponded");
     expect(approvalDueErrorKey(403)).toBe("errors.notAvailable");
     expect(approvalDueErrorKey(500)).toBe("errors.generic");
+  });
+});
+
+describe("acceptance record (AP-5)", () => {
+  it("only responded requests have a record", () => {
+    expect(isApprovalResponded("approved")).toBe(true);
+    expect(isApprovalResponded("changes_requested")).toBe(true);
+    expect(isApprovalResponded("pending")).toBe(false);
+  });
+  it("builds the BFF path per surface", () => {
+    expect(approvalRecordPath("app", 7, 42)).toBe(
+      "/api/projects/7/approvals/42/record.pdf",
+    );
+    expect(approvalRecordPath("portal", 7, 42)).toBe(
+      "/api/portal/projects/7/approvals/42/record.pdf",
+    );
+  });
+  it("maps failures to localized keys", () => {
+    expect(approvalRecordErrorKey(422)).toBe("errors.notResponded");
+    expect(approvalRecordErrorKey(403)).toBe("errors.notAvailable");
+    expect(approvalRecordErrorKey(404)).toBe("errors.notAvailable");
+    expect(approvalRecordErrorKey(500)).toBe("errors.generic");
+    expect(approvalRecordErrorKey(null)).toBe("errors.generic");
+  });
+  it("reads the localized filename from Content-Disposition", () => {
+    expect(
+      recordFilenameFromDisposition(
+        'attachment; filename="bien-ban-nghiem-thu-42.pdf"',
+        "fallback.pdf",
+      ),
+    ).toBe("bien-ban-nghiem-thu-42.pdf");
+    expect(recordFilenameFromDisposition(null, "fallback.pdf")).toBe(
+      "fallback.pdf",
+    );
   });
 });
