@@ -35,7 +35,7 @@ function StatusChip({ isActive }: { isActive: boolean }) {
 function UserCell({ user }: { user: PlatformDirectoryUser }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar name={user.name} seed={user.id} className="h-9 w-9 text-sm" />
+      <Avatar name={user.name} seed={user.id} userId={user.id} surface="platform" className="h-9 w-9 text-sm" />
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-slate-900">{user.name}</p>
         <p className="truncate text-xs text-slate-500">{user.email}</p>

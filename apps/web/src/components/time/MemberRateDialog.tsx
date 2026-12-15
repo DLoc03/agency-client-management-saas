@@ -107,7 +107,7 @@ export function MemberRateDialog({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <Avatar name={member.name} seed={member.user_id} className="h-10 w-10 shrink-0 text-sm" />
+            <Avatar name={member.name} seed={member.user_id} userId={member.user_id} surface="app" className="h-10 w-10 shrink-0 text-sm" />
             <div className="min-w-0">
               <h2 className="truncate text-base font-semibold">
                 {t("rates.dialog.title", { name: member.name })}

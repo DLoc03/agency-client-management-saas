@@ -6,6 +6,7 @@ use App\Models\PlatformUser;
 use App\Models\User;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -62,5 +63,23 @@ class UserAvatarStore
         }
 
         return self::disk()->exists($user->avatar_path) ? $user->avatar_path : null;
+    }
+
+    /**
+     * Stream the avatar image (FE-059 member avatar sync), or 404
+     * when the identity has none — the frontend falls back to the
+     * initial disc. The stored path is never exposed.
+     */
+    public static function stream(User|PlatformUser $user): StreamedResponse
+    {
+        $path = self::presentPath($user);
+        abort_if($path === null, 404);
+
+        $disk = self::disk();
+
+        return $disk->response($path, null, [
+            'Content-Type' => $disk->mimeType($path) ?: 'application/octet-stream',
+            'Cache-Control' => 'private, max-age=300',
+        ]);
     }
 }

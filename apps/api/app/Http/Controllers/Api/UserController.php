@@ -14,6 +14,8 @@ use App\Models\Role;
 use App\Models\Task;
 use App\Models\User;
 use App\Support\Tenant;
+use App\Support\UserAvatarStore;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -30,6 +32,19 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     use GuardsAdminManagement;
+
+    /**
+     * Stream a fellow agency member's profile picture (FE-059):
+     * the target must hold a membership in the token agency, so
+     * avatars never leak across tenants. 404 when none is set.
+     */
+    public function showAvatar(int $userId): StreamedResponse
+    {
+        $membership = Membership::query()->where('user_id', $userId)->first();
+        abort_if($membership === null, 404);
+
+        return UserAvatarStore::stream($membership->user);
+    }
 
     public function index(Request $request): JsonResponse
     {

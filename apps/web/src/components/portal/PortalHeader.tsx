@@ -270,14 +270,14 @@ function UserAvatar({ name, sizeClass }: { name: string; sizeClass: string }) {
         src={`/api/portal/auth/avatar?v=${avatarVersion}`}
         alt=""
         onError={() => setFailed(true)}
-        className={`${sizeClass} shrink-0 rounded-full object-cover ring-2 ring-[var(--brand-ink)]/40`}
+        className={`${sizeClass} shrink-0 rounded-full object-cover ring-2 ring-slate-200`}
       />
     );
   }
   return (
     <span
       aria-hidden="true"
-      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-[var(--brand-on)] ring-2 ring-[var(--brand-ink)]/40`}
+      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-[var(--brand-on)] ring-2 ring-slate-200`}
     >
       {initialOf(name || "?")}
     </span>
@@ -600,7 +600,7 @@ export function PortalHeader() {
               <div className="flex shrink-0 items-center gap-3 bg-[var(--brand)] px-4 py-4 text-[var(--brand-on)]">
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold ring-2 ring-[var(--brand-ink)]/40"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold ring-2 ring-slate-200"
                 >
                   {initialOf(customerName || "?")}
                 </span>

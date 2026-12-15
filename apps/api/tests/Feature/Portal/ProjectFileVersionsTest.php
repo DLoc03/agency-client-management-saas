@@ -193,6 +193,32 @@ class ProjectFileVersionsTest extends TestCase
         ])->assertCreated()->assertJsonPath('data.version_number', 3);
     }
 
+    public function test_version_pinned_to_approval_cannot_be_deleted(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $client = Client::factory()->create(['agency_id' => $owner->agency_id]);
+        $project = $this->makeProject($owner, $client->id);
+
+        $v1 = $this->as($owner)->postJson("/api/v1/projects/{$project->id}/files", [
+            'file' => UploadedFile::fake()->createWithContent('logo.png', 'PNG1'),
+        ])->assertCreated()->json('data.id');
+        $v2 = $this->as($owner)->postJson("/api/v1/projects/{$project->id}/files/{$v1}/versions", [
+            'file' => UploadedFile::fake()->createWithContent('logo.png', 'PNG2'),
+        ])->assertCreated()->json('data.id');
+
+        $this->as($owner)->postJson("/api/v1/projects/{$project->id}/approvals", [
+            'file_id' => $v2,
+        ])->assertCreated();
+
+        // FE-059: deleting the pinned version is blocked, the
+        // unpinned older version still deletes cleanly.
+        $this->as($owner)->deleteJson("/api/v1/projects/{$project->id}/files/{$v2}")
+            ->assertStatus(422)
+            ->assertJsonPath('error.code', 'FILE_VERSION_IN_APPROVAL');
+        $this->as($owner)->deleteJson("/api/v1/projects/{$project->id}/files/{$v1}")
+            ->assertNoContent();
+    }
+
     public function test_cross_tenant_version_access_is_404(): void
     {
         $owner = $this->makeMembershipUser([Role::OWNER]);

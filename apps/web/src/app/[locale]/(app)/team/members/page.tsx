@@ -197,7 +197,7 @@ export default function MembersPage() {
                     width: "w-[28%]",
                     render: (u) => (
                       <span className="flex min-w-0 items-center gap-3">
-                        <Avatar name={u.name} seed={u.id} className="h-9 w-9 shrink-0 text-xs" />
+                        <Avatar name={u.name} seed={u.id} userId={u.id} surface="app" className="h-9 w-9 shrink-0 text-xs" />
                         <span className="min-w-0">
                           <span className="block truncate font-medium text-foreground">{u.name}</span>
                           <span className="block truncate text-xs text-muted-foreground">{u.email}</span>
@@ -260,7 +260,7 @@ export default function MembersPage() {
                 className="flex cursor-pointer flex-col gap-3 rounded-card bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-soft-lg"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <Avatar name={u.name} seed={u.id} className="h-10 w-10 text-sm" />
+                  <Avatar name={u.name} seed={u.id} userId={u.id} surface="app" className="h-10 w-10 text-sm" />
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate font-semibold">{u.name}</h3>
                     <p className="truncate text-xs text-muted-foreground">{u.email}</p>

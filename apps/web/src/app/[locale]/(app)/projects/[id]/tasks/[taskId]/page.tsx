@@ -465,7 +465,7 @@ export default function TaskDetailPage() {
                 <div className="flex items-start gap-3">
                   <Avatar
                     name={comment.author?.name ?? "?"}
-                    seed={comment.author?.id ?? comment.id}
+                    seed={comment.author?.id ?? comment.id} userId={comment.author?.id} surface="app"
                     className="h-8 w-8 shrink-0 text-xs"
                   />
                   <div className="min-w-0 flex-1">

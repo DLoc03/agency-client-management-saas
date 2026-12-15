@@ -29,25 +29,51 @@ function hashSeed(value: string): number {
   return h;
 }
 
+export type AvatarSurface = "app" | "portal" | "platform" | "platform-account";
+
+/** BFF stream path for a member avatar on each surface (FE-059). */
+export function memberAvatarPath(surface: AvatarSurface, userId: number): string {
+  switch (surface) {
+    case "portal":
+      return `/api/portal/users/${userId}/avatar`;
+    case "platform":
+      return `/api/platform/users/${userId}/avatar`;
+    case "platform-account":
+      return `/api/platform/accounts/${userId}/avatar`;
+    default:
+      return `/api/users/${userId}/avatar`;
+  }
+}
+
 export function Avatar({
   name,
   seed,
   className = "h-8 w-8 text-xs",
   src,
+  userId,
+  surface = "app",
 }: {
   name: string;
   seed?: string | number;
   className?: string;
   /** FE-053: profile picture URL; falls back to the initial disc. */
   src?: string | null;
+  /**
+   * FE-059: identity id whose profile picture streams through the
+   * surface BFF; a 404 (no picture set) falls back to the initial
+   * disc, so member avatars stay in sync everywhere they render.
+   */
+  userId?: number | null;
+  surface?: AvatarSurface;
 }) {
+  const resolvedSrc = src ?? (userId ? memberAvatarPath(surface, userId) : null);
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
-  if (src && !failed) {
+  useEffect(() => setFailed(false), [resolvedSrc]);
+  if (resolvedSrc && !failed) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={src}
+        src={resolvedSrc}
         alt=""
         onError={() => setFailed(true)}
         className={`shrink-0 rounded-full object-cover ${className}`}

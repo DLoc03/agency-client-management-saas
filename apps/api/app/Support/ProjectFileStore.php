@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Exceptions\ApiException;
+use App\Models\ApprovalRequest;
 use App\Models\Project;
 use App\Models\ProjectFile;
 use App\Models\User;
@@ -89,9 +91,23 @@ class ProjectFileStore
         });
     }
 
-    /** Soft-delete the record and remove the physical file. */
+    /**
+     * Soft-delete the record and remove the physical file.
+     *
+     * FE-059: a version pinned to an approval request cannot be
+     * deleted — the approval record must keep pointing at the exact
+     * version the client saw (the FK would otherwise silently null
+     * it). Upload a new version instead; deleting the newest
+     * version simply makes the previous one current again, and
+     * version numbers are never reused (storeVersion counts
+     * soft-deleted rows).
+     */
     public static function delete(ProjectFile $file): void
     {
+        if (ApprovalRequest::query()->where('file_id', $file->id)->exists()) {
+            throw new ApiException('FILE_VERSION_IN_APPROVAL', 422);
+        }
+
         Storage::disk(config('portal.files.disk'))->delete($file->stored_path);
         $file->delete();
     }

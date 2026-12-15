@@ -48,8 +48,13 @@
       "errors": {
         "notAvailable": "Phiên bản file này không khả dụng với bạn.",
         "invalidFile": "File không được chấp nhận. Kiểm tra định dạng và dung lượng (tối đa 20 MB).",
-        "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
-      }
+        "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại.",
+        "inApproval": "Phiên bản này đang gắn với một yêu cầu duyệt nên không xoá được. Hãy tải lên một phiên bản mới thay thế."
+      },
+      "deleteVersion": "Xoá phiên bản này",
+      "deleteConfirm": "Xoá",
+      "deleting": "Đang xoá…",
+      "cancel": "Huỷ"
     }
   },
   "Home": {
