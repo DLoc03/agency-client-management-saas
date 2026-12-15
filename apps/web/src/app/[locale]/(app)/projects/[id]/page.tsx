@@ -1471,9 +1471,9 @@ export default function ProjectDetailPage() {
               <ul className="divide-y divide-slate-100">
                 {sortApprovalsByDue(portalApprovals).map((a: any) => (
                   <li key={a.id} className="py-4 text-sm first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-medium">{a.title}</p>
-                      <span className="flex shrink-0 items-center gap-2">
+                    <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="min-w-0 break-words font-medium">{a.title}</p>
+                      <span className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
                         {a.file_version_number != null && (
                           <span className="inline-flex items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
                             {c("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}

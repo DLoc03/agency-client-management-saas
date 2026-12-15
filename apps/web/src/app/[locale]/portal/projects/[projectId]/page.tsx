@@ -432,15 +432,15 @@ function ProjectDetail({ projectId }: { projectId: string }) {
     ) : (
       <ul className="divide-y divide-slate-100">
         {list.map((a) => (
-          <li key={a.id} className="flex min-w-0 items-start justify-between gap-3 py-3 first:pt-4">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-slate-900">{a.title}</p>
+          <li key={a.id} className="flex min-w-0 flex-col items-start gap-2 py-3 first:pt-4 sm:flex-row sm:justify-between sm:gap-3">
+            <div className="min-w-0 max-w-full">
+              <p className="break-words text-sm font-medium text-slate-900 sm:truncate">{a.title}</p>
               <p className="mt-0.5 truncate text-[13px] text-slate-500">
                 {[a.created_by?.name, formatDateShort(a.created_at, locale)].filter(Boolean).join(" · ")}
               </p>
               {a.description && <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-500">{a.description}</p>}
             </div>
-            <span className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <span className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
               <ApprovalDueChip approval={a} surface="portal" />
               <StatusDot tone={approvalTone(a.status)} label={deliverableLabel(a.status)} className="shrink-0" />
             </span>
@@ -742,15 +742,17 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                   <ul className="divide-y divide-slate-100">
                     {sortApprovalsByDue(approvals).map((a) => (
                       <li key={a.id} className="min-w-0 py-4 first:pt-3">
-                        <div className="flex min-w-0 items-center justify-between gap-2">
-                          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{a.title}</p>
-                          {a.file_version_number != null && (
-                            <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">
-                              {tc("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
-                            </span>
-                          )}
-                          <ApprovalDueChip approval={a} surface="portal" />
-                          <StatusDot tone={approvalTone(a.status)} label={t(`approvalStatuses.${a.status}`)} className="shrink-0" />
+                        <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+                          <p className="min-w-0 max-w-full break-words text-sm font-semibold text-slate-900 sm:flex-1 sm:truncate">{a.title}</p>
+                          <span className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
+                            {a.file_version_number != null && (
+                              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">
+                                {tc("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
+                              </span>
+                            )}
+                            <ApprovalDueChip approval={a} surface="portal" />
+                            <StatusDot tone={approvalTone(a.status)} label={t(`approvalStatuses.${a.status}`)} className="shrink-0" />
+                          </span>
                         </div>
                         {/* §12: name + avatar of the person behind the item */}
                         {a.created_by && (

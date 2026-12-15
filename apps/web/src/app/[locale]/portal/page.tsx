@@ -212,6 +212,7 @@ export default function PortalDashboardPage() {
     const events = [
       ...data.pending_approvals.items.map((a) => ({
         key: `approval-${a.id}`,
+        projectId: a.project_id,
         text: to("recentApproval", { title: a.title }),
         meta: [projectName(a.project_id) ?? a.project_name, formatDateShort(a.created_at, locale)]
           .filter(Boolean)
@@ -220,6 +221,7 @@ export default function PortalDashboardPage() {
       })),
       ...data.recent_files.map((f) => ({
         key: `file-${f.id}`,
+        projectId: f.project_id,
         text:
           f.uploader_kind === "client"
             ? to("recentFileUploaded", { file: f.original_name })
@@ -446,9 +448,14 @@ export default function PortalDashboardPage() {
                   </div>
                   <ul className="mt-2 divide-y divide-slate-100">
                     {recentEvents.map((event) => (
-                      <li key={event.key} className="py-3 first:pt-2 last:pb-0">
-                        <p className="line-clamp-2 text-sm text-slate-900">{event.text}</p>
-                        {event.meta && <p className="mt-0.5 truncate text-xs text-slate-500">{event.meta}</p>}
+                      <li key={event.key}>
+                        <Link
+                          href={`/portal/projects/${event.projectId}`}
+                          className="-mx-2 block cursor-pointer rounded-lg px-2 py-3 outline-none transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[var(--brand-ink)]/40"
+                        >
+                          <p className="line-clamp-2 text-sm text-slate-900">{event.text}</p>
+                          {event.meta && <p className="mt-0.5 truncate text-xs text-slate-500">{event.meta}</p>}
+                        </Link>
                       </li>
                     ))}
                   </ul>
