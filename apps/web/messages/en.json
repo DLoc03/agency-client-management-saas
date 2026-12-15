@@ -2340,6 +2340,7 @@
     "brandSubtitle": "Brewbase",
     "sidebarLabel": "Platform console sidebar",
     "navGroup": "Management",
+    "navGroupPersonal": "Personal",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "nav": {
@@ -2348,7 +2349,7 @@
       "users": "Users",
       "accounts": "Platform accounts",
       "auditLogs": "Audit log",
-      "account": "Account"
+      "account": "My account"
     },
     "users": {
       "title": "Users",

@@ -57,8 +57,15 @@ class PlatformUserController extends Controller
             })
             ->withCount([
                 'memberships',
+                // Active means usable: a membership in a soft-deleted
+                // agency grants nothing (login excludes it, BE-026),
+                // so it must not read as active here while the detail
+                // flags the agency deleted (FIX-090). The total still
+                // counts it, matching the detail list. whereHas uses
+                // the agency relation's soft-delete scope.
                 'memberships as active_memberships_count' => fn ($query) => $query
-                    ->where('is_active', true),
+                    ->where('is_active', true)
+                    ->whereHas('agency'),
             ])
             ->orderBy('name')
             ->orderBy('id')

@@ -174,6 +174,29 @@ class PlatformOverviewTest extends TestCase
         $this->assertNotNull($response->json('data.locked_agencies.0.locked_at'));
     }
 
+    public function test_active_membership_metrics_exclude_deleted_agencies(): void
+    {
+        // FIX-090: same rule as the user directory — a membership in
+        // a soft-deleted agency is not a working seat.
+        $live = Agency::factory()->create();
+        $this->makeMembershipUser([Role::OWNER], $live->id);
+        $client = Client::factory()->create(['agency_id' => $live->id]);
+        $this->makePortalIdentity($live->id, $client->id);
+
+        $deleted = Agency::factory()->create();
+        $this->makeMembershipUser([Role::OWNER], $deleted->id);
+        $deletedClient = Client::factory()->create(['agency_id' => $deleted->id]);
+        $this->makePortalIdentity($deleted->id, $deletedClient->id);
+        $deleted->delete();
+
+        $this->withFreshToken($this->tokenForRole(PlatformUser::ROLE_SUPER_ADMIN))
+            ->getJson('/api/v1/platform/overview')
+            ->assertOk()
+            ->assertJsonPath('data.metrics.agencies_total', 1)
+            ->assertJsonPath('data.metrics.staff_memberships_active', 1)
+            ->assertJsonPath('data.metrics.client_memberships_active', 1);
+    }
+
     public function test_staff_counter_excludes_deactivated_memberships(): void
     {
         // DEC-040 D5 unified counting: the per-agency staff counter

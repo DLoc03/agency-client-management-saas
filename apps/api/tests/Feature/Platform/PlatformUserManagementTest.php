@@ -171,6 +171,43 @@ class PlatformUserManagementTest extends TestCase
         ])->assertOk();
     }
 
+    public function test_membership_in_deleted_agency_is_not_counted_active(): void
+    {
+        // FIX-090: the list read "1 active" for a person whose only
+        // agency was soft-deleted; the detail flagged it deleted.
+        $token = $this->tokenFor($this->makePlatformUser(PlatformUser::ROLE_CUSTOMER_SERVICE));
+
+        $liveAgency = Agency::factory()->create(['slug' => 'live-co']);
+        $person = $this->makeMembershipUser(
+            [Role::OWNER],
+            $liveAgency->id,
+            ['email' => 'gone@person.test'],
+        );
+        $deletedAgency = Agency::factory()->create(['slug' => 'gone-co']);
+        Membership::create([
+            'user_id' => $person->id,
+            'agency_id' => $deletedAgency->id,
+            'kind' => Membership::KIND_STAFF,
+            'is_active' => true,
+        ]);
+        $deletedAgency->delete();
+
+        $list = $this->withFreshToken($token)
+            ->getJson('/api/v1/platform/users?email=gone@person.test')
+            ->assertOk();
+        // Total still matches the detail list; active excludes the
+        // membership in the deleted agency.
+        $this->assertSame(2, $list->json('data.0.memberships_count'));
+        $this->assertSame(1, $list->json('data.0.active_memberships_count'));
+
+        $detail = $this->withFreshToken($token)
+            ->getJson("/api/v1/platform/users/{$person->id}")
+            ->assertOk();
+        $gone = collect($detail->json('data.memberships'))
+            ->firstWhere('agency.slug', 'gone-co');
+        $this->assertTrue($gone['agency']['is_deleted']);
+    }
+
     public function test_customer_service_can_look_up_but_not_deactivate(): void
     {
         $token = $this->tokenFor($this->makePlatformUser(PlatformUser::ROLE_CUSTOMER_SERVICE));

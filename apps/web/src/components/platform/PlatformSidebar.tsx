@@ -1,6 +1,5 @@
 "use client";
 
-import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import { Link, useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -19,14 +18,18 @@ type NavItem = {
   permission?: string;
 };
 
+// System management spaces, permission-gated per role (DEC-040).
 const NAV_ITEMS: NavItem[] = [
   { key: "overview", href: "/platform", icon: "layout-dashboard", permission: "platform.overview.view" },
   { key: "agencies", href: "/platform/agencies", icon: "building-2", permission: "platform.agencies.view" },
   { key: "users", href: "/platform/users", icon: "users", permission: "platform.users.view" },
   { key: "accounts", href: "/platform/accounts", icon: "shield-alert", permission: "platform.accounts.manage" },
   { key: "auditLogs", href: "/platform/audit-logs", icon: "file-text", permission: "platform.audit.view" },
-  { key: "account", href: "/platform/account", icon: "user" },
 ];
+
+// The operator's own account is personal, not system management
+// (PO 2026-12-15): it sits in its own group above the user card.
+const ACCOUNT_ITEM: NavItem = { key: "account", href: "/platform/account", icon: "user" };
 
 function isActivePath(currentPathname: string | null, href: string): boolean {
   if (!currentPathname) return false;
@@ -64,6 +67,25 @@ export function PlatformSidebar({ onNavigate }: SidebarProps) {
     ? t(`roles.${session.platformUser.role}` as never)
     : "";
 
+  const renderItem = (item: NavItem) => {
+    const active = isActivePath(pathname, item.href);
+    return (
+      <Link
+        key={item.key}
+        href={item.href}
+        onClick={onNavigate}
+        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+          active
+            ? "bg-red-50 font-medium text-red-800"
+            : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+        }`}
+      >
+        <Icon name={item.icon} className={`h-4 w-4 shrink-0 ${active ? "text-red-700" : "text-slate-400"}`} />
+        <span className="truncate">{t(`nav.${item.key}` as never)}</span>
+      </Link>
+    );
+  };
+
   return (
     <aside
       className="flex h-full w-64 shrink-0 flex-col bg-white text-slate-900 shadow-soft"
@@ -83,26 +105,16 @@ export function PlatformSidebar({ onNavigate }: SidebarProps) {
         <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
           {t("navGroup")}
         </p>
-        {visible.map((item) => {
-          const active = isActivePath(pathname, item.href);
-          return (
-            <Fragment key={item.key}>
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                  active
-                    ? "bg-red-50 font-medium text-red-800"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <Icon name={item.icon} className={`h-4 w-4 shrink-0 ${active ? "text-red-700" : "text-slate-400"}`} />
-                <span className="truncate">{t(`nav.${item.key}` as never)}</span>
-              </Link>
-            </Fragment>
-          );
-        })}
+        {visible.map((item) => renderItem(item))}
       </nav>
+
+      {/* Personal */}
+      <div className="space-y-1 px-3 pb-2">
+        <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+          {t("navGroupPersonal")}
+        </p>
+        {renderItem(ACCOUNT_ITEM)}
+      </div>
 
       {/* User card */}
       <div className="p-3">

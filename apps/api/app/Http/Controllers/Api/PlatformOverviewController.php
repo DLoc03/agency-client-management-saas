@@ -60,14 +60,19 @@ class PlatformOverviewController extends Controller
                     'agencies_locked' => Agency::query()->where('is_locked', true)->count(),
                     'users_total' => User::query()->count(),
                     // Active memberships only (DEC-040 D5): a
-                    // deactivated membership is not a working seat.
+                    // deactivated membership is not a working seat,
+                    // and neither is one in a soft-deleted agency
+                    // (FIX-090; whereHas applies the agency
+                    // soft-delete scope).
                     'staff_memberships_active' => Membership::query()
                         ->where('kind', Membership::KIND_STAFF)
                         ->where('is_active', true)
+                        ->whereHas('agency')
                         ->count(),
                     'client_memberships_active' => Membership::query()
                         ->where('kind', Membership::KIND_CLIENT)
                         ->where('is_active', true)
+                        ->whereHas('agency')
                         ->count(),
                     'projects_total' => Project::query()->count(),
                     'invoices_total' => Invoice::query()->count(),
