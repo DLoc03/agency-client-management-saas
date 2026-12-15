@@ -41,6 +41,9 @@ class StoreApprovalRequest extends FormRequest
             // title from that target if omitted.
             'title' => ['required_without_all:file_id,milestone_id', 'nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
+            // Optional approval deadline (DEC-042 AP-2), a plain
+            // date read in the agency timezone.
+            'due_date' => ['nullable', 'date'],
         ];
     }
 

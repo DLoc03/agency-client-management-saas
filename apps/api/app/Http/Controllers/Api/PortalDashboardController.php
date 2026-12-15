@@ -45,7 +45,9 @@ class PortalDashboardController extends Controller
             ->whereHas('project', fn ($q) => $q
                 ->where('client_id', $clientId)
                 ->whereNotIn('status', [Project::STATUS_DRAFT, Project::STATUS_CANCELLED]))
-            ->with('project')
+            ->with(['project', 'agency'])
+            ->orderByRaw('due_date IS NULL')
+            ->orderBy('due_date')
             ->latest()
             ->get();
 
@@ -88,6 +90,8 @@ class PortalDashboardController extends Controller
                         'project_id' => $approval->project_id,
                         'project_name' => $approval->project?->name,
                         'title' => $approval->title,
+                        'due_date' => $approval->due_date?->toDateString(),
+                        'is_overdue' => $approval->isOverdue(),
                         'created_at' => $approval->created_at?->toISOString(),
                     ])->values(),
                 ],

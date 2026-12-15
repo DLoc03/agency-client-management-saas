@@ -24,6 +24,9 @@ class ApprovalRequestResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'status' => $this->status,
+            'due_date' => $this->due_date?->toDateString(),
+            // Derived at read time in the agency timezone (AP-2).
+            'is_overdue' => $this->isOverdue(),
             'response_comment' => $this->response_comment,
             'created_by' => $this->whenLoaded('creator', fn () => $this->creator ? [
                 'id' => $this->creator->id,

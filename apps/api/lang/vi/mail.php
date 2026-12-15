@@ -7,6 +7,19 @@
  * là payload `data` của thông báo.
  */
 return [
+    'approval_reminder' => [
+        'greeting' => 'Chào :name,',
+        'action' => 'Xem và duyệt trên Cổng khách hàng',
+        'signoff' => 'trên Brewbase',
+        'due' => [
+            'subject' => 'Sắp tới hạn duyệt: :title',
+            'body' => ':agency đang chờ bạn duyệt ":title" trong dự án :project. Hạn duyệt là :due_date — bạn xem và phản hồi trên Cổng khách hàng giúp nhé.',
+        ],
+        'overdue' => [
+            'subject' => 'Đã quá hạn duyệt: :title',
+            'body' => 'Yêu cầu duyệt ":title" trong dự án :project đã quá hạn từ :due_date và vẫn đang chờ quyết định của bạn. Bạn xem và phản hồi trên Cổng khách hàng để :agency tiếp tục công việc nhé.',
+        ],
+    ],
     'notifications' => [
         'task' => [
             'assigned' => [

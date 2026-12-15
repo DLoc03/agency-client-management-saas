@@ -26,7 +26,7 @@ class ProjectApprovalController extends Controller
         abort_unless($project->isVisibleTo($request->user()), 404);
 
         $approvals = $project->approvalRequests()
-            ->with(['creator', 'responder', 'file'])
+            ->with(['creator', 'responder', 'file', 'agency'])
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
 
@@ -53,8 +53,38 @@ class ProjectApprovalController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
-        return ApprovalRequestResource::make($approval->refresh()->load(['creator', 'responder', 'file']))
+        return ApprovalRequestResource::make($approval->refresh()->load(['creator', 'responder', 'file', 'agency']))
             ->response()->setStatusCode(201);
+    }
+
+    /**
+     * Set, move or clear the approval deadline after creation
+     * (DEC-042 AP-2). Only a pending request may change; moving the
+     * date resets both reminder stamps so the new deadline gets its
+     * own due-soon/overdue reminders (max two per due date).
+     */
+    public function update(Request $request, Project $project, int $approvalId)
+    {
+        abort_unless($project->isVisibleTo($request->user()), 404);
+
+        $data = $request->validate(['due_date' => ['present', 'nullable', 'date']]);
+
+        $approval = $project->approvalRequests()->findOrFail($approvalId);
+
+        if (! $approval->isPending()) {
+            throw new ApiException('APPROVAL_ALREADY_RESPONDED', 422);
+        }
+
+        $newDue = $data['due_date'] ? \Illuminate\Support\Carbon::parse($data['due_date'])->toDateString() : null;
+        if ($newDue !== $approval->due_date?->toDateString()) {
+            $approval->forceFill([
+                'due_date' => $newDue,
+                'reminder_due_sent_at' => null,
+                'reminder_overdue_sent_at' => null,
+            ])->save();
+        }
+
+        return ApprovalRequestResource::make($approval->refresh()->load(['creator', 'responder', 'file', 'agency']));
     }
 
     public function destroy(Request $request, Project $project, int $approvalId): Response

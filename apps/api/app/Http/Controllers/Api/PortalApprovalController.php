@@ -31,8 +31,11 @@ class PortalApprovalController extends Controller
         // Pending first, then newest — the client sees what needs
         // their decision before the answered history.
         $approvals = $project->approvalRequests()
-            ->with(['creator', 'responder', 'file'])
+            ->with(['creator', 'responder', 'file', 'agency'])
             ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [ApprovalRequest::STATUS_PENDING])
+            // Soonest deadline first among pending; no deadline last.
+            ->orderByRaw('due_date IS NULL')
+            ->orderBy('due_date')
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
 

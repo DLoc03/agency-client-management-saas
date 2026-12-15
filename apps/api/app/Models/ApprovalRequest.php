@@ -40,12 +40,18 @@ class ApprovalRequest extends Model
     protected $fillable = [
         'agency_id', 'project_id', 'file_id', 'milestone_id', 'title',
         'description', 'created_by', 'status', 'response_comment',
-        'responded_by', 'responded_at',
+        'responded_by', 'responded_at', 'due_date',
+        'reminder_due_sent_at', 'reminder_overdue_sent_at',
     ];
 
     protected function casts(): array
     {
-        return ['responded_at' => 'datetime'];
+        return [
+            'responded_at' => 'datetime',
+            'due_date' => 'date',
+            'reminder_due_sent_at' => 'datetime',
+            'reminder_overdue_sent_at' => 'datetime',
+        ];
     }
 
     public function project(): BelongsTo
@@ -76,5 +82,21 @@ class ApprovalRequest extends Model
     public function isPending(): bool
     {
         return $this->status === self::STATUS_PENDING;
+    }
+
+    /**
+     * Overdue is derived at read time (DEC-042 AP-2), never stored:
+     * a pending request whose due date has passed in the agency's
+     * own timezone. Due today is not overdue yet.
+     */
+    public function isOverdue(?string $timezone = null): bool
+    {
+        if (! $this->isPending() || ! $this->due_date) {
+            return false;
+        }
+
+        $timezone ??= $this->agency?->timezone ?: config('app.timezone');
+
+        return $this->due_date->toDateString() < now($timezone)->toDateString();
     }
 }

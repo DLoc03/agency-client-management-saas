@@ -293,6 +293,7 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
 
     Route::get('/projects/{project}/approvals', [ProjectApprovalController::class, 'index'])->middleware('permission:projects.view');
     Route::post('/projects/{project}/approvals', [ProjectApprovalController::class, 'store'])->middleware('permission:portal.approvals.manage');
+    Route::patch('/projects/{project}/approvals/{approvalId}', [ProjectApprovalController::class, 'update'])->middleware('permission:portal.approvals.manage');
     Route::delete('/projects/{project}/approvals/{approvalId}', [ProjectApprovalController::class, 'destroy'])->middleware('permission:portal.approvals.manage');
 
     Route::get('/projects/{project}/history', [ProjectHistoryController::class, 'show'])->middleware('permission:projects.view');
