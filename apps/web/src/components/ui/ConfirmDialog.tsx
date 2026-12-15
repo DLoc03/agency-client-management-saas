@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 
-type ConfirmIntent = "delete" | "revoke";
+type ConfirmIntent = "delete" | "revoke" | "primary";
 
 type ConfirmRequest = {
   intent?: ConfirmIntent;
@@ -136,7 +136,11 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                   <button
                     type="button"
                     onClick={() => settle(true)}
-                    className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 motion-reduce:transition-none"
+                    className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors motion-reduce:transition-none ${
+                      pending.intent === "primary"
+                        ? "bg-primary hover:bg-primary/90"
+                        : "bg-red-600 hover:bg-red-700"
+                    }`}
                   >
                     {confirmLabel}
                   </button>

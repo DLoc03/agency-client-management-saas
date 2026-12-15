@@ -9,6 +9,8 @@ export type ActionMenuItem = {
   label: string;
   onClick: () => void;
   danger?: boolean;
+  /** FE-057: shown but not clickable (e.g. a payment-locked download). */
+  disabled?: boolean;
   /** Icon name from the shared Icon set (eye, pencil, trash-2, ...). */
   icon?: string;
 };
@@ -125,12 +127,16 @@ export function ActionMenu({
                 key={i}
                 type="button"
                 role="menuitem"
+                disabled={item.disabled}
                 onClick={() => {
+                  if (item.disabled) return;
                   setOpen(false);
                   item.onClick();
                 }}
-                className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm transition-colors hover:bg-slate-100/70 ${
-                  item.danger ? "font-medium text-red-600" : ""
+                className={`flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm transition-colors ${
+                  item.disabled
+                    ? "cursor-not-allowed text-slate-400"
+                    : `cursor-pointer hover:bg-slate-100/70 ${item.danger ? "font-medium text-red-600" : ""}`
                 }`}
               >
                 {item.icon && <Icon name={item.icon} className="h-4 w-4 shrink-0" />}

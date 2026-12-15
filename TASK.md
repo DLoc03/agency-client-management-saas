@@ -57,11 +57,11 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-057 — AP-4 frontend: đặt/gỡ khoá tải + Portal thấy lý do khoá (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: BE-036 merge
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-057-download-lock · PR: —
+- Blocked by: — (BE-036 đã merge PR #236)
 - Nguồn: DEC-042 lát AP-4.
-- Phạm vi dự kiến: Workspace đặt/gỡ khoá trong kebab file, Portal thấy file bị khoá kèm lý do + hoá đơn liên quan; parity i18n EN = VI.
+- Phạm vi: Workspace kebab file bật/tắt khoá tải kèm xác nhận nêu hậu quả (mở tay khi còn nợ ghi audit), chip trạng thái khoá + dòng lý do kèm hoá đơn còn nợ; Portal chip khoá màu agency + guard trắng, khối giải thích hoá đơn còn nợ kèm lối xem hoá đơn, mục tải trong kebab và nút tải từng phiên bản vô hiệu khi bị khoá; lịch sử hai phía sự kiện khoá/mở khoá (mở tay ghi rõ); parity i18n EN = VI.
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-037 — AP-5 backend: biên bản nghiệm thu PDF (DEC-042)

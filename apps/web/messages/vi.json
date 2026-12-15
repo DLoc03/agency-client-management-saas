@@ -67,6 +67,28 @@
         "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
       }
     },
+    "downloadLock": {
+      "locked": "Khoá tải xuống",
+      "armedOpen": "Đã bật khoá · vẫn tải được",
+      "reasonOutstanding": "Khoá tới khi hoá đơn còn nợ được thanh toán đủ",
+      "reasonPaymentComplete": "Hoá đơn đã thanh toán đủ — đã mở tải",
+      "reasonNoOutstanding": "Chưa có hoá đơn còn nợ — vẫn tải được; hoá đơn phát hành sau sẽ đóng khoá",
+      "arm": "Khoá tải tới khi thanh toán",
+      "disarm": "Gỡ khoá tải",
+      "confirmArmTitle": "Khoá tải tới khi thanh toán?",
+      "confirmArm": "Khách vẫn thấy {file} nhưng không tải được khi dự án còn hoá đơn chưa thanh toán đủ. Thanh toán đủ sẽ tự mở khoá.",
+      "confirmDisarmTitle": "Gỡ khoá tải?",
+      "confirmDisarm": "Khách sẽ tải được {file} trở lại, kể cả khi hoá đơn còn nợ.",
+      "confirmDisarmManual": "Dự án vẫn còn hoá đơn chưa thanh toán đủ, gỡ khoá sẽ mở {file} cho khách tải ngay. Lần mở tay này được ghi vào lịch sử.",
+      "lockedHint": "File sẽ mở tải khi các hoá đơn còn nợ dưới đây được thanh toán đủ.",
+      "outstandingInvoice": "Hoá đơn {number} · còn nợ {amount}",
+      "dueOn": "hạn {date}",
+      "viewInvoice": "Xem hoá đơn",
+      "errors": {
+        "notAvailable": "File này không khả dụng với bạn.",
+        "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
+      }
+    },
     "fileComments": {
       "title": "Bình luận trên file",
       "close": "Đóng",
@@ -552,7 +574,10 @@
       "approval_responded": "{actor} đã {decision}: {title}",
       "invoice_issued": "Hoá đơn {number} đã phát hành: {amount}",
       "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}",
-      "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}"
+      "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}",
+      "fileDownloadLocked": "{actor} đã khoá tải file {file} tới khi thanh toán",
+      "fileDownloadUnlocked": "{actor} đã gỡ khoá tải file {file}",
+      "fileDownloadUnlockedManual": "{actor} đã mở tay khoá tải file {file} trước khi thanh toán đủ"
     },
     "loadError": "Không tải được. Vui lòng thử lại.",
     "commentRequired": "Nhận xét là bắt buộc.",
@@ -796,7 +821,10 @@
         "approval_responded": "{actor} đã {decision}: {title}",
         "invoice_issued": "Hoá đơn {number} đã phát hành: {amount}",
         "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}",
-        "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}"
+        "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}",
+        "fileDownloadLocked": "{actor} đã khoá tải file {file} tới khi thanh toán",
+        "fileDownloadUnlocked": "{actor} đã gỡ khoá tải file {file}",
+        "fileDownloadUnlockedManual": "{actor} đã mở tay khoá tải file {file} trước khi thanh toán đủ"
       },
       "attachFile": "Gắn phiên bản file hiện hành (tuỳ chọn)",
       "noFileAttached": "Không gắn file",

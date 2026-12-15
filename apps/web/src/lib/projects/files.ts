@@ -5,6 +5,29 @@
  * versions endpoint, newest first.
  */
 
+/** AP-4 (BE-036): one issued invoice still owed on the project. */
+export interface OutstandingInvoice {
+  id: number;
+  number: string;
+  balance_due: string | number;
+  currency: string | null;
+  due_date: string | null;
+}
+
+export type DownloadLockReason =
+  | "not_locked"
+  | "outstanding_invoices"
+  | "payment_complete"
+  | "no_outstanding_invoices";
+
+/** AP-4 (BE-036): derived payment download-lock state, both surfaces. */
+export interface DownloadLockState {
+  armed: boolean;
+  effective_locked: boolean;
+  reason: DownloadLockReason;
+  outstanding_invoices: OutstandingInvoice[];
+}
+
 export interface ProjectFileItem {
   id: number;
   original_name: string;
@@ -17,8 +40,68 @@ export interface ProjectFileItem {
   is_current_version?: boolean;
   /** AP-3 (BE-035): comments pinned to this version, for the badge. */
   comments_count?: number;
+  /** AP-4 (BE-036): armed flag + derived lock state. */
+  download_locked?: boolean;
+  download_lock?: DownloadLockState | null;
   created_at: string;
   uploaded_by?: { id: number; name: string } | null;
+}
+
+/**
+ * Normalised lock state for rendering. Payloads from before BE-036
+ * (or partial fixtures) fall back to the armed flag alone, treated
+ * as armed-but-open until the backend says otherwise — the Portal
+ * download gate itself is always enforced server-side.
+ */
+export function downloadLockState(
+  file: Pick<ProjectFileItem, "download_locked" | "download_lock">,
+): DownloadLockState {
+  const lock = file.download_lock;
+  if (lock) {
+    return {
+      armed: !!lock.armed,
+      effective_locked: !!lock.effective_locked,
+      reason: lock.reason ?? "not_locked",
+      outstanding_invoices: Array.isArray(lock.outstanding_invoices)
+        ? lock.outstanding_invoices
+        : [],
+    };
+  }
+  const armed = !!file.download_locked;
+  return {
+    armed,
+    effective_locked: false,
+    reason: armed ? "no_outstanding_invoices" : "not_locked",
+    outstanding_invoices: [],
+  };
+}
+
+/** True while the Portal client download is actually blocked. */
+export function isDownloadBlocked(
+  file: Pick<ProjectFileItem, "download_locked" | "download_lock">,
+): boolean {
+  return downloadLockState(file).effective_locked;
+}
+
+/**
+ * Chip kind for a file row: blocked (armed + money owed), armedOpen
+ * (armed but currently downloadable), or null (no lock UI at all).
+ */
+export function downloadLockChipKind(
+  file: Pick<ProjectFileItem, "download_locked" | "download_lock">,
+): "blocked" | "armedOpen" | null {
+  const lock = downloadLockState(file);
+  if (!lock.armed) return null;
+  return lock.effective_locked ? "blocked" : "armedOpen";
+}
+
+/**
+ * Map a failed lock toggle to an i18n key suffix under
+ * Common.downloadLock — never surface a raw status/code.
+ */
+export function downloadLockErrorKey(status: number | null | undefined): string {
+  if (status === 403 || status === 404) return "errors.notAvailable";
+  return "errors.generic";
 }
 
 /** Chip label for a version number, e.g. v2. Locale-neutral. */
