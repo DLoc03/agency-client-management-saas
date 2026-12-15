@@ -9,10 +9,12 @@ import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
 import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import {
   formatFileSize,
+  isDownloadBlocked,
   versionErrorKey,
   versionLabel,
   type ProjectFileItem,
 } from "@/lib/projects/files";
+import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 
 /**
  * AP-1 (FE-054) version history dialog, shared by Workspace and
@@ -58,6 +60,7 @@ export function FileVersionsDialog({
   onCommentsCountChange?: (fileId: number, count: number) => void;
 }) {
   const t = useTranslations("Common.fileVersions");
+  const dl = useTranslations("Common.downloadLock");
   const locale = useLocale();
   const [versions, setVersions] = useState<ProjectFileItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -216,6 +219,7 @@ export function FileVersionsDialog({
                         {t("current")}
                       </span>
                     )}
+                    <DownloadLockChip file={v} surface={variant === "portal" ? "portal" : "app"} />
                   </p>
                   <p className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                     {v.uploaded_by && (
@@ -277,13 +281,26 @@ export function FileVersionsDialog({
                 )}
                 <button
                   type="button"
+                  disabled={variant === "portal" && isDownloadBlocked(v)}
                   onClick={() => {
                     window.location.href = downloadPath(v.id);
                   }}
                   aria-label={`${t("download")} ${versionLabel(v.version_number)}`}
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                  title={
+                    variant === "portal" && isDownloadBlocked(v)
+                      ? dl("lockedHint")
+                      : undefined
+                  }
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    variant === "portal" && isDownloadBlocked(v)
+                      ? "cursor-not-allowed text-slate-300"
+                      : "cursor-pointer text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                  }`}
                 >
-                  <Icon name="download" className="h-5 w-5" />
+                  <Icon
+                    name={variant === "portal" && isDownloadBlocked(v) ? "lock" : "download"}
+                    className="h-5 w-5"
+                  />
                 </button>
               </li>
             ))}

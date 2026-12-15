@@ -67,6 +67,28 @@
         "generic": "Something went wrong. Your data is unchanged — please try again."
       }
     },
+    "downloadLock": {
+      "locked": "Download locked",
+      "armedOpen": "Lock armed · downloadable",
+      "reasonOutstanding": "Locked until the outstanding invoices are paid in full",
+      "reasonPaymentComplete": "Invoices are paid in full — download is open",
+      "reasonNoOutstanding": "No outstanding invoice yet — download stays open; a newly issued invoice closes the lock",
+      "arm": "Lock download until paid",
+      "disarm": "Remove download lock",
+      "confirmArmTitle": "Lock download until paid?",
+      "confirmArm": "The client will still see {file} but cannot download it while this project has an outstanding invoice. It opens by itself once the balance is paid in full.",
+      "confirmDisarmTitle": "Remove download lock?",
+      "confirmDisarm": "The client will be able to download {file} again, even if an invoice is still outstanding.",
+      "confirmDisarmManual": "This project still has an outstanding invoice, so removing the lock opens {file} for download right away. The manual unlock is recorded in the history.",
+      "lockedHint": "This file unlocks once the outstanding invoices below are paid in full.",
+      "outstandingInvoice": "Invoice {number} · {amount} outstanding",
+      "dueOn": "due {date}",
+      "viewInvoice": "View invoice",
+      "errors": {
+        "notAvailable": "This file is not available to you.",
+        "generic": "Something went wrong. Your data is unchanged — please try again."
+      }
+    },
     "fileComments": {
       "title": "File comments",
       "close": "Close",
@@ -552,7 +574,10 @@
       "approval_responded": "{actor} {decision}: {title}",
       "invoice_issued": "Invoice {number} issued: {amount}",
       "invoice_paid": "Invoice {number} paid: {amount}",
-      "fileComment": "{actor} commented on {file} {version}: {excerpt}"
+      "fileComment": "{actor} commented on {file} {version}: {excerpt}",
+      "fileDownloadLocked": "{actor} locked downloads of {file} until payment",
+      "fileDownloadUnlocked": "{actor} removed the download lock on {file}",
+      "fileDownloadUnlockedManual": "{actor} manually unlocked downloads of {file} before payment completed"
     },
     "loadError": "Could not load. Please try again.",
     "commentRequired": "Comment is required.",
@@ -796,7 +821,10 @@
         "approval_responded": "{actor} {decision}: {title}",
         "invoice_issued": "Invoice {number} issued: {amount}",
         "invoice_paid": "Invoice {number} paid: {amount}",
-        "fileComment": "{actor} commented on {file} {version}: {excerpt}"
+        "fileComment": "{actor} commented on {file} {version}: {excerpt}",
+        "fileDownloadLocked": "{actor} locked downloads of {file} until payment",
+        "fileDownloadUnlocked": "{actor} removed the download lock on {file}",
+        "fileDownloadUnlockedManual": "{actor} manually unlocked downloads of {file} before payment completed"
       },
       "attachFile": "Attach current file version (optional)",
       "noFileAttached": "No file attached",

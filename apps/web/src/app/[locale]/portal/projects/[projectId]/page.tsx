@@ -16,7 +16,14 @@ import { StatusDot, projectStatusTone, type StatusTone } from "@/components/port
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
 import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
-import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
+import {
+  downloadLockState,
+  isDownloadBlocked,
+  replaceCurrentVersion,
+  versionLabel,
+  type DownloadLockState,
+} from "@/lib/projects/files";
+import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { sortApprovalsByDue } from "@/lib/projects/approvals";
 
@@ -74,7 +81,7 @@ function Dropzone({ onFile, label, error }: { onFile: (f: File) => void; label: 
   );
 }
 
-interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; comments_count?: number; created_at: string; uploaded_by?: { id: number; name: string } }
+interface PortalFile { id: number; original_name: string; size_bytes: number; mime_type: string; uploader_kind: string; client_visible: boolean; version_group_id?: number; version_number?: number; is_current_version?: boolean; comments_count?: number; download_locked?: boolean; download_lock?: DownloadLockState | null; created_at: string; uploaded_by?: { id: number; name: string } }
 interface PortalApproval { id: number; title: string; description: string | null; status: string; due_date?: string | null; is_overdue?: boolean; file_version_number?: number | null; response_comment: string | null; responded_at: string | null; created_at: string; created_by?: { id: number; name: string } | null; responded_by?: { id: number; name: string } }
 interface HistoryEvent { type: string; occurred_at: string; [k: string]: unknown }
 interface PortalInvoiceLite { id: number; status: string; total: string | number; paid_total: string | number; balance_due: string | number; project: { id: number; name: string } | null }
@@ -418,6 +425,13 @@ function ProjectDetail({ projectId }: { projectId: string }) {
         return t("historyTypes.invoice_issued", { number, amount });
       case "invoice_paid":
         return t("historyTypes.invoice_paid", { number, amount });
+      case "file_download_locked":
+        return t("historyTypes.fileDownloadLocked", { actor: actorName, file: String(d.file_name ?? "") });
+      case "file_download_unlocked":
+        return t(
+          d.manual ? "historyTypes.fileDownloadUnlockedManual" : "historyTypes.fileDownloadUnlocked",
+          { actor: actorName, file: String(d.file_name ?? "") },
+        );
       default:
         return String(d.type);
     }
@@ -694,6 +708,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                               <p className="flex min-w-0 items-center gap-2">
                                 <span className="truncate text-sm font-medium text-slate-900">{f.original_name}</span>
                                 <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">{versionLabel(f.version_number)}</span>
+                                <DownloadLockChip file={f} surface="portal" />
                               </p>
                               <p className="text-xs text-slate-500">{formatDateShort(f.created_at, locale)}</p>
                             </div>
@@ -815,12 +830,42 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           <p className="flex min-w-0 items-center gap-2">
                             <span className="truncate text-sm font-medium text-slate-900">{f.original_name}</span>
                             <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--brand-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">{versionLabel(f.version_number)}</span>
+                            <DownloadLockChip file={f} surface="portal" />
                           </p>
                           {f.uploaded_by && (
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
                               <Avatar name={f.uploaded_by.name} seed={f.uploaded_by.id} userId={f.uploaded_by.id} surface="portal" className="h-5 w-5 shrink-0 text-[9px]" />
                               <span className="truncate"><span className="font-semibold text-slate-700">{f.uploaded_by.name}</span> · {String(f.created_at).slice(0, 10)}</span>
                             </p>
+                          )}
+                          {isDownloadBlocked(f) && (
+                            <div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                              <p className="flex items-start gap-1.5">
+                                <Icon name="lock" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                                <span>{tc("downloadLock.lockedHint")}</span>
+                              </p>
+                              <ul className="mt-1.5 space-y-1">
+                                {downloadLockState(f).outstanding_invoices.map((inv) => (
+                                  <li key={inv.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                    <span>
+                                      {tc("downloadLock.outstandingInvoice", {
+                                        number: inv.number,
+                                        amount: formatMoney(inv.balance_due, inv.currency || "USD", locale),
+                                      })}
+                                      {inv.due_date
+                                        ? ` · ${tc("downloadLock.dueOn", { date: formatDateLong(inv.due_date, locale) ?? inv.due_date })}`
+                                        : ""}
+                                    </span>
+                                    <Link
+                                      href={`/portal/invoices/${inv.id}`}
+                                      className="font-semibold text-[var(--brand-ink)] hover:underline"
+                                    >
+                                      {tc("downloadLock.viewInvoice")}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           )}
                         </div>
                         <button
@@ -850,8 +895,9 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                               onClick: () => setVersionFile(f),
                             },
                             {
-                              label: t("download"),
-                              icon: "download",
+                              label: isDownloadBlocked(f) ? tc("downloadLock.locked") : t("download"),
+                              icon: isDownloadBlocked(f) ? "lock" : "download",
+                              disabled: isDownloadBlocked(f),
                               onClick: () => { window.location.href = `/api/portal/projects/${projectId}/files/${f.id}/download`; },
                             },
                             ...(f.uploader_kind === "client"

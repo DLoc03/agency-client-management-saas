@@ -21,7 +21,13 @@ import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfit
 import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
 import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
-import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
+import {
+  downloadLockErrorKey,
+  downloadLockState,
+  replaceCurrentVersion,
+  versionLabel,
+} from "@/lib/projects/files";
+import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
 import {
@@ -284,6 +290,49 @@ export default function ProjectDetailPage() {
   const canUpdateProject = !!session?.user.permissions.includes("projects.update");
   const canDeleteProject = !!session?.user.permissions.includes("projects.delete");
   const canManagePortalFiles = !!session?.user.permissions.includes("portal.files.manage");
+  // AP-4 (FE-057): arm/disarm the payment download lock, whole
+  // version group, behind a confirmation that spells out the
+  // consequence (manual unlock while money is owed is audited).
+  const toggleDownloadLock = async (f: any) => {
+    const lock = downloadLockState(f);
+    const next = !lock.armed;
+    const confirmed = await confirmAction(
+      next
+        ? c("downloadLock.confirmArm", { file: f.original_name })
+        : lock.effective_locked
+          ? c("downloadLock.confirmDisarmManual", { file: f.original_name })
+          : c("downloadLock.confirmDisarm", { file: f.original_name }),
+      {
+        intent: "primary",
+        title: next ? c("downloadLock.confirmArmTitle") : c("downloadLock.confirmDisarmTitle"),
+        confirmLabel: next ? c("downloadLock.arm") : c("downloadLock.disarm"),
+        icon: next ? "lock" : "lock-open",
+      },
+    );
+    if (!confirmed) return;
+    try {
+      const res = await fetch(`/api/projects/${id}/files/${f.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ download_locked: next }),
+      });
+      if (!res.ok) {
+        setPortalError(c(`downloadLock.${downloadLockErrorKey(res.status)}`));
+        return;
+      }
+      const b = await res.json().catch(() => null);
+      setPortalError(null);
+      setPortalFiles((prev) =>
+        prev.map((x) =>
+          x.id === f.id
+            ? { ...x, ...(b?.data ?? {}), download_locked: next, download_lock: b?.data?.download_lock ?? x.download_lock }
+            : x,
+        ),
+      );
+    } catch {
+      setPortalError(c("downloadLock.errors.generic"));
+    }
+  };
   const canManagePortalApprovals = !!session?.user.permissions.includes("portal.approvals.manage");
   // RC-3 (FE-049): expenses behind expenses.view/manage; profitability
   // money is Owner-only, PMs receive the hours-only payload.
@@ -1365,7 +1414,17 @@ export default function ProjectDetailPage() {
                           <Icon name={f.client_visible ? "eye" : "eye-off"} className="h-3 w-3" />
                           {f.client_visible ? t("portal.clientVisible") : t("portal.clientHidden")}
                         </span>
+                        <DownloadLockChip file={f} surface="app" />
                       </div>
+                      {downloadLockState(f).armed && (
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {downloadLockState(f).effective_locked
+                            ? `${c("downloadLock.reasonOutstanding")}: ${downloadLockState(f).outstanding_invoices.map((inv) => `${inv.number} · ${formatMoney(inv.balance_due, inv.currency || currency, locale)}`).join(", ")}`
+                            : downloadLockState(f).reason === "payment_complete"
+                              ? c("downloadLock.reasonPaymentComplete")
+                              : c("downloadLock.reasonNoOutstanding")}
+                        </p>
+                      )}
                     </div>
                     <div className="flex shrink-0 items-center">
                     <button
@@ -1392,6 +1451,13 @@ export default function ProjectDetailPage() {
                                 await fetch(`/api/projects/${id}/files/${f.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ client_visible: !f.client_visible }) });
                                 setPortalFiles((prev) => prev.map((x) => x.id === f.id ? { ...x, client_visible: !f.client_visible } : x));
                               },
+                            }]
+                          : []),
+                        ...(canManagePortalFiles && f.uploader_kind === "staff"
+                          ? [{
+                              label: downloadLockState(f).armed ? c("downloadLock.disarm") : c("downloadLock.arm"),
+                              icon: downloadLockState(f).armed ? "lock-open" : "lock",
+                              onClick: () => void toggleDownloadLock(f),
                             }]
                           : []),
                         {
@@ -1606,6 +1672,15 @@ export default function ProjectDetailPage() {
                       break;
                     case "invoice_paid":
                       text = t("portal.historyTypes.invoice_paid", { number, amount });
+                      break;
+                    case "file_download_locked":
+                      text = t("portal.historyTypes.fileDownloadLocked", { actor: actorName, file: String(d.file_name ?? "") });
+                      break;
+                    case "file_download_unlocked":
+                      text = t(
+                        d.manual ? "portal.historyTypes.fileDownloadUnlockedManual" : "portal.historyTypes.fileDownloadUnlocked",
+                        { actor: actorName, file: String(d.file_name ?? "") },
+                      );
                       break;
                     default:
                       text = String(d.type);
