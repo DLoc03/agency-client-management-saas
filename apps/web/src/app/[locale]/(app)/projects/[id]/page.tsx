@@ -21,6 +21,8 @@ import { ProjectProfitabilitySection } from "@/components/projects/ProjectProfit
 import { ProjectUnbilledSection } from "@/components/projects/ProjectUnbilledSection";
 import { FileVersionsDialog } from "@/components/projects/FileVersionsDialog";
 import { replaceCurrentVersion, versionLabel } from "@/lib/projects/files";
+import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
 import {
   getProject,
   updateProject,
@@ -129,6 +131,11 @@ export default function ProjectDetailPage() {
   // AP-1 (FE-054): file version history dialog + approval file pick.
   const [versionFile, setVersionFile] = useState<any | null>(null);
   const [portalApprovalFileId, setPortalApprovalFileId] = useState("");
+  // AP-2 (FE-055): optional approval deadline + inline edit.
+  const [portalApprovalDue, setPortalApprovalDue] = useState("");
+  const [editingDueId, setEditingDueId] = useState<number | null>(null);
+  const [editingDueValue, setEditingDueValue] = useState("");
+  const [savingDue, setSavingDue] = useState(false);
 
   // task filters
   const [taskStatus, setTaskStatus] = useState("");
@@ -1433,8 +1440,8 @@ export default function ProjectDetailPage() {
               <form onSubmit={async (e) => {
                 e.preventDefault();
                 if (!portalApprovalTitle.trim() && !portalApprovalFileId) return;
-                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim() || undefined, description: portalApprovalDesc.trim() || undefined, file_id: portalApprovalFileId ? Number(portalApprovalFileId) : undefined }) });
-                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); setPortalApprovalFileId(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
+                const res = await fetch(`/api/projects/${id}/approvals`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: portalApprovalTitle.trim() || undefined, description: portalApprovalDesc.trim() || undefined, file_id: portalApprovalFileId ? Number(portalApprovalFileId) : undefined, due_date: portalApprovalDue || undefined }) });
+                if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => [b.data, ...prev]); setPortalApprovalTitle(""); setPortalApprovalDesc(""); setPortalApprovalFileId(""); setPortalApprovalDue(""); } else { const b = await res.json().catch(()=>null); setPortalError(b?.error?.message || "Approval failed"); }
               }} className="space-y-2 rounded-md bg-muted/30 p-3">
                 <input value={portalApprovalTitle} onChange={(e) => setPortalApprovalTitle(e.target.value)} placeholder={t("portal.approvals")} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" />
                 <textarea value={portalApprovalDesc} onChange={(e) => setPortalApprovalDesc(e.target.value)} rows={2} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm" placeholder={t("fields.description")} />
@@ -1448,8 +1455,13 @@ export default function ProjectDetailPage() {
                   className="w-full"
                   ariaLabel={t("portal.attachFile")}
                 />
+                <div>
+                  <label htmlFor="approval-due-date" className="mb-1 block text-xs font-medium text-muted-foreground">{t("portal.dueDate")}</label>
+                  <input id="approval-due-date" type="date" value={portalApprovalDue} onChange={(e) => setPortalApprovalDue(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm sm:w-auto" />
+                  <p className="mt-1 text-xs text-muted-foreground">{t("portal.dueDateHint")}</p>
+                </div>
                 <div className="flex justify-end">
-                  <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
+                  <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent sm:w-auto"><Icon name="plus" className="h-4 w-4" /> {t("actions.create")}</button>
                 </div>
               </form>
             )}
@@ -1457,16 +1469,17 @@ export default function ProjectDetailPage() {
               <p className="text-sm text-muted-foreground">{t("portal.noApprovals")}</p>
             ) : (
               <ul className="divide-y divide-slate-100">
-                {portalApprovals.map((a: any) => (
+                {sortApprovalsByDue(portalApprovals).map((a: any) => (
                   <li key={a.id} className="py-4 text-sm first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-medium">{a.title}</p>
-                      <span className="flex shrink-0 items-center gap-2">
+                    <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="min-w-0 break-words font-medium">{a.title}</p>
+                      <span className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
                         {a.file_version_number != null && (
                           <span className="inline-flex items-center whitespace-nowrap rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">
                             {c("fileVersions.approvalVersion", { version: versionLabel(a.file_version_number) })}
                           </span>
                         )}
+                        <ApprovalDueChip approval={a} surface="app" />
                         <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${approvalStatusClass(a.status)}`}>{t(`portal.approvalStatuses.${a.status}`)}</span>
                       </span>
                     </div>
@@ -1482,11 +1495,36 @@ export default function ProjectDetailPage() {
                         <p className="mt-1 text-sm text-muted-foreground">{a.response_comment}</p>
                       </div>
                     )}
-                    {canManagePortalApprovals && a.status === "pending" && (
-                      <button type="button" onClick={async () => {
-                        await fetch(`/api/projects/${id}/approvals/${a.id}`, { method: "DELETE" });
-                        setPortalApprovals((prev) => prev.filter((x) => x.id !== a.id));
-                      }} className="inline-flex items-center justify-center gap-1.5 mt-2 text-xs text-red-600 hover:underline"><Icon name="trash-2" className="h-3.5 w-3.5" /> {t("actions.delete")}</button>
+                    {canManagePortalApprovals && a.status === "pending" && editingDueId !== a.id && (
+                      <div className="mt-2 flex flex-wrap items-center gap-3">
+                        <button type="button" onClick={() => { setEditingDueId(a.id); setEditingDueValue(a.due_date ?? ""); setPortalError(null); }} className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-violet-700 hover:underline"><Icon name="clock" className="h-3.5 w-3.5" /> {t("portal.editDue")}</button>
+                        <button type="button" onClick={async () => {
+                          await fetch(`/api/projects/${id}/approvals/${a.id}`, { method: "DELETE" });
+                          setPortalApprovals((prev) => prev.filter((x) => x.id !== a.id));
+                        }} className="inline-flex items-center justify-center gap-1.5 text-xs text-red-600 hover:underline"><Icon name="trash-2" className="h-3.5 w-3.5" /> {t("actions.delete")}</button>
+                      </div>
+                    )}
+                    {canManagePortalApprovals && a.status === "pending" && editingDueId === a.id && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-muted/40 p-3">
+                        <input type="date" aria-label={t("portal.dueDate")} value={editingDueValue} onChange={(e) => setEditingDueValue(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm sm:w-auto" />
+                        <button type="button" disabled={savingDue} onClick={async () => {
+                          setSavingDue(true);
+                          const res = await fetch(`/api/projects/${id}/approvals/${a.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ due_date: editingDueValue || null }) });
+                          setSavingDue(false);
+                          if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => prev.map((x) => (x.id === a.id ? b.data : x))); setEditingDueId(null); }
+                          else setPortalError(c(`approvalDue.${approvalDueErrorKey(res.status)}`));
+                        }} className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white hover:bg-violet-700 disabled:opacity-50 sm:w-auto"><Icon name="check" className="h-3.5 w-3.5" /> {t("portal.saveDue")}</button>
+                        {a.due_date && (
+                          <button type="button" disabled={savingDue} onClick={async () => {
+                            setSavingDue(true);
+                            const res = await fetch(`/api/projects/${id}/approvals/${a.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ due_date: null }) });
+                            setSavingDue(false);
+                            if (res.ok) { const b = await res.json(); setPortalApprovals((prev) => prev.map((x) => (x.id === a.id ? b.data : x))); setEditingDueId(null); }
+                            else setPortalError(c(`approvalDue.${approvalDueErrorKey(res.status)}`));
+                          }} className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-medium hover:bg-accent disabled:opacity-50 sm:w-auto">{t("portal.clearDue")}</button>
+                        )}
+                        <button type="button" onClick={() => setEditingDueId(null)} className="inline-flex w-full items-center justify-center rounded-md px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-accent sm:w-auto">{t("portal.cancelEditDue")}</button>
+                      </div>
                     )}
                   </li>
                 ))}

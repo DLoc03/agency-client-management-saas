@@ -1,0 +1,72 @@
+/**
+ * AP-2 approval due dates (DEC-042, BE-034/FE-055): shared types
+ * and pure helpers for the Workspace + Portal approval lists.
+ * Overdue is derived by the backend in the agency timezone and
+ * arrives as `is_overdue`; the frontend never re-derives it from
+ * the viewer's clock. "Due today" is a display nicety only.
+ */
+
+export interface ApprovalDueFields {
+  status: string;
+  due_date?: string | null;
+  is_overdue?: boolean;
+  created_at?: string;
+}
+
+export type ApprovalDueState = "none" | "upcoming" | "due_today" | "overdue";
+
+/** Local YYYY-MM-DD for a Date, matching backend date-only values. */
+export function toDateOnly(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function approvalDueState(
+  approval: ApprovalDueFields,
+  today: string = toDateOnly(new Date()),
+): ApprovalDueState {
+  if (!approval.due_date || approval.status !== "pending") return "none";
+  if (approval.is_overdue) return "overdue";
+  if (approval.due_date === today) return "due_today";
+  // A past due_date the backend did not flag (agency timezone ahead
+  // of the viewer) still reads as due, never silently upcoming.
+  if (approval.due_date < today) return "overdue";
+  return "upcoming";
+}
+
+/**
+ * Pending approvals first, soonest deadline first, no-deadline
+ * last; responded requests keep newest-first after them. Mirrors
+ * the Portal backend ordering so both surfaces read the same.
+ */
+export function sortApprovalsByDue<T extends ApprovalDueFields>(list: T[]): T[] {
+  return [...list].sort((a, b) => {
+    const aPending = a.status === "pending";
+    const bPending = b.status === "pending";
+    if (aPending !== bPending) return aPending ? -1 : 1;
+    if (aPending && bPending) {
+      if (a.due_date && b.due_date) return a.due_date.localeCompare(b.due_date);
+      if (a.due_date) return -1;
+      if (b.due_date) return 1;
+    }
+    return String(b.created_at ?? "").localeCompare(String(a.created_at ?? ""));
+  });
+}
+
+/** Locale date for a YYYY-MM-DD value, pinned to local midnight. */
+export function formatDueDate(value: string, locale: string): string {
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return locale === "vi"
+    ? new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date)
+    : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+/**
+ * Map a failed due-date update to an i18n key suffix under
+ * Common.approvalDue — never surface a raw status/code.
+ */
+export function approvalDueErrorKey(status: number | null | undefined): string {
+  if (status === 422) return "errors.alreadyResponded";
+  if (status === 403 || status === 404) return "errors.notAvailable";
+  return "errors.generic";
+}

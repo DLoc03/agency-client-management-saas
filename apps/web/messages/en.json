@@ -55,6 +55,16 @@
       "deleteConfirm": "Delete",
       "deleting": "Deleting…",
       "cancel": "Cancel"
+    },
+    "approvalDue": {
+      "due": "Due {date}",
+      "dueToday": "Due today",
+      "overdue": "Overdue · {date}",
+      "errors": {
+        "alreadyResponded": "This request was already responded to, so its deadline can no longer change.",
+        "notAvailable": "This approval request is not available to you.",
+        "generic": "Something went wrong. Your data is unchanged — please try again."
+      }
     }
   },
   "Home": {
@@ -764,7 +774,13 @@
       },
       "attachFile": "Attach current file version (optional)",
       "noFileAttached": "No file attached",
-      "requestApproval": "Request approval"
+      "requestApproval": "Request approval",
+      "dueDate": "Approval deadline (optional)",
+      "dueDateHint": "The client is emailed one day before and once when overdue.",
+      "editDue": "Change deadline",
+      "saveDue": "Save deadline",
+      "clearDue": "Remove deadline",
+      "cancelEditDue": "Cancel"
     }
   },
   "Leads": {
@@ -1314,6 +1330,8 @@
       "reminder_milestone_overdue": "Milestone {milestone} is overdue",
       "reminder_lead_followup": "Follow up with lead {lead}",
       "reminder_invoice_overdue": "Invoice {invoice} is overdue",
+      "reminder_approval_due": "Approval \"{approval}\" on project {project} is due tomorrow",
+      "reminder_approval_overdue": "Approval \"{approval}\" on project {project} is overdue",
       "portal_comment": "{actor} commented on project {project}",
       "portal_approval_response": "{actor} responded to approval \"{approval}\" on project {project}"
     }

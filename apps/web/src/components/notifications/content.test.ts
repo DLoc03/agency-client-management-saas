@@ -116,6 +116,26 @@ describe("buildNotificationContent", () => {
       expectedValues: { invoice: "INV-1" },
     },
     {
+      name: "reminder.approval_due",
+      notification: item("reminder.approval_due", {
+        approval_title: "Design v2",
+        project_name: "Project X",
+        due_date: "2026-12-16",
+      }),
+      expectedKey: "types.reminder_approval_due",
+      expectedValues: { approval: "Design v2", project: "Project X" },
+    },
+    {
+      name: "reminder.approval_overdue",
+      notification: item("reminder.approval_overdue", {
+        approval_title: "Design v2",
+        project_name: "Project X",
+        due_date: "2026-12-14",
+      }),
+      expectedKey: "types.reminder_approval_overdue",
+      expectedValues: { approval: "Design v2", project: "Project X" },
+    },
+    {
       name: "portal.comment",
       notification: item("portal.comment", {
         actor_name: "Ann",

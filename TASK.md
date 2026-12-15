@@ -25,9 +25,9 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-055 — AP-2 frontend: đặt hạn duyệt + chip còn hạn/quá hạn (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
-- Branch: — · PR: —
-- Blocked by: BE-034 merge
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-055-approval-due-reminders · PR: —
+- Blocked by: — (BE-034 đã merge PR #232)
 - Nguồn: DEC-042 lát AP-2.
 - Phạm vi dự kiến: đặt hạn khi tạo yêu cầu duyệt, chip hạn hai phía, thẻ Chờ bạn duyệt sắp theo hạn; parity i18n EN = VI.
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.

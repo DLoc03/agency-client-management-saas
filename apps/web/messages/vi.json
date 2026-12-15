@@ -55,6 +55,16 @@
       "deleteConfirm": "Xoá",
       "deleting": "Đang xoá…",
       "cancel": "Huỷ"
+    },
+    "approvalDue": {
+      "due": "Hạn {date}",
+      "dueToday": "Hạn hôm nay",
+      "overdue": "Quá hạn · {date}",
+      "errors": {
+        "alreadyResponded": "Yêu cầu này đã được phản hồi nên không đổi hạn được nữa.",
+        "notAvailable": "Yêu cầu duyệt này không khả dụng với bạn.",
+        "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
+      }
     }
   },
   "Home": {
@@ -764,7 +774,13 @@
       },
       "attachFile": "Gắn phiên bản file hiện hành (tuỳ chọn)",
       "noFileAttached": "Không gắn file",
-      "requestApproval": "Yêu cầu duyệt"
+      "requestApproval": "Yêu cầu duyệt",
+      "dueDate": "Hạn duyệt (tuỳ chọn)",
+      "dueDateHint": "Khách được gửi email trước hạn một ngày và một lần khi quá hạn.",
+      "editDue": "Đổi hạn duyệt",
+      "saveDue": "Lưu hạn",
+      "clearDue": "Bỏ hạn",
+      "cancelEditDue": "Huỷ"
     }
   },
   "Leads": {
@@ -1314,6 +1330,8 @@
       "reminder_milestone_overdue": "Cột mốc {milestone} đã quá hạn",
       "reminder_lead_followup": "Theo dõi lead {lead}",
       "reminder_invoice_overdue": "Hoá đơn {invoice} đã quá hạn",
+      "reminder_approval_due": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đến hạn vào ngày mai",
+      "reminder_approval_overdue": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đã quá hạn",
       "portal_comment": "{actor} đã bình luận trong dự án {project}",
       "portal_approval_response": "{actor} đã phản hồi phê duyệt \"{approval}\" trong dự án {project}"
     }
