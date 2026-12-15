@@ -100,15 +100,21 @@ class ProjectFile extends Model
                 ->whereNull('newer.deleted_at')
                 // Portal lists: a hidden newer version must not
                 // suppress the latest version the client may see.
-                ->when($clientVisibleOnly, fn ($q) => $q->where(fn ($w) => $w
-                    ->where('newer.uploader_kind', self::UPLOADER_CLIENT)
-                    ->orWhere('newer.client_visible', true)));
+                ->when($clientVisibleOnly, fn ($q) => $q
+                    ->where('newer.client_visible', true));
         });
     }
 
-    /** Whether a Portal account may see (and download) this file. */
+    /**
+     * Whether a Portal account may see (and download) this file.
+     * `client_visible` is the sole gate (FIX-091): staff hiding a
+     * file hides it from the client even when the client uploaded
+     * it — the Workspace "hidden on Portal" chip must never lie.
+     * Client uploads start visible, so nothing changes until staff
+     * deliberately hide the file.
+     */
     public function isVisibleToClient(): bool
     {
-        return $this->uploader_kind === self::UPLOADER_CLIENT || $this->client_visible;
+        return (bool) $this->client_visible;
     }
 }

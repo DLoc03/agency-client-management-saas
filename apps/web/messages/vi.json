@@ -72,7 +72,7 @@
       "armedOpen": "Đã bật khoá · vẫn tải được",
       "reasonOutstanding": "Khoá tới khi hoá đơn còn nợ được thanh toán đủ",
       "reasonPaymentComplete": "Hoá đơn đã thanh toán đủ — đã mở tải",
-      "reasonNoOutstanding": "Chưa có hoá đơn còn nợ — vẫn tải được; hoá đơn phát hành sau sẽ đóng khoá",
+      "reasonNoOutstanding": "Khách hàng này không có hoá đơn nào còn nợ nên vẫn có thể tải file; hoá đơn phát hành sau sẽ đóng khoá.",
       "arm": "Khoá tải tới khi thanh toán",
       "disarm": "Gỡ khoá tải",
       "confirmArmTitle": "Khoá tải tới khi thanh toán?",
@@ -2135,7 +2135,8 @@
       },
       "statuses": {
         "active": "Hoạt động",
-        "locked": "Đã khoá"
+        "locked": "Đã khoá",
+        "deleted": "Đã xoá"
       },
       "countersInline": "{staff} nhân sự · {clients} khách hàng · {projects} dự án · {invoices} hoá đơn",
       "empty": {
@@ -2366,6 +2367,7 @@
         "active": "Đang hoạt động",
         "inactive": "Đã vô hiệu hoá"
       },
+      "deletedAgency": "Agency đã xoá",
       "membershipsSummary": "{active} đang hoạt động · {total} tổng",
       "empty": {
         "title": "Không tìm thấy người dùng",

@@ -32,6 +32,16 @@ function StatusChip({ isActive }: { isActive: boolean }) {
   );
 }
 
+function DeletedAgencyChip({ user }: { user: PlatformDirectoryUser }) {
+  const t = useTranslations("Platform.users");
+  if (!user.deleted_agency_memberships_count) return null;
+  return (
+    <span className="inline-block max-w-full shrink-0 truncate whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+      {t("deletedAgency")}
+    </span>
+  );
+}
+
 function UserCell({ user }: { user: PlatformDirectoryUser }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -212,11 +222,14 @@ export default function PlatformUsersPage() {
                   header: t("columns.memberships"),
                   width: TABLE_COLUMNS[2],
                   render: (user) => (
-                    <span className="block truncate text-slate-600">
-                      {t("membershipsSummary", {
-                        active: user.active_memberships_count,
-                        total: user.memberships_count,
-                      })}
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-slate-600">
+                        {t("membershipsSummary", {
+                          active: user.active_memberships_count,
+                          total: user.memberships_count,
+                        })}
+                      </span>
+                      <DeletedAgencyChip user={user} />
                     </span>
                   ),
                 },
@@ -250,11 +263,14 @@ export default function PlatformUsersPage() {
                   </div>
                   <StatusChip isActive={user.is_active} />
                 </div>
-                <p className="mt-3 truncate text-xs text-slate-500">
-                  {t("membershipsSummary", {
-                    active: user.active_memberships_count,
-                    total: user.memberships_count,
-                  })}
+                <p className="mt-3 flex min-w-0 items-center gap-2 text-xs text-slate-500">
+                  <span className="truncate">
+                    {t("membershipsSummary", {
+                      active: user.active_memberships_count,
+                      total: user.memberships_count,
+                    })}
+                  </span>
+                  <DeletedAgencyChip user={user} />
                 </p>
                 <p className="mt-1 truncate text-xs text-slate-400">
                   {t("columns.lastLogin")}: {formatTime(user.last_login_at)}

@@ -35,9 +35,7 @@ class PortalProjectFileController extends Controller
         $files = $project->portalFiles()
             ->currentVersions(clientVisibleOnly: true)
             ->with('uploader')->withCount('comments')
-            ->where(fn ($q) => $q
-                ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
-                ->orWhere('client_visible', true))
+            ->where('client_visible', true)
             ->latest()
             ->paginate(min($request->integer('per_page', 15), 100));
 
@@ -70,9 +68,7 @@ class PortalProjectFileController extends Controller
 
         $versions = $project->portalFiles()
             ->where('version_group_id', $base->versionGroupId())
-            ->where(fn ($q) => $q
-                ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
-                ->orWhere('client_visible', true))
+            ->where('client_visible', true)
             ->with('uploader')->withCount('comments')
             ->orderByDesc('version_number')
             ->get();
@@ -92,6 +88,9 @@ class PortalProjectFileController extends Controller
         $project = $this->portalProject($projectId);
         $base = $project->portalFiles()->findOrFail($fileId);
         abort_unless($base->uploader_kind === ProjectFile::UPLOADER_CLIENT, 404);
+        // A file staff hid is indistinguishable from missing,
+        // even for the client side that uploaded it (FIX-091).
+        abort_unless($base->isVisibleToClient(), 404);
 
         $file = ProjectFileStore::storeVersion(
             $request->file('file'),
@@ -135,6 +134,7 @@ class PortalProjectFileController extends Controller
         // uploaded; agency files are out of reach (404, as if the
         // delete surface did not exist for them).
         abort_unless($file->uploader_kind === ProjectFile::UPLOADER_CLIENT, 404);
+        abort_unless($file->isVisibleToClient(), 404);
 
         ProjectFileStore::delete($file);
 

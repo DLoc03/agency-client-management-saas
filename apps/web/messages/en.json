@@ -72,7 +72,7 @@
       "armedOpen": "Lock armed · downloadable",
       "reasonOutstanding": "Locked until the outstanding invoices are paid in full",
       "reasonPaymentComplete": "Invoices are paid in full — download is open",
-      "reasonNoOutstanding": "No outstanding invoice yet — download stays open; a newly issued invoice closes the lock",
+      "reasonNoOutstanding": "This client has no outstanding invoice, so the file can still be downloaded; an invoice issued later will close the lock.",
       "arm": "Lock download until paid",
       "disarm": "Remove download lock",
       "confirmArmTitle": "Lock download until paid?",
@@ -2135,7 +2135,8 @@
       },
       "statuses": {
         "active": "Active",
-        "locked": "Locked"
+        "locked": "Locked",
+        "deleted": "Deleted"
       },
       "countersInline": "{staff} staff · {clients} clients · {projects} projects · {invoices} invoices",
       "empty": {
@@ -2366,6 +2367,7 @@
         "active": "Active",
         "inactive": "Deactivated"
       },
+      "deletedAgency": "Deleted agency",
       "membershipsSummary": "{active} active · {total} total",
       "empty": {
         "title": "No users found",

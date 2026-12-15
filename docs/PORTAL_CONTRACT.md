@@ -42,7 +42,7 @@ Default `true` preserves the pre-contract behaviour (the Portal used to show eve
 | original_name | the original file name, used for display and download |
 | stored_path | path on the private disk — **never** exposed in a response |
 | mime_type / size_bytes | taken from the real uploaded file, never from client input |
-| client_visible | boolean — meaningful only for staff uploads (default `true`); client uploads are always visible to the agency |
+| client_visible | boolean — the sole Portal visibility gate (default `true`, client uploads start visible); staff hiding a file hides it from the client even when the client uploaded it (FIX-091) |
 | timestamps / softDeletes | |
 
 Index `(agency_id, project_id)`. Physical files live on the `local` private disk (`storage/app/private`, already configured in `config/filesystems.php`), under an agency/project-scoped path with an unguessable name. Downloads always stream through an authorized endpoint; the `public` disk and direct URLs are never used. Deleting a record also deletes the physical file.
@@ -93,7 +93,7 @@ Common conventions: the Portal uses the Sanctum `portal` ability + `tenant` midd
 |---|---|
 | `GET /portal/dashboard` | One aggregate call: projects (id, name, status, visible progress), `pending_approvals` (count + compact list with project), `unpaid_invoices` (count + total balance due; the client's issued invoices only — stored status `sent`, which includes derived-overdue, with balance > 0), `recent_files` (the 5 newest client-visible files) |
 | `GET /portal/projects` · `GET /portal/projects/{id}` | **Changed**: `draft`/`cancelled` projects excluded; milestones/tasks filtered by `client_visible`; `progress_percent` and counts computed **over the visible subset only** |
-| `GET /portal/projects/{id}/files` | Files the client may see: staff uploads with `client_visible = true` plus the client side's own uploads. Metadata only (no `stored_path`) |
+| `GET /portal/projects/{id}/files` | Files the client may see: `client_visible = true` only, whoever uploaded them (FIX-091). Metadata only (no `stored_path`) |
 | `POST /portal/projects/{id}/files` | Client upload (multipart) — same size/type limits as the staff side |
 | `GET /portal/projects/{id}/files/{fileId}/download` | Streams the file when it belongs to one of the client's projects and is visible to the client; otherwise 404 |
 | `DELETE /portal/projects/{id}/files/{fileId}` | The client may delete only files uploaded by the client side (`uploader_kind = client`); agency files answer 404 |

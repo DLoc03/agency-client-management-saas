@@ -158,7 +158,7 @@ path (§4 D2).
 | GET | `/platform/auth/me` | — | profile + role + permissions[] |
 | POST | `/platform/auth/change-password` | — | {current_password, new_password} |
 | GET | `/platform/overview` | `platform.overview.view` | system metrics + recent/locked lists (§5.1) |
-| GET | `/platform/agencies` | `platform.agencies.view` | paginated; 4 counters + lock state |
+| GET | `/platform/agencies` | `platform.agencies.view` | paginated; 4 counters + lock state; soft-deleted agencies stay listed flagged `is_deleted`/`deleted_at`, sorted last (FIX-091), detail/mutations still 404 |
 | GET | `/platform/agencies/{id}` | `platform.agencies.view` | deep detail (§5.2) |
 | PATCH | `/platform/agencies/{id}` | `platform.agencies.update` | edit name/base_currency/timezone (§5.2) |
 | POST | `/platform/agencies` | `platform.agencies.create` | create agency + first Owner (D5) |

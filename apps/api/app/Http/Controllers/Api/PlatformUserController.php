@@ -66,6 +66,13 @@ class PlatformUserController extends Controller
                 'memberships as active_memberships_count' => fn ($query) => $query
                     ->where('is_active', true)
                     ->whereHas('agency'),
+                // FIX-091: explicit deleted-agency count so the list
+                // can label it instead of leaving "0 active" to be
+                // misread as the person's status.
+                'memberships as deleted_agency_memberships_count' => fn ($query) => $query
+                    ->whereHas('agency', fn ($agency) => $agency
+                        ->withTrashed()
+                        ->whereNotNull('deleted_at')),
             ])
             ->orderBy('name')
             ->orderBy('id')

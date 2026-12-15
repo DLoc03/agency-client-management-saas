@@ -126,6 +126,50 @@ class PortalFilesTest extends TestCase
         $this->assertSame('CLIENT-BRIEF', $download->streamedContent());
     }
 
+    public function test_staff_hiding_a_client_upload_hides_it_from_the_portal(): void
+    {
+        // FIX-091: the Workspace chip read "hidden on Portal" for a
+        // client-uploaded file staff had hidden, yet the client
+        // still saw and could download it — uploader_kind bypassed
+        // the client_visible gate everywhere on the Portal.
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $client = Client::factory()->create(['agency_id' => $owner->agency_id]);
+        $project = $this->makeProject($owner, $client->id);
+        $portal = $this->makePortalIdentity($owner->agency_id, $client->id);
+
+        $fileId = $this->asPortal($portal)->postJson("/api/v1/portal/projects/{$project->id}/files", [
+            'file' => UploadedFile::fake()->createWithContent('ban-thu.pdf', 'CLIENT-FILE'),
+        ])->assertCreated()->json('data.id');
+
+        $this->as($owner)->patchJson("/api/v1/projects/{$project->id}/files/{$fileId}", ['client_visible' => false])
+            ->assertOk()
+            ->assertJsonPath('data.client_visible', false);
+
+        // Gone from the Portal list, dashboard recents, version
+        // history, comments and download — as if it did not exist.
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(0, 'data');
+        $this->asPortal($portal)->getJson('/api/v1/portal/dashboard')
+            ->assertOk()->assertJsonCount(0, 'data.recent_files');
+        $this->asPortal($portal)->get("/api/v1/portal/projects/{$project->id}/files/{$fileId}/download")
+            ->assertNotFound();
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files/{$fileId}/versions")
+            ->assertNotFound();
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files/{$fileId}/comments")
+            ->assertNotFound();
+        $this->asPortal($portal)->postJson("/api/v1/portal/projects/{$project->id}/files/{$fileId}/versions", [
+            'file' => UploadedFile::fake()->createWithContent('ban-thu-v2.pdf', 'V2'),
+        ])->assertNotFound();
+
+        // Staff still see it; showing it again restores the client.
+        $this->as($owner)->getJson("/api/v1/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(1, 'data');
+        $this->as($owner)->patchJson("/api/v1/projects/{$project->id}/files/{$fileId}", ['client_visible' => true])
+            ->assertOk();
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(1, 'data');
+    }
+
     public function test_another_client_gets_404_everywhere(): void
     {
         $owner = $this->makeMembershipUser([Role::OWNER]);
