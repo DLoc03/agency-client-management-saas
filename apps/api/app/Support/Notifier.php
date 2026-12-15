@@ -34,6 +34,9 @@ class Notifier
 
     public const TYPE_TASK_COMMENTED = 'task.commented';
 
+    // DEC-043: added as a task collaborator (in-app only).
+    public const TYPE_TASK_COLLABORATOR_ADDED = 'task.collaborator_added';
+
     public const TYPE_INVOICE_STATUS_CHANGED = 'invoice.status_changed';
 
     public const TYPE_REMINDER_TASK_DUE = 'reminder.task_due';

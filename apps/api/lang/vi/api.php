@@ -4,6 +4,7 @@ return [
     'UNAUTHENTICATED' => 'Chưa đăng nhập.',
     'FORBIDDEN' => 'Bạn không có quyền thực hiện thao tác này.',
     'TASK_ACTION_FORBIDDEN' => 'Chỉ người được giao hoặc quản lý dự án mới có thể thay đổi task này.',
+    'TASK_COLLABORATOR_IS_ASSIGNEE' => 'Người phụ trách chính đã chịu trách nhiệm cho task này nên không thể đồng thời là người cộng tác.',
     'NOT_FOUND' => 'Không tìm thấy dữ liệu yêu cầu.',
     'VALIDATION_FAILED' => 'Dữ liệu gửi lên không hợp lệ.',
     'RATE_LIMITED' => 'Quá nhiều lần thử. Vui lòng thử lại sau.',

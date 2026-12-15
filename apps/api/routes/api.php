@@ -45,6 +45,7 @@ use App\Http\Controllers\Api\PlatformOverviewController;
 use App\Http\Controllers\Api\PlatformUserController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\TaskChecklistController;
+use App\Http\Controllers\Api\TaskCollaboratorController;
 use App\Http\Controllers\Api\TaskCommentController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\CapacityController;
@@ -265,6 +266,11 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/tasks/{task}', [TaskController::class, 'show'])->middleware('permission:projects.view');
     Route::patch('/tasks/{task}', [TaskController::class, 'update'])->middleware('permission:tasks.update');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->middleware('permission:tasks.delete');
+
+    // DEC-043: collaborators follow a task; managing the list is a
+    // task update guarded by the DEC-027 action rule in-controller.
+    Route::post('/tasks/{task}/collaborators', [TaskCollaboratorController::class, 'store'])->middleware('permission:tasks.update');
+    Route::delete('/tasks/{task}/collaborators/{userId}', [TaskCollaboratorController::class, 'destroy'])->middleware('permission:tasks.update');
 
     Route::get('/tasks/{task}/comments', [TaskCommentController::class, 'index'])->middleware('permission:projects.view');
     Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store'])->middleware('permission:tasks.comments.manage');

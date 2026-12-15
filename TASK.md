@@ -1,5 +1,21 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## BE-038 — Người cộng tác task backend (DEC-043)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-038-task-collaborators · PR: —
+- Blocked by: — (PO chốt phương án A 2026-12-15 sau Hướng 2)
+- Nguồn: DEC-043 + đánh giá task nhiều người phụ trách.
+- Phạm vi: migration `task_collaborators` tenant-scoped (index ngắn `tc_task_user_uq`/`tc_agency_user_idx`, guard chạy lại); thêm/gỡ cộng tác theo quyền hành động DEC-027 (`POST/DELETE /v1/tasks/{task}/collaborators`, permission `tasks.update`) và đồng bộ `collaborator_ids` khi tạo/sửa task; cộng tác nhận thông báo đổi trạng thái/bình luận/nhắc hạn + `task.collaborator_added`, được bình luận và ghi giờ, không đổi trạng thái/checklist/xoá/quản lý cộng tác; capacity giữ nguyên người chính; payload task kèm `collaborators` + `has_avatar`, `can_comment`, `is_collaborator`; lọc `collaborator_id`; giao lại cho cộng tác viên gỡ hàng cộng tác; Team Member cộng tác thấy dự án qua mối cộng tác. Contract `docs/PROJECT_CONTRACT.md` + `docs/WORKFLOW_CONTRACT.md`.
+- Acceptance Criteria: PHPUnit full suite PASS gồm test cộng tác mới; máy nghiệm thu chạy migrate.
+
+## FE-061 — Người cộng tác task giao diện (DEC-043)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: TODO
+- Branch: fe/FE-061-task-collaborators · PR: —
+- Blocked by: BE-038 merge
+- Nguồn: DEC-043.
+- Phạm vi dự kiến: chọn cộng tác khi tạo/sửa task, chồng avatar cộng tác trong bảng/chi tiết, thông báo `task.collaborator_added` hiển thị rõ; parity i18n EN = VI.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
 ## FIX-091 — Nghiệm thu tổng hợp Hướng 2: nhãn agency đã xoá + ẩn file khách tải + mô tả khoá tải + avatar trao đổi
 - Assignee: Muse · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-091-platform-deleted-label-portal-hidden-file · PR: —

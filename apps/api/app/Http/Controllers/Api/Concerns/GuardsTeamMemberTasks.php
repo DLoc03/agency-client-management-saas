@@ -32,4 +32,15 @@ trait GuardsTeamMemberTasks
             throw new ApiException('TASK_ACTION_FORBIDDEN', 403);
         }
     }
+
+    /**
+     * Commenting also opens to collaborators (DEC-043) — the one
+     * mutation they share; everything else stays DEC-027.
+     */
+    protected function guardTaskComment(User $user, Task $task): void
+    {
+        if (! $task->canBeCommentedOnBy($user)) {
+            throw new ApiException('TASK_ACTION_FORBIDDEN', 403);
+        }
+    }
 }

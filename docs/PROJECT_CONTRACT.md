@@ -45,6 +45,10 @@ Approved by the Product Owner on 2026-11-22 (DEC-016). This contract is the sing
 - `position` (int — display order inside a project/milestone; used by the FE Kanban later, the API does not enforce drag-drop logic in the MVP).
 - Timestamps, soft deletes.
 
+### Table `task_collaborators` (DEC-043, BE-038)
+- `id`, `agency_id`, `task_id` (FK tasks, cascade), `user_id` (FK users, cascade), `added_by` (FK users, nullable), timestamps. Unique (`task_id`, `user_id`) as `tc_task_user_uq`.
+- One accountable assignee (`tasks.assignee_id`) plus collaborators who follow the task: they receive task notifications (status, comments, due/overdue reminders) and may comment and log time, but never change status, edit the checklist, manage collaborators or delete the task (DEC-027 unchanged). Capacity counts the assignee's estimate alone. The assignee is never also a collaborator; reassigning a task to a collaborator drops their collaborator row. A Team-Member collaborator sees the project through the collaboration.
+
 ### Table `task_comments` — same shape as `client_notes`/`lead_notes` (body, author_id, timestamps, soft deletes). Internal only; clients never see them.
 
 ### Table `task_checklist_items` (simple sub-checklist)
@@ -91,7 +95,7 @@ Approved by the Product Owner on 2026-11-22 (DEC-016). This contract is the sing
 8. `GET/POST /projects/{id}/milestones`, `PATCH/DELETE /projects/{id}/milestones/{milestoneId}` — a milestone that does not belong to the project → 404.
 
 **Tasks**
-9. `GET /projects/{id}/tasks` — filters: status, priority, assignee_id, milestone_id, due_before/due_after.
+9. `GET /projects/{id}/tasks` — filters: status, priority, assignee_id, collaborator_id, milestone_id, due_before/due_after. Task payloads carry `collaborators [{id, name, email, has_avatar}]`, `can_act` (DEC-027), `can_comment` and `is_collaborator` (DEC-043).
 10. `POST /projects/{id}/tasks`
 11. `GET /tasks/{id}` — detail: task + checklist + comments + milestone/project.
 12. `PATCH /tasks/{id}` — changing status sets/clears `completed_at` automatically; moving to a milestone of another project → 422.
@@ -99,10 +103,11 @@ Approved by the Product Owner on 2026-11-22 (DEC-016). This contract is the sing
 14. `GET /tasks/due` — tasks not done with due_date <= now (plus upcoming within N days via the `days` query), agency-wide — same shape as `GET /lead-activities/due` in BE-005. Fixed-path routes are registered before `/tasks/{id}`.
 15. `GET/POST /tasks/{id}/comments`, `DELETE /tasks/{id}/comments/{commentId}` — only the author or Owner/Admin may delete (same rule as client/lead notes).
 16. `GET/POST /tasks/{id}/checklist`, `PATCH/DELETE /tasks/{id}/checklist/{itemId}` — tick/edit/remove checklist items.
+17. `POST /tasks/{id}/collaborators` `{user_id}`, `DELETE /tasks/{id}/collaborators/{userId}` (DEC-043, permission tasks.update + DEC-027 action rule) — add/remove a collaborator, returning the task. Task create/update also accept `collaborator_ids` to sync the whole list (the assignee inside it is filtered out; Team-Member-only updates ignore it). Adding the assignee answers 422 `TASK_COLLABORATOR_IS_ASSIGNEE`; a person without an active staff membership in the agency answers 422 `CROSS_TENANT_REFERENCE`.
 
 **Portal (read-only, for Group 7 to use later)**
-17. `GET /portal/projects` — only the projects of the signed-in client (scoped by the Portal account's `client_id`, ability `portal`).
-18. `GET /portal/projects/{id}` — detail + progress % (no internal comments exposed).
+18. `GET /portal/projects` — only the projects of the signed-in client (scoped by the Portal account's `client_id`, ability `portal`).
+19. `GET /portal/projects/{id}` — detail + progress % (no internal comments exposed).
 
 ## 6. Errors & i18n
 

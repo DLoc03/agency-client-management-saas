@@ -6,6 +6,7 @@ use App\Models\Concerns\BelongsToAgency;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -103,6 +104,46 @@ class Task extends Model
             && ($membership->isOwner()
                 || $membership->hasRole(Role::ADMIN)
                 || $membership->hasRole(Role::PROJECT_MANAGER));
+    }
+
+    /**
+     * Collaborators (DEC-043): follow the task without being
+     * accountable for it. They receive notifications and may comment
+     * and log time; status changes, checklist edits and deletion
+     * stay with canBeActedOnBy() above, and capacity keeps counting
+     * the assignee's estimate alone.
+     */
+    public function collaborators(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'task_collaborators')
+            ->withPivot(['agency_id', 'added_by'])
+            ->withTimestamps()
+            ->orderBy('users.name');
+    }
+
+    public function isCollaborator(User $user): bool
+    {
+        if ($this->relationLoaded('collaborators')) {
+            return $this->collaborators->contains('id', $user->id);
+        }
+
+        return $this->collaborators()->where('users.id', $user->id)->exists();
+    }
+
+    /** Commenting is the one mutation collaborators share (DEC-043). */
+    public function canBeCommentedOnBy(User $user): bool
+    {
+        return $this->canBeActedOnBy($user) || $this->isCollaborator($user);
+    }
+
+    /** @return list<int> Collaborator user ids, for notification fan-out. */
+    public function collaboratorIds(): array
+    {
+        if ($this->relationLoaded('collaborators')) {
+            return $this->collaborators->pluck('id')->all();
+        }
+
+        return $this->collaborators()->pluck('users.id')->all();
     }
 
     public function project(): BelongsTo

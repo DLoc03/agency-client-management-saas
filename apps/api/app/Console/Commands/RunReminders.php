@@ -92,29 +92,36 @@ class RunReminders extends Command
         $todayStart = Carbon::parse($today, $timezone)->startOfDay()->utc();
 
         // Tasks have no cancelled status (todo/in_progress/in_review/
-        // done), so "open" here means simply not done.
-        $open = fn ($q) => $q->whereNotNull('assignee_id')->where('status', '!=', Task::STATUS_DONE);
+        // done), so "open" here means simply not done. Recipients:
+        // the accountable assignee plus collaborators (DEC-043),
+        // deduped per recipient by the key.
+        $open = fn ($q) => $q->where('status', '!=', Task::STATUS_DONE)
+            ->where(fn ($w) => $w->whereNotNull('assignee_id')->orWhereHas('collaborators'));
 
-        Task::query()->tap($open)
+        $remind = function (Task $task, string $type) use ($today) {
+            foreach (array_unique([$task->assignee_id, ...$task->collaboratorIds()]) as $recipientId) {
+                if ($recipientId === null) {
+                    continue;
+                }
+                Notifier::notify($recipientId, $type, [
+                    'task_id' => $task->id,
+                    'task_title' => $task->title,
+                    'project_id' => $task->project_id,
+                    'due_date' => $task->due_date?->toDateString(),
+                ], dedupeKey: "reminder:task:{$task->id}:{$recipientId}:{$today}");
+            }
+        };
+
+        Task::query()->tap($open)->with('collaborators')
             ->whereBetween('due_date', [$tomorrowStart, $tomorrowEnd])
             ->get()
-            ->each(fn (Task $task) => Notifier::notify($task->assignee_id, Notifier::TYPE_REMINDER_TASK_DUE, [
-                'task_id' => $task->id,
-                'task_title' => $task->title,
-                'project_id' => $task->project_id,
-                'due_date' => $task->due_date?->toDateString(),
-            ], dedupeKey: "reminder:task:{$task->id}:{$task->assignee_id}:{$today}"));
+            ->each(fn (Task $task) => $remind($task, Notifier::TYPE_REMINDER_TASK_DUE));
 
-        Task::query()->tap($open)
+        Task::query()->tap($open)->with('collaborators')
             ->whereNotNull('due_date')
             ->where('due_date', '<', $todayStart)
             ->get()
-            ->each(fn (Task $task) => Notifier::notify($task->assignee_id, Notifier::TYPE_REMINDER_TASK_OVERDUE, [
-                'task_id' => $task->id,
-                'task_title' => $task->title,
-                'project_id' => $task->project_id,
-                'due_date' => $task->due_date?->toDateString(),
-            ], dedupeKey: "reminder:task:{$task->id}:{$task->assignee_id}:{$today}"));
+            ->each(fn (Task $task) => $remind($task, Notifier::TYPE_REMINDER_TASK_OVERDUE));
     }
 
     private function remindMilestones(string $today, string $tomorrow): void

@@ -162,7 +162,10 @@ class Project extends Model
 
         return $query->where(function (Builder $q) use ($user) {
             $q->whereHas('members', fn (Builder $m) => $m->where('users.id', $user->id))
-                ->orWhereHas('tasks', fn (Builder $t) => $t->where('assignee_id', $user->id));
+                ->orWhereHas('tasks', fn (Builder $t) => $t->where('assignee_id', $user->id))
+                // DEC-043: a collaborator must reach the project to
+                // comment and log time on the task they follow.
+                ->orWhereHas('tasks.collaborators', fn (Builder $c) => $c->where('users.id', $user->id));
         });
     }
 
