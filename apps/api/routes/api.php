@@ -290,6 +290,11 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/projects/{project}/portal-comments', [ProjectPortalCommentController::class, 'index'])->middleware('permission:projects.view');
     Route::post('/projects/{project}/portal-comments', [ProjectPortalCommentController::class, 'store'])->middleware('permission:projects.view');
     Route::delete('/projects/{project}/portal-comments/{commentId}', [ProjectPortalCommentController::class, 'destroy'])->middleware('permission:projects.view');
+    // AP-3 file comments (DEC-042): pinned to one concrete version.
+    Route::get('/projects/{project}/files/{fileId}/comments', [ProjectPortalCommentController::class, 'indexForFile'])->middleware('permission:projects.view');
+    Route::post('/projects/{project}/files/{fileId}/comments', [ProjectPortalCommentController::class, 'storeForFile'])->middleware('permission:projects.view');
+    Route::patch('/projects/{project}/files/{fileId}/comments/{commentId}', [ProjectPortalCommentController::class, 'updateForFile'])->middleware('permission:projects.view');
+    Route::delete('/projects/{project}/files/{fileId}/comments/{commentId}', [ProjectPortalCommentController::class, 'destroyForFile'])->middleware('permission:projects.view');
 
     Route::get('/projects/{project}/approvals', [ProjectApprovalController::class, 'index'])->middleware('permission:projects.view');
     Route::post('/projects/{project}/approvals', [ProjectApprovalController::class, 'store'])->middleware('permission:portal.approvals.manage');
@@ -477,6 +482,10 @@ Route::prefix('v1/portal')->middleware(['auth:sanctum', 'ability:portal', 'tenan
 
     Route::get('/projects/{projectId}/comments', [PortalCommentController::class, 'index']);
     Route::post('/projects/{projectId}/comments', [PortalCommentController::class, 'store']);
+    Route::get('/projects/{projectId}/files/{fileId}/comments', [PortalCommentController::class, 'indexForFile']);
+    Route::post('/projects/{projectId}/files/{fileId}/comments', [PortalCommentController::class, 'storeForFile']);
+    Route::patch('/projects/{projectId}/files/{fileId}/comments/{commentId}', [PortalCommentController::class, 'updateForFile']);
+    Route::delete('/projects/{projectId}/files/{fileId}/comments/{commentId}', [PortalCommentController::class, 'destroyForFile']);
 
     Route::get('/projects/{projectId}/approvals', [PortalApprovalController::class, 'index']);
     Route::post('/projects/{projectId}/approvals/{approvalId}/respond', [PortalApprovalController::class, 'respond']);

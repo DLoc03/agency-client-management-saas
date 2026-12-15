@@ -20,6 +20,13 @@ return [
             'body' => 'Yêu cầu duyệt ":title" trong dự án :project đã quá hạn từ :due_date và vẫn đang chờ quyết định của bạn. Bạn xem và phản hồi trên Cổng khách hàng để :agency tiếp tục công việc nhé.',
         ],
     ],
+    'file_comment' => [
+        'greeting' => 'Chào :name,',
+        'subject' => 'Bình luận mới trên :file',
+        'body' => ':actor đã bình luận trên phiên bản v:version của ":file" trong dự án :project:',
+        'action' => 'Xem trên Cổng khách hàng',
+        'signoff' => 'trên Brewbase',
+    ],
     'notifications' => [
         'task' => [
             'assigned' => [

@@ -32,7 +32,7 @@ class PortalProjectFileController extends Controller
 
         $files = $project->portalFiles()
             ->currentVersions(clientVisibleOnly: true)
-            ->with('uploader')
+            ->with('uploader')->withCount('comments')
             ->where(fn ($q) => $q
                 ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
                 ->orWhere('client_visible', true))
@@ -71,7 +71,7 @@ class PortalProjectFileController extends Controller
             ->where(fn ($q) => $q
                 ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
                 ->orWhere('client_visible', true))
-            ->with('uploader')
+            ->with('uploader')->withCount('comments')
             ->orderByDesc('version_number')
             ->get();
         $current = $versions->max('version_number');

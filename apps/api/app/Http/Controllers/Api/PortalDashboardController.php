@@ -75,7 +75,7 @@ class PortalDashboardController extends Controller
             ->where(fn ($q) => $q
                 ->where('uploader_kind', ProjectFile::UPLOADER_CLIENT)
                 ->orWhere('client_visible', true))
-            ->with(['uploader', 'project'])
+            ->with(['uploader', 'project'])->withCount('comments')
             ->latest()
             ->limit(5)
             ->get();

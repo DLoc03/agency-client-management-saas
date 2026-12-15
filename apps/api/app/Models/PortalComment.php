@@ -24,12 +24,18 @@ class PortalComment extends Model
     public const AUTHOR_CLIENT = 'client';
 
     protected $fillable = [
-        'agency_id', 'project_id', 'author_id', 'author_kind', 'body',
+        'agency_id', 'project_id', 'file_id', 'author_id', 'author_kind', 'body',
     ];
 
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    /** The concrete file version this comment pins to (AP-3); null = project thread. */
+    public function file(): BelongsTo
+    {
+        return $this->belongsTo(ProjectFile::class);
     }
 
     public function author(): BelongsTo

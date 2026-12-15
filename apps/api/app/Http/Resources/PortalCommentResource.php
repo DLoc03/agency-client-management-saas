@@ -13,6 +13,8 @@ class PortalCommentResource extends JsonResource
         return [
             'id' => $this->id,
             'project_id' => $this->project_id,
+            'file_id' => $this->file_id,
+            'file_version_number' => $this->whenLoaded('file', fn () => $this->file ? (int) ($this->file->version_number ?? 1) : null),
             'author' => $this->whenLoaded('author', fn () => $this->author ? [
                 'id' => $this->author->id,
                 'name' => $this->author->name,
