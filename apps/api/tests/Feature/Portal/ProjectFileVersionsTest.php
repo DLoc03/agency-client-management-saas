@@ -235,4 +235,53 @@ class ProjectFileVersionsTest extends TestCase
             'file' => UploadedFile::fake()->createWithContent('x.pdf', 'Y'),
         ])->assertNotFound();
     }
+
+    public function test_hiding_a_file_hides_every_version_from_the_portal(): void
+    {
+        // AP-3 acceptance regression: staff hid the current version
+        // but the older still-visible version resurfaced on the
+        // Portal. The visibility toggle is a whole-file action.
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $client = Client::factory()->create(['agency_id' => $owner->agency_id]);
+        $project = $this->makeProject($owner, $client->id);
+        $portal = $this->makePortalIdentity($owner->agency_id, $client->id);
+
+        $v1 = $this->as($owner)->postJson("/api/v1/projects/{$project->id}/files", [
+            'file' => UploadedFile::fake()->createWithContent('deck.pdf', 'V1'),
+        ])->assertCreated()->json('data.id');
+        $v2 = $this->as($owner)->postJson("/api/v1/projects/{$project->id}/files/{$v1}/versions", [
+            'file' => UploadedFile::fake()->createWithContent('deck.pdf', 'V2'),
+        ])->assertCreated()->json('data.id');
+
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(1, 'data');
+
+        // Hide from the current version row, as the Workspace UI does.
+        $this->as($owner)->patchJson("/api/v1/projects/{$project->id}/files/{$v2}", [
+            'client_visible' => false,
+        ])->assertOk()->assertJsonPath('data.client_visible', false);
+
+        // Gone everywhere on the Portal: list, version history,
+        // downloads of both versions, dashboard recent files.
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(0, 'data');
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files/{$v2}/versions")
+            ->assertNotFound();
+        $this->asPortal($portal)->get("/api/v1/portal/projects/{$project->id}/files/{$v2}/download")
+            ->assertNotFound();
+        $this->asPortal($portal)->get("/api/v1/portal/projects/{$project->id}/files/{$v1}/download")
+            ->assertNotFound();
+        $this->asPortal($portal)->getJson('/api/v1/portal/dashboard')
+            ->assertOk()->assertJsonCount(0, 'data.recent_files');
+
+        // Showing again restores the whole file for the client.
+        $this->as($owner)->patchJson("/api/v1/projects/{$project->id}/files/{$v2}", [
+            'client_visible' => true,
+        ])->assertOk();
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files")
+            ->assertOk()->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $v2);
+        $this->asPortal($portal)->getJson("/api/v1/portal/projects/{$project->id}/files/{$v2}/versions")
+            ->assertOk()->assertJsonCount(2, 'data');
+    }
 }

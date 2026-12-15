@@ -54,7 +54,8 @@
       "deleteVersion": "Xoá phiên bản này",
       "deleteConfirm": "Xoá",
       "deleting": "Đang xoá…",
-      "cancel": "Huỷ"
+      "cancel": "Huỷ",
+      "comments": "Bình luận"
     },
     "approvalDue": {
       "due": "Hạn {date}",
@@ -64,6 +65,29 @@
         "alreadyResponded": "Yêu cầu này đã được phản hồi nên không đổi hạn được nữa.",
         "notAvailable": "Yêu cầu duyệt này không khả dụng với bạn.",
         "generic": "Đã xảy ra lỗi. Dữ liệu chưa thay đổi — hãy thử lại."
+      }
+    },
+    "fileComments": {
+      "title": "Bình luận trên file",
+      "close": "Đóng",
+      "retry": "Thử lại",
+      "empty": "Phiên bản này chưa có bình luận. Hãy mở đầu trao đổi bên dưới.",
+      "placeholder": "Viết bình luận về phiên bản này…",
+      "send": "Gửi bình luận",
+      "sending": "Đang gửi…",
+      "edit": "Sửa",
+      "save": "Lưu",
+      "saving": "Đang lưu…",
+      "cancel": "Huỷ",
+      "delete": "Xoá",
+      "deleteConfirm": "Xoá",
+      "deleting": "Đang xoá…",
+      "edited": "đã sửa",
+      "unknownAuthor": "Không rõ",
+      "errors": {
+        "notAvailable": "Phiên bản file này không khả dụng.",
+        "invalid": "Không lưu được bình luận. Kiểm tra nội dung rồi thử lại.",
+        "generic": "Đã có lỗi xảy ra. Vui lòng thử lại."
       }
     }
   },
@@ -527,7 +551,8 @@
       "approval_requested": "Yêu cầu duyệt: {title}",
       "approval_responded": "{actor} đã {decision}: {title}",
       "invoice_issued": "Hoá đơn {number} đã phát hành: {amount}",
-      "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}"
+      "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}",
+      "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}"
     },
     "loadError": "Không tải được. Vui lòng thử lại.",
     "commentRequired": "Nhận xét là bắt buộc.",
@@ -770,7 +795,8 @@
         "approval_requested": "Yêu cầu duyệt: {title}",
         "approval_responded": "{actor} đã {decision}: {title}",
         "invoice_issued": "Hoá đơn {number} đã phát hành: {amount}",
-        "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}"
+        "invoice_paid": "Hoá đơn {number} đã thanh toán: {amount}",
+        "fileComment": "{actor} đã bình luận trên {file} {version}: {excerpt}"
       },
       "attachFile": "Gắn phiên bản file hiện hành (tuỳ chọn)",
       "noFileAttached": "Không gắn file",
@@ -1333,6 +1359,7 @@
       "reminder_approval_due": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đến hạn vào ngày mai",
       "reminder_approval_overdue": "Yêu cầu duyệt \"{approval}\" trong dự án {project} đã quá hạn",
       "portal_comment": "{actor} đã bình luận trong dự án {project}",
+      "portal_file_comment": "{actor} đã bình luận trên file {file} (phiên bản v{version}) trong dự án {project}",
       "portal_approval_response": "{actor} đã phản hồi phê duyệt \"{approval}\" trong dự án {project}"
     }
   },

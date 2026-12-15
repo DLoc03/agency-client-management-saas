@@ -74,9 +74,20 @@ export function buildNotificationContent(
         project: String(d.project_name ?? ""),
       });
     case "portal.comment":
+      // AP-3: a comment pinned to a file version names the file,
+      // its version and the project; the plain project thread
+      // keeps the generic copy.
+      if (d.file_name) {
+        return t("types.portal_file_comment", {
+          actor,
+          file: String(d.file_name),
+          version: String(d.file_version_number ?? 1),
+          project: String(d.project_name ?? ""),
+        });
+      }
       return t("types.portal_comment", {
-        actor: String((n.data || {}).actor_name ?? ""),
-        project: String((n.data || {}).project_name ?? ""),
+        actor,
+        project: String(d.project_name ?? ""),
       });
     case "portal.approval_response":
       return t("types.portal_approval_response", {

@@ -145,6 +145,23 @@ describe("buildNotificationContent", () => {
       expectedValues: { actor: "Ann", project: "Project X" },
     },
     {
+      name: "portal.comment on a file version",
+      notification: item("portal.comment", {
+        actor_name: "Ann",
+        project_name: "Project X",
+        file_id: 7,
+        file_name: "deck.pdf",
+        file_version_number: 2,
+      }),
+      expectedKey: "types.portal_file_comment",
+      expectedValues: {
+        actor: "Ann",
+        file: "deck.pdf",
+        version: "2",
+        project: "Project X",
+      },
+    },
+    {
       name: "portal.approval_response",
       notification: item("portal.approval_response", {
         actor_name: "Ann",

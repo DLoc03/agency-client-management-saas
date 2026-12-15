@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
 import { Avatar } from "@/components/ui/Avatar";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { FileCommentsDialog } from "@/components/projects/FileCommentsDialog";
 import { expireSessionIfUnauthorized } from "@/lib/auth/session-expired";
 import {
   formatFileSize,
@@ -31,6 +32,10 @@ export function FileVersionsDialog({
   onUploaded,
   onDeleted,
   onClose,
+  commentsPathFor,
+  currentUserId,
+  canModerateComments,
+  onCommentsCountChange,
 }: {
   file: ProjectFileItem;
   /** BFF path of the versions endpoint for this file. */
@@ -46,6 +51,11 @@ export function FileVersionsDialog({
   /** Remaining current version after a delete, or null if none left. */
   onDeleted: (current: ProjectFileItem | null) => void;
   onClose: () => void;
+  /** AP-3 (FE-056): comments endpoint per version; omit to hide. */
+  commentsPathFor?: (fileId: number) => string;
+  currentUserId?: number | null;
+  canModerateComments?: boolean;
+  onCommentsCountChange?: (fileId: number, count: number) => void;
 }) {
   const t = useTranslations("Common.fileVersions");
   const locale = useLocale();
@@ -55,6 +65,7 @@ export function FileVersionsDialog({
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [commentsVersion, setCommentsVersion] = useState<ProjectFileItem | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -248,6 +259,22 @@ export function FileVersionsDialog({
                       <Icon name="trash-2" className="h-5 w-5" />
                     </button>
                   ))}
+                {commentsPathFor && (
+                  <button
+                    type="button"
+                    onClick={() => setCommentsVersion(v)}
+                    aria-label={`${t("comments")} ${versionLabel(v.version_number)}`}
+                    title={t("comments")}
+                    className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                  >
+                    <Icon name="message-circle" className="h-5 w-5" />
+                    {(v.comments_count ?? 0) > 0 && (
+                      <span className={`absolute -right-0.5 -top-0.5 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-4 ${accentChip}`}>
+                        {v.comments_count}
+                      </span>
+                    )}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -303,6 +330,21 @@ export function FileVersionsDialog({
           </div>
         )}
       </div>
+      {commentsVersion && commentsPathFor && (
+        <FileCommentsDialog
+          file={commentsVersion}
+          commentsPath={commentsPathFor(commentsVersion.id)}
+          variant={variant}
+          surface={surface}
+          currentUserId={currentUserId ?? null}
+          canModerate={canModerateComments ?? false}
+          onCountChange={(fileId, count) => {
+            setVersions((prev) => (prev ?? []).map((v) => (v.id === fileId ? { ...v, comments_count: count } : v)));
+            onCommentsCountChange?.(fileId, count);
+          }}
+          onClose={() => setCommentsVersion(null)}
+        />
+      )}
     </div>
   );
 }
