@@ -169,12 +169,12 @@
     var(--font-portal), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-/* Slim, quiet scrollbar everywhere (FE-046 dialogs; FE-067 PO
-   2026-12-16 extends it system-wide): a compact mobile-style bar with
-   no arrow buttons at either end, on Workspace, Platform Console and
-   Portal alike — page scroll and every overflow region. The
-   .scrollbar-thin opt-in class stays as a no-op alias so existing
-   markup keeps working. */
+/* Slim, quiet scrollbar everywhere (FE-046 dialogs; FE-067,
+   2026-12-16, extends it system-wide): a compact mobile-style bar
+   with no arrow buttons at either end, on Workspace, Platform
+   Console and Portal alike — page scroll and every overflow
+   region. The .scrollbar-thin opt-in class stays as a no-op alias
+   so existing markup keeps working. */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgb(203 213 225) transparent;
