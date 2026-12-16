@@ -57,6 +57,27 @@ class TaskCollaborators
         $task->unsetRelation('collaborators');
     }
 
+    /**
+     * Add one collaborator without the collaborator-added notice
+     * (BE-039: the previous assignee already gets the reassigned
+     * notice, which says they stay on as collaborator).
+     */
+    public static function addSilently(Task $task, int $userId, User $actor): void
+    {
+        if ($userId === $task->assignee_id
+            || in_array($userId, $task->collaboratorIds(), true)) {
+            return;
+        }
+
+        TaskCollaborator::create([
+            'task_id' => $task->id,
+            'user_id' => $userId,
+            'added_by' => $actor->id,
+        ]);
+
+        $task->unsetRelation('collaborators');
+    }
+
     /** Drop one collaborator row (no notification on removal). */
     public static function remove(Task $task, int $userId): void
     {

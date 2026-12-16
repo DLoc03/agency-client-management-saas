@@ -42,6 +42,26 @@ describe("buildNotificationContent", () => {
       expectedValues: { actor: "Ann", task: "Fix bug" },
     },
     {
+      name: "task.reassigned",
+      notification: item("task.reassigned", {
+        actor_name: "Ann",
+        task_title: "Fix bug",
+        new_assignee_name: "Bob",
+      }),
+      expectedKey: "types.task_reassigned",
+      expectedValues: { actor: "Ann", task: "Fix bug", assignee: "Bob" },
+    },
+    {
+      name: "task.reassigned unassigned",
+      notification: item("task.reassigned", {
+        actor_name: "Ann",
+        task_title: "Fix bug",
+        new_assignee_name: null,
+      }),
+      expectedKey: "types.task_reassigned_unassigned",
+      expectedValues: { actor: "Ann", task: "Fix bug" },
+    },
+    {
       name: "task.status_changed",
       notification: item("task.status_changed", {
         actor_name: "Ann",

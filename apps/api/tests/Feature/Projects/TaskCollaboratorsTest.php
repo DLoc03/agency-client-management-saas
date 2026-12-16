@@ -230,4 +230,75 @@ class TaskCollaboratorsTest extends TestCase
         $this->assertCount(1, $this->notificationsFor($assignee, Notifier::TYPE_REMINDER_TASK_OVERDUE));
         $this->assertCount(1, $this->notificationsFor($collaborator, Notifier::TYPE_REMINDER_TASK_OVERDUE));
     }
+
+    public function test_reassign_notifies_both_and_can_keep_previous_as_collaborator(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $assignee = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $next = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        [, $task] = $this->fixture($owner, $assignee);
+
+        $this->as($owner)->patchJson('/api/v1/tasks/'.$task->id, [
+            'assignee_id' => $next->id,
+            'keep_previous_assignee_as_collaborator' => true,
+        ])->assertOk()
+            ->assertJsonPath('data.assignee.id', $next->id)
+            ->assertJsonCount(1, 'data.collaborators')
+            ->assertJsonPath('data.collaborators.0.id', $assignee->id);
+
+        $this->assertCount(1, $this->notificationsFor($next, Notifier::TYPE_TASK_ASSIGNED));
+        $moved = $this->notificationsFor($assignee, Notifier::TYPE_TASK_REASSIGNED);
+        $this->assertCount(1, $moved);
+        $this->assertSame($next->name, $moved->first()->data['new_assignee_name']);
+        $this->assertTrue($moved->first()->data['kept_as_collaborator']);
+        // No second, redundant collaborator-added notice.
+        $this->assertCount(0, $this->notificationsFor($assignee, Notifier::TYPE_TASK_COLLABORATOR_ADDED));
+    }
+
+    public function test_reassign_without_keep_and_unassign_notify_previous(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $assignee = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $next = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        [, $task] = $this->fixture($owner, $assignee);
+
+        $this->as($owner)->patchJson('/api/v1/tasks/'.$task->id, ['assignee_id' => $next->id])
+            ->assertOk()->assertJsonCount(0, 'data.collaborators');
+
+        $this->as($owner)->patchJson('/api/v1/tasks/'.$task->id, ['assignee_id' => null])
+            ->assertOk()->assertJsonPath('data.assignee', null);
+
+        $this->assertCount(1, $this->notificationsFor($assignee, Notifier::TYPE_TASK_REASSIGNED));
+        $unassigned = $this->notificationsFor($next, Notifier::TYPE_TASK_REASSIGNED);
+        $this->assertCount(1, $unassigned);
+        $this->assertNull($unassigned->first()->data['new_assignee_name']);
+    }
+
+    public function test_team_member_assignee_can_hand_over_but_collaborator_cannot(): void
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $assignee = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $next = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $collaborator = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        [, $task] = $this->fixture($owner, $assignee);
+
+        $this->as($owner)->postJson('/api/v1/tasks/'.$task->id.'/collaborators', ['user_id' => $collaborator->id])
+            ->assertOk();
+        $this->as($collaborator)->patchJson('/api/v1/tasks/'.$task->id, ['assignee_id' => $next->id])
+            ->assertStatus(403);
+
+        // The Team Member assignee hands their own task over, staying
+        // on as collaborator; other fields stay stripped for them.
+        $this->as($assignee)->patchJson('/api/v1/tasks/'.$task->id, [
+            'assignee_id' => $next->id,
+            'keep_previous_assignee_as_collaborator' => true,
+            'title' => 'Sneaky rename',
+        ])->assertOk()
+            ->assertJsonPath('data.assignee.id', $next->id)
+            ->assertJsonPath('data.title', $task->title);
+        $this->assertDatabaseHas('task_collaborators', [
+            'task_id' => $task->id,
+            'user_id' => $assignee->id,
+        ]);
+    }
 }

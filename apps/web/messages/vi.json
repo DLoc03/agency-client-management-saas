@@ -777,7 +777,12 @@
       "collaboratorIsAssignee": "Người phụ trách chính không thể đồng thời là người cộng tác.",
       "collaboratorNotStaff": "Người này không phải thành viên staff đang hoạt động của agency.",
       "collaboratorForbidden": "Bạn không có quyền quản lý người cộng tác của task này.",
-      "teamOverflow": "+{count} người còn lại trong đội thực hiện task"
+      "teamOverflow": "+{count} người còn lại trong đội thực hiện task",
+      "reassign": "Chuyển người phụ trách",
+      "reassignPick": "Chọn người phụ trách mới",
+      "reassignUnassign": "Để trống chưa gán",
+      "keepPreviousAsCollaborator": "Giữ người phụ trách cũ làm người cộng tác",
+      "reassignHint": "Người mới chịu trách nhiệm chính và ước lượng giờ tính vào sức chứa của họ; cả hai người đều nhận thông báo."
     },
     "errors": {
       "loadFailed": "Không tải được danh sách dự án.",
@@ -1396,6 +1401,8 @@
     "loading": "Đang tải thông báo…",
     "types": {
       "task_assigned": "{actor} đã giao cho bạn công việc {task}",
+      "task_reassigned": "{actor} đã chuyển công việc {task} cho {assignee}",
+      "task_reassigned_unassigned": "{actor} đã gỡ bạn khỏi công việc {task}",
       "task_collaborator_added": "{actor} đã thêm bạn làm người cộng tác của công việc {task}",
       "task_status_changed": "{actor} chuyển {task} từ {from} sang {to}",
       "task_commented": "{actor} đã bình luận trong {task}",
@@ -2724,6 +2731,10 @@
           {
             "title": "Phần giữ cho người chính",
             "body": "Đổi trạng thái, sửa checklist và xoá task thuộc về người phụ trách chính và quản lý dự án; sức chứa chỉ tính ước lượng của người chính."
+          },
+          {
+            "title": "Chuyển người phụ trách chính",
+            "body": "Ở chi tiết task, chọn người mới tại mục Chuyển người phụ trách. Trách nhiệm và ước lượng giờ chuyển sang người mới, cả hai đều nhận thông báo, và bạn có thể giữ người cũ làm người cộng tác."
           }
         ]
       },

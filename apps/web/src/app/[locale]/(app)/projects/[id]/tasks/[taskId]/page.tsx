@@ -58,6 +58,8 @@ export default function TaskDetailPage() {
 
   const [members, setMembers] = useState<{ id: number; name: string; email: string }[]>([]);
   const [collaboratorPick, setCollaboratorPick] = useState("");
+  const [reassignPick, setReassignPick] = useState("");
+  const [keepPrevious, setKeepPrevious] = useState(true);
   const [collaboratorError, setCollaboratorError] = useState<string | null>(null);
   const [newChecklist, setNewChecklist] = useState("");
   const [estimateHours, setEstimateHours] = useState("");
@@ -201,6 +203,21 @@ export default function TaskDetailPage() {
       setCollaboratorPick("");
     } catch (e) {
       setCollaboratorError(t(collaboratorErrorKey(e)));
+    }
+  };
+
+  const handleReassign = async () => {
+    if (!reassignPick) return;
+    setCollaboratorError(null);
+    try {
+      const updated = await updateTask(taskId, {
+        assignee_id: reassignPick === "none" ? null : Number(reassignPick),
+        keep_previous_assignee_as_collaborator: keepPrevious,
+      });
+      setTask(updated);
+      setReassignPick("");
+    } catch (e) {
+      setCollaboratorError(e instanceof Error ? e.message : t("errors.updateFailed"));
     }
   };
 
@@ -433,6 +450,48 @@ export default function TaskDetailPage() {
           <HelpHint topic="collaborators" />
         </div>
         <p className="mt-1 text-sm text-muted-foreground">{t("task.collaboratorsHint")}</p>
+        {canAct && canUpdate && (
+          <div className="mt-4 rounded-lg bg-slate-50 p-4">
+            <p className="text-sm font-medium">{t("task.reassign")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t("task.reassignHint")}</p>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <Select
+                value={reassignPick}
+                onValueChange={setReassignPick}
+                options={[
+                  { value: "", label: t("task.reassignPick") },
+                  ...members
+                    .filter((m) => m.id !== task.assignee?.id)
+                    .map((m) => ({ value: String(m.id), label: m.name })),
+                  ...(task.assignee
+                    ? [{ value: "none", label: t("task.reassignUnassign") }]
+                    : []),
+                ]}
+                className="w-full sm:w-[260px]"
+              />
+              <button
+                type="button"
+                disabled={!reassignPick}
+                onClick={handleReassign}
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent disabled:opacity-50 sm:self-start"
+              >
+                <Icon name="arrow-right" className="h-4 w-4" />
+                {t("task.reassign")}
+              </button>
+            </div>
+            {task.assignee && (
+              <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={keepPrevious}
+                  onChange={(e) => setKeepPrevious(e.target.checked)}
+                  className="h-4 w-4"
+                />
+                {t("task.keepPreviousAsCollaborator")}
+              </label>
+            )}
+          </div>
+        )}
         {collaboratorError && (
           <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {collaboratorError}
