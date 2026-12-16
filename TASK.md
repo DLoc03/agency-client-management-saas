@@ -1,5 +1,13 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## BE-039 + FE-064 — Chuyển người phụ trách chính task (PO 2026-12-16)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-039-task-reassign · PR: —
+- Nguồn: PO đề xuất bổ sung tính năng chuyển người phụ trách chính task 2026-12-16.
+- Hiện trạng trước: backend sửa task đổi được `assignee_id`, báo người mới, gỡ người mới khỏi cộng tác, capacity tự theo người mới; nhưng giao diện không có chỗ chuyển, người cũ không được báo và mất theo dõi, Team Member không tự bàn giao được.
+- Phạm vi: chi tiết task thêm mục Chuyển người phụ trách (chọn người mới hoặc để trống, tuỳ chọn giữ người cũ làm cộng tác mặc định bật) theo `can_act` + `tasks.update`; backend `keep_previous_assignee_as_collaborator`, thông báo `task.reassigned` cho người cũ (kèm tên người mới hoặc gỡ gán), Team Member người chính tự bàn giao được; hướng dẫn dấu hỏi cộng tác thêm bước chuyển người; i18n EN = VI.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
+
 ## FE-062 — Hướng dẫn dấu hỏi trên card tính năng (phương án lai, PO 2026-12-15)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-062-help-hints · PR: —

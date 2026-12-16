@@ -55,7 +55,7 @@ class TaskController extends Controller
     {
         $data = $request->validated();
         $collaboratorIds = $data['collaborator_ids'] ?? null;
-        unset($data['collaborator_ids']);
+        unset($data['collaborator_ids'], $data['keep_previous_assignee_as_collaborator']);
 
         $task = $project->tasks()->create(array_merge($data, [
             'created_by' => $request->user()->id,
@@ -104,12 +104,14 @@ class TaskController extends Controller
 
         $data = $request->validated();
         $collaboratorIds = $data['collaborator_ids'] ?? null;
-        unset($data['collaborator_ids']);
+        $keepPreviousAsCollaborator = (bool) ($data['keep_previous_assignee_as_collaborator'] ?? false);
+        unset($data['collaborator_ids'], $data['keep_previous_assignee_as_collaborator']);
         if ($this->isTeamMemberOnly($user)) {
-            // Team Members may only move their own tasks' status;
-            // managing collaborators stays with the DEC-027 actors
-            // above them (DEC-043).
-            $data = array_intersect_key($data, array_flip(['status']));
+            // Team Members may move their own tasks' status and hand
+            // the task over to a new assignee (BE-039); managing
+            // collaborators stays with the DEC-027 actors above them
+            // (DEC-043).
+            $data = array_intersect_key($data, array_flip(['status', 'assignee_id']));
             $collaboratorIds = null;
         }
 
@@ -118,10 +120,20 @@ class TaskController extends Controller
 
         $task->update($data);
 
+        $reassigned = $task->assignee_id !== $previousAssigneeId;
+
         // DEC-043: the new assignee is accountable, so a collaborator
         // row for them is dropped before any explicit sync.
-        if ($task->assignee_id && $task->assignee_id !== $previousAssigneeId) {
+        if ($reassigned && $task->assignee_id) {
             TaskCollaborators::remove($task, $task->assignee_id);
+        }
+
+        // BE-039: optionally the previous assignee stays on as a
+        // collaborator, following the task without accountability.
+        // Capacity needs no move: the estimate counts for whoever
+        // the assignee is at read time (DEC-041/DEC-043).
+        if ($reassigned && $keepPreviousAsCollaborator && $previousAssigneeId) {
+            TaskCollaborators::addSilently($task, $previousAssigneeId, $user);
         }
 
         if ($collaboratorIds !== null) {
@@ -131,12 +143,25 @@ class TaskController extends Controller
         // BE-009 (docs/WORKFLOW_CONTRACT.md section 4): reassignment
         // notifies the NEW assignee; a status change notifies the
         // assignee and the task creator. The Notifier drops the actor.
-        if ($task->assignee_id && $task->assignee_id !== $previousAssigneeId) {
+        if ($reassigned && $task->assignee_id) {
             Notifier::notify($task->assignee_id, Notifier::TYPE_TASK_ASSIGNED, [
                 'task_id' => $task->id,
                 'task_title' => $task->title,
                 'project_id' => $task->project_id,
                 'actor_name' => $user->name,
+            ], actorId: $user->id);
+        }
+
+        // BE-039: the previous assignee hears the task moved away
+        // (and whether they stay on as collaborator).
+        if ($reassigned && $previousAssigneeId) {
+            Notifier::notify($previousAssigneeId, Notifier::TYPE_TASK_REASSIGNED, [
+                'task_id' => $task->id,
+                'task_title' => $task->title,
+                'project_id' => $task->project_id,
+                'actor_name' => $user->name,
+                'new_assignee_name' => $task->assignee?->name,
+                'kept_as_collaborator' => $keepPreviousAsCollaborator,
             ], actorId: $user->id);
         }
 

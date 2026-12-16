@@ -47,6 +47,7 @@ No create/update/delete endpoints — notifications are system-generated. No new
 | `task.status_changed` | Task status changes | Assignee + task creator + collaborators (except the actor) | no |
 | `task.commented` | Comment added to a task | Assignee + task creator + collaborators (except the actor) | no |
 | `task.collaborator_added` | Added as a task collaborator (DEC-043) | The new collaborator | no |
+| `task.reassigned` | Task reassigned away or unassigned (BE-039) | The previous assignee (payload names the new assignee, or null when unassigned, and whether they stay on as collaborator) | no |
 | `invoice.status_changed` | Invoice sent / paid / cancelled | Invoice creator | only `paid` |
 | `reminder.task_due` | Reminder rule (section 6) | Task assignee + collaborators | no |
 | `reminder.task_overdue` | Reminder rule (section 6) | Task assignee + collaborators | no |

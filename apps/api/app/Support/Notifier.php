@@ -30,6 +30,9 @@ class Notifier
 {
     public const TYPE_TASK_ASSIGNED = 'task.assigned';
 
+    // BE-039: the previous assignee hears the task moved away.
+    public const TYPE_TASK_REASSIGNED = 'task.reassigned';
+
     public const TYPE_TASK_STATUS_CHANGED = 'task.status_changed';
 
     public const TYPE_TASK_COMMENTED = 'task.commented';

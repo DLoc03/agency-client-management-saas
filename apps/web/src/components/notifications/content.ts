@@ -45,6 +45,14 @@ export function buildNotificationContent(
   switch (n.type) {
     case "task.assigned":
       return t("types.task_assigned", { actor, task });
+    case "task.reassigned":
+      return d.new_assignee_name
+        ? t("types.task_reassigned", {
+            actor,
+            task,
+            assignee: String(d.new_assignee_name),
+          })
+        : t("types.task_reassigned_unassigned", { actor, task });
     case "task.collaborator_added":
       return t("types.task_collaborator_added", { actor, task });
     case "task.status_changed":
