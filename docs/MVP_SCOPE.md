@@ -1,19 +1,19 @@
 # SCOPE MVP — ĐỀ XUẤT ĐỂ THẢO LUẬN & CHỐT
 **Dự án:** Agency & Client Management SaaS
-**Trạng thái:** ✅ ĐÃ CHỐT — Nguyen duyệt toàn bộ ngày 2026-11-20 (gồm Super Admin tối giản, multi-tenancy shared DB, phân quyền 7 vai trò và i18n EN+VI)
-**Ngày:** 2026-11-20 · Căn cứ: 8 nhóm nghiệp vụ do Nguyen cung cấp ngày 2026-11-20
+**Trạng thái:** ✅ ĐÃ CHỐT — chủ dự án duyệt toàn bộ ngày 2026-11-20 (gồm Super Admin tối giản, multi-tenancy shared DB, phân quyền 7 vai trò và i18n EN+VI)
+**Ngày:** 2026-11-20 · Căn cứ: 8 nhóm nghiệp vụ do chủ dự án cung cấp ngày 2026-11-20
 
-> **Nguyên tắc cắt Scope của em (xin anh duyệt nguyên tắc này trước khi duyệt từng dòng):**
+> **Nguyên tắc cắt Scope (duyệt nguyên tắc này trước khi duyệt từng dòng):**
 > 1. MVP phải chạy được **một luồng trọn vẹn từ đầu đến cuối**: Lead → Client → Project → Task → Client Portal xem/duyệt → Invoice → ghi nhận thanh toán → Dashboard. Thiếu một mắt xích là sản phẩm demo bị đứt, dù tính năng lẻ có đẹp tới đâu.
 > 2. Vì vậy Scope được cắt **theo từng tính năng con**, không cắt nguyên nhóm: cả 8 nhóm đều xuất hiện trong MVP, nhưng mỗi nhóm chỉ lấy phần lõi. Cắt nguyên nhóm (vd bỏ hẳn Finance) sẽ làm đứt luồng ở nguyên tắc 1.
 > 3. Mọi tính năng "tự động / nâng cao / báo cáo sâu" mặc định về Phase 2, trừ khi không có nó thì luồng lõi không chạy được (vd Roles & Permissions, Status Notifications là phải có ngay).
-> 4. Trùng lặp trong danh sách gốc: **Client Portal xuất hiện ở cả Nhóm 2 và Nhóm 7** — em gộp toàn bộ Portal vào Nhóm 7, Nhóm 2 chỉ còn quản lý client ở phía nội bộ agency.
-> Ký hiệu: ✅ **MVP** = làm trong bản đầu · 🔜 **Phase 2** = để sau, đã ghi rõ · ⛔ **Không làm** = ngoài định hướng (hiện tại chưa có mục nào bị loại hẳn — nếu anh muốn loại, đánh dấu ở đây).
+> 4. Trùng lặp trong danh sách gốc: **Client Portal xuất hiện ở cả Nhóm 2 và Nhóm 7** — toàn bộ Portal được gộp vào Nhóm 7, Nhóm 2 chỉ còn quản lý client ở phía nội bộ agency.
+> Ký hiệu: ✅ **MVP** = làm trong bản đầu · 🔜 **Phase 2** = để sau, đã ghi rõ · ⛔ **Không làm** = ngoài định hướng (hiện tại chưa có mục nào bị loại hẳn — muốn loại thì đánh dấu ở đây).
 
 ---
 
-## NHÓM 0 — NỀN TẢNG (không nằm trong 8 nhóm anh liệt kê, nhưng thiếu là không có SaaS)
-*Em bổ sung nhóm này vì 8 nhóm trên đều đứng trên nó. Đây là phần em + anh phải chốt cùng Scope, không phải tính năng tuỳ chọn.*
+## NHÓM 0 — NỀN TẢNG (không nằm trong 8 nhóm đã liệt kê, nhưng thiếu là không có SaaS)
+*Nhóm này được bổ sung vì 8 nhóm trên đều đứng trên nó. Đây là phần phải chốt cùng Scope, không phải tính năng tuỳ chọn.*
 
 | Tính năng | Nhãn | Ghi chú |
 |---|---|---|
@@ -24,8 +24,8 @@
 | Activity Log / Audit (ai làm gì, lúc nào) | ✅ MVP (bản đơn giản) | Là dữ liệu gốc cho Client History, Interaction History và Communication History ở các nhóm dưới — làm 1 lần, dùng 3 nơi |
 | Thông báo trong app (chuông) + email cho sự kiện chính | ✅ MVP | Chi tiết ở Nhóm 6 |
 | Cài đặt workspace (tên agency, logo, thông tin liên hệ, thông tin thanh toán hiển thị trên invoice) | ✅ MVP (bản đơn giản) | Cần cho Invoice và Portal |
-| Quản trị nền tảng SaaS (Super Admin) | ✅ MVP (bản tối giản — **ĐÃ CHỐT 2026-11-20**) | Chỉ để Nguyen tạo/khoá agency thủ công. MVP **không** làm tự thu tiền gói cước, không khoá giới hạn theo gói (plans/trial/limit để Phase 2 nếu cần) |
-| Đa ngôn ngữ EN (chính) + VI, tiền tệ/múi giờ theo workspace | ✅ MVP — **đề xuất chốt, xem tài liệu Phân quyền & i18n** | Nguyen yêu cầu xem xét vì dự án dùng làm hồ sơ tìm 2nd job remote global — i18n phải làm từ đầu, vá sau rất đắt |
+| Quản trị nền tảng SaaS (Super Admin) | ✅ MVP (bản tối giản — **ĐÃ CHỐT 2026-11-20**) | Chỉ để chủ dự án tạo/khoá agency thủ công. MVP **không** làm tự thu tiền gói cước, không khoá giới hạn theo gói (plans/trial/limit để Phase 2 nếu cần) |
+| Đa ngôn ngữ EN (chính) + VI, tiền tệ/múi giờ theo workspace | ✅ MVP — **đề xuất chốt, xem tài liệu Phân quyền & i18n** | chủ dự án yêu cầu xem xét vì dự án dùng làm hồ sơ tìm 2nd job remote global — i18n phải làm từ đầu, vá sau rất đắt |
 
 ---
 
@@ -66,7 +66,7 @@
 |---|---|---|
 | Employee Management | ✅ MVP (bản đơn giản) | Danh sách nhân viên trong workspace: hồ sơ cơ bản, mời/kích hoạt, khoá tài khoản (deactivate) |
 | Team Management | ✅ MVP (bản đơn giản) | Tạo nhóm (team) và gán thành viên — chỉ phục vụ việc gán project/task theo nhóm |
-| Roles & Permissions | ✅ MVP — **bắt buộc, không cắt được** | Bộ 7 vai trò do Nguyen tham khảo và Muse đã góp ý (xem tài liệu Phân quyền & i18n): Agency Owner / Admin / Sales Manager / Project Manager / Team Member / Accountant / Client (Client là loại tài khoản Portal riêng). Một người nội bộ được giữ nhiều vai trò (trừ Owner độc quyền). Chưa làm bộ phân quyền tuỳ chỉnh từng ô |
+| Roles & Permissions | ✅ MVP — **bắt buộc, không cắt được** | Bộ 7 vai trò do chủ dự án tham khảo và Muse đã góp ý (xem tài liệu Phân quyền & i18n): Agency Owner / Admin / Sales Manager / Project Manager / Team Member / Accountant / Client (Client là loại tài khoản Portal riêng). Một người nội bộ được giữ nhiều vai trò (trừ Owner độc quyền). Chưa làm bộ phân quyền tuỳ chỉnh từng ô |
 | Workload Management | 🔜 Phase 2 | Cần dữ liệu task + timesheet đủ lâu mới có ý nghĩa; MVP chỉ có số task đang mở theo người ở Dashboard nội bộ |
 | Timesheets | 🔜 Phase 2 | Là một module lớn độc lập (chấm công/ghi giờ) — đưa vào MVP sẽ nuốt ngân sách của luồng lõi |
 | Availability | 🔜 Phase 2 | Trạng thái nghỉ/bận để Phase 2 cùng Workload |
@@ -128,5 +128,5 @@ Owner đăng ký → tạo Agency workspace → mời Team (Nhóm 0+4)
 ```
 Luồng này chạy trọn với Scope ở trên — không mắt xích nào phụ thuộc vào tính năng Phase 2.
 
-## ƯỚC LƯỢNG ĐỘ LỚN (để anh hình dung, không phải cam kết thời gian)
-MVP ở trên tương đương khoảng **10 thực thể dữ liệu chính** (Agency, User, Lead, Organization/Client, Contact, Project, Milestone, Task, File, Invoice/Payment, Notification, Activity Log) và **3 bề mặt giao diện** (Agency App, Client Portal, trang Auth/Onboarding). Đây là MVP ở mức "bán/dùng thử thật được", không phải bản demo cắt xén — nếu anh muốn MVP nhỏ hơn nữa để ra mắt nhanh hơn, chỗ cắt tiếp theo em đề xuất là: bỏ Lead/CRM (Nhóm 1) khỏi MVP, bắt đầu thẳng từ Client. Anh cân nhắc điểm này khi duyệt.
+## ƯỚC LƯỢNG ĐỘ LỚN (để hình dung, không phải cam kết thời gian)
+MVP ở trên tương đương khoảng **10 thực thể dữ liệu chính** (Agency, User, Lead, Organization/Client, Contact, Project, Milestone, Task, File, Invoice/Payment, Notification, Activity Log) và **3 bề mặt giao diện** (Agency App, Client Portal, trang Auth/Onboarding). Đây là MVP ở mức "bán/dùng thử thật được", không phải bản demo cắt xén — nếu muốn MVP nhỏ hơn nữa để ra mắt nhanh hơn, chỗ cắt tiếp theo được đề xuất là: bỏ Lead/CRM (Nhóm 1) khỏi MVP, bắt đầu thẳng từ Client. Cân nhắc điểm này khi duyệt.

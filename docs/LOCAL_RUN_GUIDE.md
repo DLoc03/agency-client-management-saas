@@ -40,7 +40,7 @@ bash scripts/web-prod.sh
 
 Nếu nghiệm thu một branch thay vì `main`, thay `main` ở lệnh `git checkout` bằng tên branch đó rồi vẫn chạy `git pull`. Khi không dùng script, thay lệnh script bằng `WEB_MODE=prod docker compose up -d --build web` rồi `docker compose logs -f web`.
 
-- `git log` phải hiện đúng commit merge mới nhất (đối chiếu với mã PR Loc Jr. báo).
+- `git log` phải hiện đúng commit merge mới nhất (đối chiếu với mã PR đã báo).
 - `migrate` hiện DONE cho các migration mới, hoặc "Nothing to migrate" nếu đã chạy — cả hai đều bình thường.
 - Script báo sẵn sàng khi tem build khớp commit HEAD; mở `http://localhost:3100`, hard-refresh. Nếu chạy tay thay cho script, chờ log web hiện **Ready** rồi nhấn Ctrl+C thoát xem log.
 - `--build` là bắt buộc sau khi pull có thay đổi web: nó build lại image và nhúng bản `.next` mới vào trong image. Lần build đầu tiên sau khi Dockerfile đổi sang đa tầng sẽ lâu hơn (vài phút) vì phải build `.next` trong image; các lần sau Docker dùng cache theo layer nên nhanh hơn nhiều. **Không cần xoá `.next` nữa** — bản build prod không nằm trong thư mục dự án.
@@ -129,7 +129,7 @@ docker compose down
 ### C4. Lỗi Next.js "different slug names for the same dynamic path ('id' !== 'projectId')"
 
 - **Nguyên nhân:** trong cây `apps/web/src/app` tồn tại hai thư mục segment động khác tên cho cùng một vị trí (ví dụ `[id]` cạnh `[projectId]`) — có thể do code trong repo, cũng có thể do thư mục thừa không thuộc git sót lại từ một phiên làm việc khác.
-- **Xử lý:** KHÔNG tự xoá thư mục nào. Chụp lại thông báo lỗi và báo Loc Jr. — việc xoá nhầm thư mục có trong git sẽ làm mất route (đã từng xảy ra: xoá `[id]` làm trang chi tiết Portal không tải được). Nếu cần tự kiểm tra trước: `git status` — thư mục nào hiện `??` (untracked) mới là ứng viên thư mục thừa.
+- **Xử lý:** KHÔNG tự xoá thư mục nào. Chụp lại thông báo lỗi và báo lại kèm log — việc xoá nhầm thư mục có trong git sẽ làm mất route (đã từng xảy ra: xoá `[id]` làm trang chi tiết Portal không tải được). Nếu cần tự kiểm tra trước: `git status` — thư mục nào hiện `??` (untracked) mới là ứng viên thư mục thừa.
 
 ### C5. Đăng nhập/HTTP báo lỗi thiếu APP_KEY (MissingAppKeyException)
 
@@ -149,7 +149,7 @@ docker compose down
 ### C7. API trả 500 sau khi có tính năng mới dùng bảng/cột mới
 
 - **Nguyên nhân:** chưa chạy migration cho DB local.
-- **Xử lý:** `docker compose exec api php artisan migrate` rồi `docker compose restart api`. "Nothing to migrate" nghĩa là DB đã đủ — lỗi nằm ở chỗ khác, báo Loc Jr. kèm trang/cách tái hiện.
+- **Xử lý:** `docker compose exec api php artisan migrate` rồi `docker compose restart api`. "Nothing to migrate" nghĩa là DB đã đủ — lỗi nằm ở chỗ khác, báo lại kèm log kèm trang/cách tái hiện.
 
 ### C8. Đăng nhập tài khoản demo bị báo "thông tin đăng nhập không đúng"
 
@@ -186,7 +186,7 @@ docker compose logs -f web
 
 1. Pull code mới → migrate → restart api → build lại image web ở prod (`up -d --build web`) → chờ Ready → hard-refresh. Thiếu một bước là triệu chứng giống "lỗi khó hiểu" ở các mục C3/C7. Script một lệnh `scripts/web-prod.*` (FIX-083) tự làm phần web kèm đối chiếu tem build — nên dùng thay cho gõ tay.
 2. Không commit các file local: `docker-compose.override.yml`, `.env`, `.next/` — chúng chỉ thuộc về từng máy.
-3. Gặp lỗi lạ ngoài danh sách này: chụp màn hình/log + ghi lại lệnh vừa chạy, gửi Loc Jr. — đừng tự xoá thư mục hay sửa file cấu hình ngoài các bước đã ghi ở đây.
+3. Gặp lỗi lạ ngoài danh sách này: chụp màn hình/log + ghi lại lệnh vừa chạy, lưu lại để đối chiếu — đừng tự xoá thư mục hay sửa file cấu hình ngoài các bước đã ghi ở đây.
 4. Tạo tài khoản Platform Console bằng lệnh tương tác trong container API (cùng lệnh trên Ubuntu/Linux và Windows; stack cần đang chạy):
    ```bash
    docker compose exec api php artisan platform:create --role=super_admin

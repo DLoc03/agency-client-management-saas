@@ -1,6 +1,6 @@
 # Finance Contract — BE-008 (Finance & Billing, Group 5)
 
-Approved by the Product Owner as proposed on 2026-11-25 (DEC-019). This contract is the single source of truth for the Finance & Billing module API. It builds on the Auth/Tenancy/RBAC platform (BE-003, reworked by DEC-018), the Client module (BE-004), CRM (BE-005), Projects (BE-006) and Team (BE-007). Group 5 is the "money" group of the core flow Lead → Client → Project → Task → Portal review → **Invoice → Payment**: invoices for clients/projects, manual payment recording, and project budget reconciliation.
+Approved by the project owner as proposed on 2026-11-25 (DEC-019). This contract is the single source of truth for the Finance & Billing module API. It builds on the Auth/Tenancy/RBAC platform (BE-003, reworked by DEC-018), the Client module (BE-004), CRM (BE-005), Projects (BE-006) and Team (BE-007). Group 5 is the "money" group of the core flow Lead → Client → Project → Task → Portal review → **Invoice → Payment**: invoices for clients/projects, manual payment recording, and project budget reconciliation.
 
 ## 1. Scope (MVP, per docs/MVP_SCOPE.md Group 5 — all "simple form")
 
@@ -79,7 +79,7 @@ Approved by the Product Owner as proposed on 2026-11-25 (DEC-019). This contract
 - Recording a payment that covers the full balance moves the invoice to Paid (`paid_at` = recording time). Deleting a payment (soft delete, `payments.manage` permission) recomputes balance and status — a Paid invoice can return to Sent if a balance reappears (and `paid_at` is cleared). Deleting a payment is an error correction, not a refund.
 
 ### 4.5 PDF
-- Library `barryvdh/laravel-dompdf` (a new dependency — the Laravel community standard; noted for the PO because it is the first dependency beyond the approved stack). Simple Blade view: agency logo/name, invoice number, client, project, items table, tax, total, balance due, static bank/VietQR details, status.
+- Library `barryvdh/laravel-dompdf` (a new dependency — the Laravel community standard; noted for the chủ dự án because it is the first dependency beyond the approved stack). Simple Blade view: agency logo/name, invoice number, client, project, items table, tax, total, balance due, static bank/VietQR details, status.
 - Endpoint `GET /invoices/{id}/pdf` → streams the file `INV-2026-0001.pdf`. Watermark by status: DRAFT / CANCELLED (Overdue renders like Sent plus an overdue note). Permission `invoices.pdf`.
 
 ### 4.6 Portal

@@ -17,7 +17,7 @@ The Workspace Settings surface covers exactly:
 3. **Currency / timezone dropdowns** (D6) — a frontend concern; this contract only pins
    the backend validation format.
 
-Out of scope for this slice: workspace deletion (deferred by PO decision), slug changes,
+Out of scope for this slice: workspace deletion (deferred by chủ dự án decision), slug changes,
 personal Profile (Phase 2 slice 2), the Portal account page (slice 2), billing and plans.
 
 ## 2. Existing foundation (verified in code — do not rebuild)

@@ -62,10 +62,10 @@ docs/                Conventions, stack, scope, RBAC & i18n documents
 
 ## How this project is built
 
-This project is developed by a human Product Owner working with three AI coding agents, each with a strictly separated scope — this is documented openly because the workflow itself is part of the project:
+This project is developed by the project owner working with three AI coding agents, each with a strictly separated scope — this is documented openly because the workflow itself is part of the project:
 
-- **Nguyen** — Product Owner, final authority on scope and decisions.
-- **Muse** — Backend Developer, and co-planner who breaks work down with the Product Owner.
+- **Project owner** — final authority on scope and decisions.
+- **Muse** — Backend Developer, and co-planner who breaks work down with the project owner.
 - **Google Antigravity** — Frontend Developer.
 - **OpenCode** — QA Review & Tester, and backup Frontend Developer.
 

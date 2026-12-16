@@ -1,6 +1,6 @@
 # HỢP ĐỒNG BE-004 — Module Client (Nhóm 2: Client Management, phần nội bộ)
 
-**Trạng thái:** ✅ ĐÃ DUYỆT — Nguyen duyệt toàn bộ theo đề xuất của Muse ngày 2026-11-20 (DEC-009). Đây là bản chính thức; mọi thay đổi sau này phải qua quyết định mới trong `DECISIONS.md`.
+**Trạng thái:** ✅ ĐÃ DUYỆT — chủ dự án duyệt toàn bộ theo đề xuất của Muse ngày 2026-11-20 (DEC-009). Đây là bản chính thức; mọi thay đổi sau này phải qua quyết định mới trong `DECISIONS.md`.
 **Căn cứ:** `docs/MVP_SCOPE.md` Nhóm 2 · `docs/RBAC_AND_I18N.md` · `docs/AUTH_CONTRACT.md` (chuẩn response/lỗi dùng chung) · BE-003 đã merge (bảng `client_accounts` đang chờ FK `client_id` trỏ vào module này).
 
 ---
@@ -121,7 +121,7 @@ Mã lỗi bổ sung (song ngữ EN/VI như chuẩn): dùng lại `NOT_FOUND`, `V
 5. Xoá client → tài khoản Portal liên kết bị vô hiệu hoá; dữ liệu vẫn truy vết được (soft delete).
 6. OpenAPI cập nhật vào `packages/contracts/openapi.json`; test Pest phủ các case trên; Pint PASS.
 
-## 6. Các quyết định đã chốt (DEC-009, Nguyen duyệt 2026-11-20)
+## 6. Các quyết định đã chốt (DEC-009, chủ dự án duyệt 2026-11-20)
 
 1. **Organization tách bảng riêng**, quan hệ 1–1 với Client (khớp cách Convert Lead tạo Client + Organization + Contact).
 2. **Data scope của Sales Manager = toàn agency** trong MVP (xem/sửa mọi client của agency, không xoá).

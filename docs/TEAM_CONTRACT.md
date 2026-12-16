@@ -1,6 +1,6 @@
 # TEAM_CONTRACT — Team & Resource Management (Group 4)
 
-Approved by the Product Owner on 2026-11-22 (DEC-017), as proposed by Muse. Scope follows `docs/MVP_SCOPE.md` Group 4 (simple MVP forms) plus the member-invitation capability from Group 0, which Employee Management depends on. Builds on BE-003 (auth/tenancy/RBAC), BE-004, BE-005, BE-006 (shipped in v0.4.0).
+Approved by the project owner on 2026-11-22 (DEC-017), as proposed by Muse. Scope follows `docs/MVP_SCOPE.md` Group 4 (simple MVP forms) plus the member-invitation capability from Group 0, which Employee Management depends on. Builds on BE-003 (auth/tenancy/RBAC), BE-004, BE-005, BE-006 (shipped in v0.4.0).
 
 ## 1. Scope
 
@@ -92,7 +92,7 @@ Per active user in the agency, computed at read time (no counter columns): `open
 
 ## 8. BE-010 addendum — invitations v2, Portal invite-link, ownership transfer (DEC-020)
 
-Approved by the Product Owner on 2026-11-26 (DEC-020). This section supersedes the invitation and Portal-access passages of sections 4–5 where they conflict.
+Approved by the project owner on 2026-11-26 (DEC-020). This section supersedes the invitation and Portal-access passages of sections 4–5 where they conflict.
 
 ### 8.1 Invitations v2 — accepting with a single identity
 

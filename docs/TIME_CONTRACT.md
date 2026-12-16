@@ -2,7 +2,7 @@
 
 Approved direction: DEC-041 (2026-12-12). Four slices RC-1 → RC-4
 (BE-028/FE-047 → BE-031/FE-050), each accepted independently.
-PO rulings recorded in DEC-041 govern: manual time entry first (no
+Chủ dự án rulings recorded in DEC-041 govern: manual time entry first (no
 timer in RC-1), cost rate Owner-only when RC-2 lands, billed time
 counted in exact minutes, non-billable time attaches to a real
 project with `billable = false`.
@@ -113,7 +113,7 @@ aggregate, other responses compute it on read).
 - `memberships.weekly_capacity_minutes` (unsigned integer, default
   2400 — a 40-hour week).
 - Permissions `time.rates.view` / `time.rates.manage` exist in the
-  catalogue but **no non-Owner role holds them this round** (PO
+  catalogue but **no non-Owner role holds them this round** (chủ dự án
   ruling: cost rate Owner-only; Admin/Accountant not yet). The
   Owner holds every permission implicitly. Billable rate travels
   with the same permissions. Rates are serialized **only** by the
@@ -227,7 +227,7 @@ surface missing snapshots instead of counting them as zero.
   `issue_date`, `due_date`, `tax_rate`, `notes` mirror the Finance
   store request. The invoice is a draft on the project's client
   through the existing Finance flow (numbering, stored totals).
-- Money: time counts exact minutes (PO ruling, no rounding to
+- Money: time counts exact minutes (chủ dự án ruling, no rounding to
   increments) — line quantity is minutes/60 hours
   (`invoice_items.quantity` widened to decimal(12,4) by migration
   so 100 minutes stores 1.6667), unit_price is the billable rate
@@ -253,7 +253,7 @@ surface missing snapshots instead of counting them as zero.
 
 ## 10. RC-5a scope (BE-032) — Backfill Time Entry Costs
 
-PO-approved Implementation Plan 2026-12-14 (six rulings: Owner-only
+Chủ dự án-approved Implementation Plan 2026-12-14 (six rulings: Owner-only
 backfill, optional reason, history seeded from the migration day,
 billable fill optional default off, batch cap 500, Vietnamese UI
 name in FE-051).
