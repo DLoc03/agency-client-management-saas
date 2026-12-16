@@ -1919,3 +1919,11 @@ Progress: 2026-11-27 — Đóng gói trong release 0.7.0.
 - Progress: 2026-11-26 — Bổ sung QA-007: tách 5 ca API thành test() độc lập; kiểm tra bao phủ PHPUnit hiện có (MultiAgencyIdentityTest, InvitationV2Test, ClientModuleTest, CrossTenantIsolationTest) — các ca còn lại đã được phủ ở tầng PHPUnit, không viết trùng; thêm Playwright ca không cần token thô. Playwright suite PASS (5/5) khi chạy tuần tự; PHPUnit 129 PASS; Pint PASS.
 - Progress: 2026-11-26 — Bổ sung cuối QA-007: thêm PHPUnit `LastMembershipAutoSelectTest` (đăng nhập lại tự chọn agency theo last_membership_id); thêm guard skip trong spec Playwright khi identity chưa đủ 2 membership. PHPUnit PASS; Playwright PASS trên môi trường có fixture.
 - Blockers: chờ FE-014 + FE-015 merge.
+
+## BE-040 — BI-1a backend: Lợi nhuận & Dòng tiền (DEC-044)
+- Assignee: Muse (backend lead) · Level: L3 · Status: IN_PROGRESS
+- Branch: feat/BE-040-bi1-backend · PR: —
+- Blocked by: — (đặc tả BI-1 đã chốt 2026-12-16)
+- Nguồn: DEC-044 + đặc tả `dac-ta-bi-1-loi-nhuan-dong-tien.md` mục 11 sáu quyết định PO.
+- Phạm vi: API `/bi/profitability/projects|clients`, `/bi/cash-flow`, `/bi/receivables/aging`, `/bi/data-quality`, drill-down hoá đơn/thanh toán/giờ/chi phí, CSV bốn bảng; nháp tách riêng + nhắc nháp tồn đọng; markup chi hộ vào lợi nhuận; kỳ mặc định 6 tháng + so sánh kỳ trước + lợi nhuận trọn đời; tuổi nợ 1–30/31–60/61–90/trên 90; tiền tệ trục gốc không viết lại lịch sử; tiền lợi nhuận Owner-only áp API/drill-down/CSV; contract `docs/BI_CONTRACT.md`; không migration.
+- Acceptance Criteria: PHPUnit toàn suite PASS gồm test đối chiếu số tính tay, rò rỉ quyền và khớp tổng–drill-down; PO nghiệm thu gộp cùng BI-1b.

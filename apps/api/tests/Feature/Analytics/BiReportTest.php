@@ -1,0 +1,216 @@
+<?php
+
+namespace Tests\Feature\Analytics;
+
+use App\Models\Client;
+use App\Models\Invoice;
+use App\Models\Payment;
+use App\Models\Project;
+use App\Models\ProjectExpense;
+use App\Models\Role;
+use App\Models\TimeEntry;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Tests\TestCase;
+
+/**
+ * BE-040 BI-1 backend (DEC-044, docs/BI_CONTRACT.md). Figures are
+ * hand-computed from the fixture:
+ * project revenue issued 12000 (draft 2000 separate, cancelled 999
+ * excluded), time cost 180min@30 + 60min@20 = 110, missing snapshot
+ * 45min, internal 600, pass-through 1000 markup 10% = 100,
+ * profit = 12000 + 100 - 110 - 600 = 11390, margin 94.92%.
+ */
+class BiReportTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(RoleSeeder::class);
+        $this->travelTo(Carbon::parse('2026-12-16 12:00:00', 'UTC'));
+    }
+
+    private function as(User $user): static
+    {
+        return $this->withFreshToken($this->boundTokenFor($user));
+    }
+
+    /** @return array{0: User, 1: Project, 2: Client} */
+    private function seedFigures(): array
+    {
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        $agencyId = $owner->agency_id;
+        $client = Client::factory()->create(['agency_id' => $agencyId]);
+        $project = Project::factory()->create([
+            'agency_id' => $agencyId, 'client_id' => $client->id,
+            'status' => Project::STATUS_IN_PROGRESS,
+        ]);
+
+        $invoice = fn (array $attrs) => Invoice::factory()->create(array_merge([
+            'agency_id' => $agencyId, 'client_id' => $client->id, 'project_id' => $project->id,
+        ], $attrs));
+        $sent = $invoice(['status' => Invoice::STATUS_SENT, 'issue_date' => '2026-11-03', 'due_date' => '2026-11-20', 'total' => 12000]);
+        Payment::factory()->create(['agency_id' => $agencyId, 'invoice_id' => $sent->id, 'amount' => 9000, 'paid_on' => '2026-11-10']);
+        $invoice(['status' => Invoice::STATUS_DRAFT, 'issue_date' => '2026-11-15', 'total' => 2000]);
+        $invoice(['status' => Invoice::STATUS_CANCELLED, 'issue_date' => '2026-11-01', 'total' => 999]);
+
+        $entry = fn (array $attrs) => TimeEntry::factory()->create(array_merge([
+            'agency_id' => $agencyId,
+            'membership_id' => $owner->testMembership->id,
+            'project_id' => $project->id,
+            'started_at' => '2026-11-05 09:00:00',
+            'ended_at' => '2026-11-05 12:00:00',
+        ], $attrs));
+        $entry(['duration_minutes' => 180, 'cost_rate_snapshot' => 30, 'billable_rate_snapshot' => 50]);
+        $entry(['duration_minutes' => 60, 'cost_rate_snapshot' => 20, 'billable_rate_snapshot' => 50]);
+        $entry(['duration_minutes' => 45, 'cost_rate_snapshot' => null, 'billable_rate_snapshot' => null]);
+
+        $expense = fn (array $attrs) => ProjectExpense::create(array_merge([
+            'agency_id' => $agencyId, 'project_id' => $project->id,
+            'membership_id' => $owner->testMembership->id, 'spent_on' => '2026-11-06',
+            'category' => 'other', 'description' => 'BI fixture',
+        ], $attrs));
+        $expense(['kind' => ProjectExpense::KIND_INTERNAL, 'amount' => 600, 'currency' => 'EUR', 'converted_amount' => 600, 'markup_percent' => 0]);
+        $expense(['kind' => ProjectExpense::KIND_PASS_THROUGH, 'amount' => 1000, 'currency' => 'EUR', 'converted_amount' => 1000, 'markup_percent' => 10]);
+
+        return [$owner, $project, $client];
+    }
+
+    public function test_project_profitability_matches_hand_computed_figures(): void
+    {
+        [$owner, $project] = $this->seedFigures();
+
+        $response = $this->as($owner)
+            ->getJson('/api/v1/bi/profitability/projects?from=2026-11-01&to=2026-11-30')
+            ->assertOk();
+        $row = collect($response->json('data.rows'))->firstWhere('project_id', $project->id);
+        $this->assertSame('12000.00', $row['revenue']);
+        $this->assertSame('2000.00', $row['draft_total']);
+        $this->assertSame('110.00', $row['time_cost']);
+        $this->assertSame(45, $row['missing_snapshot_minutes']);
+        $this->assertSame('600.00', $row['internal_expenses']);
+        $this->assertSame('1000.00', $row['pass_through_total']);
+        $this->assertSame('100.00', $row['pass_through_markup']);
+        $this->assertSame('11390.00', $row['profit']);
+        $this->assertSame(94.92, $row['margin_percent']);
+        $this->assertSame('9000.00', $row['collected']);
+        $this->assertSame('11390.00', $row['lifetime']['profit']);
+        // Previous period is empty: delta null, never invented.
+        $this->assertNull($response->json('data.delta_percent.profit'));
+        $this->assertSame(1, $response->json('data.draft_backlog.count'));
+        $this->assertSame('2000.00', $response->json('data.draft_backlog.total'));
+    }
+
+    public function test_client_profitability_and_share(): void
+    {
+        [$owner, , $client] = $this->seedFigures();
+        $response = $this->as($owner)
+            ->getJson('/api/v1/bi/profitability/clients?from=2026-11-01&to=2026-11-30')
+            ->assertOk();
+        $row = collect($response->json('data.rows'))->firstWhere('client_id', $client->id);
+        $this->assertSame('11390.00', $row['profit']);
+        $this->assertEquals(100, $row['revenue_share_percent']);
+    }
+
+    public function test_cash_flow_separates_issued_collected_and_draft(): void
+    {
+        [$owner] = $this->seedFigures();
+        $response = $this->as($owner)
+            ->getJson('/api/v1/bi/cash-flow?from=2026-11-01&to=2026-11-30')
+            ->assertOk();
+        $response->assertJsonPath('data.totals.issued', '12000.00');
+        $response->assertJsonPath('data.totals.collected', '9000.00');
+        $response->assertJsonPath('data.totals.draft', '2000.00');
+        $response->assertJsonPath('data.totals.collection_rate_percent', 75);
+    }
+
+    public function test_aging_buckets_and_partial_payment(): void
+    {
+        [$owner] = $this->seedFigures();
+        // Sent invoice due 2026-11-20, today 2026-12-16: 26 days overdue,
+        // balance 12000 - 9000 = 3000 in the 1-30 bucket.
+        $response = $this->as($owner)->getJson('/api/v1/bi/receivables/aging')->assertOk();
+        $response->assertJsonPath('data.outstanding_total', '3000.00');
+        $aging = collect($response->json('data.aging'))->keyBy('bucket');
+        $this->assertSame('3000.00', $aging['1_30']['amount']);
+        $this->assertSame(1, $aging['1_30']['invoice_count']);
+        $this->assertSame('0.00', $aging['over_90']['amount']);
+        $response->assertJsonPath('data.draft_backlog.count', 1);
+    }
+
+    public function test_data_quality_reports_missing_snapshot_and_drafts(): void
+    {
+        [$owner] = $this->seedFigures();
+        $response = $this->as($owner)
+            ->getJson('/api/v1/bi/data-quality?from=2026-11-01&to=2026-11-30')
+            ->assertOk();
+        // 285 minutes total, 45 missing: coverage 240/285 = 84.21%.
+        $response->assertJsonPath('data.snapshot_coverage_percent', 84.21);
+        $response->assertJsonPath('data.missing_snapshot_minutes', 45);
+        $response->assertJsonPath('data.draft_backlog.total', '2000.00');
+    }
+
+    public function test_drill_down_totals_match_summary(): void
+    {
+        [$owner, $project] = $this->seedFigures();
+        $drafts = $this->as($owner)->getJson('/api/v1/bi/drill-down/invoices?kind=draft')->assertOk();
+        $drafts->assertJsonPath('data.total', '2000.00');
+        $overdue = $this->as($owner)->getJson('/api/v1/bi/drill-down/invoices?kind=overdue&bucket=1_30')->assertOk();
+        $overdue->assertJsonPath('data.total', '3000.00');
+        $payments = $this->as($owner)
+            ->getJson('/api/v1/bi/drill-down/payments?from=2026-11-01&to=2026-11-30')->assertOk();
+        $payments->assertJsonPath('data.total', '9000.00');
+        $time = $this->as($owner)
+            ->getJson("/api/v1/bi/drill-down/time-entries?project_id={$project->id}&from=2026-11-01&to=2026-11-30")
+            ->assertOk();
+        $time->assertJsonPath('data.total_cost', '110.00');
+        $time->assertJsonPath('data.missing_snapshot_minutes', 45);
+    }
+
+    public function test_profit_money_is_owner_only_including_csv_and_drill_down(): void
+    {
+        [$owner, $project] = $this->seedFigures();
+        foreach ([Role::ADMIN, Role::ACCOUNTANT, Role::PROJECT_MANAGER, Role::TEAM_MEMBER] as $role) {
+            $user = $this->makeMembershipUser([$role], $owner->agency_id);
+            $this->as($user)->getJson('/api/v1/bi/profitability/projects')->assertForbidden();
+            $this->as($user)->getJson('/api/v1/bi/profitability/clients')->assertForbidden();
+            $this->as($user)->getJson('/api/v1/bi/data-quality')->assertForbidden();
+            $this->as($user)->get("/api/v1/bi/profitability/projects/export")->assertForbidden();
+            $this->as($user)->getJson("/api/v1/bi/drill-down/time-entries?project_id={$project->id}")->assertForbidden();
+        }
+        // Accountant keeps cash-flow/aging via invoices.view.
+        $accountant = $this->makeMembershipUser([Role::ACCOUNTANT], $owner->agency_id);
+        $this->as($accountant)->getJson('/api/v1/bi/cash-flow')->assertOk();
+        $this->as($accountant)->getJson('/api/v1/bi/receivables/aging')->assertOk();
+        // Team member has no invoices.view either.
+        $member = $this->makeMembershipUser([Role::TEAM_MEMBER], $owner->agency_id);
+        $this->as($member)->getJson('/api/v1/bi/cash-flow')->assertForbidden();
+    }
+
+    public function test_csv_export_matches_screen_figures(): void
+    {
+        [$owner] = $this->seedFigures();
+        $response = $this->as($owner)
+            ->get('/api/v1/bi/profitability/projects/export?from=2026-11-01&to=2026-11-30&locale=en')
+            ->assertOk();
+        $csv = $response->streamedContent();
+        $this->assertStringContainsString('Project,Client,Revenue', $csv);
+        $this->assertStringContainsString('12000.00', $csv);
+        $this->assertStringContainsString('11390.00', $csv);
+    }
+
+    public function test_tenant_isolation(): void
+    {
+        $this->seedFigures();
+        $other = $this->makeMembershipUser([Role::OWNER]);
+        $response = $this->as($other)
+            ->getJson('/api/v1/bi/profitability/projects?from=2026-11-01&to=2026-11-30')
+            ->assertOk();
+        $response->assertJsonPath('data.totals.revenue', '0.00');
+        $response->assertJsonPath('data.draft_backlog.count', 0);
+    }
+}
