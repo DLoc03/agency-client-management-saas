@@ -27,6 +27,7 @@ import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { sortApprovalsByDue } from "@/lib/projects/approvals";
+import { HelpHint } from "@/components/ui/HelpHint";
 
 /**
  * Portal Project Detail — FE-038 Part 3 redesign.
@@ -569,7 +570,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
 
           {/* Tabs directly under the header card. NO Discussion tab
               exists on the Portal (PO brief) — see the file header. */}
-          <div className="mt-6 border-b border-slate-200">
+          <div className="mt-6 flex items-center justify-between gap-2 border-b border-slate-200">
             <div className="flex gap-1 overflow-x-auto overflow-y-hidden">
               {tabs.map((tb) => (
                 <button
@@ -588,6 +589,9 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                   )}
                 </button>
               ))}
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 pb-1.5">
+              <HelpHint topics={["fileVersions", "fileComments", "downloadLock", "approvalDeadline", "acceptanceRecord"]} variant="portal" />
             </div>
           </div>
 

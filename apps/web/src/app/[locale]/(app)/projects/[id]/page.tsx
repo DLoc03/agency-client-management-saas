@@ -31,6 +31,7 @@ import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
 import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { TaskAvatarGroup } from "@/components/projects/TaskAvatarGroup";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { approvalDueErrorKey, sortApprovalsByDue } from "@/lib/projects/approvals";
 import {
   getProject,
@@ -1350,7 +1351,10 @@ export default function ProjectDetailPage() {
       {/* Task modal */}
       {/* Client Portal (FE-023) */}
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
-        <h2 className="mb-1 text-lg font-semibold">{t("portal.portalSection")}</h2>
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          <h2 className="text-lg font-semibold">{t("portal.portalSection")}</h2>
+          <HelpHint topics={["fileVersions", "fileComments", "downloadLock", "approvalDeadline", "acceptanceRecord"]} />
+        </div>
         <p className="mb-4 text-sm text-muted-foreground">{t("portal.sectionDescription")}</p>
         <div className="flex flex-wrap gap-2 border-b border-slate-100 mb-4">
           {(["files","discussion","approvals","history"] as const).map((tb) => (

@@ -2561,5 +2561,194 @@
       "platform_admin": "Platform Admin",
       "customer_service": "Customer Service"
     }
+  },
+  "Help": {
+    "openLabel": "Guide: {topic}",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "stepOf": "Step {current} of {total}",
+    "chooseTitle": "Feature guides",
+    "chooseDescription": "Choose the feature you want a step-by-step guide for.",
+    "backToList": "All guides",
+    "openListLabel": "Open feature guides",
+    "topics": {
+      "downloadLock": {
+        "title": "Payment download lock",
+        "summary": "Release file downloads only once project invoices are paid.",
+        "steps": [
+          {
+            "title": "Arm the lock on a file",
+            "body": "In the file kebab menu choose \"Lock downloads until paid\". Use it for final deliverables you only release once the project is paid for."
+          },
+          {
+            "title": "It closes only while money is owed",
+            "body": "The client can still download while the project has no outstanding issued invoice. Issuing an invoice closes an armed lock automatically."
+          },
+          {
+            "title": "The client sees why",
+            "body": "On the Portal the file shows the outstanding invoices with a link to each one, so the client knows exactly what to pay."
+          },
+          {
+            "title": "Payment opens it, or unlock manually",
+            "body": "Paying the last outstanding invoice opens the lock by itself. Unlocking early is possible and is recorded in the project history."
+          }
+        ]
+      },
+      "fileVersions": {
+        "title": "File versions",
+        "summary": "Upload new versions, browse history, delete mistaken uploads.",
+        "steps": [
+          {
+            "title": "Upload a new version",
+            "body": "Open the version history from the file kebab menu and upload the new file there, so it stays one logical file instead of scattered copies."
+          },
+          {
+            "title": "The chip shows the current version",
+            "body": "Lists always show the newest version with its v-number; approvals pin the exact version the client decided on."
+          },
+          {
+            "title": "Older versions stay reachable",
+            "body": "The history dialog lists every version with uploader, time and size, and older versions can still be downloaded."
+          },
+          {
+            "title": "Delete a mistaken upload",
+            "body": "Deleting the newest version brings the previous one back as current. A version pinned to an approval cannot be deleted."
+          }
+        ]
+      },
+      "approvalDeadline": {
+        "title": "Approval deadlines and reminders",
+        "summary": "Set approval deadlines with automatic client reminders.",
+        "steps": [
+          {
+            "title": "Set a deadline when requesting approval",
+            "body": "The deadline is optional. It tells the client when you need their decision by, instead of leaving the request open-ended."
+          },
+          {
+            "title": "Reminders go out automatically",
+            "body": "The client is emailed one day before the deadline and once when overdue, at most twice per deadline; you get an in-app notice at the same moments."
+          },
+          {
+            "title": "Move or clear it while pending",
+            "body": "Use \"Change deadline\" on a pending request. A new date gets its own reminder round; responded requests are final."
+          },
+          {
+            "title": "Lists sort by urgency",
+            "body": "Pending requests sort soonest deadline first on both sides, so nothing urgent hides at the bottom."
+          }
+        ]
+      },
+      "fileComments": {
+        "title": "Comments on files",
+        "summary": "Discuss the exact file version; the other side is notified.",
+        "steps": [
+          {
+            "title": "Comment on the exact version",
+            "body": "The comment button on a file row opens a thread pinned to that version, so feedback never mixes between revisions."
+          },
+          {
+            "title": "The other side is notified",
+            "body": "A client comment notifies the project team in-app; a staff comment on a client-visible version emails the client."
+          },
+          {
+            "title": "Hidden versions stay internal",
+            "body": "Comments on a version hidden from the Portal are internal notes — the client never sees them, including in history."
+          },
+          {
+            "title": "Edit or delete your own",
+            "body": "Authors can edit their comments; deleting is the author, or Owner/Admin on the staff side."
+          }
+        ]
+      },
+      "backfillRates": {
+        "title": "Backfilling time-entry costs",
+        "summary": "Fill missing rate snapshots at historical or current rates.",
+        "steps": [
+          {
+            "title": "Why snapshots are missing",
+            "body": "Entries logged before a member had a cost rate carry no rate snapshot, so profitability reports them as missing instead of guessing zero."
+          },
+          {
+            "title": "Pick the records and preview",
+            "body": "Select the missing entries and preview first — nothing is written until you confirm, and each record shows its applied rate and cost."
+          },
+          {
+            "title": "Historical-effective rate",
+            "body": "Applies the rate that was in effect on the day the work was logged. This is the accurate choice when rates changed over time."
+          },
+          {
+            "title": "Current rate",
+            "body": "Applies today's configured rate to old entries. An amber warning appears when it differs from the historical rate, so the choice is deliberate."
+          }
+        ]
+      },
+      "capacity": {
+        "title": "Capacity",
+        "summary": "Committed hours against weekly capacity, busy and overload.",
+        "steps": [
+          {
+            "title": "Weekly capacity per member",
+            "body": "Each member has a weekly capacity (40 hours by default). It is the yardstick for how full their week already is."
+          },
+          {
+            "title": "Committed hours",
+            "body": "Committed time is logged hours plus the remaining estimate of assigned tasks, so future work counts before it happens."
+          },
+          {
+            "title": "Busy and overloaded",
+            "body": "At 80% of capacity a member reads busy; past 100% they are overloaded — the signal to rebalance before assigning more."
+          },
+          {
+            "title": "Estimates drive accuracy",
+            "body": "Task estimates feed committed hours, so keeping estimates realistic keeps the capacity view honest."
+          }
+        ]
+      },
+      "collaborators": {
+        "title": "Task collaborators",
+        "summary": "One accountable owner, collaborators working alongside.",
+        "steps": [
+          {
+            "title": "One accountable assignee",
+            "body": "Every task keeps a single person responsible for the outcome. Collaborators join the work without blurring accountability."
+          },
+          {
+            "title": "Add collaborators",
+            "body": "Pick them when creating the task or from the task detail. The assignee cannot also be a collaborator."
+          },
+          {
+            "title": "What collaborators can do",
+            "body": "They receive status, comment and deadline notifications, and can comment and log time on the task."
+          },
+          {
+            "title": "What stays with the assignee",
+            "body": "Changing status, editing the checklist and deleting the task remain with the assignee and project managers; capacity counts the assignee's estimate alone."
+          }
+        ]
+      },
+      "acceptanceRecord": {
+        "title": "Acceptance record (PDF)",
+        "summary": "Export a PDF record of a responded approval request.",
+        "steps": [
+          {
+            "title": "One request, one record",
+            "body": "Every responded approval request — approved or changes requested — produces its own acceptance record PDF."
+          },
+          {
+            "title": "What it contains",
+            "body": "Agency, project, client, the pinned file and version, who requested, the deadline, the decision, who responded and their comment."
+          },
+          {
+            "title": "Both sides can download",
+            "body": "Staff download it from the project approvals tab; the client downloads the same record from the Portal."
+          },
+          {
+            "title": "Pending means no record yet",
+            "body": "The button appears only after the client responds, because the record documents a decision that has actually been made."
+          }
+        ]
+      }
+    }
   }
 }
