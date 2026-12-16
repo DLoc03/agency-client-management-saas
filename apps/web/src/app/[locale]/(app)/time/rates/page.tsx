@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Avatar } from "@/components/ui/Avatar";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
@@ -74,7 +75,10 @@ export default function MemberRatesPage() {
 
   const header = (
     <div>
-      <h1 className="text-xl font-semibold tracking-tight">{t("rates.title")}</h1>
+      <div className="flex min-w-0 items-center gap-2">
+        <h1 className="text-xl font-semibold tracking-tight">{t("rates.title")}</h1>
+        <HelpHint topic="memberRates" />
+      </div>
       <p className="text-sm text-muted-foreground">
         {currency
           ? t("rates.subtitle", { currency })
@@ -107,7 +111,7 @@ export default function MemberRatesPage() {
     <span className="flex min-w-0 items-center gap-3">
       <Avatar name={r.name} seed={r.user_id} userId={r.user_id} surface="app" className="h-9 w-9 shrink-0 text-xs" />
       <span className="min-w-0">
-        <span className="block truncate font-medium text-foreground">{r.name}</span>
+        <span className="block truncate text-sm font-semibold leading-snug text-foreground">{r.name}</span>
         <span className="block truncate text-xs text-muted-foreground">
           {r.roles.map((role) => teams(`roles.${role}`)).join(" · ") || r.email}
         </span>

@@ -2678,7 +2678,7 @@
           },
           {
             "title": "Pick the records and preview",
-            "body": "Select the missing entries and preview first — nothing is written until you confirm, and each record shows its applied rate and cost."
+            "body": "Select the missing entries and preview first — nothing is written until you confirm, and each record shows its applied rate and cost. Backfilled cost formula per entry: minutes ÷ 60 × applied cost rate."
           },
           {
             "title": "Historical-effective rate",
@@ -2757,6 +2757,402 @@
           {
             "title": "Pending means no record yet",
             "body": "The button appears only after the client responds, because the record documents a decision that has actually been made."
+          }
+        ]
+      },
+      "budgetReconciliation": {
+        "title": "Budget reconciliation",
+        "summary": "Where budget, invoiced, collected and remaining come from.",
+        "steps": [
+          {
+            "title": "Budget is the agreed amount",
+            "body": "The budget is entered when the project is created or edited. It is a reference point, not money received."
+          },
+          {
+            "title": "Invoiced",
+            "body": "The total of this project's invoices that are not cancelled, including drafts. It shows how much of the budget has been put on an invoice. Formula: Invoiced = Σ totals of non-cancelled invoices (drafts included)."
+          },
+          {
+            "title": "Collected is real money in",
+            "body": "The total of payments recorded on those invoices. High invoiced with low collected means receivables still need chasing. Formula: Collected = Σ payments recorded on those non-cancelled invoices."
+          },
+          {
+            "title": "Remaining",
+            "body": "Budget minus invoiced. A negative remaining means invoicing has passed the original budget; check scope or budget. Formula: Remaining = Budget − Invoiced."
+          }
+        ]
+      },
+      "profitabilityMetrics": {
+        "title": "Reading project profitability",
+        "summary": "How total cost, profit/loss and margin are calculated and where data comes from.",
+        "steps": [
+          {
+            "title": "What total cost includes",
+            "body": "Time cost (logged hours times each member's snapshot cost rate) plus the project's internal expenses. Pass-through costs are not in this total. Formula: Time cost = Σ (minutes ÷ 60 × snapshot cost rate); Total cost = Time cost + Internal expenses."
+          },
+          {
+            "title": "Profit/loss vs invoiced",
+            "body": "Invoiced minus total cost. Positive means invoicing so far covers cost; negative means cost is running ahead of invoicing. Formula: Profit/loss vs invoiced = Invoiced − Total cost."
+          },
+          {
+            "title": "Profit/loss vs collected",
+            "body": "Collected minus total cost. This is the cash view: a project can be profitable on invoices yet negative here until the client pays. Formula: Profit/loss vs collected = Collected − Total cost."
+          },
+          {
+            "title": "Margin and warnings",
+            "body": "Margin is profit/loss vs invoiced divided by invoiced. Hours missing a rate snapshot are flagged separately, never counted as zero, so add rates to complete the picture. Formula: Margin vs invoiced = Profit/loss vs invoiced ÷ Invoiced × 100%; Cost/budget = Total cost ÷ Budget × 100%."
+          }
+        ]
+      },
+      "passThroughCosts": {
+        "title": "Reimbursable pass-through costs",
+        "summary": "What spent, billed and unbilled mean.",
+        "steps": [
+          {
+            "title": "Pass-through is money spent for the client",
+            "body": "For example domains, hosting or printing bought on the client's behalf. It is recovered through invoices, so it is kept apart from internal cost in profitability."
+          },
+          {
+            "title": "Spent",
+            "body": "Total pass-through recorded for the project, converted to the agency base currency using the converted amount entered with each expense. Formula: Spent = Σ converted amounts of all pass-through expenses."
+          },
+          {
+            "title": "Billed and unbilled",
+            "body": "Billed is the part already put on an invoice. Unbilled is still waiting; pick it in the Unbilled section to add it to a draft invoice. Formula on this card: Unbilled = Spent − Billed, using original converted amounts without markup; markup is added only when the invoice line is created."
+          },
+          {
+            "title": "Reading it quickly",
+            "body": "A large unbilled amount left for long means the agency is fronting money for the client; invoice it soon to recover the cash."
+          }
+        ]
+      },
+      "projectHoursMetrics": {
+        "title": "Project hours: billable, non-billable, estimate",
+        "summary": "How the four hour cards and member/task tables read.",
+        "steps": [
+          {
+            "title": "Total logged hours",
+            "body": "The sum of all time entries on the project. Data comes from Time tracking, so unlogged work is invisible here."
+          },
+          {
+            "title": "Billable and non-billable",
+            "body": "Billable hours can be invoiced by the hour. Non-billable hours still cost staff time but are not charged to the client."
+          },
+          {
+            "title": "Estimate is the plan",
+            "body": "The sum of task estimates in the project. Compare logged hours with the estimate to see whether the project runs ahead of or behind plan."
+          },
+          {
+            "title": "By member and by task",
+            "body": "The tables below show who logged what and which tasks passed their estimate (red figures), so you can act in the right place."
+          }
+        ]
+      },
+      "dashboardMetrics": {
+        "title": "Reading the dashboard",
+        "summary": "Where the sales, projects, finance and my-work cards come from.",
+        "steps": [
+          {
+            "title": "Sales",
+            "body": "New leads this month counts leads created this month with a comparison to last month; active clients are clients not deactivated. Data comes from Leads and Clients."
+          },
+          {
+            "title": "Projects",
+            "body": "Overdue tasks and overdue projects count items past due and not finished. Click a card to reach the list to act on."
+          },
+          {
+            "title": "Finance",
+            "body": "Collected and invoiced are for the current month; outstanding is the total still owed on issued invoices. The first two differ because invoicing is not yet cash received. Formula: Outstanding = Σ (issued invoice total − payments on that invoice)."
+          },
+          {
+            "title": "My work and permissions",
+            "body": "My work counts only tasks assigned to you. Sections you cannot access are hidden, so each role sees a different dashboard."
+          }
+        ]
+      },
+      "reportsMetrics": {
+        "title": "Reading revenue, project and client reports",
+        "summary": "How invoiced differs from collected, and how date range and CSV work.",
+        "steps": [
+          {
+            "title": "Invoiced and collected",
+            "body": "Invoiced sums by invoice issue date, collected by payment date. An invoice issued this month and paid next month lands in two different months. Formula: Invoiced = Σ non-cancelled invoice totals by issue date in the period; Collected = Σ payments by payment date in the period."
+          },
+          {
+            "title": "Current outstanding",
+            "body": "The amount still owed right now, independent of the chosen date range. Use it to see total money waiting on clients. Formula: Current outstanding = Σ (issued invoice total − payments on that invoice) right now."
+          },
+          {
+            "title": "Projects and Clients tabs",
+            "body": "The Projects tab compares budget, invoiced, collected and remaining per project. The Clients tab groups by client to show who brings revenue and who owes the most."
+          },
+          {
+            "title": "Date range and CSV export",
+            "body": "Pick From/To and Apply, up to 24 months. Export CSV downloads exactly what you see for reconciliation or your accountant."
+          }
+        ]
+      },
+      "workloadMetrics": {
+        "title": "Reading workload",
+        "summary": "How committed hours, capacity and busy/overloaded states are calculated.",
+        "steps": [
+          {
+            "title": "Committed hours have two parts",
+            "body": "Hours logged this week plus the remaining estimate of open tasks assigned to the member. Only the accountable assignee counts; collaborators do not add to capacity."
+          },
+          {
+            "title": "Weekly capacity",
+            "body": "40 hours a week by default, adjustable by the Owner on the Capacity page. It is a reference for committed hours, not attendance."
+          },
+          {
+            "title": "Busy and overloaded",
+            "body": "Committed at 80% of capacity is busy; over 100% is overloaded. Overloaded means redistribute work or move deadlines before taking more."
+          },
+          {
+            "title": "Where the data must come from",
+            "body": "Figures are right when tasks carry estimates and due dates and members log time regularly. Missing estimates understate committed hours."
+          }
+        ]
+      },
+      "timeEntry": {
+        "title": "Logging time",
+        "summary": "Which task to log against, billable or not, and where hours go next.",
+        "steps": [
+          {
+            "title": "Log against a project and task",
+            "body": "Click Log time and pick the project, task and start/end. Attaching to the right task puts cost and progress in the right place."
+          },
+          {
+            "title": "Billable or non-billable",
+            "body": "Billable hours flow into the Unbilled section to charge the client at the billable rate. Internal work and warranty fixes are usually non-billable."
+          },
+          {
+            "title": "Rates are snapshotted",
+            "body": "When you log time, your current cost and billable rates are snapshotted. Later rate changes never rewrite old entries."
+          },
+          {
+            "title": "Billed entries lock",
+            "body": "An entry already put on an invoice can no longer be edited or deleted, keeping invoice and profitability figures consistent."
+          }
+        ]
+      },
+      "memberRates": {
+        "title": "Member rates",
+        "summary": "Where cost and billable rates are used and why to set them early.",
+        "steps": [
+          {
+            "title": "Two kinds of rate",
+            "body": "The cost rate is the internal hourly cost of a member, used for profitability. The billable rate is the hourly price charged to clients. Formula: Time cost = minutes ÷ 60 × cost rate; Billed time amount = minutes ÷ 60 × billable rate."
+          },
+          {
+            "title": "Owner only",
+            "body": "Rates are sensitive, so only the Owner manages them here. Members do not see each other's rates."
+          },
+          {
+            "title": "Set rates before logging time",
+            "body": "Hours logged without a rate miss their snapshot and profitability flags them. Set rates when a member joins to avoid backfilling later."
+          },
+          {
+            "title": "Changes keep history",
+            "body": "Every change stores an effective-dated history, so backfilling old hours can still pick the rate that applied on the work date."
+          }
+        ]
+      },
+      "projectExpenses": {
+        "title": "Project expenses: pass-through and internal",
+        "summary": "How to record expenses so profitability and invoices stay right.",
+        "steps": [
+          {
+            "title": "Pick the right kind",
+            "body": "Pass-through is money spent for the client and recovered via invoice. Internal expense is cost the agency absorbs, counted directly in project profit."
+          },
+          {
+            "title": "Original and converted amounts",
+            "body": "Enter the original amount and currency, then the amount converted to the agency base currency. The converted figure drives reports, so use the real rate at spend time."
+          },
+          {
+            "title": "Pass-through markup",
+            "body": "You can add a percentage markup when recovering pass-through. It shows on the invoice and counts into profit once billed. Invoice formula: Pass-through recovery = converted amount × (1 + markup% ÷ 100)."
+          },
+          {
+            "title": "Attach receipts",
+            "body": "Upload invoices or receipts for reconciliation. An expense already put on an invoice locks against edits and deletion."
+          }
+        ]
+      },
+      "unbilledBilling": {
+        "title": "Unbilled: turning hours and pass-through into an invoice",
+        "summary": "Select items, check rates, create a draft invoice.",
+        "steps": [
+          {
+            "title": "What this section collects",
+            "body": "Unbilled billable hours and unbilled pass-through for the project, grouped by member and snapshot rate for you to select."
+          },
+          {
+            "title": "Missing rates cannot be selected",
+            "body": "Hours without a billable rate show a warning and cannot be selected, because the system never invents a price. Backfill the rate, then return."
+          },
+          {
+            "title": "Create a draft invoice",
+            "body": "Select items and create the invoice: a draft is generated with hour lines at exact minutes and pass-through lines including markup. Formula: Time line = minutes ÷ 60 × snapshot billable rate; Pass-through line = converted amount × (1 + markup% ÷ 100); Unbilled total = time amount + pass-through amount."
+          },
+          {
+            "title": "After creating",
+            "body": "Selected items lock against a second billing. Deleting the draft invoice releases them back to this list."
+          }
+        ]
+      },
+      "invoiceFlow": {
+        "title": "Invoice lifecycle",
+        "summary": "From draft and issuing to payments, overdue and PDF.",
+        "steps": [
+          {
+            "title": "Draft first, issue later",
+            "body": "Draft invoices edit freely and stay invisible to the client. Once issued, the client sees it on the Portal and it counts as receivable. Formula: Line amount = quantity × unit price; Subtotal = Σ line amounts; Tax = Subtotal × tax rate%; Invoice total = Subtotal + Tax."
+          },
+          {
+            "title": "Record payments",
+            "body": "When the client pays, record the payment with date and amount. Partial payment leaves a balance; full payment marks the invoice paid. Formula: Balance due = Invoice total − Σ payments recorded."
+          },
+          {
+            "title": "Overdue is derived",
+            "body": "An issued invoice past its due date and not fully paid shows as overdue automatically. No manual step, just a correct due date."
+          },
+          {
+            "title": "PDF and payment details",
+            "body": "Download the PDF for the client, with a payment QR if the agency configured one in Settings. Cancelling is only possible before any payment."
+          }
+        ]
+      },
+      "leadPipeline": {
+        "title": "Leads and converting to clients",
+        "summary": "Track leads by stage and convert at the right moment.",
+        "steps": [
+          {
+            "title": "A lead is a potential client",
+            "body": "Create a lead for a new contact with source and needs. A lead is not a client yet, so it has no projects or invoices."
+          },
+          {
+            "title": "Move through stages",
+            "body": "Update the stage: new, contacted, qualified or unqualified, so sales knows the next step. The dashboard counts new leads per month from here."
+          },
+          {
+            "title": "Convert to a client",
+            "body": "When won, convert to create the client with organisation and contact from the lead, avoiding re-entry and duplicate emails."
+          },
+          {
+            "title": "After conversion",
+            "body": "Create a project for the new client and invite a Portal account if they need to view and approve. The original lead stays for source tracing."
+          }
+        ]
+      },
+      "projectSetup": {
+        "title": "Setting up a project right",
+        "summary": "What client, budget, members and milestones need.",
+        "steps": [
+          {
+            "title": "A project belongs to one client",
+            "body": "Pick the client at creation. Invoices, Portal files and approvals all follow this client, so a wrong pick breaks the whole chain."
+          },
+          {
+            "title": "Budget and due date",
+            "body": "Enter the agreed budget and due date. Budget reconciliation and overdue warnings rely on these two figures."
+          },
+          {
+            "title": "Members and project manager",
+            "body": "Add project members and name a project manager. Members then see the project in their scope and receive related notifications."
+          },
+          {
+            "title": "Milestones for the client",
+            "body": "Create milestones so the Portal shows progress by milestone instead of internal tasks. Clients can follow along without seeing internal work."
+          }
+        ]
+      },
+      "clientManagement": {
+        "title": "Clients and Portal accounts",
+        "summary": "Creating clients, inviting to the Portal, and what clients see.",
+        "steps": [
+          {
+            "title": "A client is the paying organisation",
+            "body": "Create the client with a main contact. Projects, invoices and receivables group under this client in reports."
+          },
+          {
+            "title": "Invite Portal accounts",
+            "body": "Invite the client's email to the Portal to view projects, approve files and see invoices under your agency brand. One email can belong to many agencies."
+          },
+          {
+            "title": "What clients see",
+            "body": "Clients only see their own shared projects, files and invoices, never internal tasks, time entries or profitability."
+          },
+          {
+            "title": "Deactivating a client",
+            "body": "Deactivating locks their Portal accounts. Historical data stays so past reports remain intact."
+          }
+        ]
+      },
+      "teamInvitations": {
+        "title": "Inviting members and roles",
+        "summary": "Invite with the right role so permissions and data are right from day one.",
+        "steps": [
+          {
+            "title": "Invite by email and role",
+            "body": "Send an invitation with a role: Owner, Admin, Sales, Project Manager, Team Member or Accountant. The role decides what they can see and do."
+          },
+          {
+            "title": "One person, one membership kind",
+            "body": "The same email cannot be both staff and a Portal client in one agency, preventing internal and client access from mixing."
+          },
+          {
+            "title": "After acceptance",
+            "body": "The new member signs in to the right workspace. Set their rates and capacity early if they will log time."
+          },
+          {
+            "title": "Revoke and deactivate",
+            "body": "Revoke a pending invitation anytime. Deactivating a member revokes their sessions immediately."
+          }
+        ]
+      },
+      "agencySettings": {
+        "title": "Agency settings: currency, brand, payments",
+        "summary": "Foundation settings that affect reports, Portal and invoices.",
+        "steps": [
+          {
+            "title": "Base currency and timezone",
+            "body": "The base currency is the consolidation axis for reports and profitability; timezone drives dates, approval deadlines and reminders. Set both correctly from the start."
+          },
+          {
+            "title": "Portal branding",
+            "body": "Logo and brand colour appear on the client Portal. White or very light colours are automatically guarded so text stays readable."
+          },
+          {
+            "title": "Payment details and QR",
+            "body": "Enter receiving account details and a QR so invoice PDFs and the Portal show clients exactly how to pay."
+          },
+          {
+            "title": "Who can edit",
+            "body": "Only Owner and Admin edit agency settings. Changing base currency after data exists needs care because historical reports rely on it."
+          }
+        ]
+      },
+      "portalInvoices": {
+        "title": "Your invoices on the Portal",
+        "summary": "Reading status, balance owed and how to pay.",
+        "steps": [
+          {
+            "title": "Invoice status",
+            "body": "Awaiting payment means issued and not fully paid; overdue means past the due date; paid means settled in full."
+          },
+          {
+            "title": "Balance owed",
+            "body": "Each invoice shows its total and what remains after payments. Partial payments reduce the remaining balance accordingly. Formula: Balance owed = Invoice total − Σ payments recorded."
+          },
+          {
+            "title": "How to pay",
+            "body": "Open the invoice detail for the agency's bank details and QR, plus a PDF to keep or forward to your accountant."
+          },
+          {
+            "title": "Download-locked files",
+            "body": "Some delivery files only download once the project's invoices are fully paid. Outstanding invoices are listed right at that file."
           }
         ]
       }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Avatar } from "@/components/ui/Avatar";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
@@ -131,7 +132,10 @@ export default function TimePage() {
   const header = (
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+        <div className="flex min-w-0 items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+          <HelpHint topic="timeEntry" />
+        </div>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
       <button

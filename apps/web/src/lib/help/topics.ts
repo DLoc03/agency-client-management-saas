@@ -12,6 +12,26 @@ export const HELP_TOPICS = [
   "capacity",
   "collaborators",
   "acceptanceRecord",
+  // FE-063 (PO 2026-12-16): statistics-card explanations + main
+  // feature-operation guides, each naming where its data comes from.
+  "budgetReconciliation",
+  "profitabilityMetrics",
+  "passThroughCosts",
+  "projectHoursMetrics",
+  "dashboardMetrics",
+  "reportsMetrics",
+  "workloadMetrics",
+  "timeEntry",
+  "memberRates",
+  "projectExpenses",
+  "unbilledBilling",
+  "invoiceFlow",
+  "leadPipeline",
+  "projectSetup",
+  "clientManagement",
+  "teamInvitations",
+  "agencySettings",
+  "portalInvoices",
 ] as const;
 
 export type HelpTopic = (typeof HELP_TOPICS)[number];

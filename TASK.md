@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FE-063 — Mở rộng hướng dẫn: giải thích chỉ số card thống kê + hướng dẫn thao tác tính năng chính (PO 2026-12-16)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-063-help-expansion · PR: —
+- Blocked by: — (FE-062 đã merge trong 1.4.0)
+- Nguồn: PO 2026-12-16 — card thống kê cần dấu hỏi giải thích từng chỉ số (ảnh Lợi nhuận dự án/Đối soát ngân sách), hướng dẫn nên có ở hầu hết nơi thao tác tính năng chính kèm dữ liệu đến từ đâu; bổ sung cùng đợt: tên staff trên card giảm cỡ chữ, tăng weight nhẹ cân email phụ, hồ sơ thành viên thêm ảnh đại diện đồng bộ.
+- Phạm vi: 18 chủ đề mới (4 bước/chủ đề, EN = VI): đối soát ngân sách; lợi nhuận dự án gồm chỉ số lãi/lỗ-biên, chi hộ, giờ tính phí/không tính phí/estimate (một nút mở danh sách theo luật card nhiều tính năng); bảng điều khiển, báo cáo, khối lượng công việc; thao tác ghi giờ, đơn giá thành viên, chi phí dự án, chưa xuất hoá đơn, vòng đời hoá đơn, lead, thiết lập dự án, khách hàng/Portal, mời thành viên, cài đặt agency, hoá đơn Portal. Tên staff `text-sm font-semibold` cân email `text-xs` ở danh bạ, thành viên nhóm, khối lượng, sức chứa, đơn giá, bổ sung chi phí, người cộng tác; hồ sơ thành viên hiện avatar đồng bộ cạnh tên/email.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt theo checklist.
 ## BE-039 + FE-064 — Chuyển người phụ trách chính task (PO 2026-12-16)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-039-task-reassign · PR: —

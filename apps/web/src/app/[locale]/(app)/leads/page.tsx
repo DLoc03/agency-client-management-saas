@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
 import { Select } from "@/components/ui/Select";
 import {
@@ -201,7 +202,10 @@ export default function LeadsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+          <div className="flex min-w-0 items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+            <HelpHint topic="leadPipeline" />
+          </div>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         {canCreate && (

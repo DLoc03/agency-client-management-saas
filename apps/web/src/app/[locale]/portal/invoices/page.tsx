@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import { usePortalAuth } from "@/lib/portal-auth";
 import { useTranslations, useLocale } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { statusBadgeClass } from "@/lib/status-colors";
 import { formatMoney } from "@/lib/currency";
 import {
@@ -106,9 +107,12 @@ export default function PortalInvoicesPage() {
       <div className="rounded-card bg-white p-4 shadow-soft sm:p-6">
         <div className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              {t("title")}
-            </h1>
+            <div className="flex min-w-0 items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                {t("title")}
+              </h1>
+              <HelpHint topic="portalInvoices" variant="portal" />
+            </div>
             <p className="mt-1 text-base text-slate-700">
               {t("subtitle", {
                 name: session?.client?.name ?? "",

@@ -286,7 +286,7 @@ export default function TeamDetailPage() {
               <li key={m.id} className="flex items-center gap-3 rounded-md bg-muted/50 p-3">
                 <Avatar name={m.name} seed={m.id} userId={m.id} surface="app" className="h-9 w-9 shrink-0 text-xs" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{m.name}</p>
+                  <p className="truncate text-sm font-semibold leading-snug">{m.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{m.email}</p>
                 </div>
                 {canManageMembers && (
