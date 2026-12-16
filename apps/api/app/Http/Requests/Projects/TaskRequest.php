@@ -41,6 +41,9 @@ abstract class TaskRequest extends FormRequest
             'priority' => ['sometimes', Rule::in(Task::PRIORITIES)],
             'milestone_id' => ['nullable', 'integer'],
             'assignee_id' => ['nullable', 'integer'],
+            // BE-039: on reassignment, keep the previous assignee
+            // following the task as a collaborator (DEC-043).
+            'keep_previous_assignee_as_collaborator' => ['sometimes', 'boolean'],
             // DEC-043: collaborators follow the task; the assignee
             // stays the one accountable person.
             'collaborator_ids' => ['sometimes', 'array', 'max:50'],

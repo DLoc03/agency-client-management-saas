@@ -777,7 +777,12 @@
       "collaboratorIsAssignee": "The assignee cannot also be a collaborator.",
       "collaboratorNotStaff": "That person is not an active staff member of this agency.",
       "collaboratorForbidden": "You cannot manage collaborators on this task.",
-      "teamOverflow": "+{count} more on the task team"
+      "teamOverflow": "+{count} more on the task team",
+      "reassign": "Reassign",
+      "reassignPick": "Choose the new assignee",
+      "reassignUnassign": "Leave unassigned",
+      "keepPreviousAsCollaborator": "Keep the previous assignee as a collaborator",
+      "reassignHint": "The new assignee becomes accountable and the estimate counts toward their capacity; both people are notified."
     },
     "errors": {
       "loadFailed": "Failed to load projects.",
@@ -1396,6 +1401,8 @@
     "loading": "Loading notifications…",
     "types": {
       "task_assigned": "{actor} assigned you the task {task}",
+      "task_reassigned": "{actor} moved the task {task} to {assignee}",
+      "task_reassigned_unassigned": "{actor} unassigned you from the task {task}",
       "task_collaborator_added": "{actor} added you as a collaborator on the task {task}",
       "task_status_changed": "{actor} moved {task} from {from} to {to}",
       "task_commented": "{actor} commented on {task}",
@@ -2724,6 +2731,10 @@
           {
             "title": "What stays with the assignee",
             "body": "Changing status, editing the checklist and deleting the task remain with the assignee and project managers; capacity counts the assignee's estimate alone."
+          },
+          {
+            "title": "Reassigning the task",
+            "body": "In the task detail, pick the new assignee under Reassign. Accountability and the estimate move to them, both people are notified, and you can keep the previous assignee on as a collaborator."
           }
         ]
       },

@@ -7,6 +7,13 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Nguồn: PO 2026-12-16 — card thống kê cần dấu hỏi giải thích từng chỉ số (ảnh Lợi nhuận dự án/Đối soát ngân sách), hướng dẫn nên có ở hầu hết nơi thao tác tính năng chính kèm dữ liệu đến từ đâu; bổ sung cùng đợt: tên staff trên card giảm cỡ chữ, tăng weight nhẹ cân email phụ, hồ sơ thành viên thêm ảnh đại diện đồng bộ.
 - Phạm vi: 18 chủ đề mới (4 bước/chủ đề, EN = VI): đối soát ngân sách; lợi nhuận dự án gồm chỉ số lãi/lỗ-biên, chi hộ, giờ tính phí/không tính phí/estimate (một nút mở danh sách theo luật card nhiều tính năng); bảng điều khiển, báo cáo, khối lượng công việc; thao tác ghi giờ, đơn giá thành viên, chi phí dự án, chưa xuất hoá đơn, vòng đời hoá đơn, lead, thiết lập dự án, khách hàng/Portal, mời thành viên, cài đặt agency, hoá đơn Portal. Tên staff `text-sm font-semibold` cân email `text-xs` ở danh bạ, thành viên nhóm, khối lượng, sức chứa, đơn giá, bổ sung chi phí, người cộng tác; hồ sơ thành viên hiện avatar đồng bộ cạnh tên/email.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt theo checklist.
+## BE-039 + FE-064 — Chuyển người phụ trách chính task (PO 2026-12-16)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-039-task-reassign · PR: —
+- Nguồn: PO đề xuất bổ sung tính năng chuyển người phụ trách chính task 2026-12-16.
+- Hiện trạng trước: backend sửa task đổi được `assignee_id`, báo người mới, gỡ người mới khỏi cộng tác, capacity tự theo người mới; nhưng giao diện không có chỗ chuyển, người cũ không được báo và mất theo dõi, Team Member không tự bàn giao được.
+- Phạm vi: chi tiết task thêm mục Chuyển người phụ trách (chọn người mới hoặc để trống, tuỳ chọn giữ người cũ làm cộng tác mặc định bật) theo `can_act` + `tasks.update`; backend `keep_previous_assignee_as_collaborator`, thông báo `task.reassigned` cho người cũ (kèm tên người mới hoặc gỡ gán), Team Member người chính tự bàn giao được; hướng dẫn dấu hỏi cộng tác thêm bước chuyển người; i18n EN = VI.
+- Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## FE-062 — Hướng dẫn dấu hỏi trên card tính năng (phương án lai, PO 2026-12-15)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
