@@ -258,11 +258,31 @@ class BiReport
         return $byMonth;
     }
 
+    /**
+     * Calendar days an invoice is overdue in the agency timezone;
+     * <= 0 means not yet due (due today or later, or no due date).
+     * Date columns cast to UTC midnight while "today" is agency-local,
+     * so comparing instants undercounts by one day in positive-offset
+     * timezones (PO acceptance 2026-12-16: an invoice due yesterday
+     * read as 0 days overdue and fell out of the drill-down bucket).
+     * Compare calendar dates instead, on both the aging card and the
+     * drill-down, so their totals always agree.
+     */
+    public static function daysOverdue(?Carbon $dueDate): int
+    {
+        if (! $dueDate) {
+            return 0;
+        }
+        $tz = self::timezone();
+        $today = Carbon::parse(Carbon::now($tz)->toDateString(), 'UTC');
+        $due = Carbon::parse($dueDate->toDateString(), 'UTC');
+
+        return (int) $due->diffInDays($today, false);
+    }
+
     /** Outstanding + aging buckets + draft backlog, at read time. */
     public static function receivables(): array
     {
-        $tz = self::timezone();
-        $today = Carbon::now($tz)->startOfDay();
         $buckets = ['1_30' => 0.0, '31_60' => 0.0, '61_90' => 0.0, 'over_90' => 0.0];
         $counts = ['1_30' => 0, '31_60' => 0, '61_90' => 0, 'over_90' => 0];
         $outstanding = 0.0;
@@ -276,12 +296,11 @@ class BiReport
                 continue;
             }
             $outstanding += $balance;
-            $due = $invoice->due_date?->copy()->startOfDay();
-            if (! $due || $due->gte($today)) {
+            $days = self::daysOverdue($invoice->due_date);
+            if ($days <= 0) {
                 $notYetDue += $balance;
                 continue;
             }
-            $days = $due->diffInDays($today);
             $key = $days <= 30 ? '1_30' : ($days <= 60 ? '31_60' : ($days <= 90 ? '61_90' : 'over_90'));
             $buckets[$key] += $balance;
             $counts[$key]++;

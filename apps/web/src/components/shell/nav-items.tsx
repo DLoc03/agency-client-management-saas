@@ -11,6 +11,8 @@ export type NavItem = {
   /** Sidebar group label (DEC-038 §17); items render grouped in array order. */
   group: NavGroup;
   disabled?: boolean;
+  /** Shown when the session holds any of these permissions (FE-065). */
+  permissions?: string[];
 };
 
 /**
@@ -30,5 +32,14 @@ export function useNavItems(): NavItem[] {
     { key: "time", href: "/time", icon: "clock", group: "management" },
     { key: "invoices", href: "/invoices", icon: "receipt", group: "finance" },
     { key: "reports", href: "/reports", icon: "chart-bar", group: "finance" },
+    {
+      key: "insights",
+      href: "/insights",
+      icon: "chart-bar",
+      group: "finance",
+      // BI-1 (DEC-044): profit money Owner-only, cash flow invoices.view;
+      // the entry appears when either surface is reachable.
+      permissions: ["projects.profitability.view", "invoices.view"],
+    },
   ];
 }

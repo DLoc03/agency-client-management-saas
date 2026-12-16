@@ -565,16 +565,16 @@ export default function TaskDetailPage() {
           </div>
         )}
         {canAct && (
-          <form onSubmit={handleAddChecklist} className="mb-4 flex gap-2">
+          <form onSubmit={handleAddChecklist} className="mb-4 flex min-w-0 gap-2">
             <input
               value={newChecklist}
               onChange={(e) => setNewChecklist(e.target.value)}
               placeholder={t("actions.addChecklist")}
-              className="flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
+              className="min-w-0 flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent"
             >
               <Icon name="plus" className="h-4 w-4" />
               {t("actions.addChecklist")}

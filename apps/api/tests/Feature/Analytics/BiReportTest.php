@@ -142,6 +142,42 @@ class BiReportTest extends TestCase
         $response->assertJsonPath('data.draft_backlog.count', 1);
     }
 
+    public function test_aging_drill_down_matches_bucket_in_positive_offset_timezone(): void
+    {
+        // PO acceptance 2026-12-16: agency in Asia/Ho_Chi_Minh (UTC+7),
+        // bucket card showed 700 / 2 invoices but the drill-down dialog
+        // listed only the 550 invoice. The invoice due yesterday
+        // (2026-12-15) must count as 1 day overdue on both sides.
+        $owner = $this->makeMembershipUser([Role::OWNER]);
+        \App\Models\Agency::whereKey($owner->agency_id)
+            ->update(['timezone' => 'Asia/Ho_Chi_Minh']);
+        $client = Client::factory()->create(['agency_id' => $owner->agency_id]);
+        $project = Project::factory()->create([
+            'agency_id' => $owner->agency_id, 'client_id' => $client->id,
+        ]);
+        $invoice = fn (array $attrs) => Invoice::factory()->create(array_merge([
+            'agency_id' => $owner->agency_id, 'client_id' => $client->id,
+            'project_id' => $project->id, 'status' => Invoice::STATUS_SENT,
+        ], $attrs));
+        $invoice(['issue_date' => '2026-11-12', 'due_date' => '2026-12-12', 'total' => 550]);
+        $invoice(['issue_date' => '2026-12-01', 'due_date' => '2026-12-15', 'total' => 150]);
+        // Due today: not yet overdue on either side.
+        $invoice(['issue_date' => '2026-12-02', 'due_date' => '2026-12-16', 'total' => 80]);
+
+        $aging = $this->as($owner)->getJson('/api/v1/bi/receivables/aging')->assertOk();
+        $bucket = collect($aging->json('data.aging'))->firstWhere('bucket', '1_30');
+        $this->assertSame('700.00', $bucket['amount']);
+        $this->assertSame(2, $bucket['invoice_count']);
+        $aging->assertJsonPath('data.not_yet_due_total', '80.00');
+
+        $drill = $this->as($owner)
+            ->getJson('/api/v1/bi/drill-down/invoices?kind=overdue&bucket=1_30')->assertOk();
+        $drill->assertJsonPath('data.total', '700.00');
+        $rows = collect($drill->json('data.rows'));
+        $this->assertCount(2, $rows);
+        $this->assertSame([4, 1], $rows->pluck('days_overdue')->all());
+    }
+
     public function test_data_quality_reports_missing_snapshot_and_drafts(): void
     {
         [$owner] = $this->seedFigures();
