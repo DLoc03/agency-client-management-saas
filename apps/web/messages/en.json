@@ -2671,7 +2671,7 @@
           },
           {
             "title": "Pick the records and preview",
-            "body": "Select the missing entries and preview first — nothing is written until you confirm, and each record shows its applied rate and cost."
+            "body": "Select the missing entries and preview first — nothing is written until you confirm, and each record shows its applied rate and cost. Backfilled cost formula per entry: minutes ÷ 60 × applied cost rate."
           },
           {
             "title": "Historical-effective rate",
@@ -2759,15 +2759,15 @@
           },
           {
             "title": "Invoiced",
-            "body": "The total of this project's invoices that are not cancelled, including drafts. It shows how much of the budget has been put on an invoice."
+            "body": "The total of this project's invoices that are not cancelled, including drafts. It shows how much of the budget has been put on an invoice. Formula: Invoiced = Σ totals of non-cancelled invoices (drafts included)."
           },
           {
             "title": "Collected is real money in",
-            "body": "The total of payments recorded on those invoices. High invoiced with low collected means receivables still need chasing."
+            "body": "The total of payments recorded on those invoices. High invoiced with low collected means receivables still need chasing. Formula: Collected = Σ payments recorded on those non-cancelled invoices."
           },
           {
             "title": "Remaining",
-            "body": "Budget minus invoiced. A negative remaining means invoicing has passed the original budget; check scope or budget."
+            "body": "Budget minus invoiced. A negative remaining means invoicing has passed the original budget; check scope or budget. Formula: Remaining = Budget − Invoiced."
           }
         ]
       },
@@ -2777,19 +2777,19 @@
         "steps": [
           {
             "title": "What total cost includes",
-            "body": "Time cost (logged hours times each member's snapshot cost rate) plus the project's internal expenses. Pass-through costs are not in this total."
+            "body": "Time cost (logged hours times each member's snapshot cost rate) plus the project's internal expenses. Pass-through costs are not in this total. Formula: Time cost = Σ (minutes ÷ 60 × snapshot cost rate); Total cost = Time cost + Internal expenses."
           },
           {
             "title": "Profit/loss vs invoiced",
-            "body": "Invoiced minus total cost. Positive means invoicing so far covers cost; negative means cost is running ahead of invoicing."
+            "body": "Invoiced minus total cost. Positive means invoicing so far covers cost; negative means cost is running ahead of invoicing. Formula: Profit/loss vs invoiced = Invoiced − Total cost."
           },
           {
             "title": "Profit/loss vs collected",
-            "body": "Collected minus total cost. This is the cash view: a project can be profitable on invoices yet negative here until the client pays."
+            "body": "Collected minus total cost. This is the cash view: a project can be profitable on invoices yet negative here until the client pays. Formula: Profit/loss vs collected = Collected − Total cost."
           },
           {
             "title": "Margin and warnings",
-            "body": "Margin is profit/loss vs invoiced divided by invoiced. Hours missing a rate snapshot are flagged separately, never counted as zero, so add rates to complete the picture."
+            "body": "Margin is profit/loss vs invoiced divided by invoiced. Hours missing a rate snapshot are flagged separately, never counted as zero, so add rates to complete the picture. Formula: Margin vs invoiced = Profit/loss vs invoiced ÷ Invoiced × 100%; Cost/budget = Total cost ÷ Budget × 100%."
           }
         ]
       },
@@ -2803,11 +2803,11 @@
           },
           {
             "title": "Spent",
-            "body": "Total pass-through recorded for the project, converted to the agency base currency using the converted amount entered with each expense."
+            "body": "Total pass-through recorded for the project, converted to the agency base currency using the converted amount entered with each expense. Formula: Spent = Σ converted amounts of all pass-through expenses."
           },
           {
             "title": "Billed and unbilled",
-            "body": "Billed is the part already put on an invoice, including markup if any. Unbilled is still waiting; pick it in the Unbilled section to add it to a draft invoice."
+            "body": "Billed is the part already put on an invoice. Unbilled is still waiting; pick it in the Unbilled section to add it to a draft invoice. Formula on this card: Unbilled = Spent − Billed, using original converted amounts without markup; markup is added only when the invoice line is created."
           },
           {
             "title": "Reading it quickly",
@@ -2851,7 +2851,7 @@
           },
           {
             "title": "Finance",
-            "body": "Collected and invoiced are for the current month; outstanding is the total still owed on issued invoices. The first two differ because invoicing is not yet cash received."
+            "body": "Collected and invoiced are for the current month; outstanding is the total still owed on issued invoices. The first two differ because invoicing is not yet cash received. Formula: Outstanding = Σ (issued invoice total − payments on that invoice)."
           },
           {
             "title": "My work and permissions",
@@ -2865,11 +2865,11 @@
         "steps": [
           {
             "title": "Invoiced and collected",
-            "body": "Invoiced sums by invoice issue date, collected by payment date. An invoice issued this month and paid next month lands in two different months."
+            "body": "Invoiced sums by invoice issue date, collected by payment date. An invoice issued this month and paid next month lands in two different months. Formula: Invoiced = Σ non-cancelled invoice totals by issue date in the period; Collected = Σ payments by payment date in the period."
           },
           {
             "title": "Current outstanding",
-            "body": "The amount still owed right now, independent of the chosen date range. Use it to see total money waiting on clients."
+            "body": "The amount still owed right now, independent of the chosen date range. Use it to see total money waiting on clients. Formula: Current outstanding = Σ (issued invoice total − payments on that invoice) right now."
           },
           {
             "title": "Projects and Clients tabs",
@@ -2931,7 +2931,7 @@
         "steps": [
           {
             "title": "Two kinds of rate",
-            "body": "The cost rate is the internal hourly cost of a member, used for profitability. The billable rate is the hourly price charged to clients."
+            "body": "The cost rate is the internal hourly cost of a member, used for profitability. The billable rate is the hourly price charged to clients. Formula: Time cost = minutes ÷ 60 × cost rate; Billed time amount = minutes ÷ 60 × billable rate."
           },
           {
             "title": "Owner only",
@@ -2961,7 +2961,7 @@
           },
           {
             "title": "Pass-through markup",
-            "body": "You can add a percentage markup when recovering pass-through. It shows on the invoice and counts into profit once billed."
+            "body": "You can add a percentage markup when recovering pass-through. It shows on the invoice and counts into profit once billed. Invoice formula: Pass-through recovery = converted amount × (1 + markup% ÷ 100)."
           },
           {
             "title": "Attach receipts",
@@ -2983,7 +2983,7 @@
           },
           {
             "title": "Create a draft invoice",
-            "body": "Select items and create the invoice: a draft is generated with hour lines at exact minutes and pass-through lines including markup."
+            "body": "Select items and create the invoice: a draft is generated with hour lines at exact minutes and pass-through lines including markup. Formula: Time line = minutes ÷ 60 × snapshot billable rate; Pass-through line = converted amount × (1 + markup% ÷ 100); Unbilled total = time amount + pass-through amount."
           },
           {
             "title": "After creating",
@@ -2997,11 +2997,11 @@
         "steps": [
           {
             "title": "Draft first, issue later",
-            "body": "Draft invoices edit freely and stay invisible to the client. Once issued, the client sees it on the Portal and it counts as receivable."
+            "body": "Draft invoices edit freely and stay invisible to the client. Once issued, the client sees it on the Portal and it counts as receivable. Formula: Line amount = quantity × unit price; Subtotal = Σ line amounts; Tax = Subtotal × tax rate%; Invoice total = Subtotal + Tax."
           },
           {
             "title": "Record payments",
-            "body": "When the client pays, record the payment with date and amount. Partial payment leaves a balance; full payment marks the invoice paid."
+            "body": "When the client pays, record the payment with date and amount. Partial payment leaves a balance; full payment marks the invoice paid. Formula: Balance due = Invoice total − Σ payments recorded."
           },
           {
             "title": "Overdue is derived",
@@ -3133,7 +3133,7 @@
           },
           {
             "title": "Balance owed",
-            "body": "Each invoice shows its total and what remains after payments. Partial payments reduce the remaining balance accordingly."
+            "body": "Each invoice shows its total and what remains after payments. Partial payments reduce the remaining balance accordingly. Formula: Balance owed = Invoice total − Σ payments recorded."
           },
           {
             "title": "How to pay",

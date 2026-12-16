@@ -2671,7 +2671,7 @@
           },
           {
             "title": "Chọn bản ghi và xem trước",
-            "body": "Chọn các bản ghi còn thiếu và xem trước trước — chưa ghi gì cho tới khi bạn xác nhận, từng bản ghi hiện đơn giá áp dụng và chi phí."
+            "body": "Chọn các bản ghi còn thiếu và xem trước trước — chưa ghi gì cho tới khi bạn xác nhận, từng bản ghi hiện đơn giá áp dụng và chi phí. Công thức chi phí bổ sung từng bản ghi: số phút ÷ 60 × đơn giá chi phí áp dụng."
           },
           {
             "title": "Đơn giá hiệu lực lịch sử",
@@ -2759,15 +2759,15 @@
           },
           {
             "title": "Đã lập hoá đơn",
-            "body": "Tổng các hoá đơn của dự án chưa bị huỷ, kể cả hoá đơn nháp. Số này cho biết phần ngân sách đã được đưa vào hoá đơn."
+            "body": "Tổng các hoá đơn của dự án chưa bị huỷ, kể cả hoá đơn nháp. Số này cho biết phần ngân sách đã được đưa vào hoá đơn. Công thức: Đã lập hoá đơn = Σ tổng tiền các hoá đơn chưa huỷ (kể cả nháp)."
           },
           {
             "title": "Đã thu là tiền thật đã về",
-            "body": "Tổng các khoản thanh toán đã ghi trên những hoá đơn đó. Đã lập hoá đơn cao nhưng đã thu thấp nghĩa là còn công nợ phải theo dõi."
+            "body": "Tổng các khoản thanh toán đã ghi trên những hoá đơn đó. Đã lập hoá đơn cao nhưng đã thu thấp nghĩa là còn công nợ phải theo dõi. Công thức: Đã thu = Σ các khoản thanh toán trên các hoá đơn chưa huỷ đó."
           },
           {
             "title": "Còn lại",
-            "body": "Ngân sách trừ phần đã lập hoá đơn. Còn lại âm nghĩa là đã lập hoá đơn vượt ngân sách ban đầu, cần kiểm tra phạm vi hoặc ngân sách."
+            "body": "Ngân sách trừ phần đã lập hoá đơn. Còn lại âm nghĩa là đã lập hoá đơn vượt ngân sách ban đầu, cần kiểm tra phạm vi hoặc ngân sách. Công thức: Còn lại = Ngân sách − Đã lập hoá đơn."
           }
         ]
       },
@@ -2777,19 +2777,19 @@
         "steps": [
           {
             "title": "Tổng chi phí gồm những gì",
-            "body": "Chi phí giờ (giờ đã ghi nhân đơn giá chi phí snapshot của từng thành viên) cộng chi nội bộ của dự án. Chi hộ không nằm trong tổng này."
+            "body": "Chi phí giờ (giờ đã ghi nhân đơn giá chi phí snapshot của từng thành viên) cộng chi nội bộ của dự án. Chi hộ không nằm trong tổng này. Công thức: Chi phí giờ = Σ (số phút ÷ 60 × đơn giá chi phí snapshot); Tổng chi phí = Chi phí giờ + Chi nội bộ."
           },
           {
             "title": "Lãi/lỗ vs đã xuất",
-            "body": "Đã xuất hoá đơn trừ tổng chi phí. Dương nghĩa là phần đã xuất hoá đơn đủ bù chi phí tính tới nay; âm nghĩa là chi phí đang vượt phần đã xuất."
+            "body": "Đã xuất hoá đơn trừ tổng chi phí. Dương nghĩa là phần đã xuất hoá đơn đủ bù chi phí tính tới nay; âm nghĩa là chi phí đang vượt phần đã xuất. Công thức: Lãi/lỗ vs đã xuất = Đã xuất hoá đơn − Tổng chi phí."
           },
           {
             "title": "Lãi/lỗ vs đã thu",
-            "body": "Đã thu trừ tổng chi phí. Đây là góc nhìn tiền mặt: dự án có thể lãi trên hoá đơn nhưng vẫn âm ở đây nếu khách chưa thanh toán."
+            "body": "Đã thu trừ tổng chi phí. Đây là góc nhìn tiền mặt: dự án có thể lãi trên hoá đơn nhưng vẫn âm ở đây nếu khách chưa thanh toán. Công thức: Lãi/lỗ vs đã thu = Đã thu − Tổng chi phí."
           },
           {
             "title": "Biên vs đã xuất và cảnh báo",
-            "body": "Biên là lãi/lỗ vs đã xuất chia cho đã xuất hoá đơn. Giờ thiếu đơn giá snapshot được cảnh báo riêng và không tính là 0, nên hãy bổ sung đơn giá để số liệu đủ."
+            "body": "Biên là lãi/lỗ vs đã xuất chia cho đã xuất hoá đơn. Giờ thiếu đơn giá snapshot được cảnh báo riêng và không tính là 0, nên hãy bổ sung đơn giá để số liệu đủ. Công thức: Biên vs đã xuất = Lãi/lỗ vs đã xuất ÷ Đã xuất hoá đơn × 100%; Chi phí/ngân sách = Tổng chi phí ÷ Ngân sách × 100%."
           }
         ]
       },
@@ -2803,11 +2803,11 @@
           },
           {
             "title": "Đã chi",
-            "body": "Tổng chi hộ đã ghi cho dự án, quy đổi về tiền tệ gốc của agency theo số quy đổi nhập khi ghi chi phí."
+            "body": "Tổng chi hộ đã ghi cho dự án, quy đổi về tiền tệ gốc của agency theo số quy đổi nhập khi ghi chi phí. Công thức: Đã chi = Σ số quy đổi của mọi khoản chi hộ."
           },
           {
             "title": "Đã billed và chưa billed",
-            "body": "Đã billed là phần chi hộ đã đưa vào hoá đơn, kèm markup nếu có. Chưa billed là phần còn chờ, chọn ở mục Chưa xuất hoá đơn để đưa vào hoá đơn nháp."
+            "body": "Đã billed là phần chi hộ đã đưa vào hoá đơn. Chưa billed là phần còn chờ, chọn ở mục Chưa xuất hoá đơn để đưa vào hoá đơn nháp. Công thức trên thẻ này: Chưa billed = Đã chi − Đã billed, tính theo số quy đổi gốc, chưa gồm markup; markup chỉ cộng khi tạo dòng hoá đơn."
           },
           {
             "title": "Đọc nhanh",
@@ -2851,7 +2851,7 @@
           },
           {
             "title": "Tài chính",
-            "body": "Đã thu và đã xuất hoá đơn tính theo tháng hiện tại; công nợ chưa thu là tổng còn phải thu trên hoá đơn đã phát hành. Hai số đầu khác nhau vì xuất hoá đơn chưa phải tiền đã về."
+            "body": "Đã thu và đã xuất hoá đơn tính theo tháng hiện tại; công nợ chưa thu là tổng còn phải thu trên hoá đơn đã phát hành. Hai số đầu khác nhau vì xuất hoá đơn chưa phải tiền đã về. Công thức: Công nợ chưa thu = Σ (tổng hoá đơn đã phát hành − đã thanh toán trên hoá đơn đó)."
           },
           {
             "title": "Việc của tôi và quyền xem",
@@ -2865,11 +2865,11 @@
         "steps": [
           {
             "title": "Đã xuất và đã thu",
-            "body": "Đã xuất cộng theo ngày phát hành hoá đơn, đã thu cộng theo ngày ghi thanh toán. Một hoá đơn xuất tháng này, thu tháng sau sẽ nằm ở hai tháng khác nhau."
+            "body": "Đã xuất cộng theo ngày phát hành hoá đơn, đã thu cộng theo ngày ghi thanh toán. Một hoá đơn xuất tháng này, thu tháng sau sẽ nằm ở hai tháng khác nhau. Công thức: Đã xuất = Σ tổng hoá đơn chưa huỷ theo ngày phát hành trong kỳ; Đã thu = Σ thanh toán theo ngày thanh toán trong kỳ."
           },
           {
             "title": "Công nợ hiện tại",
-            "body": "Số còn phải thu tại thời điểm xem, không phụ thuộc khoảng ngày đã chọn. Dùng để biết tổng tiền đang chờ khách thanh toán."
+            "body": "Số còn phải thu tại thời điểm xem, không phụ thuộc khoảng ngày đã chọn. Dùng để biết tổng tiền đang chờ khách thanh toán. Công thức: Công nợ hiện tại = Σ (tổng hoá đơn đã phát hành − đã thanh toán trên hoá đơn đó) tại thời điểm xem."
           },
           {
             "title": "Tab Dự án và Khách hàng",
@@ -2931,7 +2931,7 @@
         "steps": [
           {
             "title": "Hai loại đơn giá",
-            "body": "Đơn giá chi phí là chi phí nội bộ mỗi giờ của thành viên, dùng tính lợi nhuận. Đơn giá tính phí là giá bán giờ cho khách khi xuất hoá đơn theo giờ."
+            "body": "Đơn giá chi phí là chi phí nội bộ mỗi giờ của thành viên, dùng tính lợi nhuận. Đơn giá tính phí là giá bán giờ cho khách khi xuất hoá đơn theo giờ. Công thức: Chi phí giờ = số phút ÷ 60 × đơn giá chi phí; Tiền giờ xuất hoá đơn = số phút ÷ 60 × đơn giá tính phí."
           },
           {
             "title": "Chỉ Owner xem và sửa",
@@ -2961,7 +2961,7 @@
           },
           {
             "title": "Markup chi hộ",
-            "body": "Có thể cộng markup phần trăm khi thu hồi chi hộ. Markup hiện rõ trên hoá đơn và tính vào lợi nhuận khi đã billed."
+            "body": "Có thể cộng markup phần trăm khi thu hồi chi hộ. Markup hiện rõ trên hoá đơn và tính vào lợi nhuận khi đã billed. Công thức khi xuất hoá đơn: Tiền thu hồi chi hộ = số quy đổi × (1 + markup% ÷ 100)."
           },
           {
             "title": "Đính kèm chứng từ",
@@ -2983,7 +2983,7 @@
           },
           {
             "title": "Tạo hoá đơn nháp",
-            "body": "Chọn các mục, bấm tạo hoá đơn: hệ thống sinh hoá đơn nháp với dòng giờ tính theo phút chính xác và dòng chi hộ kèm markup."
+            "body": "Chọn các mục, bấm tạo hoá đơn: hệ thống sinh hoá đơn nháp với dòng giờ tính theo phút chính xác và dòng chi hộ kèm markup. Công thức: Dòng giờ = số phút ÷ 60 × đơn giá tính phí snapshot; Dòng chi hộ = số quy đổi × (1 + markup% ÷ 100); Tổng chưa xuất = tiền giờ + tiền chi hộ."
           },
           {
             "title": "Sau khi tạo",
@@ -2997,11 +2997,11 @@
         "steps": [
           {
             "title": "Nháp trước, phát hành sau",
-            "body": "Hoá đơn nháp sửa tự do, khách chưa thấy. Phát hành xong khách thấy trên Portal và hoá đơn bắt đầu tính công nợ."
+            "body": "Hoá đơn nháp sửa tự do, khách chưa thấy. Phát hành xong khách thấy trên Portal và hoá đơn bắt đầu tính công nợ. Công thức: Thành tiền dòng = số lượng × đơn giá; Tạm tính = Σ thành tiền dòng; Thuế = Tạm tính × thuế suất%; Tổng hoá đơn = Tạm tính + Thuế."
           },
           {
             "title": "Ghi thanh toán",
-            "body": "Khi khách trả, ghi khoản thanh toán kèm ngày và số tiền. Trả một phần vẫn còn nợ phần còn lại; trả đủ hoá đơn chuyển đã thanh toán."
+            "body": "Khi khách trả, ghi khoản thanh toán kèm ngày và số tiền. Trả một phần vẫn còn nợ phần còn lại; trả đủ hoá đơn chuyển đã thanh toán. Công thức: Còn nợ = Tổng hoá đơn − Σ các khoản đã thanh toán."
           },
           {
             "title": "Quá hạn tự suy ra",
@@ -3133,7 +3133,7 @@
           },
           {
             "title": "Số còn nợ",
-            "body": "Mỗi hoá đơn hiện tổng tiền và phần còn lại sau các khoản đã trả. Trả một phần thì phần còn lại giảm tương ứng."
+            "body": "Mỗi hoá đơn hiện tổng tiền và phần còn lại sau các khoản đã trả. Trả một phần thì phần còn lại giảm tương ứng. Công thức: Số còn nợ = Tổng hoá đơn − Σ các khoản đã thanh toán."
           },
           {
             "title": "Cách thanh toán",
