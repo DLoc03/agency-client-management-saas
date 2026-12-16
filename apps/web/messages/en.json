@@ -1535,7 +1535,8 @@
       "clients": "Client profit",
       "cashFlow": "Cash flow",
       "aging": "Receivables & aging",
-      "dataQuality": "Data quality"
+      "dataQuality": "Data quality",
+      "productivity": "Productivity & capacity"
     },
     "period": {
       "from": "From",
@@ -1544,7 +1545,8 @@
       "reset": "Last 6 months",
       "previous": "Previous period {from} – {to}",
       "vsPrevious": "vs previous period",
-      "noDelta": "previous period is zero, so no % change"
+      "noDelta": "previous period is zero, so no % change",
+      "reset3": "Last 3 months"
     },
     "exportCsv": "Export CSV",
     "total": "Total",
@@ -1650,6 +1652,80 @@
       "kindPassThrough": "Pass-through",
       "markup": "Markup {percent}%",
       "missingSnapshotNote": "Another {duration} has no rate snapshot and is not in the time-cost total."
+    },
+    "productivity": {
+      "views": {
+        "people": "By person",
+        "teams": "By team",
+        "trend": "Trend",
+        "unbilled": "Unbilled hours"
+      },
+      "metrics": {
+        "logged": "Logged hours",
+        "billable": "Billable hours",
+        "billableRatio": "Billable ratio",
+        "capacityUse": "Capacity utilization",
+        "committedWeek": "Committed this week",
+        "unbilled": "Unbilled hours",
+        "billableSplit": "Billable {billable} · Non-billable {nonBillable}",
+        "capacityOf": "of {capacity} budget",
+        "capacityHidden": "hidden while filtering by project/client",
+        "unbilledValue": "Estimated value {value}"
+      },
+      "columns": {
+        "member": "Member",
+        "team": "Team",
+        "period": "Period"
+      },
+      "status": {
+        "available": "Available",
+        "busy": "Busy",
+        "overloaded": "Overloaded"
+      },
+      "contextNote": "Non-billable hours cover meetings, support, management and internal work — read them with role and work type, never as a lone number or an employee ranking.",
+      "capacityNote": "Period capacity is a pro-rated estimate of the time budget, before leave and holidays.",
+      "slicedNote": "Filtering by project/client: only this slice of hours is shown; capacity utilization is hidden because it is no longer the whole time budget.",
+      "teamsOverlapNote": "A person in several teams counts in each team, so team rows never sum to the agency total — the agency figures above count distinct people.",
+      "agencyLogged": "Agency logged hours",
+      "memberCount": "{count} members",
+      "openTasks": "{open} open tasks · {overdue} overdue",
+      "entryCount": "{count} entries",
+      "filterTeam": "Team",
+      "filterProject": "Project",
+      "filterClient": "Client",
+      "allFilter": "All",
+      "granularity": "Group by",
+      "byWeek": "Week",
+      "byMonth": "Month",
+      "drillEntries": "Source time entries",
+      "drillCommitted": "Tasks behind commitment",
+      "drillUnbilled": "Source unbilled entries",
+      "ageDays": "{days} days old",
+      "estimateSplit": "Estimate {estimate} · logged {logged}",
+      "aging": {
+        "0_30": "Unbilled 0–30 days",
+        "31_60": "Unbilled 31–60 days",
+        "over_60": "Unbilled over 60 days"
+      },
+      "unbilledWarning": {
+        "title": "Unbilled hours older than 30 days",
+        "body": "{duration} of billable hours have waited over 30 days without an invoice; the oldest entry is {oldest} days old. Invoice soon so money does not sit in time entries."
+      },
+      "missingRateNote": "{duration} has no billable-rate snapshot and is excluded from the estimated value — backfill rates to reconcile fully.",
+      "missingRateShort": "missing rate {duration}",
+      "unbilledByProject": "By project",
+      "unbilledByPerson": "By person",
+      "noUnbilled": "No billable hours are waiting for an invoice.",
+      "viewEntries": "View entries",
+      "openProjectUnbilled": "Open project to invoice",
+      "quality": {
+        "title": "Data quality this period",
+        "missingSnapshot": "{duration} ({count} entries) missing a rate snapshot — use Backfill time costs to fill them.",
+        "noEntries": "{count} active members logged no time this period — leave, unlogged work, or forgotten entries.",
+        "zeroCapacity": "{count} members have zero weekly capacity.",
+        "missingEstimate": "{count} open tasks have no estimate, so committed hours read lower than reality.",
+        "closedWork": "{duration} ({count} entries) logged on done tasks or closed projects — review logging discipline."
+      }
     }
   },
   "Settings": {
@@ -3369,6 +3445,72 @@
           {
             "title": "Manual conversion",
             "body": "Foreign-currency expenses enter reports at their manually entered converted amount; history is never rewritten when rates change. Rows with manual conversion are flagged so you can check the rate source when reconciling."
+          }
+        ]
+      },
+      "biCapacityVsBillable": {
+        "title": "Capacity vs billable ratio",
+        "summary": "The two percents side by side answer different questions; never merge them into one score.",
+        "steps": [
+          {
+            "title": "Capacity utilization",
+            "body": "Formula: Capacity utilization = Logged hours in period ÷ Period capacity × 100%; Period capacity = Weekly capacity × period days ÷ 7. It asks whether the time budget is used; leave and holidays are not deducted yet."
+          },
+          {
+            "title": "Billable ratio",
+            "body": "Formula: Billable ratio = Billable hours ÷ Logged hours × 100%. It asks whether used time creates billable value. Do not confuse it with the billable rate (money per hour)."
+          },
+          {
+            "title": "Read both together",
+            "body": "95% capacity use with a 50% billable ratio means the team is busy but half the time goes to meetings, support or internal work. A high ratio with low use means room for more work. Non-billable time is not bad by itself — read it with role."
+          },
+          {
+            "title": "No ranking",
+            "body": "Rows default to name order with no employee score. Use a person's kebab to open source entries and reconcile; CSV downloads the same filtered data."
+          }
+        ]
+      },
+      "biCommittedWeek": {
+        "title": "Committed hours this week",
+        "summary": "Looking ahead at the current week: how much is promised against weekly capacity.",
+        "steps": [
+          {
+            "title": "Commitment formula",
+            "body": "Formula: Committed = Logged this week + Σ max(Task estimate − Logged on task, 0) over open assigned tasks. Weeks run Monday–Sunday in the agency timezone."
+          },
+          {
+            "title": "Status thresholds",
+            "body": "Formula: Committed utilization = Committed ÷ Weekly capacity × 100%. Under 80% available, 80–100% busy, over 100% overloaded. Zero capacity with commitment is overloaded."
+          },
+          {
+            "title": "Collaborators",
+            "body": "Estimate counts only for the accountable assignee, never split across collaborators; hours a collaborator actually logs still count as their work. Reassigning moves the estimate to the new assignee."
+          },
+          {
+            "title": "Reconcile source tasks",
+            "body": "A person's kebab opens the tasks behind remaining estimate. Tasks without estimates count as 0, so commitment can read low — the data-quality notes call that out."
+          }
+        ]
+      },
+      "biUnbilledHours": {
+        "title": "Unbilled hours",
+        "summary": "Money sitting in time entries: work done and billable, not yet an invoice.",
+        "steps": [
+          {
+            "title": "Backlog formula",
+            "body": "Formula: Unbilled hours = Σ billable minutes not yet on an invoice line, at read time (not per period). Estimated value = Σ minutes ÷ 60 × Billable-rate snapshot; only the Owner sees money."
+          },
+          {
+            "title": "Backlog age",
+            "body": "Unbilled hours split into 0–30, 31–60 and over 60 days old. Anything over 30 days raises a visible warning with the oldest age, so you invoice before the client forgets the work."
+          },
+          {
+            "title": "Missing rates",
+            "body": "Entries without a rate snapshot are reported as separate minutes, never given an invented value. Backfill the rate and the estimate becomes reconcilable."
+          },
+          {
+            "title": "Clear the backlog",
+            "body": "By project, View entries reconciles the figure, or Open project to invoice jumps to the project's unbilled section. Invoiced hours leave the backlog."
           }
         ]
       }

@@ -1535,7 +1535,8 @@
       "clients": "Lợi nhuận khách hàng",
       "cashFlow": "Dòng tiền",
       "aging": "Công nợ & tuổi nợ",
-      "dataQuality": "Chất lượng dữ liệu"
+      "dataQuality": "Chất lượng dữ liệu",
+      "productivity": "Năng suất & sức chứa"
     },
     "period": {
       "from": "Từ ngày",
@@ -1544,7 +1545,8 @@
       "reset": "6 tháng gần nhất",
       "previous": "Kỳ trước {from} – {to}",
       "vsPrevious": "so với kỳ trước",
-      "noDelta": "kỳ trước bằng 0 nên không tính % thay đổi"
+      "noDelta": "kỳ trước bằng 0 nên không tính % thay đổi",
+      "reset3": "3 tháng gần nhất"
     },
     "exportCsv": "Xuất CSV",
     "total": "Tổng",
@@ -1650,6 +1652,80 @@
       "kindPassThrough": "Chi hộ",
       "markup": "Markup {percent}%",
       "missingSnapshotNote": "Còn {duration} thiếu đơn giá snapshot, chưa tính vào tổng chi phí giờ."
+    },
+    "productivity": {
+      "views": {
+        "people": "Theo người",
+        "teams": "Theo nhóm",
+        "trend": "Xu hướng",
+        "unbilled": "Giờ chưa xuất"
+      },
+      "metrics": {
+        "logged": "Giờ đã ghi",
+        "billable": "Giờ tính phí",
+        "billableRatio": "Tỉ lệ giờ tính phí",
+        "capacityUse": "Mức dùng sức chứa",
+        "committedWeek": "Cam kết tuần này",
+        "unbilled": "Giờ chưa xuất hoá đơn",
+        "billableSplit": "Tính phí {billable} · Không tính phí {nonBillable}",
+        "capacityOf": "trên quỹ {capacity}",
+        "capacityHidden": "lọc theo dự án/khách nên không hiện mức dùng",
+        "unbilledValue": "Giá trị ước tính {value}"
+      },
+      "columns": {
+        "member": "Thành viên",
+        "team": "Nhóm",
+        "period": "Kỳ"
+      },
+      "status": {
+        "available": "Còn trống",
+        "busy": "Bận",
+        "overloaded": "Quá tải"
+      },
+      "contextNote": "Giờ không tính phí gồm họp, hỗ trợ, quản lý và việc nội bộ — đọc cùng vai trò và loại công việc, không đọc riêng một con số và không xếp hạng nhân viên.",
+      "capacityNote": "Sức chứa kỳ là quỹ giờ ước tính theo ngày, chưa trừ nghỉ phép/lễ.",
+      "slicedNote": "Đang lọc theo dự án/khách hàng: chỉ hiện giờ của lát cắt này, mức dùng sức chứa được ẩn vì không còn là toàn quỹ giờ.",
+      "teamsOverlapNote": "Một người thuộc nhiều nhóm thì giờ tính vào từng nhóm, nên tổng các nhóm không cộng thành tổng agency — số agency ở trên tính theo người phân biệt.",
+      "agencyLogged": "Giờ đã ghi toàn agency",
+      "memberCount": "{count} thành viên",
+      "openTasks": "{open} task đang mở · {overdue} quá hạn",
+      "entryCount": "{count} bản ghi",
+      "filterTeam": "Nhóm",
+      "filterProject": "Dự án",
+      "filterClient": "Khách hàng",
+      "allFilter": "Tất cả",
+      "granularity": "Nhóm theo",
+      "byWeek": "Tuần",
+      "byMonth": "Tháng",
+      "drillEntries": "Giờ công nguồn",
+      "drillCommitted": "Task cấu thành cam kết",
+      "drillUnbilled": "Giờ chưa xuất nguồn",
+      "ageDays": "tuổi {days} ngày",
+      "estimateSplit": "Ước lượng {estimate} · đã ghi {logged}",
+      "aging": {
+        "0_30": "Chưa xuất 0–30 ngày",
+        "31_60": "Chưa xuất 31–60 ngày",
+        "over_60": "Chưa xuất trên 60 ngày"
+      },
+      "unbilledWarning": {
+        "title": "Giờ chưa xuất tồn đọng trên 30 ngày",
+        "body": "Đang có {duration} giờ tính phí chưa xuất hoá đơn quá 30 ngày tuổi, bản ghi cũ nhất {oldest} ngày. Xuất hoá đơn sớm để tiền không nằm chờ trong giờ công."
+      },
+      "missingRateNote": "Còn {duration} thiếu đơn giá tính phí snapshot nên chưa tính vào giá trị ước tính — bổ sung đơn giá để đối soát đủ.",
+      "missingRateShort": "thiếu đơn giá {duration}",
+      "unbilledByProject": "Theo dự án",
+      "unbilledByPerson": "Theo người",
+      "noUnbilled": "Không còn giờ tính phí nào chưa xuất hoá đơn.",
+      "viewEntries": "Xem bản ghi",
+      "openProjectUnbilled": "Mở dự án để xuất hoá đơn",
+      "quality": {
+        "title": "Chất lượng dữ liệu kỳ này",
+        "missingSnapshot": "{duration} ({count} bản ghi) thiếu đơn giá snapshot — dùng Bổ sung chi phí giờ để lấp.",
+        "noEntries": "{count} thành viên đang hoạt động không có bản ghi giờ trong kỳ — có thể nghỉ, việc không ghi hoặc quên ghi.",
+        "zeroCapacity": "{count} thành viên sức chứa tuần bằng 0.",
+        "missingEstimate": "{count} task đang mở thiếu ước lượng giờ nên giờ cam kết đang bị tính thấp hơn thật.",
+        "closedWork": "{duration} ({count} bản ghi) ghi vào task đã hoàn thành hoặc dự án đã đóng — rà soát kỷ luật ghi giờ."
+      }
     }
   },
   "Settings": {
@@ -3369,6 +3445,72 @@
           {
             "title": "Quy đổi thủ công",
             "body": "Chi phí ngoại tệ vào báo cáo bằng số quy đổi nhập tay, lịch sử không bị viết lại khi tỷ giá đổi. Dòng có quy đổi thủ công được đánh dấu để bạn kiểm tra nguồn tỷ giá khi đối soát."
+          }
+        ]
+      },
+      "biCapacityVsBillable": {
+        "title": "Sức chứa khác tỉ lệ giờ tính phí",
+        "summary": "Hai tỉ lệ cạnh nhau trả lời hai câu hỏi khác nhau, không gộp thành một điểm.",
+        "steps": [
+          {
+            "title": "Mức dùng sức chứa",
+            "body": "Công thức: Mức dùng sức chứa = Giờ đã ghi trong kỳ ÷ Sức chứa kỳ × 100%; Sức chứa kỳ = Sức chứa tuần × số ngày kỳ ÷ 7. Nó hỏi quỹ giờ có được dùng hết không; chưa trừ nghỉ phép/lễ nên là ước tính."
+          },
+          {
+            "title": "Tỉ lệ giờ tính phí",
+            "body": "Công thức: Tỉ lệ giờ tính phí = Giờ tính phí ÷ Giờ đã ghi × 100%. Nó hỏi giờ đã dùng có tạo giá trị tính phí không. Đừng nhầm với đơn giá tính phí (tiền mỗi giờ)."
+          },
+          {
+            "title": "Đọc hai số cùng nhau",
+            "body": "Dùng 95% sức chứa mà tỉ lệ giờ tính phí 50% nghĩa là đội rất bận nhưng nửa giờ đi vào họp/hỗ trợ/nội bộ. Ngược lại tỉ lệ cao mà mức dùng thấp là còn quỹ giờ nhận việc. Giờ không tính phí không tự nó là xấu — đọc cùng vai trò."
+          },
+          {
+            "title": "Không xếp hạng",
+            "body": "Bảng mặc định thứ tự tên, không điểm số nhân viên. Bấm kebab từng người để mở bản ghi giờ nguồn đối soát tổng; CSV tải cùng dữ liệu đang lọc."
+          }
+        ]
+      },
+      "biCommittedWeek": {
+        "title": "Giờ cam kết tuần này",
+        "summary": "Nhìn tới tuần hiện tại: đã hứa bao nhiêu so với sức chứa tuần.",
+        "steps": [
+          {
+            "title": "Công thức cam kết",
+            "body": "Công thức: Giờ cam kết = Giờ đã ghi tuần này + Σ max(Ước lượng task − Giờ đã ghi trên task, 0) của task đang mở được giao. Tuần Thứ Hai–Chủ Nhật theo múi giờ agency."
+          },
+          {
+            "title": "Ngưỡng trạng thái",
+            "body": "Công thức: Mức dùng cam kết = Giờ cam kết ÷ Sức chứa tuần × 100%. Dưới 80% còn trống, 80–100% bận, trên 100% quá tải. Sức chứa 0 mà có cam kết thì quá tải."
+          },
+          {
+            "title": "Người cộng tác",
+            "body": "Ước lượng chỉ tính người phụ trách chính, không chia cho cộng tác viên; nhưng giờ cộng tác viên ghi thật vẫn tính công cho chính họ. Chuyển người chính thì ước lượng theo người mới."
+          },
+          {
+            "title": "Đối soát task nguồn",
+            "body": "Kebab của từng người mở danh sách task cấu thành phần ước lượng còn lại. Task thiếu ước lượng tính 0 nên cam kết có thể thấp hơn thật — mục chất lượng dữ liệu sẽ nhắc."
+          }
+        ]
+      },
+      "biUnbilledHours": {
+        "title": "Giờ chưa xuất hoá đơn",
+        "summary": "Tiền đang nằm trong giờ công: việc đã làm, tính phí được, chưa thành hoá đơn.",
+        "steps": [
+          {
+            "title": "Công thức tồn đọng",
+            "body": "Công thức: Giờ chưa xuất = Σ phút tính phí chưa gắn dòng hoá đơn, tại thời điểm xem (không theo kỳ). Giá trị ước tính = Σ phút ÷ 60 × Đơn giá tính phí snapshot; chỉ Owner thấy tiền."
+          },
+          {
+            "title": "Tuổi tồn đọng",
+            "body": "Giờ chưa xuất chia 0–30, 31–60 và trên 60 ngày tuổi. Có giờ quá 30 ngày hệ thống cảnh báo nổi, kèm tuổi bản ghi cũ nhất, để xuất hoá đơn trước khi khách quên việc đã làm."
+          },
+          {
+            "title": "Thiếu đơn giá",
+            "body": "Bản ghi thiếu đơn giá snapshot được tách phút riêng, không bịa giá trị. Bổ sung đơn giá rồi giá trị ước tính mới đủ để đối soát."
+          },
+          {
+            "title": "Xử lý tồn đọng",
+            "body": "Theo dự án bấm Xem bản ghi để đối soát, hoặc Mở dự án để xuất hoá đơn vào mục Chưa xuất hoá đơn của dự án. Xuất xong giờ rời khỏi tồn đọng."
           }
         ]
       }

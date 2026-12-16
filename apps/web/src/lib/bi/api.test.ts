@@ -4,6 +4,7 @@ import {
   formatDeltaPercent,
   formatMinutes,
   formatPercent,
+  productivityExportUrl,
 } from "./api";
 
 describe("bi helpers", () => {
@@ -40,5 +41,21 @@ describe("bi helpers", () => {
     expect(biExportUrl("aging", { from: "2026-07-01", locale: "en" })).toBe(
       "/api/bi/receivables/aging/export?locale=en",
     );
+  });
+
+  it("productivity export urls carry filters, granularity and locale", () => {
+    expect(
+      productivityExportUrl("people", {
+        from: "2026-10-01",
+        to: "2026-12-16",
+        team_id: 7,
+        locale: "vi",
+      }),
+    ).toBe(
+      "/api/bi/productivity/people/export?from=2026-10-01&to=2026-12-16&team_id=7&locale=vi",
+    );
+    expect(
+      productivityExportUrl("trend", { granularity: "month", locale: "en" }),
+    ).toBe("/api/bi/productivity/trend/export?granularity=month&locale=en");
   });
 });
