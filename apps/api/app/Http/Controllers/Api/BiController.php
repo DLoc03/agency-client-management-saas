@@ -147,9 +147,13 @@ class BiController extends Controller
                 'total' => BiReport::fmt((float) $i->total),
                 'paid_total' => BiReport::fmt($i->paidTotal()),
                 'balance_due' => BiReport::fmt($i->balanceDue()),
-                'days_overdue' => $i->due_date && $i->due_date->lt($today)
-                    ? (int) $i->due_date->copy()->startOfDay()->diffInDays($today) : 0,
+                'days_overdue' => max(0, BiReport::daysOverdue($i->due_date)),
             ])
+            // Overdue drill-down must list exactly the invoices the
+            // aging buckets count: balance still due included.
+            ->when($data['kind'] === 'overdue', fn ($rows) => $rows->filter(
+                fn ($r) => (float) $r['balance_due'] > 0
+            ))
             ->when($data['kind'] === 'overdue' && ($data['bucket'] ?? null), fn ($rows) => $rows->filter(
                 fn ($r) => $this->bucketOf($r['days_overdue']) === $data['bucket']
             ))

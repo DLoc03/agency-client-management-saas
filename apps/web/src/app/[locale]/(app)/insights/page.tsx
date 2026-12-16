@@ -766,7 +766,68 @@ function CashFlowTab({ period, currency, locale, t, onForbidden, openDrill }: Ta
               valueClass="text-amber-700"
             />
           </div>
-          <div className="overflow-hidden rounded-card bg-card shadow-soft">
+          {/* Mobile: one card per month — the fixed table squeezed the
+              month column into broken lines at phone widths. */}
+          <div className="space-y-3 sm:hidden">
+            {data.months.map((month) => (
+              <article
+                key={month.month}
+                className="min-w-0 rounded-card bg-card p-4 shadow-soft"
+              >
+                <p className="font-semibold tabular-nums">{month.month}</p>
+                <dl className="mt-3 space-y-2 text-sm">
+                  {(
+                    [
+                      ["metrics.issued", month.issued, "bg-primary/70"],
+                      ["metrics.collected", month.collected, "bg-emerald-500/70"],
+                    ] as const
+                  ).map(([key, value, barClass]) => (
+                    <div key={key} className="min-w-0">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="min-w-0 truncate text-muted-foreground">
+                          {t(key)}
+                        </dt>
+                        <dd className="shrink-0 font-semibold tabular-nums">
+                          {money(value, currency, locale)}
+                        </dd>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`mt-1 block h-2 rounded-full ${barClass}`}
+                        style={{
+                          width: `${Math.max(2, (parseFloat(value) / maxMonth) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+            <article className="min-w-0 rounded-card bg-slate-50/60 p-4 shadow-soft">
+              <p className="font-semibold">{t("total")}</p>
+              <dl className="mt-3 space-y-2 text-sm">
+                {(
+                  [
+                    ["metrics.issued", data.totals.issued],
+                    ["metrics.collected", data.totals.collected],
+                  ] as const
+                ).map(([key, value]) => (
+                  <div
+                    key={key}
+                    className="flex items-baseline justify-between gap-3"
+                  >
+                    <dt className="min-w-0 truncate text-muted-foreground">
+                      {t(key)}
+                    </dt>
+                    <dd className="shrink-0 font-semibold tabular-nums">
+                      {money(value, currency, locale)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          </div>
+          <div className="hidden overflow-hidden rounded-card bg-card shadow-soft sm:block">
             <table className="w-full table-fixed border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-50/60">
