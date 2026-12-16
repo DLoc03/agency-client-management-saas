@@ -62,10 +62,10 @@ docs/                Quy ước, stack, scope, phân quyền & i18n
 
 ## Cách dự án này được xây dựng
 
-Dự án do một Product Owner (con người) phối hợp với ba AI coding agent, mỗi bên có phạm vi tách bạch nghiêm ngặt — quy trình này được công khai vì bản thân nó cũng là một phần của dự án:
+Dự án do một chủ dự án (con người) phối hợp với ba AI coding agent, mỗi bên có phạm vi tách bạch nghiêm ngặt — quy trình này được công khai vì bản thân nó cũng là một phần của dự án:
 
-- **Nguyen** — Product Owner, quyền quyết định cuối về scope và mọi quyết định.
-- **Muse** — Backend Developer, đồng thời cùng Product Owner phân chia nhiệm vụ.
+- **Chủ dự án** — quyền quyết định cuối về scope và mọi quyết định.
+- **Muse** — Backend Developer, đồng thời cùng chủ dự án phân chia nhiệm vụ.
 - **Google Antigravity** — Frontend Developer.
 - **OpenCode** — QA Review & Tester, và Frontend Developer dự bị.
 

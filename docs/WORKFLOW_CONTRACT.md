@@ -1,6 +1,6 @@
 # Workflow Contract — BE-009 (Workflow & Automation, Group 6)
 
-Approved by the Product Owner as proposed on 2026-11-27 (DEC-026). This contract is the single source of truth for the Group 6 MVP: **Status Notifications + Deadline Reminders**. It builds on the Auth/Tenancy/RBAC platform (BE-003, reworked by DEC-018) and the modules of Groups 1–5, whose domain events feed it. Approval Workflow belongs to Group 7 (Portal Approval Requests); the automation rule engine, recurring tasks and multi-level internal approvals are Phase 2.
+Approved by the project owner as proposed on 2026-11-27 (DEC-026). This contract is the single source of truth for the Group 6 MVP: **Status Notifications + Deadline Reminders**. It builds on the Auth/Tenancy/RBAC platform (BE-003, reworked by DEC-018) and the modules of Groups 1–5, whose domain events feed it. Approval Workflow belongs to Group 7 (Portal Approval Requests); the automation rule engine, recurring tasks and multi-level internal approvals are Phase 2.
 
 ## 1. Scope (MVP, per docs/MVP_SCOPE.md Group 6)
 
@@ -87,7 +87,7 @@ Email is sent ONLY for `task.assigned` and `invoice.status_changed` → paid. Ev
 
 Bell icon with unread badge in the app shell, dropdown panel (latest ~10, mark-all-read), a full `/notifications` page reusing the shared Pagination, deep links from a notification to its task/invoice/project. The exact FE spec is written when BE-009 is merged (same pattern as Finance: contract → BE → FE).
 
-## 10. PO decisions (DEC-026, all approved as proposed, 2026-11-27)
+## 10. Chủ dự án decisions (DEC-026, all approved as proposed, 2026-11-27)
 
 - **Q1** Email subset: only `task.assigned` + invoice paid. (Alternatives rejected: email everything / in-app only.)
 - **Q2** Invoice event recipients: invoice creator only. (Alternative rejected: creator + Accountant role holders.)

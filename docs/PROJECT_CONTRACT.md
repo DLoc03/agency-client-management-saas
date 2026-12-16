@@ -1,6 +1,6 @@
 # Project Contract — BE-006 (Project Management, Group 3)
 
-Approved by the Product Owner on 2026-11-22 (DEC-016). This contract is the single source of truth for the Project Management module API. It builds on the Auth/Tenancy/RBAC platform (BE-003), the Client module (BE-004) and the CRM/Lead module (BE-005): a Project is the next link of the core flow Lead → Client → **Project → Task** → Portal review → Invoice.
+Approved by the project owner on 2026-11-22 (DEC-016). This contract is the single source of truth for the Project Management module API. It builds on the Auth/Tenancy/RBAC platform (BE-003), the Client module (BE-004) and the CRM/Lead module (BE-005): a Project is the next link of the core flow Lead → Client → **Project → Task** → Portal review → Invoice.
 
 ## 1. Scope (MVP, per docs/MVP_SCOPE.md Group 3)
 

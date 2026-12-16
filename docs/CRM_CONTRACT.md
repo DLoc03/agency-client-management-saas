@@ -1,6 +1,6 @@
 # CRM Contract — BE-005 (Lead Management, Group 1)
 
-Approved by the Product Owner on 2026-11-21 (DEC-014). This contract is the single source of truth for the CRM/Lead module API. It builds on the Auth/Tenancy/RBAC platform (BE-003) and the Client module (BE-004): a Lead is the entry point of the core flow Lead → Client → Project → Task → Invoice.
+Approved by the project owner on 2026-11-21 (DEC-014). This contract is the single source of truth for the CRM/Lead module API. It builds on the Auth/Tenancy/RBAC platform (BE-003) and the Client module (BE-004): a Lead is the entry point of the core flow Lead → Client → Project → Task → Invoice.
 
 ## 1. Scope (MVP, per docs/MVP_SCOPE.md Group 1)
 

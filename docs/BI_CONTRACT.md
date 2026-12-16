@@ -1,6 +1,6 @@
 # BI CONTRACT — Hướng 3 BI, BI-1 Profitability & Cash Flow (BE-040, DEC-044)
 
-Status: APPROVED (DEC-044, 2026-12-16; PO ruled all six spec questions
+Status: APPROVED (DEC-044, 2026-12-16; Chủ dự án ruled all six spec questions
 per the proposed defaults, plus the draft-backlog reminder). This is
 the single source of truth for BI-1 metric definitions. The older
 Group 8 reports (`docs/ANALYTICS_CONTRACT.md`, DEC-029) keep their own
@@ -30,7 +30,7 @@ margin is `null` when revenue is zero.
 - **Pass-through** = Σ `converted_amount` of pass-through expenses,
   reported separately and kept out of service profit; its **markup**
   Σ `converted_amount × markup_percent / 100` counts as project
-  income (PO ruling 11.2).
+  income (chủ dự án ruling 11.2).
 - **Project profit** = revenue + pass-through markup − time cost −
   internal expenses. **Margin %** = profit / revenue × 100.
   This is project/client profit, NOT whole-company profit (agency
@@ -47,7 +47,7 @@ margin is `null` when revenue is zero.
   past `due_date` (agency timezone): 1–30, 31–60, 61–90, over 90.
 - **Draft backlog** = count + Σ total of `draft` invoices at read
   time, with oldest draft age — a reminder to process drafts, not
-  revenue (PO supplement 2026-12-16).
+  revenue (chủ dự án supplement 2026-12-16).
 - **Period**: `from`/`to` agency-local dates; default the last six
   calendar months including the current one, ending today. Previous
   period is the same number of days immediately before.
@@ -67,7 +67,7 @@ Enforced server-side on API, aggregates, drill-down and CSV alike.
 
 | Surface | Permission | Who holds it |
 |---|---|---|
-| Profitability projects/clients, data quality, time-entry + expense drill-down, their CSVs | `projects.profitability.view` | Owner only this round (PO ruling 11.3) |
+| Profitability projects/clients, data quality, time-entry + expense drill-down, their CSVs | `projects.profitability.view` | Owner only this round (chủ dự án ruling 11.3) |
 | Cash flow, receivables aging, invoice + payment drill-down, their CSVs | `invoices.view` | Owner, Admin, Sales, PM, Accountant |
 
 Portal has no BI access (staff ability only).
@@ -111,7 +111,7 @@ Portal has no BI access (staff ability only).
 6. Display name "Phân tích kinh doanh" / "Business Insights" (may
    change later).
 
-## 6. BI-2 Productivity & Capacity (BE-041, PO rulings 2026-12-16)
+## 6. BI-2 Productivity & Capacity (BE-041, chủ dự án rulings 2026-12-16)
 
 All six BI-2 spec questions ruled per the proposed defaults.
 Hours are exact minutes from `time_entries` started in the period
