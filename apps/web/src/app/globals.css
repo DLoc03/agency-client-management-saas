@@ -169,24 +169,35 @@
     var(--font-portal), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-/* Slim, quiet scrollbar for height-capped dialogs (FE-046 PO feedback):
-   the native bar read as raw HTML chrome inside the soft §17 surfaces.
-   Only the dialog scroll regions opt in; page scrollbars stay native. */
-.scrollbar-thin {
+/* Slim, quiet scrollbar everywhere (FE-046 dialogs; FE-067 PO
+   2026-12-16 extends it system-wide): a compact mobile-style bar with
+   no arrow buttons at either end, on Workspace, Platform Console and
+   Portal alike — page scroll and every overflow region. The
+   .scrollbar-thin opt-in class stays as a no-op alias so existing
+   markup keeps working. */
+* {
   scrollbar-width: thin;
   scrollbar-color: rgb(203 213 225) transparent;
 }
-.scrollbar-thin::-webkit-scrollbar {
+*::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-.scrollbar-thin::-webkit-scrollbar-track {
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+*::-webkit-scrollbar-track {
   background: transparent;
 }
-.scrollbar-thin::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: rgb(203 213 225);
 }
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+*::-webkit-scrollbar-thumb:hover {
   background: rgb(148 163 184);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
