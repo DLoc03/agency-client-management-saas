@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
+- Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-041-bi2-backend · PR: —
+- Blocked by: — (BI-1 FE-065 PR #250 đã merge)
+- Nguồn: đặc tả BI-2 PO chốt cả 6 câu theo mặc định 2026-12-16, contract `docs/BI_CONTRACT.md` mục 6.
+- Phạm vi: API `/bi/productivity/people|teams|trend|unbilled` + drill-down giờ/task cam kết + CSV cùng query/quyền; giờ ghi/tính phí/không tính phí, tỉ lệ giờ tính phí tách rõ mức dùng sức chứa kỳ chia theo ngày, giờ cam kết tuần ngưỡng 80/100 (estimate ở người chính, cộng tác viên tính công ghi thật), giờ chưa xuất theo dự án/người/tuổi 0–30/31–60/trên 60 + cảnh báo trên 30 ngày + giá trị Owner-only, nhóm trùng người kèm tổng agency riêng, kỳ mặc định 3 tháng + kỳ trước, chất lượng dữ liệu; quyền `workload.view`, Team Member chỉ dòng mình, Admin/PM giờ không tiền, Sales/Accountant chặn. Không migration.
+- Acceptance Criteria: PHPUnit xanh gồm đối chiếu số tính tay, rò rỉ quyền, khớp tổng–drill-down, múi giờ ngày lịch; PO nghiệm thu cùng BI-2b.
 ## FE-065 — BI-1b frontend: Phân tích kinh doanh (DEC-044, PO 2026-12-16)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-065-bi1-frontend · PR: —

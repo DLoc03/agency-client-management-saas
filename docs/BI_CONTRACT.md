@@ -110,3 +110,77 @@ Portal has no BI access (staff ability only).
 5. Aging buckets 1–30 / 31–60 / 61–90 / over 90 days.
 6. Display name "Phân tích kinh doanh" / "Business Insights" (may
    change later).
+
+## 6. BI-2 Productivity & Capacity (BE-041, PO rulings 2026-12-16)
+
+All six BI-2 spec questions ruled per the proposed defaults.
+Hours are exact minutes from `time_entries` started in the period
+(agency-local day bounds); computed at read time, no cache.
+
+- **Logged / billable / non-billable minutes** per person, team
+  and trend bucket; **billable ratio %** = billable / logged × 100
+  (`null` when logged is 0). Never abbreviated in UI copy, to stay
+  distinct from the billable *rate* (money per hour).
+- **Period capacity** = `weekly_capacity_minutes` × period days
+  / 7, pro-rated by day — an estimate of the nominal time budget,
+  not minus leave/holidays (no leave calendar exists); current
+  weekly capacity applies to the whole period (no capacity
+  history). **Capacity utilization %** = logged / period capacity
+  × 100 (`null` on zero capacity). Project/client filters null
+  both out: a filtered slice is not the whole time budget.
+- **Committed week** (current Mon–Sun agency week, RC-2 formula):
+  logged this week + remaining estimate on open tasks where the
+  user is the accountable assignee, per task
+  `max(estimate − logged on task, 0)`. Collaborators never carry
+  estimate (DEC-043); their logged minutes count in their own
+  figures. Status: under 80% `available`, 80–100% `busy`, over
+  100% `overloaded`; zero capacity with commitment is overloaded
+  with `null` utilization.
+- Capacity utilization and billable ratio are different questions
+  and are never merged into one score; people rows default to
+  name order — no ranking, no per-person judgement colours.
+- **Unbilled backlog** at read time (not period): billable entries
+  with `invoice_item_id` null, by project / person / age bucket
+  0–30, 31–60, over 60 calendar days (agency timezone).
+  `warning_over_30_days` when any unbilled minute is older than
+  30 days. Estimated value = Σ minutes/60 ×
+  `billable_rate_snapshot`; missing-rate minutes reported
+  separately, never invented. The value is **Owner-only**
+  (`projects.profitability.view`); Admin/PM payloads and CSV omit
+  the money keys entirely and see minutes only.
+- **Teams** sum current members; a person in several teams counts
+  in each, so team rows never sum to the agency total, which is
+  returned separately over distinct people (`agency_totals`,
+  `teams_overlap: true`).
+- **Trend** zero-filled week (Mon–Sun) or month buckets clipped
+  to the period, bucket capacity pro-rated over clipped days.
+- **Period** default: last three calendar months including the
+  current one, ending today; previous period same day count.
+- **Data quality** (people response): missing-snapshot
+  minutes/entries in period, active members without entries,
+  zero-capacity members, open tasks missing estimate, entries on
+  done tasks or completed/cancelled projects.
+
+Permissions: routes carry `workload.view` (Owner/Admin/PM/Team
+Member; Sales/Accountant blocked, Portal has no BI). Inside,
+Owner/Admin/PM see the whole team; Team Member is pinned to their
+own membership on every endpoint, drill-down and CSV whatever
+filters they send.
+
+Endpoints (staff `/api/v1`, `{data}` envelope; filters
+`from&to&user_id&team_id&project_id&client_id`):
+
+- `GET /bi/productivity/people` — rows + totals + previous totals
+  + deltas + `data_quality`.
+- `GET /bi/productivity/teams` — team rows + `agency_totals`.
+- `GET /bi/productivity/trend?granularity=week|month` — buckets
+  + totals + previous totals + deltas.
+- `GET /bi/productivity/unbilled` — backlog by project/person/
+  age, warning, oldest age.
+- Drill-down (totals match summaries, no rate/money fields):
+  `GET /bi/productivity/drill-down/time-entries?user_id&billable&unbilled&from&to&project_id&client_id&team_id`
+  (unbilled without dates = all-time backlog),
+  `GET /bi/productivity/drill-down/committed-tasks?user_id`.
+- CSV (same query + scope, `locale=vi|en`, money columns only for
+  the Owner): `people/export`, `teams/export`, `trend/export`,
+  `unbilled/export` under `/bi/productivity/`.

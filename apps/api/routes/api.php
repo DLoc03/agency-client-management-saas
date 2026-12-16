@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AgencyPaymentDetailsController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\BiController;
+use App\Http\Controllers\Api\BiProductivityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClientContactController;
 use App\Http\Controllers\Api\ClientController;
@@ -465,6 +466,20 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/bi/receivables/aging/export', [BiController::class, 'agingExport'])->middleware('permission:invoices.view');
     Route::get('/bi/drill-down/invoices', [BiController::class, 'drillInvoices'])->middleware('permission:invoices.view');
     Route::get('/bi/drill-down/payments', [BiController::class, 'drillPayments'])->middleware('permission:invoices.view');
+
+    // BI-2 Productivity & Capacity (BE-041, DEC-044; BI_CONTRACT
+    // section 6). workload.view gates the surface (Sales/Accountant
+    // blocked); scope + Owner-only unbilled money enforced inside.
+    Route::get('/bi/productivity/people', [BiProductivityController::class, 'people'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/people/export', [BiProductivityController::class, 'peopleExport'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/teams', [BiProductivityController::class, 'teams'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/teams/export', [BiProductivityController::class, 'teamsExport'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/trend', [BiProductivityController::class, 'trend'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/trend/export', [BiProductivityController::class, 'trendExport'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/unbilled', [BiProductivityController::class, 'unbilled'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/unbilled/export', [BiProductivityController::class, 'unbilledExport'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/drill-down/time-entries', [BiProductivityController::class, 'drillTimeEntries'])->middleware('permission:workload.view');
+    Route::get('/bi/productivity/drill-down/committed-tasks', [BiProductivityController::class, 'drillCommittedTasks'])->middleware('permission:workload.view');
 });
 
 // Portal project view (docs/PROJECT_CONTRACT.md endpoints 17-18) —
