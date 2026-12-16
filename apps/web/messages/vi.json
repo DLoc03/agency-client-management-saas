@@ -2748,6 +2748,402 @@
             "body": "Nút chỉ hiện sau khi khách phản hồi, vì biên bản ghi lại một quyết định đã thực sự được đưa ra."
           }
         ]
+      },
+      "budgetReconciliation": {
+        "title": "Đối soát ngân sách",
+        "summary": "Ngân sách, đã lập hoá đơn, đã thu và còn lại lấy từ đâu.",
+        "steps": [
+          {
+            "title": "Ngân sách là mức đã thoả thuận",
+            "body": "Ngân sách nhập khi tạo hoặc sửa dự án. Đây là mốc so sánh, không phải tiền đã nhận."
+          },
+          {
+            "title": "Đã lập hoá đơn",
+            "body": "Tổng các hoá đơn của dự án chưa bị huỷ, kể cả hoá đơn nháp. Số này cho biết phần ngân sách đã được đưa vào hoá đơn."
+          },
+          {
+            "title": "Đã thu là tiền thật đã về",
+            "body": "Tổng các khoản thanh toán đã ghi trên những hoá đơn đó. Đã lập hoá đơn cao nhưng đã thu thấp nghĩa là còn công nợ phải theo dõi."
+          },
+          {
+            "title": "Còn lại",
+            "body": "Ngân sách trừ phần đã lập hoá đơn. Còn lại âm nghĩa là đã lập hoá đơn vượt ngân sách ban đầu, cần kiểm tra phạm vi hoặc ngân sách."
+          }
+        ]
+      },
+      "profitabilityMetrics": {
+        "title": "Đọc chỉ số lợi nhuận dự án",
+        "summary": "Tổng chi phí, lãi/lỗ và biên tính thế nào, dữ liệu từ đâu.",
+        "steps": [
+          {
+            "title": "Tổng chi phí gồm những gì",
+            "body": "Chi phí giờ (giờ đã ghi nhân đơn giá chi phí snapshot của từng thành viên) cộng chi nội bộ của dự án. Chi hộ không nằm trong tổng này."
+          },
+          {
+            "title": "Lãi/lỗ vs đã xuất",
+            "body": "Đã xuất hoá đơn trừ tổng chi phí. Dương nghĩa là phần đã xuất hoá đơn đủ bù chi phí tính tới nay; âm nghĩa là chi phí đang vượt phần đã xuất."
+          },
+          {
+            "title": "Lãi/lỗ vs đã thu",
+            "body": "Đã thu trừ tổng chi phí. Đây là góc nhìn tiền mặt: dự án có thể lãi trên hoá đơn nhưng vẫn âm ở đây nếu khách chưa thanh toán."
+          },
+          {
+            "title": "Biên vs đã xuất và cảnh báo",
+            "body": "Biên là lãi/lỗ vs đã xuất chia cho đã xuất hoá đơn. Giờ thiếu đơn giá snapshot được cảnh báo riêng và không tính là 0, nên hãy bổ sung đơn giá để số liệu đủ."
+          }
+        ]
+      },
+      "passThroughCosts": {
+        "title": "Chi hộ thu hồi được",
+        "summary": "Đã chi, đã billed, chưa billed nghĩa là gì.",
+        "steps": [
+          {
+            "title": "Chi hộ là tiền chi thay khách",
+            "body": "Ví dụ domain, hosting, in ấn mua hộ khách. Tiền này thu hồi qua hoá đơn nên tách khỏi chi phí nội bộ khi tính lợi nhuận."
+          },
+          {
+            "title": "Đã chi",
+            "body": "Tổng chi hộ đã ghi cho dự án, quy đổi về tiền tệ gốc của agency theo số quy đổi nhập khi ghi chi phí."
+          },
+          {
+            "title": "Đã billed và chưa billed",
+            "body": "Đã billed là phần chi hộ đã đưa vào hoá đơn, kèm markup nếu có. Chưa billed là phần còn chờ, chọn ở mục Chưa xuất hoá đơn để đưa vào hoá đơn nháp."
+          },
+          {
+            "title": "Đọc nhanh",
+            "body": "Chưa billed lớn và để lâu nghĩa là agency đang ứng tiền thay khách; nên xuất hoá đơn sớm để thu hồi."
+          }
+        ]
+      },
+      "projectHoursMetrics": {
+        "title": "Giờ dự án: tính phí, không tính phí, estimate",
+        "summary": "Bốn thẻ giờ và bảng theo thành viên, theo task đọc thế nào.",
+        "steps": [
+          {
+            "title": "Tổng giờ đã ghi",
+            "body": "Cộng mọi bản ghi giờ của dự án. Dữ liệu đến từ mục Giờ công, nên không ghi giờ thì thẻ này không phản ánh công sức thật."
+          },
+          {
+            "title": "Tính phí và không tính phí",
+            "body": "Giờ tính phí là giờ billable, dùng để xuất hoá đơn theo giờ. Giờ không tính phí vẫn tốn chi phí nhân sự nhưng không thu từ khách."
+          },
+          {
+            "title": "Estimate là dự toán",
+            "body": "Tổng estimate của các task trong dự án. So tổng giờ đã ghi với estimate để biết dự án đang nhanh hay chậm hơn dự toán."
+          },
+          {
+            "title": "Theo thành viên và theo task",
+            "body": "Hai bảng dưới cho biết ai ghi bao nhiêu giờ và task nào vượt estimate (số đỏ), để can thiệp đúng chỗ thay vì nhìn tổng chung."
+          }
+        ]
+      },
+      "dashboardMetrics": {
+        "title": "Đọc bảng điều khiển",
+        "summary": "Các thẻ bán hàng, dự án, tài chính và việc của tôi lấy từ đâu.",
+        "steps": [
+          {
+            "title": "Bán hàng",
+            "body": "Lead mới tháng này đếm lead tạo trong tháng kèm so sánh tháng trước; khách đang hoạt động là khách chưa bị vô hiệu. Dữ liệu đến từ Lead và Khách hàng."
+          },
+          {
+            "title": "Dự án",
+            "body": "Công việc quá hạn và dự án quá hạn đếm các mục đã qua hạn mà chưa xong. Bấm vào thẻ để tới danh sách xử lý."
+          },
+          {
+            "title": "Tài chính",
+            "body": "Đã thu và đã xuất hoá đơn tính theo tháng hiện tại; công nợ chưa thu là tổng còn phải thu trên hoá đơn đã phát hành. Hai số đầu khác nhau vì xuất hoá đơn chưa phải tiền đã về."
+          },
+          {
+            "title": "Việc của tôi và quyền xem",
+            "body": "Phần việc của tôi chỉ tính task giao cho bạn. Mục nào bạn không có quyền sẽ không hiện, nên bảng điều khiển mỗi vai trò nhìn khác nhau."
+          }
+        ]
+      },
+      "reportsMetrics": {
+        "title": "Đọc báo cáo doanh thu, dự án, khách hàng",
+        "summary": "Đã xuất khác đã thu thế nào, khoảng ngày và CSV dùng ra sao.",
+        "steps": [
+          {
+            "title": "Đã xuất và đã thu",
+            "body": "Đã xuất cộng theo ngày phát hành hoá đơn, đã thu cộng theo ngày ghi thanh toán. Một hoá đơn xuất tháng này, thu tháng sau sẽ nằm ở hai tháng khác nhau."
+          },
+          {
+            "title": "Công nợ hiện tại",
+            "body": "Số còn phải thu tại thời điểm xem, không phụ thuộc khoảng ngày đã chọn. Dùng để biết tổng tiền đang chờ khách thanh toán."
+          },
+          {
+            "title": "Tab Dự án và Khách hàng",
+            "body": "Tab Dự án so ngân sách, đã xuất, đã thu và còn lại từng dự án. Tab Khách hàng gom theo khách để thấy khách nào mang doanh thu và công nợ lớn."
+          },
+          {
+            "title": "Khoảng ngày và xuất CSV",
+            "body": "Chọn Từ/Đến rồi Áp dụng, tối đa 24 tháng. Xuất CSV tải đúng dữ liệu đang xem để đối chiếu hoặc gửi kế toán."
+          }
+        ]
+      },
+      "workloadMetrics": {
+        "title": "Đọc khối lượng công việc",
+        "summary": "Giờ cam kết, sức chứa và trạng thái bận, quá tải tính thế nào.",
+        "steps": [
+          {
+            "title": "Giờ cam kết gồm hai phần",
+            "body": "Giờ đã ghi trong tuần cộng phần estimate còn lại của task đang mở được giao cho thành viên. Chỉ người phụ trách chính mới tính, người cộng tác không tính vào sức chứa."
+          },
+          {
+            "title": "Sức chứa tuần",
+            "body": "Mặc định 40 giờ mỗi tuần, Owner chỉnh được ở trang Sức chứa. Đây là mốc để so giờ cam kết, không phải giờ chấm công."
+          },
+          {
+            "title": "Bận và quá tải",
+            "body": "Cam kết từ 80% sức chứa là bận, vượt 100% là quá tải. Thấy quá tải nghĩa là nên san việc hoặc dời hạn trước khi nhận thêm."
+          },
+          {
+            "title": "Dữ liệu cần có từ đâu",
+            "body": "Số liệu đúng khi task có estimate và hạn, và thành viên ghi giờ đều. Thiếu estimate thì giờ cam kết sẽ thấp hơn thực tế."
+          }
+        ]
+      },
+      "timeEntry": {
+        "title": "Ghi giờ công",
+        "summary": "Ghi giờ cho task nào, tính phí hay không, và giờ đi đâu sau khi ghi.",
+        "steps": [
+          {
+            "title": "Ghi giờ gắn với dự án và task",
+            "body": "Bấm Ghi giờ, chọn dự án, task, ngày giờ bắt đầu kết thúc. Gắn đúng task để chi phí và tiến độ rơi đúng chỗ."
+          },
+          {
+            "title": "Tính phí hay không tính phí",
+            "body": "Giờ tính phí sẽ vào mục Chưa xuất hoá đơn để tính tiền khách theo đơn giá tính phí. Việc nội bộ, sửa lỗi bảo hành thường để không tính phí."
+          },
+          {
+            "title": "Đơn giá được chụp lại",
+            "body": "Khi ghi giờ, hệ thống chụp đơn giá chi phí và tính phí hiện tại của bạn. Sau này đổi đơn giá không làm sai lệch bản ghi cũ."
+          },
+          {
+            "title": "Giờ đã xuất hoá đơn thì khoá",
+            "body": "Bản ghi đã đưa vào hoá đơn không sửa xoá được nữa, để số liệu hoá đơn và lợi nhuận luôn khớp nhau."
+          }
+        ]
+      },
+      "memberRates": {
+        "title": "Đơn giá thành viên",
+        "summary": "Đơn giá chi phí và tính phí dùng ở đâu, vì sao phải đặt sớm.",
+        "steps": [
+          {
+            "title": "Hai loại đơn giá",
+            "body": "Đơn giá chi phí là chi phí nội bộ mỗi giờ của thành viên, dùng tính lợi nhuận. Đơn giá tính phí là giá bán giờ cho khách khi xuất hoá đơn theo giờ."
+          },
+          {
+            "title": "Chỉ Owner xem và sửa",
+            "body": "Đơn giá là dữ liệu nhạy cảm nên chỉ Owner quản lý tại trang này. Thành viên khác không thấy đơn giá của nhau."
+          },
+          {
+            "title": "Đặt trước khi ghi giờ",
+            "body": "Giờ ghi khi chưa có đơn giá sẽ thiếu snapshot và lợi nhuận báo cảnh báo. Đặt đơn giá ngay khi thành viên vào đội để tránh phải bổ sung sau."
+          },
+          {
+            "title": "Đổi đơn giá có lịch sử",
+            "body": "Mỗi lần đổi đều lưu lịch sử hiệu lực theo ngày, nên bổ sung chi phí cho giờ cũ vẫn chọn được đơn giá đúng thời điểm làm việc."
+          }
+        ]
+      },
+      "projectExpenses": {
+        "title": "Chi phí dự án: chi hộ và chi nội bộ",
+        "summary": "Ghi chi phí thế nào để lợi nhuận và hoá đơn đúng.",
+        "steps": [
+          {
+            "title": "Chọn đúng loại chi",
+            "body": "Chi hộ là tiền chi thay khách và thu hồi qua hoá đơn. Chi nội bộ là chi phí agency tự chịu, tính thẳng vào lợi nhuận dự án."
+          },
+          {
+            "title": "Tiền tệ gốc và số quy đổi",
+            "body": "Nhập số tiền gốc kèm tiền tệ, rồi nhập số quy đổi về tiền tệ gốc của agency. Số quy đổi là số dùng trong báo cáo, nên nhập theo tỉ giá thực tế lúc chi."
+          },
+          {
+            "title": "Markup chi hộ",
+            "body": "Có thể cộng markup phần trăm khi thu hồi chi hộ. Markup hiện rõ trên hoá đơn và tính vào lợi nhuận khi đã billed."
+          },
+          {
+            "title": "Đính kèm chứng từ",
+            "body": "Tải hoá đơn, biên lai kèm theo để đối chiếu. Chi phí đã đưa vào hoá đơn sẽ khoá, không sửa xoá được nữa."
+          }
+        ]
+      },
+      "unbilledBilling": {
+        "title": "Chưa xuất hoá đơn: biến giờ và chi hộ thành hoá đơn",
+        "summary": "Chọn mục, kiểm tra đơn giá, tạo hoá đơn nháp.",
+        "steps": [
+          {
+            "title": "Mục này gom gì",
+            "body": "Giờ tính phí chưa xuất hoá đơn và chi hộ chưa billed của dự án, gom theo thành viên và đơn giá snapshot để bạn chọn đưa vào hoá đơn."
+          },
+          {
+            "title": "Thiếu đơn giá thì không chọn được",
+            "body": "Giờ thiếu đơn giá tính phí hiện cảnh báo và không chọn được, vì hệ thống không tự bịa giá. Bổ sung đơn giá rồi quay lại."
+          },
+          {
+            "title": "Tạo hoá đơn nháp",
+            "body": "Chọn các mục, bấm tạo hoá đơn: hệ thống sinh hoá đơn nháp với dòng giờ tính theo phút chính xác và dòng chi hộ kèm markup."
+          },
+          {
+            "title": "Sau khi tạo",
+            "body": "Các mục đã chọn bị khoá khỏi lần xuất sau để tránh tính tiền hai lần. Xoá hoá đơn nháp sẽ thả các mục trở lại danh sách này."
+          }
+        ]
+      },
+      "invoiceFlow": {
+        "title": "Vòng đời hoá đơn",
+        "summary": "Từ nháp, phát hành, ghi thanh toán tới quá hạn và PDF.",
+        "steps": [
+          {
+            "title": "Nháp trước, phát hành sau",
+            "body": "Hoá đơn nháp sửa tự do, khách chưa thấy. Phát hành xong khách thấy trên Portal và hoá đơn bắt đầu tính công nợ."
+          },
+          {
+            "title": "Ghi thanh toán",
+            "body": "Khi khách trả, ghi khoản thanh toán kèm ngày và số tiền. Trả một phần vẫn còn nợ phần còn lại; trả đủ hoá đơn chuyển đã thanh toán."
+          },
+          {
+            "title": "Quá hạn tự suy ra",
+            "body": "Hoá đơn đã phát hành qua ngày đến hạn mà chưa trả đủ sẽ hiện quá hạn. Không cần thao tác tay, chỉ cần ngày đến hạn đúng."
+          },
+          {
+            "title": "PDF và thông tin thanh toán",
+            "body": "Tải PDF gửi khách, kèm QR thanh toán nếu agency đã cấu hình trong Cài đặt. Huỷ hoá đơn chỉ khi chưa có thanh toán nào."
+          }
+        ]
+      },
+      "leadPipeline": {
+        "title": "Lead và chuyển thành khách hàng",
+        "summary": "Theo dõi lead theo giai đoạn và chuyển đổi đúng lúc.",
+        "steps": [
+          {
+            "title": "Lead là khách tiềm năng",
+            "body": "Tạo lead khi có liên hệ mới, ghi nguồn và nhu cầu. Lead chưa phải khách hàng nên chưa có dự án hay hoá đơn."
+          },
+          {
+            "title": "Kéo qua các giai đoạn",
+            "body": "Cập nhật giai đoạn mới, đã liên hệ, đủ điều kiện hoặc không đủ điều kiện để đội bán hàng biết việc tiếp theo. Bảng điều khiển đếm lead mới theo tháng từ đây."
+          },
+          {
+            "title": "Chuyển thành khách hàng",
+            "body": "Khi chốt được, dùng chuyển đổi để tạo khách hàng kèm tổ chức và liên hệ từ lead, tránh nhập lại và tránh trùng email."
+          },
+          {
+            "title": "Sau chuyển đổi",
+            "body": "Tạo dự án cho khách mới, mời tài khoản Portal nếu cần khách xem và duyệt. Lead gốc giữ lại để truy vết nguồn khách."
+          }
+        ]
+      },
+      "projectSetup": {
+        "title": "Thiết lập dự án đúng từ đầu",
+        "summary": "Khách hàng, ngân sách, thành viên và mốc tiến độ cần có gì.",
+        "steps": [
+          {
+            "title": "Dự án gắn với một khách hàng",
+            "body": "Chọn khách hàng khi tạo dự án. Hoá đơn, file Portal và phê duyệt đều đi theo khách này, nên chọn sai sẽ sai cả chuỗi sau."
+          },
+          {
+            "title": "Ngân sách và hạn",
+            "body": "Nhập ngân sách thoả thuận và ngày hạn. Đối soát ngân sách và cảnh báo quá hạn dựa vào hai số này."
+          },
+          {
+            "title": "Thành viên và người quản lý",
+            "body": "Thêm thành viên dự án và chỉ định quản lý dự án. Thành viên mới thấy dự án trong phạm vi của họ và nhận thông báo liên quan."
+          },
+          {
+            "title": "Mốc tiến độ cho khách xem",
+            "body": "Tạo milestone để Portal hiện tiến độ theo mốc thay vì task nội bộ. Khách theo dõi được mà không lộ việc nội bộ."
+          }
+        ]
+      },
+      "clientManagement": {
+        "title": "Khách hàng và tài khoản Portal",
+        "summary": "Tạo khách, mời Portal và dữ liệu khách nhìn thấy.",
+        "steps": [
+          {
+            "title": "Khách hàng là tổ chức trả tiền",
+            "body": "Tạo khách kèm liên hệ chính. Dự án, hoá đơn và công nợ đều gom theo khách này trong báo cáo."
+          },
+          {
+            "title": "Mời tài khoản Portal",
+            "body": "Mời email của khách vào Portal để họ xem dự án, duyệt file và xem hoá đơn theo thương hiệu agency. Một email có thể thuộc nhiều agency."
+          },
+          {
+            "title": "Khách thấy gì",
+            "body": "Khách chỉ thấy dự án, file và hoá đơn được chia sẻ của chính họ, không thấy task nội bộ, giờ công hay lợi nhuận."
+          },
+          {
+            "title": "Vô hiệu khách",
+            "body": "Vô hiệu khách sẽ khoá tài khoản Portal của họ. Dữ liệu lịch sử vẫn giữ để báo cáo quá khứ không mất."
+          }
+        ]
+      },
+      "teamInvitations": {
+        "title": "Mời thành viên và vai trò",
+        "summary": "Mời đúng vai trò để quyền và dữ liệu đúng ngay từ đầu.",
+        "steps": [
+          {
+            "title": "Mời theo email và vai trò",
+            "body": "Gửi lời mời kèm vai trò: Owner, Admin, Sales, quản lý dự án, thành viên hoặc kế toán. Vai trò quyết định họ thấy và làm được gì."
+          },
+          {
+            "title": "Một người, một loại thành viên",
+            "body": "Cùng một email không thể vừa là nhân sự vừa là khách Portal trong một agency, để tránh lẫn quyền nội bộ và quyền khách."
+          },
+          {
+            "title": "Sau khi chấp nhận",
+            "body": "Thành viên mới đăng nhập và vào đúng workspace. Hãy đặt đơn giá và sức chứa cho họ sớm nếu họ sẽ ghi giờ."
+          },
+          {
+            "title": "Thu hồi và vô hiệu",
+            "body": "Thu hồi lời mời chưa chấp nhận bất cứ lúc nào. Vô hiệu thành viên sẽ thu hồi phiên đăng nhập của họ ngay lập tức."
+          }
+        ]
+      },
+      "agencySettings": {
+        "title": "Cài đặt agency: tiền tệ, thương hiệu, thanh toán",
+        "summary": "Các cài đặt nền ảnh hưởng báo cáo, Portal và hoá đơn.",
+        "steps": [
+          {
+            "title": "Tiền tệ gốc và múi giờ",
+            "body": "Tiền tệ gốc là trục gộp của báo cáo và lợi nhuận; múi giờ quyết định ngày tháng, hạn duyệt và nhắc việc. Đặt đúng ngay từ đầu để số liệu không lệch kỳ."
+          },
+          {
+            "title": "Thương hiệu Portal",
+            "body": "Logo và màu thương hiệu hiện trên Portal của khách. Màu trắng hoặc quá nhạt vẫn được hệ thống giữ chữ đọc rõ tự động."
+          },
+          {
+            "title": "Thông tin thanh toán và QR",
+            "body": "Nhập tài khoản nhận tiền và QR để hoá đơn PDF và Portal hiện đúng cách khách trả tiền."
+          },
+          {
+            "title": "Ai sửa được",
+            "body": "Chỉ Owner và Admin sửa cài đặt agency. Đổi tiền tệ gốc sau khi đã có dữ liệu cần cân nhắc vì báo cáo lịch sử dựa trên nó."
+          }
+        ]
+      },
+      "portalInvoices": {
+        "title": "Hoá đơn của bạn trên Portal",
+        "summary": "Đọc trạng thái, số còn nợ và cách thanh toán.",
+        "steps": [
+          {
+            "title": "Trạng thái hoá đơn",
+            "body": "Chờ thanh toán là hoá đơn đã phát hành chưa trả đủ; quá hạn là đã qua ngày đến hạn; đã thanh toán là đã trả đủ."
+          },
+          {
+            "title": "Số còn nợ",
+            "body": "Mỗi hoá đơn hiện tổng tiền và phần còn lại sau các khoản đã trả. Trả một phần thì phần còn lại giảm tương ứng."
+          },
+          {
+            "title": "Cách thanh toán",
+            "body": "Mở chi tiết hoá đơn để xem thông tin chuyển khoản và QR của agency, kèm PDF để lưu hoặc gửi kế toán của bạn."
+          },
+          {
+            "title": "File bị khoá tải",
+            "body": "Một số file bàn giao chỉ tải được khi hoá đơn dự án thanh toán đủ. Hoá đơn còn nợ sẽ được liệt kê ngay tại file đó."
+          }
+        ]
       }
     }
   }

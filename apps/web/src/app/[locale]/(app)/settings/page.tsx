@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import {
   SavedConfirmation,
@@ -326,7 +327,10 @@ export default function SettingsPage() {
   return (
     <div className="w-full max-w-5xl px-6 py-6 space-y-8">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+        <div className="flex min-w-0 items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+          <HelpHint topic="agencySettings" />
+        </div>
         <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 

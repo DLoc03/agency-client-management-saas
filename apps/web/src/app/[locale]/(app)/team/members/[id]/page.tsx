@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter as useI18nRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { Avatar } from "@/components/ui/Avatar";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import {
   SavedConfirmation,
@@ -232,11 +233,17 @@ export default function MemberDetailPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <button type="button" onClick={() => router.push("/team/members")} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"><Icon name="chevron-left" className="h-4 w-4" /> 
+      <div>
+        <button type="button" onClick={() => router.push("/team/members")} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"><Icon name="chevron-left" className="h-4 w-4" />
           {t("actions.back")}
         </button>
-        <h1 className="text-xl font-semibold tracking-tight">{user.name}</h1>
+        <div className="mt-3 flex min-w-0 items-center gap-3">
+          <Avatar name={user.name} seed={user.id} userId={user.id} surface="app" className="h-12 w-12 shrink-0 text-base" />
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-semibold tracking-tight">{user.name}</h1>
+            <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+          </div>
+        </div>
       </div>
 
       {error && (

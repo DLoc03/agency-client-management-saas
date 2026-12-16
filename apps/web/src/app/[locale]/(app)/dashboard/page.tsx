@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { getAnalyticsOverview } from "@/lib/analytics/api";
 import type { AnalyticsOverview } from "@/lib/analytics/types";
@@ -69,9 +70,12 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="truncate text-xl font-semibold tracking-tight">
-            {t("welcome", { name: session.user.name })}
-          </h1>
+          <div className="flex min-w-0 items-center gap-2">
+            <h1 className="truncate text-xl font-semibold tracking-tight">
+              {t("welcome", { name: session.user.name })}
+            </h1>
+            <HelpHint topic="dashboardMetrics" />
+          </div>
           <p className="text-sm text-muted-foreground">
             {t("agency", { agency: session.agency.name })}
           </p>

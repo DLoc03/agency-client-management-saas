@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { formatMoney } from "@/lib/currency";
@@ -82,7 +83,12 @@ export function ProjectProfitabilitySection({ projectId }: { projectId: number }
   return (
     <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
       <div className="mb-1">
-        <h2 className="text-lg font-semibold">{t("profitability.title")}</h2>
+        <div className="flex min-w-0 items-center gap-2">
+          <h2 className="text-lg font-semibold">{t("profitability.title")}</h2>
+          <HelpHint
+            topics={["profitabilityMetrics", "passThroughCosts", "projectHoursMetrics"]}
+          />
+        </div>
         <p className="text-sm text-muted-foreground">
           {money
             ? t("profitability.description")

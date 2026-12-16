@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { DataTable, DataTableSkeleton } from "@/components/ui/DataTable";
@@ -204,7 +205,10 @@ export function ProjectExpensesSection({
     <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
       <div className="mb-1 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold">{t("expenses.title")}</h2>
+          <div className="flex min-w-0 items-center gap-2">
+            <h2 className="text-lg font-semibold">{t("expenses.title")}</h2>
+            <HelpHint topic="projectExpenses" />
+          </div>
           <p className="text-sm text-muted-foreground">{t("expenses.description")}</p>
         </div>
         {canManage && (

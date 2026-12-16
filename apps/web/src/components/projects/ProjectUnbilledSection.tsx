@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { Icon } from "@/components/shell/Icon";
+import { HelpHint } from "@/components/ui/HelpHint";
 import { Skeleton, useDelayedSkeleton } from "@/components/ui/Skeleton";
 import { formatMoney } from "@/lib/currency";
 import {
@@ -173,7 +174,10 @@ export function ProjectUnbilledSection({ projectId }: { projectId: number }) {
     <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
       <div className="mb-1 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold">{t("billing.title")}</h2>
+          <div className="flex min-w-0 items-center gap-2">
+            <h2 className="text-lg font-semibold">{t("billing.title")}</h2>
+            <HelpHint topic="unbilledBilling" />
+          </div>
           <p className="text-sm text-muted-foreground">{t("billing.description")}</p>
         </div>
         {data && !isEmpty && (

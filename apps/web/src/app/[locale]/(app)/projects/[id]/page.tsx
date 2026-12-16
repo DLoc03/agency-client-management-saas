@@ -711,8 +711,11 @@ export default function ProjectDetailPage() {
 
       {/* Budget reconciliation (read-only, BE-008 / FINANCE_CONTRACT §6). */}
       <section className="rounded-card bg-card p-6 text-card-foreground shadow-soft">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{t("detail.budgetReconciliation")}</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <h2 className="text-lg font-semibold">{t("detail.budgetReconciliation")}</h2>
+            <HelpHint topic="budgetReconciliation" />
+          </div>
           <p className="text-xs text-muted-foreground">
             {t("budget.reconciliationHint")}
           </p>
