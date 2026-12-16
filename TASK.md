@@ -1,7 +1,7 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 ## FE-062 — Hướng dẫn dấu hỏi trên card tính năng (phương án lai, PO 2026-12-15)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-062-help-hints · PR: —
 - Blocked by: — (PR #244 đã merge; hạng mục riêng trước bản phát hành kế tiếp)
 - Nguồn: PO chốt phương án lai 2026-12-15 — nút icon dấu hỏi trên card, dialog hướng dẫn từng bước, không ép tour lần đầu, cập nhật dần.
@@ -9,7 +9,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## BE-038 — Người cộng tác task backend (DEC-043)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-038-task-collaborators · PR: —
 - Blocked by: — (PO chốt phương án A 2026-12-15 sau Hướng 2)
 - Nguồn: DEC-043 + đánh giá task nhiều người phụ trách.
@@ -17,7 +17,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test cộng tác mới; máy nghiệm thu chạy migrate.
 
 ## FE-061 — Người cộng tác task giao diện (DEC-043)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-061-task-collaborators · PR: —
 - Blocked by: — (BE-038 PR #242 + FIX PR #243 đã merge)
 - Nguồn: DEC-043 + PO chốt Avatar Group 2026-12-15.
@@ -25,21 +25,21 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## FIX-091 — Nghiệm thu tổng hợp Hướng 2: nhãn agency đã xoá + ẩn file khách tải + mô tả khoá tải + avatar trao đổi
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: fix/FIX-091-platform-deleted-label-portal-hidden-file · PR: —
 - Nguồn: PO nghiệm thu tổng hợp Hướng 2, 2026-12-15 (kèm ảnh).
 - Phạm vi: danh sách agency Platform hiện cả agency soft-deleted kèm chip Đã xoá (xếp cuối, không bấm vào chi tiết), danh sách người dùng thêm chip Agency đã xoá từ `deleted_agency_memberships_count`; `client_visible` là cổng hiển thị Portal duy nhất — staff ẩn file khách tải thì khách không thấy/tải/bình luận được nữa ở mọi nơi; dòng mô tả khoá tải khi không có hoá đơn nợ ghi rõ khách vẫn tải được, hoá đơn phát hành sau đóng khoá (hai phía, EN = VI); tab Trao đổi Workspace hiện avatar hồ sơ thật (đọc `author.id` thay `author_id` không tồn tại trong payload).
 - Acceptance Criteria: PHPUnit hồi quy PASS; tsc/Vitest/build PASS; parity EN = VI; PO kiểm lại bằng mắt.
 
 ## FIX-090 — Platform: membership thuộc agency đã xoá không tính đang hoạt động
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: fix/FIX-090-platform-deleted-agency-status · PR: —
 - Nguồn: PO phát hiện 2026-12-15 — danh sách người dùng Platform hiện membership của agency đã xoá (soft delete) là đang hoạt động, vào chi tiết mới thấy agency đã xoá.
 - Phạm vi: `active_memberships_count` danh sách người dùng và chỉ số `staff/client_memberships_active` tổng quan loại membership thuộc agency soft-deleted (tổng vẫn khớp danh sách chi tiết, nơi agency đã xoá được gắn nhãn); chip trạng thái membership ở chi tiết không còn hiện đang hoạt động khi agency đã xoá. Kèm sidebar Platform tách nhóm: Quản lý (Tổng quan/Agency/Người dùng/Tài khoản nền tảng/Nhật ký) và Cá nhân (Tài khoản của tôi) sát thẻ người dùng, giữ phân quyền theo vai trò.
 - Acceptance Criteria: PHPUnit hồi quy PASS; tsc/Vitest PASS; PO kiểm lại bằng mắt.
 
 ## BE-033 — AP-1 backend: phiên bản file dự án (DEC-042)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-033-file-versions · PR: —
 - Blocked by: — (PO duyệt đề xuất phạm vi Hướng 2 + 5 câu hỏi theo mặc định 2026-12-14)
 - Nguồn: DEC-042 + đề xuất phạm vi Hướng 2 lát AP-1.
@@ -47,7 +47,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test phiên bản mới; migration kiểm chứng MySQL thật; byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-054 — AP-1 frontend: chip phiên bản + lịch sử phiên bản + tải bản mới (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-054-file-versions · PR: —
 - Blocked by: BE-033 merge
 - Nguồn: DEC-042 lát AP-1.
@@ -55,7 +55,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## BE-034 — AP-2 backend: hạn duyệt + nhắc duyệt (DEC-042)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-034-approval-due-reminders · PR: —
 - Blocked by: — (AP-1 đã đóng)
 - Nguồn: DEC-042 lát AP-2 (DEC-039 mục 3).
@@ -63,7 +63,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-055 — AP-2 frontend: đặt hạn duyệt + chip còn hạn/quá hạn (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-055-approval-due-reminders · PR: —
 - Blocked by: — (BE-034 đã merge PR #232)
 - Nguồn: DEC-042 lát AP-2.
@@ -71,7 +71,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-035 — AP-3 backend: bình luận trên file/phiên bản (DEC-042)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-035-file-comments · PR: —
 - Blocked by: — (AP-2 đã đóng, PR #233 merge)
 - Nguồn: DEC-042 lát AP-3.
@@ -79,7 +79,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-056 — AP-3 frontend: panel bình luận trong xem trước file (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-056-file-comments · PR: —
 - Blocked by: — (BE-035 đã merge PR #234)
 - Nguồn: DEC-042 lát AP-3.
@@ -87,7 +87,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-036 — AP-4 backend: khoá tải file bàn giao theo thanh toán (DEC-042)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-036-download-lock · PR: —
 - Blocked by: — (AP-3 đã đóng, PR #235 merge)
 - Nguồn: DEC-042 lát AP-4, PO chốt khoá từng file, mở khi hoá đơn dự án thanh toán đủ, mở tay kèm audit.
@@ -95,7 +95,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS; máy nghiệm thu chạy migrate.
 
 ## FE-057 — AP-4 frontend: đặt/gỡ khoá tải + Portal thấy lý do khoá (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-057-download-lock · PR: —
 - Blocked by: — (BE-036 đã merge PR #236)
 - Nguồn: DEC-042 lát AP-4.
@@ -103,7 +103,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; PO nghiệm thu bằng mắt.
 
 ## BE-037 — AP-5 backend: biên bản nghiệm thu PDF (DEC-042)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-037-acceptance-record-pdf · PR: —
 - Blocked by: — (AP-4 đã đóng, PR #237 merge)
 - Nguồn: DEC-042 lát AP-5, PO chốt một yêu cầu duyệt = một biên bản PDF.
@@ -111,21 +111,21 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS.
 
 ## FE-060 — Bảng task chỉ hiển thị avatar người phụ trách (PO 2026-12-15)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L1 · Status: DONE
 - Branch: feat/FE-060-task-table-avatar-only · PR: —
 - Nguồn: PO yêu cầu bảng task gọn hơn; đánh giá task nhiều người phụ trách tại tài liệu riêng, chưa triển khai.
 - Phạm vi: cột người phụ trách bảng task desktop và thẻ mobile chỉ hiện avatar (tooltip/aria-label giữ tên để tra cứu), cột thu hẹp nhường chỗ cho tiêu đề; chi tiết task hiện đầy đủ avatar + tên.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## FE-059 — Xoá phiên bản file + đồng bộ avatar membership (PO 2026-12-15)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: feat/FE-059-avatar-sync-version-delete · PR: —
 - Nguồn: PO yêu cầu bổ sung khi nghiệm thu AP-1.
 - Phạm vi: dialog lịch sử phiên bản xoá từng phiên bản (kể cả bản hiện hành lỡ upload nhầm, xác nhận hai bước, bản trước hiện lại, số không tái sử dụng; phiên bản gắn yêu cầu duyệt bị chặn 422 FILE_VERSION_IN_APPROVAL bản địa hoá); avatar membership đồng bộ khắp Workspace/Portal/Platform qua endpoint stream cùng agency + Avatar userId (404 giữ chữ cái); viền avatar Portal header/dropdown/drawer thống nhất xám nhẹ.
 - Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity EN = VI; PO nghiệm thu bằng mắt.
 
 ## FE-058 — AP-5 frontend: nút tải biên bản nghiệm thu (DEC-042)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-058-acceptance-record · PR: —
 - Blocked by: — (BE-037 đã merge PR #239)
 - Nguồn: DEC-042 lát AP-5.
@@ -134,7 +134,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 
 
 ## FIX-088 — Phân quyền Nhóm cho Accountant + trưởng nhóm hiện id thô sau khi lưu
-- Assignee: Muse (PO uỷ quyền) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền) · Level: L1 · Status: DONE
 - Branch: fix/FIX-088-team-permissions-leader-display · PR: —
 - Blocked by: —
 - Nguồn: PO rà giao diện 2026-12-14: Accountant vào chi tiết Team thấy thao tác Lưu/Xoá/Thêm/Gỡ thành viên; Owner sửa Team xong ô Trưởng nhóm hiện số thô "559" và mục Thành viên báo "Chưa có thành viên".
@@ -143,7 +143,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: backend nạp `lead` + `members` ở create/update; giao diện options Trưởng nhóm từ danh bạ nhân viên + luôn kèm trưởng nhóm hiện tại, giữ members nếu response thiếu, vai không có `teams.update` thấy mục Thông tin nhóm chỉ đọc thay vì trống; 1 key i18n mới EN/VI.
 - Acceptance Criteria: PHPUnit full suite PASS gồm test Accountant chỉ đọc (mọi ghi 403) + update trả đủ members/lead; tsc + Vitest + next build PASS; parity EN = VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt hai tài khoản Accountant/Owner.
 ## FE-051 — RC-5b frontend: giao diện Bổ sung chi phí giờ (Backfill Time Entry Costs)
-- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: DONE
 - Branch: fe/FE-051-backfill-time-entry-costs · PR: —
 - Blocked by: — (BE-032 đã merge PR #223; PO phê duyệt Implementation Plan Backfill 2026-12-14, 6 câu hỏi theo mặc định: chỉ Owner, lý do tuỳ chọn, seed lịch sử ngày migration, billable tuỳ chọn mặc định tắt, batch tối đa 500, tên tiếng Việt)
 - Nguồn: spec Backfill Time Entry Costs PO gửi 2026-12-14 + Implementation Plan đã duyệt + contract `docs/TIME_CONTRACT.md` §10.
@@ -151,14 +151,14 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; dangling scan sạch namespace Time; byte-check đạt chuẩn; PO nghiệm thu RC-5 bằng mắt (lọc/chọn, hai phương thức, xem trước, kết quả từng bản ghi, lợi nhuận cập nhật, khổ điện thoại).
 
 ## FIX-087 — Thanh cuộn dọc thừa ở thanh tab chi tiết dự án Portal
-- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L1 · Status: DONE
 - Branch: fix/FIX-087-portal-tab-scrollbar · PR: —
 - Blocked by: —
 - Nguồn: PO chụp màn hình ngày 2026-12-12 thấy thanh cuộn dọc thừa ở đầu phải thanh tab (Tổng quan/Sản phẩm bàn giao/Phê duyệt/File/Lịch sử) tại `/vi/portal/projects/[id]`. Nguyên nhân: thanh tab chỉ khai `overflow-x-auto`, theo CSS trục còn lại `visible` bị tính thành `auto` nên thanh cuộn dọc hiện khi nội dung cao hơn khung một chút.
 - Phạm vi: thêm `overflow-y-hidden` cho thanh tab Portal (đúng mẫu thanh tab Team đã có sẵn), giữ cuộn ngang trên mobile khi tab dài. Rà soát toàn bộ `overflow-x` trong `apps/web/src`: thanh tab Team vốn đúng, hai vùng bảng Platform Console không phải thanh tab nên không đổi. Không đổi hành vi/i18n/thiết kế FE-038.
 - Acceptance Criteria: tsc + Vitest + next build PASS; byte-check đạt chuẩn; PO nghiệm thu bằng mắt thanh tab không còn thanh cuộn dọc, mobile vẫn cuộn ngang được.
 ## BE-028 — RC-1 backend: nền giờ công nhập tay + estimate trên task (DEC-041)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-028-time-entries-foundation · PR: —
 - Blocked by: — (DEC-041 đã chốt; lát đầu Hướng 1)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2/5. PO chốt ghi giờ nhập tay trước, timer ngoài phạm vi đợt này.
@@ -166,7 +166,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (ghi/sửa/xoá giờ + dấu vết sửa, scope xem mình/toàn đội, estimate trên task, tenant isolation, bản ghi đã billed bị khoá); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-047 — RC-1 frontend: ghi giờ nhập tay + estimate vs actual (DEC-041)
-- Assignee: Muse (PO uỷ quyền, OpenCode hết quota) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền, OpenCode hết quota) · Level: L2 · Status: DONE
 - Branch: fe/FE-047-manual-time-entries · PR: —
 - Blocked by: BE-028 đã merge (PR #214)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.1/2.2.
@@ -174,7 +174,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi giờ một ngày làm việc thật, sửa tay thấy dấu vết).
 
 ## BE-029 — RC-2 backend: đơn giá membership + snapshot vào bản ghi giờ + capacity tuần (DEC-041)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-029-member-rates-capacity · PR: —
 - Blocked by: RC-1 đã merge (BE-028/FE-047)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4/5. PO chốt cost rate tạm giữ riêng Owner.
@@ -182,7 +182,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (quyền xem/sửa đơn giá chỉ Owner, snapshot đứng yên khi đổi rate, capacity tính đúng theo tuần múi giờ agency); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-048 — RC-2 frontend: quản lý đơn giá + màn hình capacity tuần (DEC-041)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-048-member-rates-capacity · PR: —
 - Blocked by: BE-029 đã merge (PR #216)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.3/2.4.
@@ -190,7 +190,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (đặt rate, đổi rate không đổi số cũ, capacity thấy ai quá tải).
 
 ## BE-030 — RC-3 backend: chi phí dự án hai loại + lợi nhuận dự án (DEC-041)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-030-project-expenses-profitability · PR: —
 - Blocked by: — (RC-2 BE-029 đã merge; FE-048 PR #217 PO chốt đóng RC-2, chip Quá tải nghiệm thu đợt sau)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6/5.
@@ -198,7 +198,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (chi phí hai loại + chứng từ riêng tư, lợi nhuận khớp tính tay, PM không thấy chi phí tiền, tenant isolation); byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-049 — RC-3 frontend: chi phí dự án + màn hình lợi nhuận dự án (DEC-041)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-049-project-expenses-profitability · PR: —
 - Blocked by: BE-030 đã merge (PR #218)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.5/2.6.
@@ -206,7 +206,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (ghi chi hộ/chi nội bộ, lợi nhuận khớp tính tay).
 
 ## BE-031 — RC-4 backend: Time-to-Billing sinh hoá đơn nháp từ giờ + chi hộ (DEC-041)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-031-time-to-billing · PR: —
 - Blocked by: — (RC-3 BE-030/FE-049 đã merge PR #218/#219)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7/5.
@@ -214,7 +214,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test mới (sinh hoá đơn từ giờ + chi hộ khớp tính tay, không billed trùng, xoá nháp thả bản ghi, markup áp đúng); byte-check đạt chuẩn.
 
 ## FE-053 — Bổ sung giao diện Portal + ảnh hồ sơ Workspace/Platform (PO 2026-12-14)
-- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: DONE
 - Branch: feat/FE-053-portal-refinements-avatar · PR: —
 - Blocked by: — (FE-052 đã merge PR #222; FE-051 dành cho Backfill)
 - Nguồn: PO bổ sung 2026-12-14 sau nghiệm thu FE-052, bố cục giữ nguyên; PO sắp demo giao diện cho cấp trên.
@@ -222,7 +222,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt gồm brand trắng. Máy nghiệm thu chạy `php artisan migrate`.
 
 ## FE-052 — Đồng bộ giao diện Portal với Workspace/Platform + ảnh hồ sơ (PO 2026-12-14)
-- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: DONE
 - Branch: feat/FE-052-portal-ui-sync · PR: —
 - Blocked by: — (FE-051 dành cho Backfill Time Entry Costs)
 - Nguồn: PO yêu cầu 2026-12-14, bố cục giữ nguyên.
@@ -230,7 +230,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit + tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt (card, màu agency, hoá đơn vẫn xanh, nút cờ, ảnh hồ sơ). Máy nghiệm thu chạy `php artisan migrate`.
 
 ## BE-032 — RC-5a backend: Backfill Time Entry Costs (lịch sử đơn giá + audit Workspace + engine backfill)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: feat/BE-032-backfill-time-entry-costs · PR: —
 - Blocked by: — (Hướng 1 RC-1→RC-4 đã khép; PO phê duyệt Implementation Plan Backfill 2026-12-14, 6 câu hỏi theo mặc định đề xuất: chỉ Owner backfill, lý do tuỳ chọn, seed lịch sử hiệu lực từ ngày migration, billable tuỳ chọn mặc định tắt, batch tối đa 500, tên tiếng Việt)
 - Nguồn: spec Backfill Time Entry Costs PO gửi 2026-12-14 + Implementation Plan đã duyệt.
@@ -238,7 +238,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: PHPUnit full suite PASS gồm test đủ 12 ca spec mục 7; byte-check đạt chuẩn; máy nghiệm thu chạy migrate.
 
 ## FE-050 — RC-4 frontend: chọn giờ/chi hộ chưa billed sinh hoá đơn nháp (DEC-041)
-- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền ngoại lệ) · Level: L2 · Status: DONE
 - Branch: fe/FE-050-time-to-billing · PR: —
 - Blocked by: — (BE-031 đã merge PR #220)
 - Nguồn: DEC-041 + đề xuất phạm vi Hướng 1 mục 2.7.
@@ -308,7 +308,7 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity messages EN/VI; byte-check đạt chuẩn; PO nghiệm thu bằng mắt.
 
 ## FE-044 — Chốt chặn tương phản màu brand trắng/gần trắng phía Portal (làm trong FE-053)
-- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (PO uỷ quyền) · Level: L2 · Status: DONE
 - Branch: feat/FE-053-portal-refinements-avatar · PR: —
 - Blocked by: — (PO đưa vào đợt FE-053 ngày 2026-12-14)
 - Nguồn: PO bổ sung ngày 2026-12-11 khi soi Portal: agency đặt `brand_color` trắng hoặc gần trắng thì các phần tử Portal dùng biến `--brand` tàng hình trên nền trắng.
