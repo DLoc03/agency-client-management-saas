@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AgencyPaymentDetailsController;
 use App\Http\Controllers\Api\AnalyticsController;
+use App\Http\Controllers\Api\BiController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClientContactController;
 use App\Http\Controllers\Api\ClientController;
@@ -446,6 +447,24 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/reports/revenue/export', [ReportController::class, 'revenueExport'])->middleware('permission:invoices.view');
     Route::get('/reports/projects', [ReportController::class, 'projects'])->middleware('permission:projects.view');
     Route::get('/reports/clients', [ReportController::class, 'clients'])->middleware('permission:clients.view');
+
+    // BI-1 Profitability & Cash Flow (BE-040, DEC-044; docs/BI_CONTRACT.md).
+    // Profit money stays Owner-only via projects.profitability.view
+    // (held by no non-Owner role); cash-flow/aging reuse invoices.view.
+    // CSV and drill-down carry the same permission as their screen.
+    Route::get('/bi/profitability/projects', [BiController::class, 'projects'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/profitability/projects/export', [BiController::class, 'projectsExport'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/profitability/clients', [BiController::class, 'clients'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/profitability/clients/export', [BiController::class, 'clientsExport'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/data-quality', [BiController::class, 'dataQuality'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/drill-down/time-entries', [BiController::class, 'drillTimeEntries'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/drill-down/expenses', [BiController::class, 'drillExpenses'])->middleware('permission:projects.profitability.view');
+    Route::get('/bi/cash-flow', [BiController::class, 'cashFlow'])->middleware('permission:invoices.view');
+    Route::get('/bi/cash-flow/export', [BiController::class, 'cashFlowExport'])->middleware('permission:invoices.view');
+    Route::get('/bi/receivables/aging', [BiController::class, 'aging'])->middleware('permission:invoices.view');
+    Route::get('/bi/receivables/aging/export', [BiController::class, 'agingExport'])->middleware('permission:invoices.view');
+    Route::get('/bi/drill-down/invoices', [BiController::class, 'drillInvoices'])->middleware('permission:invoices.view');
+    Route::get('/bi/drill-down/payments', [BiController::class, 'drillPayments'])->middleware('permission:invoices.view');
 });
 
 // Portal project view (docs/PROJECT_CONTRACT.md endpoints 17-18) —
