@@ -245,7 +245,8 @@
       "tasks": "Tasks",
       "invoices": "Invoices",
       "reports": "Reports",
-      "time": "Time"
+      "time": "Time",
+      "insights": "Business Insights"
     },
     "navGroups": {
       "overview": "Overview",
@@ -1522,6 +1523,133 @@
     },
     "empty": {
       "title": "No data"
+    }
+  },
+  "BusinessInsights": {
+    "title": "Business Insights",
+    "subtitle": "Project/client profitability and cash flow from recorded operations — the BI-1 foundation (DEC-044).",
+    "noteProfitNotCompany": "Profit here is project/client profit, not whole-company net profit, because agency-level operating costs are not in the system yet.",
+    "noteDraftSeparate": "Unlike the older Reports: BI-1 separates draft invoices from issued revenue; drafts only appear in the backlog reminder.",
+    "tabs": {
+      "projects": "Project profit",
+      "clients": "Client profit",
+      "cashFlow": "Cash flow",
+      "aging": "Receivables & aging",
+      "dataQuality": "Data quality"
+    },
+    "period": {
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "reset": "Last 6 months",
+      "previous": "Previous period {from} – {to}",
+      "vsPrevious": "vs previous period",
+      "noDelta": "previous period is zero, so no % change"
+    },
+    "exportCsv": "Export CSV",
+    "total": "Total",
+    "empty": "No data in this period yet.",
+    "errors": {
+      "loadFailed": "Could not load insights data. Please try again later.",
+      "fromAfterTo": "The start date must be on or before the end date."
+    },
+    "draftBacklog": {
+      "title": "Draft invoice backlog",
+      "body": "{count} draft invoice(s) totalling {total}{oldest}. Drafts do not count as revenue — issue or delete them to avoid a backlog.",
+      "oldest": ", oldest draft is {days} day(s) old",
+      "view": "View draft invoices"
+    },
+    "metrics": {
+      "revenue": "Issued revenue",
+      "profit": "Profit",
+      "margin": "Margin",
+      "lifetimeProfit": "Lifetime profit",
+      "collected": "Collected",
+      "timeCost": "Time cost",
+      "internalExpenses": "Internal expenses",
+      "passThrough": "Pass-through",
+      "markup": "Pass-through markup",
+      "draft": "Draft invoices",
+      "issued": "Issued invoices",
+      "collectionRate": "Collection rate",
+      "outstanding": "Outstanding receivables",
+      "notYetDue": "Not yet due"
+    },
+    "projects": {
+      "project": "Project",
+      "sort": "Sort",
+      "sortProfit": "Highest profit",
+      "sortMargin": "Highest margin",
+      "sortRevenue": "Highest revenue",
+      "missingSnapshot": "Missing rate for {duration} ({count} entries), not yet in time cost",
+      "manualConversion": "Has manually converted expenses",
+      "detail": "Cost detail: time {timeCost} · internal {internal} · pass-through markup {markup} · drafts {draft}"
+    },
+    "clients": {
+      "client": "Client",
+      "projectCount": "Projects",
+      "revenueShare": "Revenue share"
+    },
+    "cashFlow": {
+      "month": "Month",
+      "viewIssued": "View issued invoices",
+      "viewPayments": "View collected payments"
+    },
+    "aging": {
+      "note": "Receivables are as of now, not the selected period. Select an aging bucket to see its overdue invoices.",
+      "bucket1_30": "Overdue 1–30 days",
+      "bucket31_60": "Overdue 31–60 days",
+      "bucket61_90": "Overdue 61–90 days",
+      "bucketOver_90": "Overdue over 90 days",
+      "invoiceCount": "{count} invoice(s)"
+    },
+    "dataQuality": {
+      "coverage": "Time-rate snapshot coverage",
+      "coverageNote": "Share of logged time carrying a rate snapshot for costing.",
+      "missingSnapshot": "Time missing a rate",
+      "missingSnapshotNote": "{count} entries have no snapshot — time cost is understated.",
+      "unbilled": "Unbilled billable time",
+      "unbilledNote": "{count} entries · estimated value {value} · missing billable rate {missingRate}.",
+      "missingEstimate": "Active projects missing estimates",
+      "missingEstimateNote": "No task estimates yet, so plan-vs-actual is hard to read.",
+      "costNoInvoice": "Projects with cost but no issued invoice",
+      "costNoInvoiceNote": "Time/cost already spent, but no invoice issued yet.",
+      "manualConversion": "Manually converted expenses",
+      "manualConversionNote": "Foreign-currency expenses converted by hand in the period — check the rate source when reconciling."
+    },
+    "drill": {
+      "invoices": "Source invoices",
+      "draftInvoices": "Draft invoices",
+      "overdueInvoices": "Overdue invoices",
+      "payments": "Source payments",
+      "timeEntries": "Source time entries",
+      "expenses": "Source expenses",
+      "close": "Close",
+      "empty": "No source records in this period.",
+      "number": "Invoice number",
+      "status": "Status",
+      "issueDate": "Issue date",
+      "dueDate": "Due date",
+      "balance": "Balance due",
+      "daysOverdue": "{days} day(s) overdue",
+      "paidOn": "Paid on",
+      "amount": "Amount",
+      "method": "Method",
+      "member": "Member",
+      "startedAt": "Started",
+      "duration": "Duration",
+      "billable": "Billable",
+      "rate": "Rate snapshot",
+      "cost": "Cost",
+      "noRate": "No rate yet",
+      "description": "Description",
+      "spentOn": "Spent on",
+      "original": "Original",
+      "converted": "Converted",
+      "kindInternal": "Internal",
+      "kindPassThrough": "Pass-through",
+      "markup": "Markup {percent}%",
+      "missingSnapshotNote": "Another {duration} has no rate snapshot and is not in the time-cost total."
     }
   },
   "Settings": {
@@ -3153,6 +3281,94 @@
           {
             "title": "Download-locked files",
             "body": "Some delivery files only download once the project's invoices are fully paid. Outstanding invoices are listed right at that file."
+          }
+        ]
+      },
+      "biProfitability": {
+        "title": "Reading project and client profit",
+        "summary": "How issued revenue, time cost, margin and lifetime profit are computed.",
+        "steps": [
+          {
+            "title": "Revenue counts issued invoices only",
+            "body": "Formula: Revenue = Σ totals of sent/paid invoices by issue date in the period. Drafts sit apart in the backlog reminder; cancelled invoices never count. Data comes from Invoices."
+          },
+          {
+            "title": "Profit and margin",
+            "body": "Formula: Profit = Revenue + Pass-through markup − Time cost − Internal expenses. Margin = Profit ÷ Revenue × 100%. Pass-through principal is not subtracted because the client reimburses it; only the markup is income. Zero revenue leaves margin blank, never 0%."
+          },
+          {
+            "title": "Time cost from rate snapshots",
+            "body": "Formula: Time cost = Σ (logged minutes ÷ 60 × rate snapshot at log time). Time without a snapshot is reported separately in minutes/entries, never silently zero — backfill it under Time → Backfill time costs. Set member rates before logging time."
+          },
+          {
+            "title": "Period vs lifetime",
+            "body": "Default is the last six months against the previous period of the same length; a zero previous period shows no % change. Revenue runs on issue date while cost runs on work date, so short-period profit can be phase-shifted — the lifetime column is the primary figure."
+          }
+        ]
+      },
+      "biCashFlow": {
+        "title": "Reading issued vs collected cash flow",
+        "summary": "How issued invoices differ from cash received, and how to read collection rate.",
+        "steps": [
+          {
+            "title": "Issued is not collected",
+            "body": "Formula: Issued = Σ sent/paid invoices by issue date; Collected = Σ payments by paid date. An invoice issued this month and paid next month lands in two different months — never use issued as a stand-in for cash."
+          },
+          {
+            "title": "Collection rate",
+            "body": "Formula: Collection rate = Collected ÷ Issued × 100% in the same period. It is a trend indicator because the two figures run on different time axes; a persistently low rate means cash arrives slower than invoices go out."
+          },
+          {
+            "title": "Drafts stay separate",
+            "body": "The draft column sums draft invoices in the period and never enters revenue. The backlog reminder shows count, total and oldest draft age so you issue or delete drafts instead of letting them pile up."
+          },
+          {
+            "title": "Reconcile to source records",
+            "body": "Open View issued invoices or View collected payments to see the exact records behind the totals; they match. CSV export downloads the same view with period and currency."
+          }
+        ]
+      },
+      "biAging": {
+        "title": "Reading receivables and aging",
+        "summary": "Outstanding receivables split by days overdue so you chase the oldest first.",
+        "steps": [
+          {
+            "title": "Outstanding now",
+            "body": "Formula: Outstanding = Σ (issued invoice total − payments on that invoice) at read time, not for the selected period. Not-yet-due is the part whose due date has not arrived."
+          },
+          {
+            "title": "Aging buckets",
+            "body": "The overdue part splits into 1–30, 31–60, 61–90 and over 90 days past the due date. Older debt is harder to collect — work the over-90 bucket first, then 61–90."
+          },
+          {
+            "title": "Open overdue invoices",
+            "body": "Select an aging bucket to list exactly its invoices with balance due and days overdue; the total matches the bucket card. From there open an invoice to remind the client or record a payment."
+          },
+          {
+            "title": "Drafts are not receivables",
+            "body": "Draft invoices have not reached the client, so they stay out of receivables in their own backlog reminder. Once issued and past due unpaid, an invoice moves into aging."
+          }
+        ]
+      },
+      "biDataQuality": {
+        "title": "Reading BI data quality",
+        "summary": "How far to trust the profit figures: rate coverage, unbilled time, missing estimates.",
+        "steps": [
+          {
+            "title": "Rate snapshot coverage",
+            "body": "Formula: Coverage = (total logged minutes − minutes missing a snapshot) ÷ total logged minutes × 100%. Lower coverage means time cost is understated and profit looks falsely optimistic."
+          },
+          {
+            "title": "Unbilled billable time",
+            "body": "Billable time not yet attached to any invoice line, with estimated value from billable-rate snapshots. This is money sitting in time entries instead of invoices — clear it from the project detail unbilled section."
+          },
+          {
+            "title": "Missing estimates and cost without invoices",
+            "body": "Active projects without task estimates are hard to compare plan-vs-actual. Projects that already spent time/cost with no issued invoice signal a first invoice is due."
+          },
+          {
+            "title": "Manual conversion",
+            "body": "Foreign-currency expenses enter reports at their manually entered converted amount; history is never rewritten when rates change. Rows with manual conversion are flagged so you can check the rate source when reconciling."
           }
         ]
       }

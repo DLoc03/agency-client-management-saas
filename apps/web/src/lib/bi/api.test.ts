@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import {
+  biExportUrl,
+  formatDeltaPercent,
+  formatMinutes,
+  formatPercent,
+} from "./api";
+
+describe("bi helpers", () => {
+  it("delta percent keeps sign and never fakes a null base as 0%", () => {
+    expect(formatDeltaPercent(12.34, "en")).toBe("+12.3%");
+    expect(formatDeltaPercent(-5, "en")).toBe("−5%");
+    expect(formatDeltaPercent(0, "en")).toBe("0%");
+    expect(formatDeltaPercent(null, "en")).toBeNull();
+  });
+
+  it("percent renders null margin as null", () => {
+    expect(formatPercent(94.92, "en")).toBe("94.9%");
+    expect(formatPercent(null, "en")).toBeNull();
+  });
+
+  it("minutes read as hours and minutes", () => {
+    expect(formatMinutes(0)).toBe("0m");
+    expect(formatMinutes(45)).toBe("45m");
+    expect(formatMinutes(710)).toBe("11h 50m");
+    expect(formatMinutes(120)).toBe("2h");
+  });
+
+  it("export urls carry period, sort and locale; aging only locale", () => {
+    expect(
+      biExportUrl("projects", {
+        from: "2026-07-01",
+        to: "2026-12-16",
+        sort: "margin_percent",
+        locale: "vi",
+      }),
+    ).toBe(
+      "/api/bi/profitability/projects/export?from=2026-07-01&to=2026-12-16&sort=margin_percent&locale=vi",
+    );
+    expect(biExportUrl("aging", { from: "2026-07-01", locale: "en" })).toBe(
+      "/api/bi/receivables/aging/export?locale=en",
+    );
+  });
+});

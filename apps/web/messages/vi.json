@@ -245,7 +245,8 @@
       "tasks": "Tác vụ",
       "invoices": "Hoá đơn",
       "reports": "Báo cáo",
-      "time": "Giờ công"
+      "time": "Giờ công",
+      "insights": "Phân tích kinh doanh"
     },
     "navGroups": {
       "overview": "Tổng quan",
@@ -1522,6 +1523,133 @@
     },
     "empty": {
       "title": "Chưa có dữ liệu"
+    }
+  },
+  "BusinessInsights": {
+    "title": "Phân tích kinh doanh",
+    "subtitle": "Lợi nhuận dự án/khách hàng và dòng tiền từ dữ liệu vận hành đã ghi — nền móng BI-1 (DEC-044).",
+    "noteProfitNotCompany": "Lợi nhuận ở đây là lợi nhuận dự án/khách hàng, chưa phải lãi ròng toàn công ty vì chi phí vận hành cấp agency chưa có trong hệ thống.",
+    "noteDraftSeparate": "Khác Báo cáo cũ: BI-1 tách hoá đơn nháp khỏi doanh thu phát hành, nháp chỉ hiện ở cảnh báo tồn đọng.",
+    "tabs": {
+      "projects": "Lợi nhuận dự án",
+      "clients": "Lợi nhuận khách hàng",
+      "cashFlow": "Dòng tiền",
+      "aging": "Công nợ & tuổi nợ",
+      "dataQuality": "Chất lượng dữ liệu"
+    },
+    "period": {
+      "from": "Từ ngày",
+      "to": "Đến ngày",
+      "apply": "Áp dụng",
+      "reset": "6 tháng gần nhất",
+      "previous": "Kỳ trước {from} – {to}",
+      "vsPrevious": "so với kỳ trước",
+      "noDelta": "kỳ trước bằng 0 nên không tính % thay đổi"
+    },
+    "exportCsv": "Xuất CSV",
+    "total": "Tổng",
+    "empty": "Chưa có dữ liệu trong kỳ này.",
+    "errors": {
+      "loadFailed": "Không tải được dữ liệu phân tích. Thử lại sau.",
+      "fromAfterTo": "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc."
+    },
+    "draftBacklog": {
+      "title": "Hoá đơn nháp tồn đọng",
+      "body": "Đang có {count} hoá đơn nháp tổng {total}{oldest}. Nháp không tính vào doanh thu — hãy phát hành hoặc xoá để tránh tồn đọng.",
+      "oldest": ", nháp cũ nhất đã {days} ngày",
+      "view": "Xem hoá đơn nháp"
+    },
+    "metrics": {
+      "revenue": "Doanh thu phát hành",
+      "profit": "Lợi nhuận",
+      "margin": "Biên lợi nhuận",
+      "lifetimeProfit": "Lợi nhuận trọn đời",
+      "collected": "Đã thu",
+      "timeCost": "Chi phí giờ",
+      "internalExpenses": "Chi nội bộ",
+      "passThrough": "Chi hộ",
+      "markup": "Markup chi hộ",
+      "draft": "Hoá đơn nháp",
+      "issued": "Hoá đơn phát hành",
+      "collectionRate": "Tỷ lệ thu",
+      "outstanding": "Công nợ còn phải thu",
+      "notYetDue": "Chưa đến hạn"
+    },
+    "projects": {
+      "project": "Dự án",
+      "sort": "Sắp xếp",
+      "sortProfit": "Lợi nhuận cao nhất",
+      "sortMargin": "Biên cao nhất",
+      "sortRevenue": "Doanh thu cao nhất",
+      "missingSnapshot": "Thiếu đơn giá {duration} ({count} bản ghi) chưa tính vào chi phí giờ",
+      "manualConversion": "Có chi phí quy đổi thủ công",
+      "detail": "Chi tiết chi phí: giờ {timeCost} · chi nội bộ {internal} · markup chi hộ {markup} · nháp {draft}"
+    },
+    "clients": {
+      "client": "Khách hàng",
+      "projectCount": "Số dự án",
+      "revenueShare": "Tỷ trọng doanh thu"
+    },
+    "cashFlow": {
+      "month": "Tháng",
+      "viewIssued": "Xem hoá đơn phát hành",
+      "viewPayments": "Xem thanh toán đã thu"
+    },
+    "aging": {
+      "note": "Công nợ tính tại thời điểm xem, không theo kỳ đã chọn. Bấm một nhóm tuổi nợ để xem hoá đơn quá hạn tương ứng.",
+      "bucket1_30": "Quá hạn 1–30 ngày",
+      "bucket31_60": "Quá hạn 31–60 ngày",
+      "bucket61_90": "Quá hạn 61–90 ngày",
+      "bucketOver_90": "Quá hạn trên 90 ngày",
+      "invoiceCount": "{count} hoá đơn"
+    },
+    "dataQuality": {
+      "coverage": "Độ phủ đơn giá giờ",
+      "coverageNote": "Tỷ lệ giờ đã ghi có đơn giá snapshot để tính chi phí.",
+      "missingSnapshot": "Giờ thiếu đơn giá",
+      "missingSnapshotNote": "{count} bản ghi chưa có snapshot — chi phí giờ đang thấp hơn thực tế.",
+      "unbilled": "Giờ tính phí chưa xuất hoá đơn",
+      "unbilledNote": "{count} bản ghi · giá trị ước tính {value} · thiếu đơn giá tính phí {missingRate}.",
+      "missingEstimate": "Dự án đang chạy thiếu ước lượng",
+      "missingEstimateNote": "Chưa có giờ ước lượng ở task nên khó so kế hoạch với thực tế.",
+      "costNoInvoice": "Dự án có chi phí chưa có hoá đơn phát hành",
+      "costNoInvoiceNote": "Đã tốn giờ/chi phí nhưng chưa phát hành hoá đơn nào.",
+      "manualConversion": "Chi phí quy đổi thủ công",
+      "manualConversionNote": "Chi phí ngoại tệ quy đổi tay trong kỳ — kiểm tra nguồn tỷ giá khi đối soát."
+    },
+    "drill": {
+      "invoices": "Hoá đơn nguồn",
+      "draftInvoices": "Hoá đơn nháp",
+      "overdueInvoices": "Hoá đơn quá hạn",
+      "payments": "Thanh toán nguồn",
+      "timeEntries": "Giờ công nguồn",
+      "expenses": "Chi phí nguồn",
+      "close": "Đóng",
+      "empty": "Không có bản ghi nguồn trong kỳ.",
+      "number": "Số hoá đơn",
+      "status": "Trạng thái",
+      "issueDate": "Ngày phát hành",
+      "dueDate": "Hạn thanh toán",
+      "balance": "Còn phải thu",
+      "daysOverdue": "Quá hạn {days} ngày",
+      "paidOn": "Ngày thu",
+      "amount": "Số tiền",
+      "method": "Phương thức",
+      "member": "Thành viên",
+      "startedAt": "Bắt đầu",
+      "duration": "Thời lượng",
+      "billable": "Tính phí",
+      "rate": "Đơn giá snapshot",
+      "cost": "Chi phí",
+      "noRate": "Chưa có đơn giá",
+      "description": "Mô tả",
+      "spentOn": "Ngày chi",
+      "original": "Số gốc",
+      "converted": "Quy đổi",
+      "kindInternal": "Chi nội bộ",
+      "kindPassThrough": "Chi hộ",
+      "markup": "Markup {percent}%",
+      "missingSnapshotNote": "Còn {duration} thiếu đơn giá snapshot, chưa tính vào tổng chi phí giờ."
     }
   },
   "Settings": {
@@ -3153,6 +3281,94 @@
           {
             "title": "File bị khoá tải",
             "body": "Một số file bàn giao chỉ tải được khi hoá đơn dự án thanh toán đủ. Hoá đơn còn nợ sẽ được liệt kê ngay tại file đó."
+          }
+        ]
+      },
+      "biProfitability": {
+        "title": "Đọc lợi nhuận dự án và khách hàng",
+        "summary": "Doanh thu phát hành, chi phí giờ, biên và lợi nhuận trọn đời tính thế nào.",
+        "steps": [
+          {
+            "title": "Doanh thu chỉ tính hoá đơn đã phát hành",
+            "body": "Công thức: Doanh thu = Σ tổng hoá đơn đã gửi/đã thanh toán theo ngày phát hành trong kỳ. Hoá đơn nháp tách riêng ở cảnh báo tồn đọng, hoá đơn huỷ không tính. Dữ liệu đến từ mục Hoá đơn."
+          },
+          {
+            "title": "Lợi nhuận và biên",
+            "body": "Công thức: Lợi nhuận = Doanh thu + Markup chi hộ − Chi phí giờ − Chi nội bộ. Biên = Lợi nhuận ÷ Doanh thu × 100%. Gốc chi hộ không trừ vì thu hồi được từ khách, chỉ phần markup là thu nhập. Doanh thu bằng 0 thì biên để trống, không hiện 0%."
+          },
+          {
+            "title": "Chi phí giờ từ đơn giá snapshot",
+            "body": "Công thức: Chi phí giờ = Σ (phút ghi giờ ÷ 60 × đơn giá snapshot lúc ghi). Giờ thiếu snapshot báo riêng theo phút/bản ghi, không tính 0 thầm lặng — bổ sung ở Giờ công → Bổ sung chi phí giờ. Đặt đơn giá thành viên trước khi ghi giờ để số liệu đủ."
+          },
+          {
+            "title": "Kỳ và trọn đời",
+            "body": "Mặc định 6 tháng gần nhất, so với kỳ trước cùng độ dài; kỳ trước bằng 0 thì không hiện % thay đổi. Doanh thu theo ngày phát hành còn chi phí theo ngày làm việc nên lợi nhuận kỳ ngắn có thể lệch pha — cột trọn đời là số chính để đánh giá dự án."
+          }
+        ]
+      },
+      "biCashFlow": {
+        "title": "Đọc dòng tiền phát hành và đã thu",
+        "summary": "Hoá đơn phát hành khác tiền đã về thế nào, tỷ lệ thu đọc ra sao.",
+        "steps": [
+          {
+            "title": "Phát hành khác đã thu",
+            "body": "Công thức: Phát hành = Σ hoá đơn đã gửi/đã thanh toán theo ngày phát hành; Đã thu = Σ thanh toán theo ngày thu tiền. Hoá đơn xuất tháng này, khách trả tháng sau sẽ nằm ở hai tháng khác nhau — đừng dùng phát hành thay cho tiền mặt."
+          },
+          {
+            "title": "Tỷ lệ thu",
+            "body": "Công thức: Tỷ lệ thu = Đã thu ÷ Phát hành × 100% trong cùng kỳ. Đây là chỉ số xu hướng vì hai số chạy trên hai trục thời gian khác nhau; tỷ lệ thấp kéo dài nghĩa là tiền về chậm hơn tốc độ xuất hoá đơn."
+          },
+          {
+            "title": "Nháp tách riêng",
+            "body": "Cột nháp cộng hoá đơn nháp theo ngày tạo trong kỳ và không vào doanh thu. Cảnh báo tồn đọng nhắc số lượng, tổng tiền và tuổi nháp cũ nhất để bạn phát hành hoặc xoá, tránh nháp chất đống."
+          },
+          {
+            "title": "Đối soát bản ghi nguồn",
+            "body": "Bấm Xem hoá đơn phát hành hoặc Xem thanh toán đã thu để mở đúng danh sách bản ghi cộng thành con số trên màn hình, tổng khớp nhau. Xuất CSV tải cùng dữ liệu đang xem kèm kỳ và tiền tệ."
+          }
+        ]
+      },
+      "biAging": {
+        "title": "Đọc công nợ và tuổi nợ",
+        "summary": "Công nợ còn phải thu chia theo số ngày quá hạn để ưu tiên nhắc khách.",
+        "steps": [
+          {
+            "title": "Công nợ hiện tại",
+            "body": "Công thức: Công nợ = Σ (tổng hoá đơn đã phát hành − đã thanh toán trên hoá đơn đó) tại thời điểm xem, không theo kỳ đã chọn. Phần chưa đến hạn là hoá đơn chưa tới hạn thanh toán."
+          },
+          {
+            "title": "Nhóm tuổi nợ",
+            "body": "Phần quá hạn chia 1–30, 31–60, 61–90 và trên 90 ngày kể từ hạn thanh toán. Nợ càng già càng khó thu — ưu tiên xử lý nhóm trên 90 ngày trước, rồi tới 61–90."
+          },
+          {
+            "title": "Mở hoá đơn quá hạn",
+            "body": "Bấm một nhóm tuổi nợ để xem đúng các hoá đơn trong nhóm kèm số còn phải thu và số ngày quá hạn, tổng khớp thẻ nhóm. Từ đó mở hoá đơn để nhắc khách hoặc ghi thanh toán."
+          },
+          {
+            "title": "Nháp không phải công nợ",
+            "body": "Hoá đơn nháp chưa gửi khách nên không vào công nợ; chúng nằm ở cảnh báo tồn đọng riêng. Phát hành nháp xong, nếu khách chưa trả quá hạn, hoá đơn mới chuyển vào tuổi nợ."
+          }
+        ]
+      },
+      "biDataQuality": {
+        "title": "Đọc chất lượng dữ liệu BI",
+        "summary": "Số lợi nhuận đáng tin tới đâu: độ phủ đơn giá, giờ chưa xuất, thiếu ước lượng.",
+        "steps": [
+          {
+            "title": "Độ phủ đơn giá giờ",
+            "body": "Công thức: Độ phủ = (tổng phút đã ghi − phút thiếu snapshot) ÷ tổng phút đã ghi × 100%. Độ phủ càng thấp, chi phí giờ càng bị tính thiếu và lợi nhuận càng lạc quan giả tạo."
+          },
+          {
+            "title": "Giờ tính phí chưa xuất hoá đơn",
+            "body": "Giờ tính phí chưa gắn dòng hoá đơn nào, kèm giá trị ước tính theo đơn giá tính phí snapshot. Đây là tiền đang nằm trong giờ công chưa biến thành hoá đơn — xử lý ở chi tiết dự án mục Chưa xuất hoá đơn."
+          },
+          {
+            "title": "Thiếu ước lượng và chi phí chưa hoá đơn",
+            "body": "Dự án đang chạy chưa có giờ ước lượng ở task thì khó so kế hoạch với thực tế. Dự án đã tốn giờ/chi phí mà chưa phát hành hoá đơn nào là dấu hiệu cần xuất hoá đơn đợt đầu."
+          },
+          {
+            "title": "Quy đổi thủ công",
+            "body": "Chi phí ngoại tệ vào báo cáo bằng số quy đổi nhập tay, lịch sử không bị viết lại khi tỷ giá đổi. Dòng có quy đổi thủ công được đánh dấu để bạn kiểm tra nguồn tỷ giá khi đối soát."
           }
         ]
       }

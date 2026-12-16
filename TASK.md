@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FE-065 — BI-1b frontend: Phân tích kinh doanh (DEC-044, PO 2026-12-16)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-065-bi1-frontend · PR: —
+- Blocked by: — (BE-040 PR #249 đã merge)
+- Nguồn: đặc tả BI-1 đã chốt 2026-12-16 (6 câu theo mặc định + nhắc hoá đơn nháp tồn đọng), contract `docs/BI_CONTRACT.md`.
+- Phạm vi: mục sidebar Phân tích kinh doanh (hiện khi có `projects.profitability.view` hoặc `invoices.view`); trang `/insights` 5 tab — lợi nhuận dự án (kỳ + trọn đời, sắp xếp, delta kỳ trước), lợi nhuận khách hàng (tỷ trọng doanh thu), dòng tiền phát hành/đã thu/nháp + tỷ lệ thu, công nợ tuổi nợ 1–30/31–60/61–90/trên 90, chất lượng dữ liệu; bộ lọc kỳ mặc định 6 tháng phía backend + so sánh kỳ trước; cảnh báo nháp tồn đọng kèm drill-down xử lý; drill-down hoá đơn/thanh toán/giờ/chi phí tổng khớp màn hình; CSV 4 bảng cùng query + quyền; một nút dấu hỏi mở danh sách 4 hướng dẫn BI kèm công thức; phân quyền hiển thị theo backend (tiền lợi nhuận Owner-only, dòng tiền/tuổi nợ `invoices.view`); i18n EN = VI. Gộp sửa tràn UI nút Thêm mục Danh sách kiểm mobile (PO ghi nhận 2026-12-16): input `min-w-0`, nút `shrink-0 whitespace-nowrap`.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo mobile không tràn ngang; PO nghiệm thu bằng mắt theo checklist.
 ## FE-063 — Mở rộng hướng dẫn: giải thích chỉ số card thống kê + hướng dẫn thao tác tính năng chính (PO 2026-12-16)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
 - Branch: fe/FE-063-help-expansion · PR: —

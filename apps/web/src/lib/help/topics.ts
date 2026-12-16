@@ -32,6 +32,11 @@ export const HELP_TOPICS = [
   "teamInvitations",
   "agencySettings",
   "portalInvoices",
+  // FE-065 (BI-1b): Business Insights metric guides with formulas.
+  "biProfitability",
+  "biCashFlow",
+  "biAging",
+  "biDataQuality",
 ] as const;
 
 export type HelpTopic = (typeof HELP_TOPICS)[number];

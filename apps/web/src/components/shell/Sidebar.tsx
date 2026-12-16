@@ -19,8 +19,15 @@ type SidebarProps = {
 export function Sidebar({ onNavigate }: SidebarProps) {
   const t = useTranslations("Shell");
   const pathname = usePathname();
-  const items = useNavItems();
+  const allItems = useNavItems();
   const { session, logout, avatarVersion } = useAuth();
+  const items = allItems.filter(
+    (item) =>
+      !item.permissions ||
+      item.permissions.some((permission) =>
+        session?.user.permissions.includes(permission),
+      ),
+  );
   const confirm = useConfirm();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
