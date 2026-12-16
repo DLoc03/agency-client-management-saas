@@ -37,6 +37,10 @@ export const HELP_TOPICS = [
   "biCashFlow",
   "biAging",
   "biDataQuality",
+  // FE-066 (BI-2b): productivity guides with formulas.
+  "biCapacityVsBillable",
+  "biCommittedWeek",
+  "biUnbilledHours",
 ] as const;
 
 export type HelpTopic = (typeof HELP_TOPICS)[number];
