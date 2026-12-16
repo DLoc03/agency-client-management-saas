@@ -37,9 +37,10 @@ export function useNavItems(): NavItem[] {
       href: "/insights",
       icon: "chart-bar",
       group: "finance",
-      // BI-1 (DEC-044): profit money Owner-only, cash flow invoices.view;
+      // BI-1/BI-2 (DEC-044): profit Owner-only, cash flow invoices.view,
+      // productivity workload.view (Team Member sees only that tab);
       // the entry appears when either surface is reachable.
-      permissions: ["projects.profitability.view", "invoices.view"],
+      permissions: ["projects.profitability.view", "invoices.view", "workload.view"],
     },
   ];
 }

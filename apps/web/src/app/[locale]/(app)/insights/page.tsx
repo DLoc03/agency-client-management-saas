@@ -15,6 +15,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/i18n/routing";
 import { Icon } from "@/components/shell/Icon";
 import { HelpHint } from "@/components/ui/HelpHint";
+import { ProductivityTab } from "@/components/insights/ProductivityTab";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Select } from "@/components/ui/Select";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
@@ -51,10 +52,20 @@ import type {
   ReceivablesAging,
 } from "@/lib/bi/types";
 
-const TABS = ["projects", "clients", "cashFlow", "aging", "dataQuality"] as const;
+const TABS = [
+  "projects",
+  "clients",
+  "cashFlow",
+  "aging",
+  "productivity",
+  "dataQuality",
+] as const;
 type TabKey = (typeof TABS)[number];
 
 function permissionFor(tab: TabKey): string {
+  // BI-2 (FE-066): productivity follows workload.view — Team Member
+  // reaches only this tab and only their own row (backend-pinned).
+  if (tab === "productivity") return "workload.view";
   return tab === "cashFlow" || tab === "aging"
     ? "invoices.view"
     : "projects.profitability.view";
@@ -1306,10 +1317,10 @@ function DrillDialog({
   );
 }
 
-function defaultPeriod(): { from: string; to: string } {
+function defaultPeriod(months = 6): { from: string; to: string } {
   const today = new Date();
   const to = today.toISOString().slice(0, 10);
-  const fromDate = new Date(today.getFullYear(), today.getMonth() - 5, 1);
+  const fromDate = new Date(today.getFullYear(), today.getMonth() - (months - 1), 1);
   const from = `${fromDate.getFullYear()}-${String(fromDate.getMonth() + 1).padStart(2, "0")}-01`;
   return { from, to };
 }
@@ -1373,7 +1384,7 @@ export default function InsightsPage() {
   };
 
   const resetPeriod = () => {
-    const next = defaultPeriod();
+    const next = defaultPeriod(activeTab === "productivity" ? 3 : 6);
     setDraftFrom(next.from);
     setDraftTo(next.to);
     setFormError(null);
@@ -1395,7 +1406,15 @@ export default function InsightsPage() {
         <div className="flex min-w-0 items-center gap-2">
           <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <HelpHint
-            topics={["biProfitability", "biCashFlow", "biAging", "biDataQuality"]}
+            topics={[
+              "biProfitability",
+              "biCashFlow",
+              "biAging",
+              "biCapacityVsBillable",
+              "biCommittedWeek",
+              "biUnbilledHours",
+              "biDataQuality",
+            ]}
           />
         </div>
         <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
@@ -1452,7 +1471,7 @@ export default function InsightsPage() {
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-accent motion-reduce:transition-none"
             >
               <Icon name="rotate-ccw" className="h-4 w-4" />
-              {t("period.reset")}
+              {t(activeTab === "productivity" ? "period.reset3" : "period.reset")}
             </button>
           </form>
           <ErrorBlock message={formError} />
@@ -1482,6 +1501,14 @@ export default function InsightsPage() {
             <CashFlowTab {...tabProps} onForbidden={hideTab("cashFlow")} />
           ) : activeTab === "aging" ? (
             <AgingTab {...tabProps} onForbidden={hideTab("aging")} />
+          ) : activeTab === "productivity" ? (
+            <ProductivityTab
+              period={period}
+              currency={currency}
+              locale={locale}
+              t={t}
+              onForbidden={hideTab("productivity")}
+            />
           ) : activeTab === "dataQuality" ? (
             <DataQualityTab {...tabProps} onForbidden={hideTab("dataQuality")} />
           ) : null}

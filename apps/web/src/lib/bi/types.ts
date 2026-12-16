@@ -171,3 +171,162 @@ export type DrillExpenseRow = {
   markup_percent: number;
   markup_amount: string;
 };
+
+/** BI-2 Productivity & Capacity payloads (BE-041, contract section 6). */
+export type HourFigures = {
+  logged_minutes: number;
+  billable_minutes: number;
+  non_billable_minutes: number;
+  billable_ratio_percent: number | null;
+};
+
+export type CommittedWeek = {
+  week_start: string;
+  week_end: string;
+  weekly_capacity_minutes: number;
+  logged_minutes: number;
+  remaining_estimate_minutes: number;
+  committed_minutes: number;
+  utilization_percent: number | null;
+  status: "available" | "busy" | "overloaded";
+};
+
+export type ProductivityPersonRow = HourFigures & {
+  membership_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  has_avatar: boolean;
+  roles: string[];
+  weekly_capacity_minutes: number;
+  period_capacity_minutes: number | null;
+  capacity_utilization_percent: number | null;
+  committed_week: CommittedWeek;
+  unbilled_minutes: number;
+  unbilled_entries: number;
+  open_tasks: number;
+  overdue_tasks: number;
+  /** Owner-only; absent (not null) for Admin/PM/Team Member. */
+  unbilled_estimated_value?: string;
+  unbilled_missing_rate_minutes?: number;
+};
+
+export type ProductivityTotals = HourFigures & {
+  period_capacity_minutes: number | null;
+  capacity_utilization_percent: number | null;
+  unbilled_minutes: number;
+  unbilled_estimated_value?: string;
+};
+
+export type ProductivityPeople = {
+  currency: string | null;
+  from: string;
+  to: string;
+  previous_from: string;
+  previous_to: string;
+  rows: ProductivityPersonRow[];
+  totals: ProductivityTotals;
+  previous_totals: ProductivityTotals;
+  delta_percent: { logged_minutes: number | null; billable_minutes: number | null };
+  data_quality: {
+    missing_snapshot_minutes: number;
+    missing_snapshot_entries: number;
+    members_without_entries: number;
+    zero_capacity_members: number;
+    open_tasks_missing_estimate: number;
+    entries_on_done_or_closed_minutes: number;
+    entries_on_done_or_closed_entries: number;
+  };
+};
+
+export type ProductivityTeamRow = HourFigures & {
+  team_id: number;
+  team_name: string;
+  member_count: number;
+  period_capacity_minutes: number | null;
+  capacity_utilization_percent: number | null;
+  unbilled_minutes: number;
+  unbilled_estimated_value?: string;
+};
+
+export type ProductivityTeams = {
+  currency: string | null;
+  from: string;
+  to: string;
+  rows: ProductivityTeamRow[];
+  agency_totals: ProductivityTotals;
+  teams_overlap: boolean;
+};
+
+export type ProductivityTrendBucket = HourFigures & {
+  period_start: string;
+  period_end: string;
+  label: string;
+  capacity_minutes: number | null;
+  capacity_utilization_percent: number | null;
+};
+
+export type ProductivityTrend = {
+  from: string;
+  to: string;
+  granularity: "week" | "month";
+  buckets: ProductivityTrendBucket[];
+  totals: ProductivityTotals;
+  previous_totals: ProductivityTotals;
+  delta_percent: { logged_minutes: number | null; billable_minutes: number | null };
+};
+
+export type UnbilledFigures = {
+  minutes: number;
+  entries: number;
+  missing_rate_minutes: number;
+  estimated_value?: string;
+};
+
+export type ProductivityUnbilled = UnbilledFigures & {
+  currency: string | null;
+  by_project: Array<UnbilledFigures & {
+    project_id: number;
+    project_name: string | null;
+    client_id: number | null;
+  }>;
+  by_person: Array<UnbilledFigures & {
+    membership_id: number;
+    user_id: number;
+    name: string | null;
+  }>;
+  aging: Array<UnbilledFigures & { bucket: "0_30" | "31_60" | "over_60" }>;
+  warning_over_30_days: boolean;
+  over_30_days_minutes: number;
+  oldest_age_days: number | null;
+};
+
+export type ProductivityDrillEntry = {
+  id: number;
+  user_id: number | null;
+  member_name: string | null;
+  project_id: number;
+  project_name: string | null;
+  task_id: number | null;
+  task_title: string | null;
+  started_at: string | null;
+  duration_minutes: number;
+  billable: boolean;
+  unbilled: boolean;
+  age_days: number;
+  missing_snapshot: boolean;
+};
+
+export type ProductivityDrillTask = {
+  id: number;
+  user_id: number;
+  member_name: string;
+  project_id: number;
+  project_name: string | null;
+  title: string;
+  status: string;
+  due_date: string | null;
+  estimated_minutes: number | null;
+  logged_minutes: number;
+  remaining_estimate_minutes: number;
+};

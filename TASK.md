@@ -1,6 +1,14 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 ## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, 2026-12-16)
+## FE-066 — BI-2b frontend: tab Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
+- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-066-bi2-frontend · PR: —
+- Blocked by: — (BE-041 PR #251 đã merge)
+- Nguồn: đặc tả BI-2 đã chốt 2026-12-16 (6 câu theo mặc định), contract `docs/BI_CONTRACT.md` mục 6.
+- Phạm vi: tab Năng suất & Sức chứa trong Phân tích kinh doanh theo `workload.view` (sidebar hiện thêm cho vai trò này; Team Member chỉ thấy tab này và dòng của mình); 4 góc nhìn Theo người/Theo nhóm/Xu hướng/Giờ chưa xuất; thẻ tổng giờ đã ghi + delta kỳ trước, tỉ lệ giờ tính phí tách rõ mức dùng sức chứa, cam kết tuần chip trống/bận/quá tải ngưỡng 80/100, giờ chưa xuất + giá trị chỉ khi backend gửi (Owner); bộ lọc kỳ mặc định 3 tháng phía backend, nút quay về 3 tháng gần nhất riêng tab này, lọc nhóm/dự án/khách (lọc dự án/khách ẩn mức dùng sức chứa kèm ghi chú); không xếp hạng, thứ tự tên, dòng ngữ cảnh giờ không tính phí, ghi chú nhóm trùng người không cộng tổng agency; cảnh báo giờ chưa xuất trên 30 ngày + tuổi 0–30/31–60/trên 60, theo dự án mở bản ghi nguồn hoặc mở dự án để xuất hoá đơn; drill-down giờ nguồn + task cam kết tổng khớp; CSV 4 bảng cùng query + quyền; dấu hỏi đầu trang thêm 3 chủ đề BI-2 kèm công thức; chất lượng dữ liệu kỳ; i18n EN = VI, mobile thẻ.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo mobile không tràn ngang; PO nghiệm thu máy nhà Windows theo checklist.
+## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
 - Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-041-bi2-backend · PR: —
 - Blocked by: — (BI-1 FE-065 PR #250 đã merge)

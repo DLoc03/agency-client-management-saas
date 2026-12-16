@@ -6,6 +6,12 @@ import type {
   DrillInvoiceRow,
   DrillPaymentRow,
   DrillTimeEntryRow,
+  ProductivityPeople,
+  ProductivityTeams,
+  ProductivityTrend,
+  ProductivityUnbilled,
+  ProductivityDrillEntry,
+  ProductivityDrillTask,
   ProjectProfitability,
   ReceivablesAging,
 } from "./types";
@@ -169,4 +175,75 @@ export function formatMinutes(minutes: number): string {
   const rest = abs % 60;
   if (hours === 0) return `${sign}${rest}m`;
   return rest === 0 ? `${sign}${hours}h` : `${sign}${hours}h ${rest}m`;
+}
+
+/** BI-2 Productivity & Capacity (FE-066, contract section 6). */
+export type ProductivityParams = BiPeriodParams & {
+  user_id?: number;
+  team_id?: number;
+  project_id?: number;
+  client_id?: number;
+};
+
+export async function getProductivityPeople(params: ProductivityParams = {}) {
+  const res = await request<{ data: ProductivityPeople }>(
+    `/api/bi/productivity/people${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getProductivityTeams(params: ProductivityParams = {}) {
+  const res = await request<{ data: ProductivityTeams }>(
+    `/api/bi/productivity/teams${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getProductivityTrend(
+  params: ProductivityParams & { granularity?: "week" | "month" } = {},
+) {
+  const res = await request<{ data: ProductivityTrend }>(
+    `/api/bi/productivity/trend${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getProductivityUnbilled(params: ProductivityParams = {}) {
+  const res = await request<{ data: ProductivityUnbilled }>(
+    `/api/bi/productivity/unbilled${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getProductivityDrillEntries(
+  params: ProductivityParams & { billable?: boolean; unbilled?: boolean } = {},
+) {
+  const res = await request<{
+    data: {
+      rows: ProductivityDrillEntry[];
+      total_minutes: number;
+      billable_minutes: number;
+    };
+  }>(
+    `/api/bi/productivity/drill-down/time-entries${qs({
+      ...params,
+      billable: params.billable === undefined ? undefined : params.billable ? 1 : 0,
+      unbilled: params.unbilled === undefined ? undefined : params.unbilled ? 1 : 0,
+    })}`,
+  );
+  return res.data;
+}
+
+export async function getProductivityDrillTasks(userId?: number) {
+  const res = await request<{
+    data: { rows: ProductivityDrillTask[]; total_remaining_estimate_minutes: number };
+  }>(`/api/bi/productivity/drill-down/committed-tasks${qs({ user_id: userId })}`);
+  return res.data;
+}
+
+export function productivityExportUrl(
+  kind: "people" | "teams" | "trend" | "unbilled",
+  params: ProductivityParams & { granularity?: string; locale: string },
+): string {
+  return `/api/bi/productivity/${kind}/export${qs(params)}`;
 }
