@@ -41,6 +41,11 @@ export const HELP_TOPICS = [
   "biCapacityVsBillable",
   "biCommittedWeek",
   "biUnbilledHours",
+  // FE-068 (BI-3b): approval-operations guides with formulas.
+  "biApprovalResponse",
+  "biApprovalRepeat",
+  "biApprovalWait",
+  "biApprovalLock",
 ] as const;
 
 export type HelpTopic = (typeof HELP_TOPICS)[number];

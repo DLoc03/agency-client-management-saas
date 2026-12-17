@@ -37,10 +37,16 @@ export function useNavItems(): NavItem[] {
       href: "/insights",
       icon: "chart-bar",
       group: "finance",
-      // BI-1/BI-2 (DEC-044): profit Owner-only, cash flow invoices.view,
-      // productivity workload.view (Team Member sees only that tab);
-      // the entry appears when either surface is reachable.
-      permissions: ["projects.profitability.view", "invoices.view", "workload.view"],
+      // BI-1/BI-2/BI-3 (DEC-044): profit Owner-only, cash flow
+      // invoices.view, productivity workload.view, approval
+      // operations portal.approvals.manage (Team Member reaches the
+      // last two scoped); the entry appears when any surface is.
+      permissions: [
+        "projects.profitability.view",
+        "invoices.view",
+        "workload.view",
+        "portal.approvals.manage",
+      ],
     },
   ];
 }

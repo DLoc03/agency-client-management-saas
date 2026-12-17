@@ -1536,7 +1536,8 @@
       "cashFlow": "Dòng tiền",
       "aging": "Công nợ & tuổi nợ",
       "dataQuality": "Chất lượng dữ liệu",
-      "productivity": "Năng suất & sức chứa"
+      "productivity": "Năng suất & sức chứa",
+      "approvals": "Vận hành phê duyệt"
     },
     "period": {
       "from": "Từ ngày",
@@ -1725,6 +1726,149 @@
         "zeroCapacity": "{count} thành viên sức chứa tuần bằng 0.",
         "missingEstimate": "{count} task đang mở thiếu ước lượng giờ nên giờ cam kết đang bị tính thấp hơn thật.",
         "closedWork": "{duration} ({count} bản ghi) ghi vào task đã hoàn thành hoặc dự án đã đóng — rà soát kỷ luật ghi giờ."
+      }
+    },
+    "approvals": {
+      "views": {
+        "overview": "Tổng quan",
+        "clients": "Theo khách hàng",
+        "projects": "Theo dự án",
+        "trend": "Xu hướng",
+        "pending": "Tồn đọng chờ duyệt",
+        "locked": "File khoá tải"
+      },
+      "filterProject": "Dự án",
+      "filterClient": "Khách hàng",
+      "allFilter": "Tất cả",
+      "granularity": "Nhóm theo",
+      "byWeek": "Tuần",
+      "byMonth": "Tháng",
+      "units": {
+        "day": " ngày",
+        "hour": " giờ",
+        "minute": " phút"
+      },
+      "metrics": {
+        "median": "Trung vị thời gian phản hồi",
+        "mean": "Trung bình thời gian phản hồi",
+        "approvalRate": "Tỉ lệ duyệt",
+        "changesRate": "Tỉ lệ yêu cầu sửa",
+        "onTime": "Phản hồi đúng hạn",
+        "sent": "Đã gửi trong kỳ",
+        "cohort": "Hoàn thiện cohort",
+        "respondedOf": "{responded}/{sent} đã phản hồi",
+        "meanSub": "trung bình {value} — một trường hợp chờ dài kéo trung bình, trung vị đứng yên",
+        "approvalSplit": "duyệt {approved} · yêu cầu sửa {changes}",
+        "onTimeSplit": "{onTime}/{withDue} phản hồi có hạn"
+      },
+      "cohortLine": "Đã gửi {sent} · Đã phản hồi {responded} · Vẫn đang chờ {pending} · Hoàn thiện {completion}",
+      "cohortNote": "Chỉ số phản hồi tính trên yêu cầu gửi trong kỳ đã có phản hồi; tỷ lệ hoàn thiện cohort đi kèm để không đọc nhầm mẫu còn nhỏ thành khách phản hồi nhanh.",
+      "columns": {
+        "client": "Khách hàng",
+        "project": "Dự án",
+        "period": "Kỳ gửi",
+        "cohort": "Cohort",
+        "median": "Trung vị phản hồi",
+        "approvalRate": "Tỉ lệ duyệt",
+        "onTime": "Đúng hạn",
+        "objectType": "Loại đối tượng"
+      },
+      "objectTypes": {
+        "file": "File",
+        "milestone": "Mốc",
+        "text": "Văn bản bàn giao"
+      },
+      "contextNote": "Thời gian phản hồi gồm cả quy trình duyệt nội bộ của khách; đọc cùng loại đối tượng và số vòng yêu cầu, không xếp hạng khách hàng.",
+      "byObjectTitle": "Theo loại đối tượng",
+      "repeat": {
+        "title": "Số yêu cầu trên cùng đối tượng trước khi được duyệt",
+        "average": "Trung bình {value} yêu cầu/đối tượng đã duyệt",
+        "approvedObjects": "{count} đối tượng được duyệt trong kỳ",
+        "distribution": "Duyệt ở yêu cầu 1: {one} · yêu cầu 2: {two} · từ yêu cầu 3: {threePlus}",
+        "textExcluded": "{count} yêu cầu văn bản không nối được nên loại khỏi chỉ số này",
+        "limitNote": "Giới hạn diễn giải: hệ thống chưa có quan hệ đợt bàn giao tường minh, một đối tượng đã duyệt rồi phát sinh yêu cầu mới do cập nhật nội dung sẽ bị đếm chung — đây không khẳng định luôn là số vòng sửa thực tế.",
+        "internalTitle": "Xử lý nội bộ (ước tính)",
+        "internalMedian": "Trung vị {value} từ yêu cầu sửa tới lần gửi vòng sau ({pairs} cặp)",
+        "internalLimit": "Chỉ ước tính được đoạn yêu cầu sửa → gửi vòng sau; thời gian chuẩn bị trước lần gửi đầu và thời gian khách mở xem chưa lưu nên không đo được."
+      },
+      "pending": {
+        "title": "Tồn đọng tại thời điểm xem",
+        "groups": {
+          "pending": "Đang chờ",
+          "overdue": "Quá hạn",
+          "dueToday": "Đến hạn hôm nay",
+          "dueSoon": "Sắp đến hạn (1–3 ngày)",
+          "longWait": "Chờ lâu trên 14 ngày",
+          "longWaitNoDue": "Chờ lâu, không có hạn",
+          "noDue": "Không có hạn",
+          "reminded": "Đã nhắc duyệt"
+        },
+        "hints": {
+          "pending": "Toàn bộ hàng đợi chờ khách phản hồi",
+          "overdue": "Đốc thúc khách ngay",
+          "dueToday": "Nhắc trong hôm nay",
+          "dueSoon": "Nhắc trước khi quá hạn",
+          "longWait": "Kiểm tra vì sao chờ lâu",
+          "longWaitNoDue": "Đặt hạn trước rồi đốc thúc — không hạn thì không nhắc được",
+          "noDue": "Đặt hạn để hệ thống nhắc được",
+          "reminded": "Đã gửi email nhắc theo AP-2"
+        },
+        "ageBuckets": {
+          "0_3": "Chờ 0–3 ngày",
+          "4_7": "Chờ 4–7 ngày",
+          "8_14": "Chờ 8–14 ngày",
+          "over_14": "Chờ trên 14 ngày"
+        },
+        "oldest": "Chờ lâu nhất: {title} · {project} · {days} ngày",
+        "warningTitle": "Có yêu cầu chờ trên 14 ngày",
+        "warningBody": "{count} yêu cầu đang chờ quá 14 ngày, trong đó {noDue} yêu cầu không có hạn nên hệ thống không nhắc được.",
+        "viewGroup": "Xem danh sách"
+      },
+      "locked": {
+        "title": "File khoá tải theo thanh toán",
+        "armed": "Đã bật khoá",
+        "effective": "Đang khoá thật",
+        "downloadable": "Đã bật, vẫn tải được",
+        "manualUnlocks": "Mở khoá tay trong kỳ: {count}",
+        "moneyBehind": "Công nợ phía sau khoá: {total} ({count} hoá đơn còn nợ)",
+        "reason": {
+          "outstanding_invoices": "Đang khoá — còn hoá đơn chưa thanh toán",
+          "payment_complete": "Đã thanh toán đủ, khách tải được",
+          "no_outstanding_invoices": "Chưa có hoá đơn còn nợ, khách tải được"
+        },
+        "hiddenNote": "{count} file đã bật khoá đang ẩn khỏi Portal — rà soát tránh khoá quên.",
+        "closedNote": "{count} file đã bật khoá thuộc dự án đã đóng/huỷ — rà soát tránh khoá quên.",
+        "version": "phiên bản {version}",
+        "noLocked": "Không có file nào đang bật khoá tải.",
+        "invoicesBehind": "Hoá đơn còn nợ: {list}"
+      },
+      "quality": {
+        "title": "Chất lượng dữ liệu phê duyệt",
+        "pendingNoDue": "{count} yêu cầu đang chờ không có hạn — không nhắc được, đặt hạn để đốc thúc.",
+        "longWaitNoDue": "{count} yêu cầu chờ trên 14 ngày mà không có hạn.",
+        "textRequests": "{count} yêu cầu văn bản trong kỳ không nối vòng lặp được.",
+        "missingRespondedAt": "{count} yêu cầu đã phản hồi thiếu thời điểm phản hồi — loại khỏi thời gian phản hồi, không tính 0.",
+        "missingRespondedBy": "{count} yêu cầu đã phản hồi thiếu người phản hồi."
+      },
+      "drill": {
+        "responded": "Yêu cầu đã phản hồi",
+        "sent": "Yêu cầu đã gửi",
+        "byObject": "Yêu cầu theo loại đối tượng",
+        "status": {
+          "pending": "Đang chờ",
+          "approved": "Đã duyệt",
+          "changes_requested": "Yêu cầu sửa"
+        },
+        "sentAt": "Gửi {date}",
+        "respondedAt": "Phản hồi {date}",
+        "dueDate": "Hạn {date}",
+        "ageDays": "chờ {days} ngày",
+        "responseTime": "phản hồi sau {duration}",
+        "overdueChip": "Quá hạn",
+        "remindedChip": "Đã nhắc",
+        "openProject": "Mở dự án",
+        "record": "Biên bản nghiệm thu",
+        "figuresLine": "Toàn bộ tập lọc: đã gửi {sent} · đã phản hồi {responded} · hoàn thiện {completion} · trung vị {median}"
       }
     }
   },
@@ -3511,6 +3655,94 @@
           {
             "title": "Xử lý tồn đọng",
             "body": "Theo dự án bấm Xem bản ghi để đối soát, hoặc Mở dự án để xuất hoá đơn vào mục Chưa xuất hoá đơn của dự án. Xuất xong giờ rời khỏi tồn đọng."
+          }
+        ]
+      },
+      "biApprovalResponse": {
+        "title": "Thời gian phản hồi phê duyệt: trung vị và cohort",
+        "summary": "Khách phản hồi nhanh hay chậm, đo trên đợt yêu cầu gửi trong kỳ.",
+        "steps": [
+          {
+            "title": "Cohort theo ngày gửi",
+            "body": "Công thức: cohort là yêu cầu gửi trong kỳ (created_at thuộc kỳ). Tỷ lệ hoàn thiện cohort = Đã phản hồi ÷ Đã gửi × 100. Trung vị, trung bình và tỉ lệ duyệt chỉ tính trên đã phản hồi, nên hoàn thiện thấp kèm trung vị thấp chỉ nghĩa là mẫu còn nhỏ."
+          },
+          {
+            "title": "Trung vị khác trung bình",
+            "body": "Trung vị là giá trị giữa của dãy thời gian phản hồi đã sắp xếp; trung bình = Σ thời gian phản hồi ÷ số đã phản hồi. Một khách đi nghỉ hai tuần kéo trung bình lên gấp đôi trong khi trải nghiệm điển hình không đổi, nên trung vị là chỉ số chính."
+          },
+          {
+            "title": "Đúng hạn theo hạn cuối",
+            "body": "Đúng hạn % = phản hồi có hạn và ngày phản hồi ≤ due_date ÷ phản hồi có hạn × 100, theo hạn cuối cùng có hiệu lực khi khách phản hồi. Đổi hạn không có audit nên không truy được hạn ban đầu hay số lần gia hạn."
+          },
+          {
+            "title": "Đọc cùng ngữ cảnh",
+            "body": "Thời gian phản hồi gồm quy trình duyệt nội bộ của khách. Đọc cùng loại đối tượng và tỷ lệ hoàn thiện, không xếp hạng khách hàng."
+          }
+        ]
+      },
+      "biApprovalRepeat": {
+        "title": "Tỉ lệ yêu cầu sửa và số yêu cầu trên cùng đối tượng",
+        "summary": "Chất lượng đầu ra lần đầu có đang tốt lên không.",
+        "steps": [
+          {
+            "title": "Công thức tỉ lệ",
+            "body": "Tỉ lệ duyệt = approved ÷ đã phản hồi × 100; tỉ lệ yêu cầu sửa = changes_requested ÷ đã phản hồi × 100. Mẫu số luôn là đã phản hồi trong cohort kỳ."
+          },
+          {
+            "title": "Số yêu cầu trên cùng đối tượng",
+            "body": "Với mỗi đối tượng (cùng file logic hoặc cùng mốc) được duyệt trong kỳ, đếm số yêu cầu trên đối tượng đó tính tới lần duyệt; hiện trung bình và phân bổ duyệt ở yêu cầu 1 / 2 / từ 3. Yêu cầu văn bản không nối được, bị loại và báo số lượng."
+          },
+          {
+            "title": "Giới hạn diễn giải",
+            "body": "Hệ thống chưa có quan hệ đợt bàn giao tường minh: đối tượng đã duyệt rồi phát sinh yêu cầu mới do cập nhật nội dung sẽ bị đếm chung. Đọc như tín hiệu tương đối theo thời gian, không phải số vòng sửa chính xác."
+          },
+          {
+            "title": "Dùng để hỏi đúng câu",
+            "body": "Tỉ lệ yêu cầu sửa cao có thể vì brief chưa rõ, không tự kết luận chất lượng kém. Đối chiếu theo khách, dự án và loại đối tượng trước khi hành động."
+          }
+        ]
+      },
+      "biApprovalWait": {
+        "title": "Chờ khách khác xử lý nội bộ, và tồn đọng",
+        "summary": "Chậm nằm ở sân khách hay sân nội bộ, và hàng đợi cần đốc thúc hôm nay.",
+        "steps": [
+          {
+            "title": "Chờ khách đo chính xác",
+            "body": "Thời gian chờ khách = responded_at − created_at (đã phản hồi) hoặc hiện tại − created_at (đang chờ). Đây là toàn bộ khoảng bóng nằm ở sân khách kể từ lúc gửi."
+          },
+          {
+            "title": "Xử lý nội bộ là ước tính",
+            "body": "Chỉ ước tính đoạn khách yêu cầu sửa → gửi yêu cầu vòng sau trên cùng đối tượng. Thời gian chuẩn bị trước lần gửi đầu và thời gian khách mở xem không được lưu nên không đo được."
+          },
+          {
+            "title": "Năm nhóm tồn đọng không gộp",
+            "body": "Quá hạn, đến hạn hôm nay, sắp đến hạn 1–3 ngày, chờ lâu trên 14 ngày, chờ lâu không có hạn — mỗi nhóm số lượng và hướng xử lý riêng, có thể giao nhau. Không hạn thì không nhắc được."
+          },
+          {
+            "title": "Hàng đợi đốc thúc",
+            "body": "Bấm từng nhóm để mở danh sách yêu cầu nguồn, phân trang phía server, tổng tính trên toàn bộ tập lọc; từ đó mở đúng dự án để xử lý."
+          }
+        ]
+      },
+      "biApprovalLock": {
+        "title": "File khoá tải theo thanh toán",
+        "summary": "File đã duyệt xong mà khách chưa tải được vì chưa thanh toán.",
+        "steps": [
+          {
+            "title": "Ba trạng thái tách bạch",
+            "body": "Đã bật khoá là file logic staff tải lên có download_locked; đang khoá thật chỉ khi dự án có hoá đơn đã phát hành còn số dư; đã bật nhưng vẫn tải được khi đã thanh toán đủ hoặc chưa có hoá đơn còn nợ. Nháp và hoá đơn huỷ không tính."
+          },
+          {
+            "title": "Tiền phía sau khoá",
+            "body": "Công nợ phía sau khoá = Σ số dư hoá đơn còn nợ của các dự án có file đang khoá thật. Chỉ người có quyền xem hoá đơn mới thấy tiền; thiếu quyền thì số tiền không xuất hiện ở màn hình, API lẫn CSV."
+          },
+          {
+            "title": "Mở khoá",
+            "body": "Thanh toán đủ thì file tự mở; mở tay có audit và được đếm trong kỳ. File đã bật khoá thuộc dự án đã đóng hoặc đang ẩn khỏi Portal được báo riêng để rà soát."
+          },
+          {
+            "title": "Nối với dòng tiền",
+            "body": "Đọc cùng tab Công nợ & tuổi nợ: khoá thật nhiều mà công nợ già nghĩa là điểm nghẽn thu tiền đang chặn cả bàn giao."
           }
         ]
       }
