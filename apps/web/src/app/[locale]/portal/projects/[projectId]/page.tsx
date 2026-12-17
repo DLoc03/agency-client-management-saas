@@ -25,6 +25,7 @@ import {
 } from "@/lib/projects/files";
 import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { ApprovalDates } from "@/components/projects/ApprovalDates";
 import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { sortApprovalsByDue } from "@/lib/projects/approvals";
 import { HelpHint } from "@/components/ui/HelpHint";
@@ -786,6 +787,7 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                           </p>
                         )}
                         {a.description && <p className="mt-1 text-sm text-slate-500">{a.description}</p>}
+                        <ApprovalDates approval={a} timeZone={session?.membership?.agency?.timezone} className="mt-1 text-xs tabular-nums text-slate-500" />
                         {a.status === "pending" && (
                           <div className="mt-3 space-y-2">
                             <textarea value={responseComment} onChange={(e) => setResponseComment(e.target.value)} rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[var(--brand-ink)] focus:ring-2 focus:ring-[var(--brand-ink)]/30" placeholder={t("comment")} />
@@ -808,7 +810,6 @@ function ProjectDetail({ projectId }: { projectId: string }) {
                               <Icon name="reply" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                               <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="portal" className="h-5 w-5 text-[9px]" />
                               <span className="text-xs font-medium text-slate-700">{a.responded_by?.name ?? "Unknown"}</span>
-                              <span className="text-xs text-slate-400">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                             </div>
                             <p className="mt-1 text-sm text-slate-500">{a.response_comment}</p>
                           </div>

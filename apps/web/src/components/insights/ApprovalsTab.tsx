@@ -45,6 +45,7 @@ import type {
   ApprovalTrendBucket,
 } from "@/lib/bi/types";
 import { listClients, listProjects } from "@/lib/projects/api";
+import { formatApprovalDateTime } from "@/lib/projects/approvals";
 
 type T = ReturnType<typeof useTranslations>;
 type View = "overview" | "clients" | "projects" | "trend" | "pending" | "locked";
@@ -170,12 +171,14 @@ export function ApprovalsTab({
   period,
   currency,
   locale,
+  timeZone,
   t,
   onForbidden,
 }: {
   period: BiPeriodParams;
   currency: string;
   locale: string;
+  timeZone?: string | null;
   t: T;
   onForbidden: () => void;
 }) {
@@ -398,6 +401,7 @@ export function ApprovalsTab({
         <ApprovalDrillDialog
           drill={drill}
           locale={locale}
+          timeZone={timeZone}
           t={t}
           onClose={() => setDrill(null)}
         />
@@ -1155,11 +1159,13 @@ const STATUS_TONE: Record<string, string> = {
 function ApprovalDrillDialog({
   drill,
   locale,
+  timeZone,
   t,
   onClose,
 }: {
   drill: Drill;
   locale: string;
+  timeZone?: string | null;
   t: T;
   onClose: () => void;
 }) {
@@ -1193,6 +1199,11 @@ function ApprovalDrillDialog({
     value
       ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(value))
       : "—";
+  // Sent/responded moments carry the time of day in the agency
+  // timezone (FIX-094) so same-day responses reconcile with the
+  // response-time figures; due_date stays a plain calendar date.
+  const dateTime = (value: string | null) =>
+    formatApprovalDateTime(value, locale, timeZone) ?? "—";
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
@@ -1264,9 +1275,9 @@ function ApprovalDrillDialog({
                       {row.milestone_name ? ` · ${row.milestone_name}` : ""}
                     </p>
                     <p className="mt-0.5 truncate text-xs tabular-nums text-muted-foreground">
-                      {t("approvals.drill.sentAt", { date: date(row.created_at) })}
+                      {t("approvals.drill.sentAt", { date: dateTime(row.created_at) })}
                       {row.responded_at
-                        ? ` · ${t("approvals.drill.respondedAt", { date: date(row.responded_at) })} · ${t("approvals.drill.responseTime", { duration: duration(row.response_hours) })}`
+                        ? ` · ${t("approvals.drill.respondedAt", { date: dateTime(row.responded_at) })} · ${t("approvals.drill.responseTime", { duration: duration(row.response_hours) })}`
                         : ` · ${t("approvals.drill.ageDays", { days: row.age_days })}`}
                       {row.due_date
                         ? ` · ${t("approvals.drill.dueDate", { date: date(row.due_date) })}`
