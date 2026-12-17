@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FIX-092 — Thanh lọc Giờ công: nhãn ngày đè ô ngày ở desktop nhỏ (2026-12-16)
+- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Branch: fix/FIX-092-time-filter-layout · PR: —
+- Blocked by: —
+- Nguồn: nghiệm thu tại nhà 2026-12-16, ảnh thanh lọc trang Giờ công.
+- Phạm vi: lưới lọc Giờ công và Bổ sung chi phí giờ chỉ lên 6 cột từ 1536px (2xl) (dưới đó 3 cột hai hàng), nhãn Từ ngày/Đến ngày và ô ngày co giãn `min-w-0` không đè nhau ở 1024–1280px.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo trình duyệt thật 1024/1280/1536px không đè, không tràn ngang.
 ## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, 2026-12-16)
 ## FE-066 — BI-2b frontend: tab Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
 - Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS

@@ -309,7 +309,7 @@ export default function BackfillPage() {
     />
   );
 
-  const inputCls = "w-full rounded-md border border-border bg-white px-3 py-2 text-sm";
+  const inputCls = "w-full min-w-0 flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm";
 
   const recordOutcome = (r: BackfillRecord) => {
     if (r.status === "success") {
@@ -419,7 +419,7 @@ export default function BackfillPage() {
       )}
 
       <section className="rounded-card bg-card p-4 text-card-foreground shadow-soft sm:p-6">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
           <Select
             value={filterMember}
             onValueChange={(v) => {
@@ -477,7 +477,7 @@ export default function BackfillPage() {
             className="w-full"
             ariaLabel={t("fields.status")}
           />
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
             <span className="shrink-0">{t("filters.from")}</span>
             <input
               type="date"
@@ -489,7 +489,7 @@ export default function BackfillPage() {
               className={inputCls}
             />
           </label>
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
             <span className="shrink-0">{t("filters.to")}</span>
             <input
               type="date"
