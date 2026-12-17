@@ -52,6 +52,46 @@ export function sortApprovalsByDue<T extends ApprovalDueFields>(list: T[]): T[] 
   });
 }
 
+/**
+ * Reconciliation timestamps (FIX-094): created/responded moments
+ * render with date AND time in the agency timezone, so a same-day
+ * response (e.g. approved 0 minutes after creation) can be checked
+ * against the BI response-time figures. Falls back to the viewer's
+ * timezone when the agency timezone is unknown or invalid.
+ */
+export function formatApprovalDateTime(
+  value: string | null | undefined,
+  locale: string,
+  timeZone?: string | null,
+): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  const options: Intl.DateTimeFormatOptions = {
+    dateStyle: "medium",
+    timeStyle: "short",
+  };
+  try {
+    return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
+      ...options,
+      timeZone: timeZone || undefined,
+    }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat(
+      locale === "vi" ? "vi-VN" : "en-US",
+      options,
+    ).format(date);
+  }
+}
+
+/** Common.approvalDates key naming the response moment by outcome. */
+export function approvalRespondedLabelKey(status: string): string {
+  if (status === "approved") return "approvalDates.approvedAt";
+  if (status === "changes_requested")
+    return "approvalDates.changesRequestedAt";
+  return "approvalDates.respondedAt";
+}
+
 /** Locale date for a YYYY-MM-DD value, pinned to local midnight. */
 export function formatDueDate(value: string, locale: string): string {
   const date = new Date(`${value}T00:00:00`);

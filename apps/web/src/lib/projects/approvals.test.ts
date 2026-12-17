@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   approvalDueErrorKey,
+  approvalRespondedLabelKey,
+  formatApprovalDateTime,
   approvalDueState,
   approvalRecordErrorKey,
   approvalRecordPath,
@@ -83,5 +85,29 @@ describe("acceptance record (AP-5)", () => {
     expect(recordFilenameFromDisposition(null, "fallback.pdf")).toBe(
       "fallback.pdf",
     );
+  });
+});
+
+describe("approval reconciliation dates (FIX-094)", () => {
+  it("formats date and time in the agency timezone", () => {
+    // 03:05 UTC is 10:05 in Asia/Ho_Chi_Minh (UTC+7).
+    const out = formatApprovalDateTime("2026-12-15T03:05:00Z", "vi", "Asia/Ho_Chi_Minh");
+    expect(out).toContain("15");
+    expect(out).toContain("10:05");
+    const en = formatApprovalDateTime("2026-12-15T03:05:00Z", "en", "Asia/Ho_Chi_Minh");
+    expect(en).toContain("Dec 15, 2026");
+    expect(en).toContain("10:05");
+  });
+  it("returns null for missing or invalid values", () => {
+    expect(formatApprovalDateTime(null, "vi", "Asia/Ho_Chi_Minh")).toBeNull();
+    expect(formatApprovalDateTime("not-a-date", "vi")).toBeNull();
+  });
+  it("falls back instead of throwing on an invalid timezone", () => {
+    expect(formatApprovalDateTime("2026-12-15T03:05:00Z", "en", "Nope/Zone")).toContain("2026");
+  });
+  it("names the response moment by outcome", () => {
+    expect(approvalRespondedLabelKey("approved")).toBe("approvalDates.approvedAt");
+    expect(approvalRespondedLabelKey("changes_requested")).toBe("approvalDates.changesRequestedAt");
+    expect(approvalRespondedLabelKey("pending")).toBe("approvalDates.respondedAt");
   });
 });

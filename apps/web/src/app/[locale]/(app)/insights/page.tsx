@@ -1534,6 +1534,7 @@ export default function InsightsPage() {
               period={period}
               currency={currency}
               locale={locale}
+              timeZone={session.agency.timezone}
               t={t}
               onForbidden={hideTab("approvals")}
             />

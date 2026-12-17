@@ -57,6 +57,12 @@
       "cancel": "Huỷ",
       "comments": "Bình luận"
     },
+    "approvalDates": {
+      "createdAt": "Tạo {date}",
+      "approvedAt": "Đã duyệt {date}",
+      "changesRequestedAt": "Yêu cầu sửa {date}",
+      "respondedAt": "Phản hồi {date}"
+    },
     "approvalDue": {
       "due": "Hạn {date}",
       "dueToday": "Hạn hôm nay",
