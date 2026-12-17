@@ -16,6 +16,7 @@ import { useRouter } from "@/i18n/routing";
 import { Icon } from "@/components/shell/Icon";
 import { HelpHint } from "@/components/ui/HelpHint";
 import { ProductivityTab } from "@/components/insights/ProductivityTab";
+import { ApprovalsTab } from "@/components/insights/ApprovalsTab";
 import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Select } from "@/components/ui/Select";
 import { Forbidden, isForbiddenError } from "@/components/ui/Forbidden";
@@ -58,6 +59,7 @@ const TABS = [
   "cashFlow",
   "aging",
   "productivity",
+  "approvals",
   "dataQuality",
 ] as const;
 type TabKey = (typeof TABS)[number];
@@ -66,6 +68,10 @@ function permissionFor(tab: TabKey): string {
   // BI-2 (FE-066): productivity follows workload.view — Team Member
   // reaches only this tab and only their own row (backend-pinned).
   if (tab === "productivity") return "workload.view";
+  // BI-3 (FE-068): approvals gate is portal.approvals.manage or a
+  // Team Member scoped to visible projects; canSeeTab handles the
+  // role half, the backend controller enforces both.
+  if (tab === "approvals") return "portal.approvals.manage";
   return tab === "cashFlow" || tab === "aging"
     ? "invoices.view"
     : "projects.profitability.view";
@@ -1344,11 +1350,15 @@ export default function InsightsPage() {
     if (!isLoading && !session) router.replace("/login");
   }, [isLoading, session, router]);
 
-  const allowedTabs = TABS.filter(
-    (tab) =>
-      !!session?.user.permissions.includes(permissionFor(tab)) &&
-      !hiddenTabs.has(tab),
-  );
+  const allowedTabs = TABS.filter((tab) => {
+    if (hiddenTabs.has(tab) || !session) return false;
+    if (tab === "approvals")
+      return (
+        session.user.permissions.includes("portal.approvals.manage") ||
+        session.user.roles.includes("team_member")
+      );
+    return session.user.permissions.includes(permissionFor(tab));
+  });
 
   useEffect(() => {
     if (!session || allowedTabs.length === 0) return;
@@ -1384,7 +1394,9 @@ export default function InsightsPage() {
   };
 
   const resetPeriod = () => {
-    const next = defaultPeriod(activeTab === "productivity" ? 3 : 6);
+    const next = defaultPeriod(
+      activeTab === "productivity" || activeTab === "approvals" ? 3 : 6,
+    );
     setDraftFrom(next.from);
     setDraftTo(next.to);
     setFormError(null);
@@ -1413,6 +1425,10 @@ export default function InsightsPage() {
               "biCapacityVsBillable",
               "biCommittedWeek",
               "biUnbilledHours",
+              "biApprovalResponse",
+              "biApprovalRepeat",
+              "biApprovalWait",
+              "biApprovalLock",
               "biDataQuality",
             ]}
           />
@@ -1471,7 +1487,11 @@ export default function InsightsPage() {
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-accent motion-reduce:transition-none"
             >
               <Icon name="rotate-ccw" className="h-4 w-4" />
-              {t(activeTab === "productivity" ? "period.reset3" : "period.reset")}
+              {t(
+                activeTab === "productivity" || activeTab === "approvals"
+                  ? "period.reset3"
+                  : "period.reset",
+              )}
             </button>
           </form>
           <ErrorBlock message={formError} />
@@ -1508,6 +1528,14 @@ export default function InsightsPage() {
               locale={locale}
               t={t}
               onForbidden={hideTab("productivity")}
+            />
+          ) : activeTab === "approvals" ? (
+            <ApprovalsTab
+              period={period}
+              currency={currency}
+              locale={locale}
+              t={t}
+              onForbidden={hideTab("approvals")}
             />
           ) : activeTab === "dataQuality" ? (
             <DataQualityTab {...tabProps} onForbidden={hideTab("dataQuality")} />

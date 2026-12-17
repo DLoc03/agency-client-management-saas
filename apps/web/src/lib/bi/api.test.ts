@@ -5,6 +5,8 @@ import {
   formatMinutes,
   formatPercent,
   productivityExportUrl,
+  approvalExportUrl,
+  formatResponseHours,
 } from "./api";
 
 describe("bi helpers", () => {
@@ -57,5 +59,29 @@ describe("bi helpers", () => {
     expect(
       productivityExportUrl("trend", { granularity: "month", locale: "en" }),
     ).toBe("/api/bi/productivity/trend/export?granularity=month&locale=en");
+  });
+  it("approval export urls carry filters and locale", () => {
+    expect(
+      approvalExportUrl("clients", {
+        from: "2026-10-01",
+        to: "2026-12-17",
+        client_id: 3,
+        locale: "vi",
+      }),
+    ).toBe(
+      "/api/bi/approvals/clients/export?from=2026-10-01&to=2026-12-17&client_id=3&locale=vi",
+    );
+    expect(approvalExportUrl("locked-files", { locale: "en" })).toBe(
+      "/api/bi/approvals/locked-files/export?locale=en",
+    );
+  });
+
+  it("response hours read as friendly day/hour, null stays null", () => {
+    const vi = { day: " ngày", hour: " giờ", minute: " phút" };
+    expect(formatResponseHours(26, vi)).toBe("1 ngày 2 giờ");
+    expect(formatResponseHours(48, vi)).toBe("2 ngày");
+    expect(formatResponseHours(5.5, vi)).toBe("5 giờ 30 phút");
+    expect(formatResponseHours(0.75, vi)).toBe("45 phút");
+    expect(formatResponseHours(null, vi)).toBeNull();
   });
 });

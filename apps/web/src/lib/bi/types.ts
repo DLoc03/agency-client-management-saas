@@ -330,3 +330,172 @@ export type ProductivityDrillTask = {
   logged_minutes: number;
   remaining_estimate_minutes: number;
 };
+
+/** BI-3 Approval Operations payloads (BE-042, contract section 7). */
+export type ApprovalFigures = {
+  sent_count: number;
+  responded_count: number;
+  pending_in_cohort_count: number;
+  cohort_completion_percent: number | null;
+  approved_count: number;
+  changes_requested_count: number;
+  approval_rate_percent: number | null;
+  changes_requested_rate_percent: number | null;
+  median_response_hours: number | null;
+  mean_response_hours: number | null;
+  on_time_count: number;
+  responded_with_due_count: number;
+  on_time_rate_percent: number | null;
+  missing_responded_at_count: number;
+};
+
+export type ApprovalPending = {
+  pending_count: number;
+  overdue_count: number;
+  due_today_count: number;
+  due_soon_count: number;
+  long_wait_count: number;
+  long_wait_no_due_count: number;
+  no_due_date_count: number;
+  reminded_count: number;
+  warning_long_wait: boolean;
+  age_buckets: Array<{ bucket: "0_3" | "4_7" | "8_14" | "over_14"; count: number }>;
+  oldest: {
+    id: number;
+    title: string;
+    project_id: number;
+    project_name: string | null;
+    client_name: string | null;
+    created_at: string;
+    age_days: number;
+    due_date: string | null;
+  } | null;
+};
+
+export type ApprovalLockedTotals = {
+  armed_count: number;
+  effective_locked_count: number;
+  armed_but_downloadable_count: number;
+  hidden_from_portal_count: number;
+  closed_project_count: number;
+  /** Money keys: present only with invoices.view, absent otherwise. */
+  outstanding_invoice_count?: number;
+  outstanding_balance_total?: string;
+  currency?: string | null;
+};
+
+export type ApprovalSummary = {
+  from: string;
+  to: string;
+  previous_from: string;
+  previous_to: string;
+  figures: ApprovalFigures;
+  previous_figures: ApprovalFigures;
+  delta_percent: {
+    sent_count: number | null;
+    median_response_hours: number | null;
+  };
+  by_object_type: Array<ApprovalFigures & { object_type: "file" | "milestone" | "text" }>;
+  repeat_requests: {
+    approved_objects_count: number;
+    average_requests_per_approved_object: number | null;
+    distribution: { one: number; two: number; three_plus: number };
+    text_approvals_excluded_count: number;
+    internal_processing: {
+      pairs_count: number;
+      median_hours: number | null;
+      mean_hours: number | null;
+    };
+  };
+  pending: ApprovalPending;
+  locked_files: ApprovalLockedTotals;
+  manual_unlocks_count: number;
+  data_quality: {
+    pending_without_due_date_count: number;
+    long_wait_no_due_count: number;
+    text_requests_count: number;
+    missing_responded_at_count: number;
+    missing_responded_by_count: number;
+  };
+};
+
+export type ApprovalClientRow = ApprovalFigures & {
+  client_id: number | null;
+  client_name: string | null;
+};
+
+export type ApprovalProjectRow = ApprovalFigures & {
+  project_id: number;
+  project_name: string;
+  client_id: number | null;
+  client_name: string | null;
+  status: string;
+};
+
+export type ApprovalTrendBucket = ApprovalFigures & {
+  period_start: string;
+  period_end: string;
+  label: string;
+};
+
+export type ApprovalLockedFileRow = {
+  file_id: number;
+  file_name: string;
+  version_number: number;
+  project_id: number;
+  project_name: string | null;
+  project_status: string | null;
+  client_id: number | null;
+  client_name: string | null;
+  client_visible: boolean;
+  effective_locked: boolean;
+  reason: "outstanding_invoices" | "payment_complete" | "no_outstanding_invoices";
+  outstanding_invoices?: Array<{
+    id: number;
+    number: string;
+    balance_due: string;
+    due_date: string | null;
+  }>;
+  outstanding_balance?: string;
+};
+
+export type ApprovalLockedFiles = {
+  rows: ApprovalLockedFileRow[];
+  totals: ApprovalLockedTotals;
+  manual_unlocks_count: number;
+};
+
+export type ApprovalDrillRow = {
+  id: number;
+  title: string;
+  status: "pending" | "approved" | "changes_requested";
+  object_type: "file" | "milestone" | "text";
+  file_id: number | null;
+  file_name: string | null;
+  file_version_number: number | null;
+  milestone_id: number | null;
+  milestone_name: string | null;
+  project_id: number;
+  project_name: string | null;
+  client_id: number | null;
+  client_name: string | null;
+  created_by_name: string | null;
+  responded_by_name: string | null;
+  created_at: string;
+  responded_at: string | null;
+  response_hours: number | null;
+  due_date: string | null;
+  is_overdue: boolean;
+  age_days: number;
+  reminder_due_sent_at: string | null;
+  reminder_overdue_sent_at: string | null;
+};
+
+export type ApprovalDrill = {
+  rows: ApprovalDrillRow[];
+  total: number;
+  page: number;
+  per_page: number;
+  last_page: number;
+  figures: ApprovalFigures;
+};

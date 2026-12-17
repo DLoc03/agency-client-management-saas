@@ -1536,7 +1536,8 @@
       "cashFlow": "Cash flow",
       "aging": "Receivables & aging",
       "dataQuality": "Data quality",
-      "productivity": "Productivity & capacity"
+      "productivity": "Productivity & capacity",
+      "approvals": "Approval operations"
     },
     "period": {
       "from": "From",
@@ -1725,6 +1726,149 @@
         "zeroCapacity": "{count} members have zero weekly capacity.",
         "missingEstimate": "{count} open tasks have no estimate, so committed hours read lower than reality.",
         "closedWork": "{duration} ({count} entries) logged on done tasks or closed projects — review logging discipline."
+      }
+    },
+    "approvals": {
+      "views": {
+        "overview": "Overview",
+        "clients": "By client",
+        "projects": "By project",
+        "trend": "Trend",
+        "pending": "Pending backlog",
+        "locked": "Download-locked files"
+      },
+      "filterProject": "Project",
+      "filterClient": "Client",
+      "allFilter": "All",
+      "granularity": "Group by",
+      "byWeek": "Week",
+      "byMonth": "Month",
+      "units": {
+        "day": "d",
+        "hour": "h",
+        "minute": "m"
+      },
+      "metrics": {
+        "median": "Median response time",
+        "mean": "Mean response time",
+        "approvalRate": "Approval rate",
+        "changesRate": "Changes-requested rate",
+        "onTime": "On-time responses",
+        "sent": "Sent in period",
+        "cohort": "Cohort completion",
+        "respondedOf": "{responded}/{sent} responded",
+        "meanSub": "mean {value} — one long wait pulls the mean, the median stays put",
+        "approvalSplit": "approved {approved} · changes requested {changes}",
+        "onTimeSplit": "{onTime}/{withDue} responses with a due date"
+      },
+      "cohortLine": "Sent {sent} · Responded {responded} · Still pending {pending} · Completion {completion}",
+      "cohortNote": "Response figures cover requests sent in the period that have a response; cohort completion travels beside them so a small sample is never read as clients responding fast.",
+      "columns": {
+        "client": "Client",
+        "project": "Project",
+        "period": "Sent period",
+        "cohort": "Cohort",
+        "median": "Median response",
+        "approvalRate": "Approval rate",
+        "onTime": "On time",
+        "objectType": "Object type"
+      },
+      "objectTypes": {
+        "file": "File",
+        "milestone": "Milestone",
+        "text": "Text hand-over"
+      },
+      "contextNote": "Response time includes the client's own internal approval process; read it with object type and repeat requests, never as a client ranking.",
+      "byObjectTitle": "By object type",
+      "repeat": {
+        "title": "Requests on the same object before approval",
+        "average": "Average {value} requests per approved object",
+        "approvedObjects": "{count} objects approved in the period",
+        "distribution": "Approved on request 1: {one} · request 2: {two} · request 3+: {threePlus}",
+        "textExcluded": "{count} text approvals cannot chain and are excluded from this figure",
+        "limitNote": "Interpretation limit: there is no explicit hand-over-round relation, so a new request on an already approved object after a content update chains the same way — this is not claimed to be the true revision-round count.",
+        "internalTitle": "Internal processing (estimate)",
+        "internalMedian": "Median {value} from changes requested to the next request sent ({pairs} pairs)",
+        "internalLimit": "Only the changes-requested to next-send segment can be estimated; preparation before the first send and client view time are not stored."
+      },
+      "pending": {
+        "title": "Backlog at read time",
+        "groups": {
+          "pending": "Pending",
+          "overdue": "Overdue",
+          "dueToday": "Due today",
+          "dueSoon": "Due soon (1–3 days)",
+          "longWait": "Waiting over 14 days",
+          "longWaitNoDue": "Long wait, no due date",
+          "noDue": "No due date",
+          "reminded": "Reminder sent"
+        },
+        "hints": {
+          "pending": "The whole queue waiting on clients",
+          "overdue": "Chase the client now",
+          "dueToday": "Remind today",
+          "dueSoon": "Remind before it slips",
+          "longWait": "Check why it is waiting",
+          "longWaitNoDue": "Set a due date first, then chase — no due date means no reminder",
+          "noDue": "Set a due date so reminders can fire",
+          "reminded": "Reminder email already sent (AP-2)"
+        },
+        "ageBuckets": {
+          "0_3": "Waiting 0–3 days",
+          "4_7": "Waiting 4–7 days",
+          "8_14": "Waiting 8–14 days",
+          "over_14": "Waiting over 14 days"
+        },
+        "oldest": "Oldest wait: {title} · {project} · {days} days",
+        "warningTitle": "Requests waiting over 14 days",
+        "warningBody": "{count} requests have waited over 14 days, {noDue} of them without a due date so no reminder can fire.",
+        "viewGroup": "View list"
+      },
+      "locked": {
+        "title": "Download lock by payment",
+        "armed": "Lock armed",
+        "effective": "Effectively locked",
+        "downloadable": "Armed, still downloadable",
+        "manualUnlocks": "Manual unlocks in period: {count}",
+        "moneyBehind": "Receivables behind the lock: {total} ({count} outstanding invoices)",
+        "reason": {
+          "outstanding_invoices": "Locked — invoices still outstanding",
+          "payment_complete": "Paid in full, client can download",
+          "no_outstanding_invoices": "No outstanding invoice yet, client can download"
+        },
+        "hiddenNote": "{count} armed files are hidden from the Portal — review so locks are not forgotten.",
+        "closedNote": "{count} armed files belong to closed/cancelled projects — review so locks are not forgotten.",
+        "version": "version {version}",
+        "noLocked": "No file has the download lock armed.",
+        "invoicesBehind": "Outstanding invoices: {list}"
+      },
+      "quality": {
+        "title": "Approval data quality",
+        "pendingNoDue": "{count} pending requests have no due date — no reminder can fire; set one to chase.",
+        "longWaitNoDue": "{count} requests waited over 14 days with no due date.",
+        "textRequests": "{count} text requests in the period cannot chain into repeat figures.",
+        "missingRespondedAt": "{count} responded requests miss the response timestamp — excluded from durations, never zeroed.",
+        "missingRespondedBy": "{count} responded requests miss the responder."
+      },
+      "drill": {
+        "responded": "Responded requests",
+        "sent": "Sent requests",
+        "byObject": "Requests by object type",
+        "status": {
+          "pending": "Pending",
+          "approved": "Approved",
+          "changes_requested": "Changes requested"
+        },
+        "sentAt": "Sent {date}",
+        "respondedAt": "Responded {date}",
+        "dueDate": "Due {date}",
+        "ageDays": "waiting {days} days",
+        "responseTime": "responded after {duration}",
+        "overdueChip": "Overdue",
+        "remindedChip": "Reminded",
+        "openProject": "Open project",
+        "record": "Acceptance record",
+        "figuresLine": "Whole filtered set: sent {sent} · responded {responded} · completion {completion} · median {median}"
       }
     }
   },
@@ -3511,6 +3655,94 @@
           {
             "title": "Clear the backlog",
             "body": "By project, View entries reconciles the figure, or Open project to invoice jumps to the project's unbilled section. Invoiced hours leave the backlog."
+          }
+        ]
+      },
+      "biApprovalResponse": {
+        "title": "Approval response time: median and cohort",
+        "summary": "How fast clients respond, measured on the requests sent in the period.",
+        "steps": [
+          {
+            "title": "Cohort by sent date",
+            "body": "Formula: the cohort is requests sent in the period (created_at inside it). Cohort completion = Responded ÷ Sent × 100. Median, mean and approval rate compute over responded requests only, so low completion beside a low median only means a small sample."
+          },
+          {
+            "title": "Median versus mean",
+            "body": "The median is the middle response time of the sorted list; the mean = Σ response times ÷ responded count. One client on a two-week holiday doubles the mean while the typical experience is unchanged, so the median headlines."
+          },
+          {
+            "title": "On time against the final due date",
+            "body": "On-time % = responses with a due date whose response date ≤ due_date ÷ responses with a due date × 100, judged against the final due date in force when the client responded. Due-date changes are unaudited, so no original deadline or extension count exists."
+          },
+          {
+            "title": "Read with context",
+            "body": "Response time includes the client's own internal approval process. Read it with object type and cohort completion, never as a client ranking."
+          }
+        ]
+      },
+      "biApprovalRepeat": {
+        "title": "Changes-requested rate and repeat requests",
+        "summary": "Is first-pass output quality improving?",
+        "steps": [
+          {
+            "title": "Rate formulas",
+            "body": "Approval rate = approved ÷ responded × 100; changes-requested rate = changes_requested ÷ responded × 100. The denominator is always responded requests in the period cohort."
+          },
+          {
+            "title": "Requests on the same object",
+            "body": "For each object (same logical file or milestone) approved in the period, count requests on that object up to the approval; the average and the 1 / 2 / 3+ distribution are shown. Text approvals cannot chain, are excluded and counted."
+          },
+          {
+            "title": "Interpretation limit",
+            "body": "There is no explicit hand-over-round relation: a new request on an already approved object after a content update chains the same way. Read it as a relative signal over time, not the exact revision-round count."
+          },
+          {
+            "title": "Ask the right question",
+            "body": "A high changes-requested rate can mean an unclear brief, not poor quality. Compare by client, project and object type before acting."
+          }
+        ]
+      },
+      "biApprovalWait": {
+        "title": "Client wait versus internal processing, and backlog",
+        "summary": "Is the delay on the client's side or internally, and what needs chasing today?",
+        "steps": [
+          {
+            "title": "Client wait is exact",
+            "body": "Client wait = responded_at − created_at (responded) or now − created_at (pending): the whole time the ball sat with the client since sending."
+          },
+          {
+            "title": "Internal processing is an estimate",
+            "body": "Only the changes-requested to next-request segment on the same object can be estimated. Preparation before the first send and client view time are not stored."
+          },
+          {
+            "title": "Five backlog groups, never merged",
+            "body": "Overdue, due today, due soon (1–3 days), waiting over 14 days, long wait without a due date — each with its own count and action, free to overlap. No due date means no reminder."
+          },
+          {
+            "title": "The chase queue",
+            "body": "Click a group for its source requests, paginated server-side with totals over the whole filtered set, then open the project to act."
+          }
+        ]
+      },
+      "biApprovalLock": {
+        "title": "Download lock by payment",
+        "summary": "Approved files the client cannot download yet because payment is outstanding.",
+        "steps": [
+          {
+            "title": "Three separate states",
+            "body": "Armed means a staff logical file with download_locked on; effectively locked only while the project has an issued invoice with a balance; armed but downloadable when paid in full or no invoice is outstanding. Draft and cancelled invoices never count."
+          },
+          {
+            "title": "Money behind the lock",
+            "body": "Receivables behind the lock = Σ outstanding balances of projects with effectively locked files. Only invoice viewers see money; without that permission it is absent from screen, API and CSV alike."
+          },
+          {
+            "title": "Unlocking",
+            "body": "Full payment opens files automatically; manual unlocks are audited and counted in the period. Armed files on closed projects or hidden from the Portal are flagged for review."
+          },
+          {
+            "title": "Link to cash flow",
+            "body": "Read beside Receivables & aging: many effective locks with old debt means the collection bottleneck is also blocking hand-over."
           }
         ]
       }

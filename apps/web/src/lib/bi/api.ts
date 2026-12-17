@@ -12,6 +12,13 @@ import type {
   ProductivityUnbilled,
   ProductivityDrillEntry,
   ProductivityDrillTask,
+  ApprovalClientRow,
+  ApprovalDrill,
+  ApprovalLockedFiles,
+  ApprovalPending,
+  ApprovalProjectRow,
+  ApprovalSummary,
+  ApprovalTrendBucket,
   ProjectProfitability,
   ReceivablesAging,
 } from "./types";
@@ -246,4 +253,113 @@ export function productivityExportUrl(
   params: ProductivityParams & { granularity?: string; locale: string },
 ): string {
   return `/api/bi/productivity/${kind}/export${qs(params)}`;
+}
+
+/** BI-3 Approval Operations (FE-068, contract section 7). */
+export type ApprovalParams = BiPeriodParams & {
+  client_id?: number;
+  project_id?: number;
+};
+
+export async function getApprovalSummary(params: ApprovalParams = {}) {
+  const res = await request<{ data: ApprovalSummary }>(
+    `/api/bi/approvals/summary${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getApprovalClients(params: ApprovalParams = {}) {
+  const res = await request<{
+    data: { from: string; to: string; rows: ApprovalClientRow[] };
+  }>(`/api/bi/approvals/clients${qs(params)}`);
+  return res.data;
+}
+
+export async function getApprovalProjects(params: ApprovalParams = {}) {
+  const res = await request<{
+    data: { from: string; to: string; rows: ApprovalProjectRow[] };
+  }>(`/api/bi/approvals/projects${qs(params)}`);
+  return res.data;
+}
+
+export async function getApprovalTrend(
+  params: ApprovalParams & { granularity?: "week" | "month" } = {},
+) {
+  const res = await request<{
+    data: {
+      from: string;
+      to: string;
+      granularity: "week" | "month";
+      buckets: ApprovalTrendBucket[];
+    };
+  }>(`/api/bi/approvals/trend${qs(params)}`);
+  return res.data;
+}
+
+export async function getApprovalPending(params: ApprovalParams = {}) {
+  const res = await request<{ data: ApprovalPending }>(
+    `/api/bi/approvals/pending${qs(params)}`,
+  );
+  return res.data;
+}
+
+export async function getApprovalLockedFiles(params: ApprovalParams = {}) {
+  const res = await request<{ data: ApprovalLockedFiles }>(
+    `/api/bi/approvals/locked-files${qs(params)}`,
+  );
+  return res.data;
+}
+
+export type ApprovalDrillParams = ApprovalParams & {
+  status?: "pending" | "approved" | "changes_requested";
+  group?:
+    | "pending"
+    | "overdue"
+    | "due_today"
+    | "due_soon"
+    | "long_wait"
+    | "long_wait_no_due"
+    | "no_due_date";
+  object_type?: "file" | "milestone" | "text";
+  page?: number;
+  per_page?: number;
+};
+
+export async function getApprovalDrill(params: ApprovalDrillParams = {}) {
+  const res = await request<{ data: ApprovalDrill }>(
+    `/api/bi/approvals/drill-down/approvals${qs(params)}`,
+  );
+  return res.data;
+}
+
+export function approvalExportUrl(
+  kind: "clients" | "projects" | "trend" | "pending" | "locked-files",
+  params: ApprovalParams & { granularity?: string; locale: string },
+): string {
+  return `/api/bi/approvals/${kind}/export${qs(params)}`;
+}
+
+/**
+ * Response duration in friendly day/hour form (spec section 4):
+ * 26 hours reads "1d 2h" via the caller's unit labels, never raw
+ * decimal hours. Null stays null.
+ */
+export function formatResponseHours(
+  hours: number | null | undefined,
+  units: { day: string; hour: string; minute: string },
+): string | null {
+  if (hours === null || hours === undefined) return null;
+  const totalMinutes = Math.round(hours * 60);
+  const days = Math.floor(totalMinutes / 1440);
+  const restHours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+  if (days > 0)
+    return restHours > 0
+      ? `${days}${units.day} ${restHours}${units.hour}`
+      : `${days}${units.day}`;
+  if (restHours > 0)
+    return minutes > 0
+      ? `${restHours}${units.hour} ${minutes}${units.minute}`
+      : `${restHours}${units.hour}`;
+  return `${minutes}${units.minute}`;
 }
