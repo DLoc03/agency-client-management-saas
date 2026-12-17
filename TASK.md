@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## BE-042 — BI-3a backend: Vận hành phê duyệt (DEC-044, 2026-12-17)
+- Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
+- Branch: feat/BE-042-bi3-backend · PR: —
+- Blocked by: — (BI-2 FE-066 PR #253 đã merge)
+- Nguồn: đặc tả BI-3 đã chốt 2026-12-17 (6 câu theo mặc định + 9 đề xuất bổ sung rà soát với code), contract `docs/BI_CONTRACT.md` mục 7.
+- Phạm vi: API `/bi/approvals/summary|clients|projects|trend|pending|locked-files` + drill-down phân trang phía server + CSV cùng query/quyền; cohort theo ngày gửi kèm tỷ lệ hoàn thiện cạnh mọi chỉ số phản hồi, trung vị chính/trung bình phụ, đúng hạn theo hạn cuối cùng (không suy diễn hạn ban đầu), số yêu cầu trên cùng đối tượng trước khi được duyệt kèm giới hạn diễn giải, tồn đọng 5 nhóm chờ không gộp, file khoá tách dữ liệu vận hành/tài chính với quyền độc lập `invoices.view` (loại hẳn khoá tiền khỏi payload/CSV khi thiếu quyền), kỳ mặc định 3 tháng + kỳ trước, chất lượng dữ liệu; migration index-only `ar_agency_created_idx` sau đo EXPLAIN MySQL 30.000 yêu cầu.
+- Acceptance Criteria: PHPUnit xanh gồm đối chiếu số tính tay, 7 trường hợp biên mục 12 đặc tả, rò rỉ quyền vận hành/tài chính, khớp tổng–drill-down, múi giờ ngày lịch; nghiệm thu cùng BI-3b.
 ## FE-067 — Thanh cuộn nhỏ gọn toàn hệ thống (2026-12-16)
 - Assignee: Muse · Level: L1 · Status: IN_PROGRESS
 - Branch: fe/FE-067-thin-scrollbar · PR: —

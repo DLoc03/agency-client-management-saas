@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AgencyPaymentDetailsController;
 use App\Http\Controllers\Api\AnalyticsController;
+use App\Http\Controllers\Api\BiApprovalController;
 use App\Http\Controllers\Api\BiController;
 use App\Http\Controllers\Api\BiProductivityController;
 use App\Http\Controllers\Api\AuthController;
@@ -480,6 +481,25 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'ability:app', 'tenant'])->grou
     Route::get('/bi/productivity/unbilled/export', [BiProductivityController::class, 'unbilledExport'])->middleware('permission:workload.view');
     Route::get('/bi/productivity/drill-down/time-entries', [BiProductivityController::class, 'drillTimeEntries'])->middleware('permission:workload.view');
     Route::get('/bi/productivity/drill-down/committed-tasks', [BiProductivityController::class, 'drillCommittedTasks'])->middleware('permission:workload.view');
+
+    // BI-3 Approval Operations (BE-042, DEC-044; BI_CONTRACT
+    // section 7). No single route permission expresses the gate:
+    // portal.approvals.manage sees the whole agency, a Team Member
+    // only visible projects, Sales/Accountant are blocked inside
+    // the controller even with invoices.view. Money behind the
+    // download lock follows invoices.view independently.
+    Route::get('/bi/approvals/summary', [BiApprovalController::class, 'summary']);
+    Route::get('/bi/approvals/clients', [BiApprovalController::class, 'clients']);
+    Route::get('/bi/approvals/clients/export', [BiApprovalController::class, 'clientsExport']);
+    Route::get('/bi/approvals/projects', [BiApprovalController::class, 'projects']);
+    Route::get('/bi/approvals/projects/export', [BiApprovalController::class, 'projectsExport']);
+    Route::get('/bi/approvals/trend', [BiApprovalController::class, 'trend']);
+    Route::get('/bi/approvals/trend/export', [BiApprovalController::class, 'trendExport']);
+    Route::get('/bi/approvals/pending', [BiApprovalController::class, 'pending']);
+    Route::get('/bi/approvals/pending/export', [BiApprovalController::class, 'pendingExport']);
+    Route::get('/bi/approvals/locked-files', [BiApprovalController::class, 'lockedFiles']);
+    Route::get('/bi/approvals/locked-files/export', [BiApprovalController::class, 'lockedFilesExport']);
+    Route::get('/bi/approvals/drill-down/approvals', [BiApprovalController::class, 'drillApprovals']);
 });
 
 // Portal project view (docs/PROJECT_CONTRACT.md endpoints 17-18) —
