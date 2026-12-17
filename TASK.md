@@ -8,71 +8,70 @@ Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạ
 - Phạm vi: component dùng chung `ApprovalDates` cho danh sách phê duyệt Workspace (chi tiết dự án) và Portal — luôn hiện ngày + giờ tạo, đã phản hồi hiện thêm ngày + giờ duyệt/yêu cầu sửa theo kết quả, theo múi giờ agency, không phụ thuộc có bình luận phản hồi hay không (bỏ ngày trùng trong khối bình luận); drill-down BI-3 hiện ngày + giờ gửi/phản hồi theo múi giờ agency (hạn vẫn là ngày lịch). API đã có sẵn `created_at`/`responded_at`, không migration; 4 khoá i18n `Common.approvalDates` EN = VI.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; i18n scan không khoá treo; nghiệm thu bằng mắt.
 ## FE-068 — BI-3b frontend: tab Vận hành phê duyệt (DEC-044, 2026-12-17)
-- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L2 · Status: DONE
 - Branch: fe/FE-068-bi3-frontend · PR: —
 - Blocked by: — (BE-042 PR #256 đã merge)
 - Nguồn: đặc tả BI-3 đã chốt 2026-12-17 (6 câu theo mặc định + 9 đề xuất bổ sung), contract `docs/BI_CONTRACT.md` mục 7.
 - Phạm vi: tab Vận hành phê duyệt trong Phân tích kinh doanh (hiện khi có `portal.approvals.manage` hoặc vai trò Team Member giới hạn dự án nhìn thấy; backend kiểm tra cổng và quyền tiền độc lập); 6 góc nhìn Tổng quan/Theo khách hàng/Theo dự án/Xu hướng/Tồn đọng chờ duyệt/File khoá tải; thẻ trung vị phản hồi là chỉ số chính kèm trung bình phụ và tỷ lệ hoàn thiện cohort cạnh mọi chỉ số phản hồi (thẻ, bảng, xu hướng, drill-down), tỉ lệ duyệt/yêu cầu sửa/đúng hạn theo hạn cuối cùng, số yêu cầu trên cùng đối tượng trước khi được duyệt kèm giới hạn diễn giải + xử lý nội bộ ước tính kèm giới hạn dữ liệu, tồn đọng 5 nhóm chờ không gộp kèm hướng xử lý và cảnh báo chờ trên 14 ngày, file khoá tách đã bật/khoá thật/vẫn tải được với tiền chỉ khi backend gửi (`invoices.view`); bộ lọc khách/dự án, kỳ mặc định 3 tháng + nút quay về 3 tháng gần nhất riêng tab này; drill-down yêu cầu nguồn phân trang phía server, tổng trên toàn bộ tập lọc, mở dự án và biên bản nghiệm thu; CSV 5 bảng cùng query + quyền; dấu hỏi đầu trang thêm 4 chủ đề BI-3 kèm công thức; chất lượng dữ liệu phê duyệt; i18n EN = VI, mobile thẻ, thời lượng dạng ngày/giờ.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; i18n scan không khoá treo; đo mobile không tràn ngang; nghiệm thu máy Ubuntu theo checklist.
 ## BE-042 — BI-3a backend: Vận hành phê duyệt (DEC-044, 2026-12-17)
-- Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (backend lead) · Level: L2 · Status: DONE
 - Branch: feat/BE-042-bi3-backend · PR: —
 - Blocked by: — (BI-2 FE-066 PR #253 đã merge)
 - Nguồn: đặc tả BI-3 đã chốt 2026-12-17 (6 câu theo mặc định + 9 đề xuất bổ sung rà soát với code), contract `docs/BI_CONTRACT.md` mục 7.
 - Phạm vi: API `/bi/approvals/summary|clients|projects|trend|pending|locked-files` + drill-down phân trang phía server + CSV cùng query/quyền; cohort theo ngày gửi kèm tỷ lệ hoàn thiện cạnh mọi chỉ số phản hồi, trung vị chính/trung bình phụ, đúng hạn theo hạn cuối cùng (không suy diễn hạn ban đầu), số yêu cầu trên cùng đối tượng trước khi được duyệt kèm giới hạn diễn giải, tồn đọng 5 nhóm chờ không gộp, file khoá tách dữ liệu vận hành/tài chính với quyền độc lập `invoices.view` (loại hẳn khoá tiền khỏi payload/CSV khi thiếu quyền), kỳ mặc định 3 tháng + kỳ trước, chất lượng dữ liệu; migration index-only `ar_agency_created_idx` sau đo EXPLAIN MySQL 30.000 yêu cầu.
 - Acceptance Criteria: PHPUnit xanh gồm đối chiếu số tính tay, 7 trường hợp biên mục 12 đặc tả, rò rỉ quyền vận hành/tài chính, khớp tổng–drill-down, múi giờ ngày lịch; nghiệm thu cùng BI-3b.
 ## FIX-093 — Thanh cuộn bỏ hẳn mũi tên hai đầu kiểu app mobile (2026-12-17)
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: fix/FIX-093-scrollbar-no-arrows · PR: —
 - Blocked by: —
 - Nguồn: nghiệm thu 2026-12-17 — thanh cuộn FE-067 đã thon nhưng hai mũi tên hai đầu vẫn còn trên trình duyệt.
 - Phạm vi: `globals.css` tách hai engine bằng `@supports selector(::-webkit-scrollbar)`; WebKit/Blink chỉ dùng pseudo-element ẩn triệt để mọi biến thể `::-webkit-scrollbar-button`, thuộc tính chuẩn `scrollbar-width`/`scrollbar-color` chỉ áp cho engine không có pseudo-element (Firefox) vì Chrome 121+ thấy thuộc tính chuẩn sẽ tắt toàn bộ rule `::-webkit-scrollbar` và mũi tên native quay lại. Không migration, không i18n.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI không đổi; chụp trình duyệt thật vùng cuộn không còn mũi tên hai đầu.
 ## FE-067 — Thanh cuộn nhỏ gọn toàn hệ thống (2026-12-16)
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: fe/FE-067-thin-scrollbar · PR: —
 - Blocked by: —
 - Nguồn: yêu cầu 2026-12-16 — thanh cuộn khi overflow gọn kiểu mobile, không mũi tên hai đầu, áp dụng toàn bộ Workspace + Platform Console + Portal.
 - Phạm vi: `globals.css` thanh cuộn mỏng 6px, thumb bo tròn slate, track trong suốt, ẩn nút mũi tên WebKit, Firefox `scrollbar-width: thin`; lớp `.scrollbar-thin` cũ giữ làm alias. Không migration, không i18n.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI không đổi; nghiệm thu bằng mắt.
 ## FIX-092 — Thanh lọc Giờ công: nhãn ngày đè ô ngày ở desktop nhỏ (2026-12-16)
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Assignee: Muse · Level: L1 · Status: DONE
 - Branch: fix/FIX-092-time-filter-layout · PR: —
 - Blocked by: —
 - Nguồn: nghiệm thu tại nhà 2026-12-16, ảnh thanh lọc trang Giờ công.
 - Phạm vi: lưới lọc Giờ công và Bổ sung chi phí giờ chỉ lên 6 cột từ 1536px (2xl) (dưới đó 3 cột hai hàng), nhãn Từ ngày/Đến ngày và ô ngày co giãn `min-w-0` không đè nhau ở 1024–1280px.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo trình duyệt thật 1024/1280/1536px không đè, không tràn ngang.
-## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, 2026-12-16)
-## FE-066 — BI-2b frontend: tab Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
-- Assignee: Muse (PO uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+## FE-066 — BI-2b frontend: tab Năng suất & Sức chứa (DEC-044, 2026-12-16)
+- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-066-bi2-frontend · PR: —
 - Blocked by: — (BE-041 PR #251 đã merge)
 - Nguồn: đặc tả BI-2 đã chốt 2026-12-16 (6 câu theo mặc định), contract `docs/BI_CONTRACT.md` mục 6.
 - Phạm vi: tab Năng suất & Sức chứa trong Phân tích kinh doanh theo `workload.view` (sidebar hiện thêm cho vai trò này; Team Member chỉ thấy tab này và dòng của mình); 4 góc nhìn Theo người/Theo nhóm/Xu hướng/Giờ chưa xuất; thẻ tổng giờ đã ghi + delta kỳ trước, tỉ lệ giờ tính phí tách rõ mức dùng sức chứa, cam kết tuần chip trống/bận/quá tải ngưỡng 80/100, giờ chưa xuất + giá trị chỉ khi backend gửi (Owner); bộ lọc kỳ mặc định 3 tháng phía backend, nút quay về 3 tháng gần nhất riêng tab này, lọc nhóm/dự án/khách (lọc dự án/khách ẩn mức dùng sức chứa kèm ghi chú); không xếp hạng, thứ tự tên, dòng ngữ cảnh giờ không tính phí, ghi chú nhóm trùng người không cộng tổng agency; cảnh báo giờ chưa xuất trên 30 ngày + tuổi 0–30/31–60/trên 60, theo dự án mở bản ghi nguồn hoặc mở dự án để xuất hoá đơn; drill-down giờ nguồn + task cam kết tổng khớp; CSV 4 bảng cùng query + quyền; dấu hỏi đầu trang thêm 3 chủ đề BI-2 kèm công thức; chất lượng dữ liệu kỳ; i18n EN = VI, mobile thẻ.
-- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo mobile không tràn ngang; PO nghiệm thu máy nhà Windows theo checklist.
-## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, PO 2026-12-16)
-- Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo mobile không tràn ngang; Nghiệm thu máy Windows theo checklist.
+## BE-041 — BI-2a backend: Năng suất & Sức chứa (DEC-044, 2026-12-16)
+- Assignee: Muse (backend lead) · Level: L2 · Status: DONE
 - Branch: feat/BE-041-bi2-backend · PR: —
 - Blocked by: — (BI-1 FE-065 PR #250 đã merge)
 - Nguồn: đặc tả BI-2 chủ dự án chốt cả 6 câu theo mặc định 2026-12-16, contract `docs/BI_CONTRACT.md` mục 6.
 - Phạm vi: API `/bi/productivity/people|teams|trend|unbilled` + drill-down giờ/task cam kết + CSV cùng query/quyền; giờ ghi/tính phí/không tính phí, tỉ lệ giờ tính phí tách rõ mức dùng sức chứa kỳ chia theo ngày, giờ cam kết tuần ngưỡng 80/100 (estimate ở người chính, cộng tác viên tính công ghi thật), giờ chưa xuất theo dự án/người/tuổi 0–30/31–60/trên 60 + cảnh báo trên 30 ngày + giá trị Owner-only, nhóm trùng người kèm tổng agency riêng, kỳ mặc định 3 tháng + kỳ trước, chất lượng dữ liệu; quyền `workload.view`, Team Member chỉ dòng mình, Admin/PM giờ không tiền, Sales/Accountant chặn. Không migration.
 - Acceptance Criteria: PHPUnit xanh gồm đối chiếu số tính tay, rò rỉ quyền, khớp tổng–drill-down, múi giờ ngày lịch; Chủ dự án nghiệm thu cùng BI-2b.
 ## FE-065 — BI-1b frontend: Phân tích kinh doanh (DEC-044, 2026-12-16)
-- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-065-bi1-frontend · PR: —
 - Blocked by: — (BE-040 PR #249 đã merge)
 - Nguồn: đặc tả BI-1 đã chốt 2026-12-16 (6 câu theo mặc định + nhắc hoá đơn nháp tồn đọng), contract `docs/BI_CONTRACT.md`.
 - Phạm vi: mục sidebar Phân tích kinh doanh (hiện khi có `projects.profitability.view` hoặc `invoices.view`); trang `/insights` 5 tab — lợi nhuận dự án (kỳ + trọn đời, sắp xếp, delta kỳ trước), lợi nhuận khách hàng (tỷ trọng doanh thu), dòng tiền phát hành/đã thu/nháp + tỷ lệ thu, công nợ tuổi nợ 1–30/31–60/61–90/trên 90, chất lượng dữ liệu; bộ lọc kỳ mặc định 6 tháng phía backend + so sánh kỳ trước; cảnh báo nháp tồn đọng kèm drill-down xử lý; drill-down hoá đơn/thanh toán/giờ/chi phí tổng khớp màn hình; CSV 4 bảng cùng query + quyền; một nút dấu hỏi mở danh sách 4 hướng dẫn BI kèm công thức; phân quyền hiển thị theo backend (tiền lợi nhuận Owner-only, dòng tiền/tuổi nợ `invoices.view`); i18n EN = VI. Gộp sửa tràn UI nút Thêm mục Danh sách kiểm mobile (chủ dự án ghi nhận 2026-12-16): input `min-w-0`, nút `shrink-0 whitespace-nowrap`.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; đo mobile không tràn ngang; Chủ dự án nghiệm thu bằng mắt theo checklist.
 ## FE-063 — Mở rộng hướng dẫn: giải thích chỉ số card thống kê + hướng dẫn thao tác tính năng chính (chủ dự án 2026-12-16)
-- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: fe/FE-063-help-expansion · PR: —
 - Blocked by: — (FE-062 đã merge trong 1.4.0)
 - Nguồn: Chủ dự án 2026-12-16 — card thống kê cần dấu hỏi giải thích từng chỉ số (ảnh Lợi nhuận dự án/Đối soát ngân sách), hướng dẫn nên có ở hầu hết nơi thao tác tính năng chính kèm dữ liệu đến từ đâu; bổ sung cùng đợt: tên staff trên card giảm cỡ chữ, tăng weight nhẹ cân email phụ, hồ sơ thành viên thêm ảnh đại diện đồng bộ.
 - Phạm vi: 18 chủ đề mới (4 bước/chủ đề, EN = VI): đối soát ngân sách; lợi nhuận dự án gồm chỉ số lãi/lỗ-biên, chi hộ, giờ tính phí/không tính phí/estimate (một nút mở danh sách theo luật card nhiều tính năng); bảng điều khiển, báo cáo, khối lượng công việc; thao tác ghi giờ, đơn giá thành viên, chi phí dự án, chưa xuất hoá đơn, vòng đời hoá đơn, lead, thiết lập dự án, khách hàng/Portal, mời thành viên, cài đặt agency, hoá đơn Portal. Tên staff `text-sm font-semibold` cân email `text-xs` ở danh bạ, thành viên nhóm, khối lượng, sức chứa, đơn giá, bổ sung chi phí, người cộng tác; hồ sơ thành viên hiện avatar đồng bộ cạnh tên/email.
 - Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; Chủ dự án nghiệm thu bằng mắt theo checklist.
 ## BE-039 + FE-064 — Chuyển người phụ trách chính task (chủ dự án 2026-12-16)
-- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: IN_PROGRESS
+- Assignee: Muse (chủ dự án uỷ quyền làm FE) · Level: L2 · Status: DONE
 - Branch: feat/BE-039-task-reassign · PR: —
 - Nguồn: Chủ dự án đề xuất bổ sung tính năng chuyển người phụ trách chính task 2026-12-16.
 - Hiện trạng trước: backend sửa task đổi được `assignee_id`, báo người mới, gỡ người mới khỏi cộng tác, capacity tự theo người mới; nhưng giao diện không có chỗ chuyển, người cũ không được báo và mất theo dõi, Team Member không tự bàn giao được.
@@ -1985,7 +1984,7 @@ Progress: 2026-11-27 — Đóng gói trong release 0.7.0.
 - Blockers: chờ FE-014 + FE-015 merge.
 
 ## BE-040 — BI-1a backend: Lợi nhuận & Dòng tiền (DEC-044)
-- Assignee: Muse (backend lead) · Level: L3 · Status: IN_PROGRESS
+- Assignee: Muse (backend lead) · Level: L3 · Status: DONE
 - Branch: feat/BE-040-bi1-backend · PR: —
 - Blocked by: — (đặc tả BI-1 đã chốt 2026-12-16)
 - Nguồn: DEC-044 + đặc tả `dac-ta-bi-1-loi-nhuan-dong-tien.md` mục 11 sáu quyết định chủ dự án.
