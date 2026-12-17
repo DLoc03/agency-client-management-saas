@@ -184,3 +184,106 @@ Endpoints (staff `/api/v1`, `{data}` envelope; filters
 - CSV (same query + scope, `locale=vi|en`, money columns only for
   the Owner): `people/export`, `teams/export`, `trend/export`,
   `unbilled/export` under `/bi/productivity/`.
+
+## 7. BI-3 Approval Operations (BE-042, settled 2026-12-17)
+
+All six BI-3 spec questions ruled per the proposed defaults, plus
+nine review supplements integrated before implementation. Approval
+operations only — no client/staff ranking, no leaderboard.
+
+- **Cohort by sent date**: response figures cover requests whose
+  `created_at` falls in the period (agency-local bounds). Sent,
+  responded, still-pending-in-cohort and **cohort completion %**
+  (responded / sent × 100) travel with every response figure —
+  summary, client/project rows, trend buckets, CSV — so a low
+  median on a mostly-unanswered cohort is never read as "clients
+  respond fast". Mean/median/rates compute over responded requests
+  only; responded rows missing `responded_at` are counted and
+  excluded from durations, never zeroed.
+- **Median response hours is the headline**, mean secondary; one
+  long outlier moves the mean, not the median. Approval rate and
+  changes-requested rate share the responded denominator.
+- **On-time %** judges the response agency-calendar date against
+  the **final** `due_date` in force when the client responded.
+  Due-date changes are not audited, so the original deadline and
+  extension count do not exist and are never invented.
+- **Repeat requests per approved object**: requests on the same
+  logical file (`version_group_id`) or milestone up to an approval
+  in the period; average + 1 / 2 / 3+ distribution. There is no
+  explicit hand-over-round relation, so this is not claimed to be
+  the true revision-round count; a later request on an already
+  approved object chains the same way. Text approvals cannot chain
+  and are reported as excluded. **Internal processing** is an
+  estimate only: changes-requested response → next request sent on
+  the same object in the period (median/mean/pairs). Preparation
+  before the first send and client view time are not stored.
+- **Pending backlog at read time**, groups never merged and free
+  to overlap: overdue (due date before agency today; due today is
+  not overdue), due today, due soon (1–3 days), long wait (age
+  over 14 days), long wait without a due date, no due date,
+  reminded (AP-2 stamps), age buckets 0–3 / 4–7 / 8–14 / over 14
+  days, oldest waiting request, `warning_long_wait`.
+- **Download lock at read time** (AP-4 rules, batched — outstanding
+  invoices load once per project set, never one
+  `DownloadLock::state()` call per file): armed logical staff
+  files, effectively locked, armed-but-downloadable with reason
+  (`outstanding_invoices` / `payment_complete` /
+  `no_outstanding_invoices`), hidden-from-Portal and
+  closed-project counts for review, manual unlocks in period from
+  the workspace audit (`manual = true`).
+- **Period** default: last three calendar months including the
+  current one, ending today; previous period same day count.
+  Backlog and lock figures are always at read time.
+- **Data quality**: pending without due date, long-wait without
+  due date, text requests in cohort, missing
+  `responded_at`/`responded_by` counts.
+
+Permissions — operational and financial data are independent,
+enforced on API, aggregates, drill-down and CSV:
+
+| Role | BI-3 scope |
+|---|---|
+| Owner | Everything |
+| Admin, PM | Whole agency via `portal.approvals.manage`; money only with `invoices.view` (both hold it today, checked independently — approval permission never implies money) |
+| Team Member | Operational data for visible projects only (DEC-016 basis); no money |
+| Sales, Accountant | Blocked, even with `invoices.view` — money permission alone never opens approval data |
+| Portal | No BI |
+
+Without `invoices.view` the money keys (outstanding invoice
+count/balance behind locked files, currency) are omitted from
+payloads entirely and money columns from CSV — never zeroed,
+never merely hidden in the UI. No single route permission
+expresses this gate, so it is checked in the controller.
+
+Endpoints (staff `/api/v1`, `{data}` envelope; filters
+`from&to&client_id&project_id`):
+
+- `GET /bi/approvals/summary` — period figures + previous +
+  deltas, by object type, repeat requests, pending backlog,
+  locked-file totals, manual unlocks, data quality.
+- `GET /bi/approvals/clients`, `GET /bi/approvals/projects` —
+  name-ordered rows (no ranking), cohort completion included.
+- `GET /bi/approvals/trend?granularity=week|month` — zero-filled
+  buckets by sent date.
+- `GET /bi/approvals/pending` — backlog groups at read time.
+- `GET /bi/approvals/locked-files` — armed file rows + totals +
+  manual unlocks.
+- Drill-down `GET /bi/approvals/drill-down/approvals`
+  (`status`/`group=pending|overdue|due_today|due_soon|long_wait|long_wait_no_due|no_due_date`/
+  `object_type`/`client_id`/`project_id`, `page`/`per_page`
+  default 15 max 100): server-side pagination, `total` and
+  `figures` always over the whole filtered set.
+- CSV (same query + scope, `locale=vi|en`, money columns only
+  with `invoices.view`): `clients/export`, `projects/export`,
+  `trend/export`, `pending/export`, `locked-files/export` under
+  `/bi/approvals/`.
+
+Performance: computed at read time, no cache. Measured on MySQL 8
+with 30,000 seeded requests: the cohort range query rode the
+(agency_id, project_id) index at ~11% filtering with filesort;
+migration `2026_12_17_100001` adds the index-only
+`ar_agency_created_idx` (agency_id, created_at), after which the
+plan is a clean range scan. Default three-month cohort + figures
+over 3,793 rows measured ~0.28s; a full-year 30,000-row cohort
+~1.9s, dominated by model hydration — revisit pre-aggregation
+only with further evidence.
