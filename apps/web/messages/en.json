@@ -57,6 +57,12 @@
       "cancel": "Cancel",
       "comments": "Comments"
     },
+    "approvalDates": {
+      "createdAt": "Created {date}",
+      "approvedAt": "Approved {date}",
+      "changesRequestedAt": "Changes requested {date}",
+      "respondedAt": "Responded {date}"
+    },
     "approvalDue": {
       "due": "Due {date}",
       "dueToday": "Due today",

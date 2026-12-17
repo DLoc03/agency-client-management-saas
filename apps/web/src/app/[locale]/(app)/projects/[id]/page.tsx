@@ -29,6 +29,7 @@ import {
 } from "@/lib/projects/files";
 import { DownloadLockChip } from "@/components/projects/DownloadLockChip";
 import { ApprovalDueChip } from "@/components/projects/ApprovalDueChip";
+import { ApprovalDates } from "@/components/projects/ApprovalDates";
 import { ApprovalRecordButton } from "@/components/projects/ApprovalRecordButton";
 import { TaskAvatarGroup } from "@/components/projects/TaskAvatarGroup";
 import { HelpHint } from "@/components/ui/HelpHint";
@@ -1599,13 +1600,13 @@ export default function ProjectDetailPage() {
                       </span>
                     </div>
                     {a.description && <p className="mt-1 text-muted-foreground">{a.description}</p>}
+                    <ApprovalDates approval={a} timeZone={session?.agency?.timezone} className="mt-1 text-xs tabular-nums text-muted-foreground" />
                     {a.response_comment && a.responded_at && (
                       <div className="mt-3 rounded-lg bg-muted/50 px-3 py-2">
                         <div className="flex items-center gap-2">
                           <Icon name="reply" className="h-3.5 w-3.5 text-muted-foreground" />
                           <Avatar name={a.responded_by?.name ?? "Unknown"} seed={a.responded_by?.id ?? 0} userId={a.responded_by?.id} surface="app" className="h-5 w-5 text-[9px]" />
                           <span className="text-xs font-medium">{a.responded_by?.name ?? "Unknown"}</span>
-                          <span className="text-xs text-muted-foreground">{new Date(String(a.responded_at)).toLocaleString(locale)}</span>
                         </div>
                         <p className="mt-1 text-sm text-muted-foreground">{a.response_comment}</p>
                       </div>
