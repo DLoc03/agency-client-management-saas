@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FE-067 — Thanh cuộn nhỏ gọn toàn hệ thống (2026-12-16)
+- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
+- Branch: fe/FE-067-thin-scrollbar · PR: —
+- Blocked by: —
+- Nguồn: yêu cầu 2026-12-16 — thanh cuộn khi overflow gọn kiểu mobile, không mũi tên hai đầu, áp dụng toàn bộ Workspace + Platform Console + Portal.
+- Phạm vi: `globals.css` thanh cuộn mỏng 6px, thumb bo tròn slate, track trong suốt, ẩn nút mũi tên WebKit, Firefox `scrollbar-width: thin`; lớp `.scrollbar-thin` cũ giữ làm alias. Không migration, không i18n.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI không đổi; nghiệm thu bằng mắt.
 ## FIX-092 — Thanh lọc Giờ công: nhãn ngày đè ô ngày ở desktop nhỏ (2026-12-16)
 - Assignee: Muse · Level: L1 · Status: IN_PROGRESS
 - Branch: fix/FIX-092-time-filter-layout · PR: —
