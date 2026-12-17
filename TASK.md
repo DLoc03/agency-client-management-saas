@@ -1,5 +1,12 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
+## FE-068 — BI-3b frontend: tab Vận hành phê duyệt (DEC-044, 2026-12-17)
+- Assignee: Muse · Level: L2 · Status: IN_PROGRESS
+- Branch: fe/FE-068-bi3-frontend · PR: —
+- Blocked by: — (BE-042 PR #256 đã merge)
+- Nguồn: đặc tả BI-3 đã chốt 2026-12-17 (6 câu theo mặc định + 9 đề xuất bổ sung), contract `docs/BI_CONTRACT.md` mục 7.
+- Phạm vi: tab Vận hành phê duyệt trong Phân tích kinh doanh (hiện khi có `portal.approvals.manage` hoặc vai trò Team Member giới hạn dự án nhìn thấy; backend kiểm tra cổng và quyền tiền độc lập); 6 góc nhìn Tổng quan/Theo khách hàng/Theo dự án/Xu hướng/Tồn đọng chờ duyệt/File khoá tải; thẻ trung vị phản hồi là chỉ số chính kèm trung bình phụ và tỷ lệ hoàn thiện cohort cạnh mọi chỉ số phản hồi (thẻ, bảng, xu hướng, drill-down), tỉ lệ duyệt/yêu cầu sửa/đúng hạn theo hạn cuối cùng, số yêu cầu trên cùng đối tượng trước khi được duyệt kèm giới hạn diễn giải + xử lý nội bộ ước tính kèm giới hạn dữ liệu, tồn đọng 5 nhóm chờ không gộp kèm hướng xử lý và cảnh báo chờ trên 14 ngày, file khoá tách đã bật/khoá thật/vẫn tải được với tiền chỉ khi backend gửi (`invoices.view`); bộ lọc khách/dự án, kỳ mặc định 3 tháng + nút quay về 3 tháng gần nhất riêng tab này; drill-down yêu cầu nguồn phân trang phía server, tổng trên toàn bộ tập lọc, mở dự án và biên bản nghiệm thu; CSV 5 bảng cùng query + quyền; dấu hỏi đầu trang thêm 4 chủ đề BI-3 kèm công thức; chất lượng dữ liệu phê duyệt; i18n EN = VI, mobile thẻ, thời lượng dạng ngày/giờ.
+- Acceptance Criteria: tsc + Vitest + next build PASS; parity EN = VI; i18n scan không khoá treo; đo mobile không tràn ngang; nghiệm thu máy Ubuntu theo checklist.
 ## BE-042 — BI-3a backend: Vận hành phê duyệt (DEC-044, 2026-12-17)
 - Assignee: Muse (backend lead) · Level: L2 · Status: IN_PROGRESS
 - Branch: feat/BE-042-bi3-backend · PR: —
