@@ -1,8 +1,8 @@
 # TASK.md — Danh sách task theo ID
 Quy tắc ghi file này xem tại `docs/CONVENTIONS.md` mục F.2. Luồng trạng thái: `TODO → IN_PROGRESS → IN_REVIEW → DONE` · nhánh: `BLOCKED`, `REOPEN`.
 ## FIX-094 — Ngày đối soát phê duyệt: ngày tạo + ngày duyệt/phản hồi (2026-12-17)
-- Assignee: Muse · Level: L1 · Status: IN_PROGRESS
-- Branch: fix/FIX-094-approval-dates · PR: —
+- Assignee: Muse · Level: L1 · Status: DONE
+- Branch: fix/FIX-094-approval-dates · PR: #259
 - Blocked by: —
 - Nguồn: nghiệm thu BI-3b 2026-12-17 — mục đã duyệt không hiện ngày đã duyệt và yêu cầu đang chờ không hiện ngày tạo nên khó đối soát trường hợp phản hồi sau 0 phút.
 - Phạm vi: component dùng chung `ApprovalDates` cho danh sách phê duyệt Workspace (chi tiết dự án) và Portal — luôn hiện ngày + giờ tạo, đã phản hồi hiện thêm ngày + giờ duyệt/yêu cầu sửa theo kết quả, theo múi giờ agency, không phụ thuộc có bình luận phản hồi hay không (bỏ ngày trùng trong khối bình luận); drill-down BI-3 hiện ngày + giờ gửi/phản hồi theo múi giờ agency (hạn vẫn là ngày lịch). API đã có sẵn `created_at`/`responded_at`, không migration; 4 khoá i18n `Common.approvalDates` EN = VI.
